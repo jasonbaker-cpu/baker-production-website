@@ -8,7 +8,7 @@
    "agency": "black",
    "photos": "batch/3_106_arlunya_ave/jpg",
    "map": "batch/3_106_arlunya_ave/3_106_arlunya_ave_places.json",
-   "notes": "Social Media Lite Package. Strata: Yes. Title/strata plan: agent will email (not received yet). Agent email 24 Nov: PLEASE MAKE PINPOINTS Cloverdale Primary, Belmont College, Belmont Forum, Faulkner Park, Notre Dame Primary, Miles Park, Forster Park, Bunnings, Belmont Tavern, Reading Cinema. (Survey-strata unit; strata plan not received, so no boundary yet.)",
+   "notes": "Social Media Lite Package. Strata: Yes. Title/strata plan: agent will email (not received yet). Agent email 24 Nov: PLEASE MAKE PINPOINTS Cloverdale Primary, Belmont College, Belmont Forum, Faulkner Park, Notre Dame Primary, Miles Park, Forster Park, Bunnings, Belmont Tavern, Reading Cinema. (Survey-strata unit; strata plan not received, so no boundary yet.) 25 Nov: boundary from SSP 70268 Lot 3 (frontage 12.14 = boundary; 12.04 on the plan is to the paint mark 0.1 short). DJI gimbal yaw was ~36 deg off flight yaw on 0274/0275: used flight yaw.",
    "must": [
     "Cloverdale Primary School",
     "Belmont City College",
@@ -86,7 +86,43 @@
       ]
      }
     ]
-   }
+   },
+   "poly": [
+    [
+     -31.959926347518604,
+     115.93932467597632
+    ],
+    [
+     -31.95984142610822,
+     115.93922463788073
+    ],
+    [
+     -31.959809072342452,
+     115.93922455379574
+    ],
+    [
+     -31.959718045039544,
+     115.93933084941467
+    ],
+    [
+     -31.959718003047875,
+     115.93935328538463
+    ],
+    [
+     -31.959795227512767,
+     115.93944425647095
+    ]
+   ],
+   "lens": [
+    "13.34m",
+    "3.59m",
+    "14.24m",
+    "2.12m",
+    "12.14m",
+    "18.41m"
+   ],
+   "area": 265,
+   "areaSource": "SSP 70268 Lot 3"
   },
   {
    "slug": "8b_doney_st",
