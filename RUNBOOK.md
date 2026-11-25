@@ -399,3 +399,9 @@ Filler: little parks/reserves more than 1.5 km away are never used just to reach
 - Big / L-shaped lots: the house pin used the average of the lot corners, which landed on the paddock (771 Forrest Rd) or the neighbour's house (16 Lyall St, L-shaped Lots 200+263). Set `"roof": {"ll": [lat, lng]}` on the job (the house's own point) — the editor uses it for the house pin.
 - Names with "Hotel"/"Tavern" get the star icon (Swan River Hotel had the water icon from "River").
 - Multi-lot titles (e.g. CT 1265/874 = Lots 200 & 263): query the cadastre around the house point, sum the lot areas to match the booking land size, and draw the outer outline of the lots.
+
+## Strata: unit number is NOT the lot number (25 Nov 2026)
+3/106 Arlunya Ave is **Lot 4** on SSP 70268, not Lot 3 — I outlined Lot 3 first. Never map "unit N" to "Lot N".
+Find the lot from the agent/Jason, the title (Lot on the CT), or the strata plan's schedule of unit entitlements / address list.
+If none of those says it, ask before drawing. Also: a plan side may be measured to a paint mark (e.g. "0.1 short of bdy cnr") —
+use the boundary figure, and DJI gimbal yaw can be ~36° off flight yaw on top-downs (check the outline lands on the fences).
