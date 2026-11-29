@@ -18,6 +18,7 @@ Chromium is already installed for Playwright (`/opt/pw-browsers`).
   - address
   - listing agent and their email domain → pin style via `agency_map.json`. If the domain isn't listed, use plain grey pins (`grey`, Jason 28 Oct) and flag it.
   - "Any specific boundaries or land features to mark" → `must` places
+  - **Agent emails (Jason 30 Nov 2026, 15 Glenora Wy: "make sure we include it in the future").** Agents often send their pin list by REPLYING to the booking/confirmation email, not in the booking form. Before building the day file, search Gmail admin@ for the street address (e.g. `"15 Glenora"`), open every thread with get_thread (search previews hide newer replies) and read every message from the agent since the booking. Every place they name → `must` AND the places file (Google coordinates), using the agent's own wording for the label where it is a real name. Re-check Gmail just before publishing. In the report, list each requested place and the frame(s) it is on; a requested place on no frame = issue (issues email). Never write "Boundaries/land features to mark: -" in `notes` when an email lists places: put the list in `notes` so the VA sees it in the editor banner.
   - strata answer and land size
 
 ## 2. Get the files (Dropbox connector)
