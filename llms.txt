@@ -30,7 +30,7 @@ Key facts, current as at 22 October 2026:
 
 - [Full price list](https://www.bakerproduction.com/pricing.html): Every package and service with prices, GST inclusive.
 - [Machine-readable price list](https://www.bakerproduction.com/pricing.md): The same price list as plain markdown.
-- [Guides for Perth agents and sellers](https://www.bakerproduction.com/guides.html): Hub — quick answers and links to every Baker guide (drone rules, staging disclosure, floor plans, best time to shoot), with the primary sources they rely on.
+- [Guides for Perth agents and sellers](https://www.bakerproduction.com/guides.html): Hub — quick answers and links to every Baker guide (drone rules, staging disclosure, floor plans, best time to shoot, cost), the primary sources they rely on, and a 20-term glossary of listing-media terms (day-to-dusk, site plan, ReOC, Form 19 and more).
 - [Drone rules for real estate in WA](https://www.bakerproduction.com/drone-rules-real-estate-wa.html): Guide for agents — CASA requirements for commercial drone photos, Perth airport no-fly zones, what to ask an operator.
 - [Best time of day to photograph a house in Perth](https://www.bakerproduction.com/best-time-to-photograph-a-house-perth.html): Interactive guide — live Perth sun planner by facing and date, best times for fronts, interiors, pools, drone and twilight.
 - [What real estate photography costs in Perth](https://www.bakerproduction.com/real-estate-photography-cost-perth.html): Guide — what moves the price of a listing shoot (shoot type, add-ons, home size, time on site, editing, travel), package vs single services, who pays for marketing in WA.
