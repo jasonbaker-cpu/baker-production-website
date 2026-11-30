@@ -1,6 +1,201 @@
 {
  "days": [
   {
+   "id": "30-nov-2026",
+   "label": "Mon 30 Nov 2026",
+   "gallery": "30-nov-2026/",
+   "jobs": [
+    {
+     "slug": "2_donald_st",
+     "addr": "2 Donald St, Willetton WA 6155",
+     "who": "Raymond Chen \u00b7 Top Realty",
+     "agency": "orange",
+     "full": false,
+     "fullPhotos": [
+      "dji_fly_20261130_125428_0293_1796033268903_photo_r270.JPG",
+      "dji_fly_20261130_125434_0294_1796033267711_photo_r90.JPG"
+     ],
+     "src": "30-nov-2026/2_donald_st/src/",
+     "map": "2_donald_st_willetton_map.html",
+     "project": "project.json",
+     "photos": [
+      "dji_fly_20261130_125428_0293_1796033268903_photo_r270.JPG",
+      "dji_fly_20261130_125434_0294_1796033267711_photo_r90.JPG",
+      "dji_fly_20261130_125454_0295_1796033266402_photo.JPG",
+      "dji_fly_20261130_125532_0296_1796033265090_photo.JPG",
+      "dji_fly_20261130_125540_0297_1796033263824_photo.JPG",
+      "dji_fly_20261130_125554_0298_1796033262532_photo.JPG",
+      "dji_fly_20261130_125602_0299_1796033261268_photo.JPG",
+      "dji_fly_20261130_125616_0300_1796033260018_photo.JPG",
+      "dji_fly_20261130_125626_0301_1796033258751_photo.JPG",
+      "dji_fly_20261130_125648_0302_1796033257459_photo.JPG",
+      "dji_fly_20261130_125700_0303_1796033255892_photo.JPG"
+     ],
+     "notes": "Social Media Lite Package. Entry Notes: Seller will be home. Amenities or features to highlight: no. Strata: -. Land size: -. Title and land plan: Yes \u2014 I'll email them (Certificate of Title 418/80A + Plan 9300 in Dropbox: Lot 107, 941 m\u00b2). Any specific boundaries or land features to mark on the aerial photos? \"Rossmoyne Senior High School & Willetton Primary School zones / Park / Southlands shopping centre, sports precinct & Willetton Library / Highway\". Client Preferences: (blank).",
+     "portrait": false,
+     "docs": [
+      {
+       "name": "2_donald_st_willetton_map.html",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/30-11-2026/2 Donald St, Willetton WA 6155, Australia/Aerial - Drone Photography/2_donald_st_willetton_map.html"
+      },
+      {
+       "name": "2_donald_st_willetton_qa.txt",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/30-11-2026/2 Donald St, Willetton WA 6155, Australia/Aerial - Drone Photography/2_donald_st_willetton_qa.txt"
+      },
+      {
+       "name": "2_donald_st_willetton_directions.txt",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/30-11-2026/2 Donald St, Willetton WA 6155, Australia/Aerial - Drone Photography/2_donald_st_willetton_directions.txt"
+      },
+      {
+       "name": "Plan 9300.pdf",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/30-11-2026/2 Donald St, Willetton WA 6155, Australia/Aerial - Drone Photography/Plan 9300.pdf"
+      },
+      {
+       "name": "Certificate of Title with Sketch 418-80A 2 Donald Street, WILLETTON 6155 - Certificate of Title 418-80A.pdf",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/30-11-2026/2 Donald St, Willetton WA 6155, Australia/Aerial - Drone Photography/Certificate of Title with Sketch 418-80A 2 Donald Street, WILLETTON 6155 - Certificate of Title 418-80A.pdf"
+      }
+     ],
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/30-11-2026/2 Donald St, Willetton WA 6155, Australia/Aerial - Drone Photography"
+    },
+    {
+     "slug": "16_lyall_st",
+     "addr": "16 Lyall St, Ascot WA 6104",
+     "who": "Devon Kelly \u00b7 Laurie Kelly",
+     "agency": "black",
+     "full": false,
+     "fullPhotos": [
+      "dji_fly_20261130_145222_0304_1796033254569_photo.JPG",
+      "dji_fly_20261130_145228_0305_1796033252401_photo.JPG"
+     ],
+     "src": "30-nov-2026/16_lyall_st/src/",
+     "map": "16_lyall_st_ascot_map.html",
+     "project": "project.json",
+     "photos": [
+      "dji_fly_20261130_145222_0304_1796033254569_photo.JPG",
+      "dji_fly_20261130_145228_0305_1796033252401_photo.JPG",
+      "dji_fly_20261130_145300_0306_1796033251154_photo.JPG",
+      "dji_fly_20261130_145316_0307_1796033249928_photo.JPG",
+      "dji_fly_20261130_145336_0308_1796033248639_photo.JPG",
+      "dji_fly_20261130_145350_0309_1796033247365_photo.JPG",
+      "dji_fly_20261130_145410_0310_1796033246096_photo.JPG",
+      "dji_fly_20261130_145412_0311_1796033244853_photo.JPG",
+      "dji_fly_20261130_145426_0312_1796033243621_photo.JPG",
+      "dji_fly_20261130_145456_0313_1796033242287_photo.JPG",
+      "dji_fly_20261130_145506_0314_1796033241013_photo.JPG"
+     ],
+     "notes": "Signature Package. Entry Notes: I will meet you onsite. Amenities or features to highlight: \"old shack / horse stables / google image proximity to GEH & Swan River\". Strata: No. Land size: 3852. Title and land plan: yes (CT 1265/874 multi-lot title: Lots 200 & 263 on Plan 4987 in Dropbox). Any specific boundaries or land features to mark on the aerial photos? \"Swan River / Ascot Races / Swan River Hotel / Airport DFO / Redcliffe Station / Garvey Park\". Client Preferences: no. Swan River pin moved onto the water behind the Swan River Hotel (was charted 2 km SW, off-frame). Satellite location map (hood map) made for the 'google image proximity to GEH & Swan River' request: 16_lyall_st_location_map.jpg in the gallery.",
+     "portrait": false,
+     "docs": [
+      {
+       "name": "16_lyall_st_ascot_map.html",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/30-11-2026/16 Lyall St, Ascot WA 6104, Australia/Aerial - Drone Photography/16_lyall_st_ascot_map.html"
+      },
+      {
+       "name": "16_lyall_st_ascot_qa.txt",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/30-11-2026/16 Lyall St, Ascot WA 6104, Australia/Aerial - Drone Photography/16_lyall_st_ascot_qa.txt"
+      },
+      {
+       "name": "16_lyall_st_ascot_directions.txt",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/30-11-2026/16 Lyall St, Ascot WA 6104, Australia/Aerial - Drone Photography/16_lyall_st_ascot_directions.txt"
+      },
+      {
+       "name": "Certificate of Title (Public).pdf",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/30-11-2026/16 Lyall St, Ascot WA 6104, Australia/Aerial - Drone Photography/Certificate of Title (Public).pdf"
+      },
+      {
+       "name": "Plan 4987.pdf",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/30-11-2026/16 Lyall St, Ascot WA 6104, Australia/Aerial - Drone Photography/Plan 4987.pdf"
+      },
+      {
+       "name": "Plan 4987 - Title List.pdf",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/30-11-2026/16 Lyall St, Ascot WA 6104, Australia/Aerial - Drone Photography/Plan 4987 - Title List.pdf"
+      }
+     ],
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/30-11-2026/16 Lyall St, Ascot WA 6104, Australia/Aerial - Drone Photography"
+    },
+    {
+     "slug": "11_henrietta_ave",
+     "addr": "11 Henrietta Ave, Mount Nasura WA 6112",
+     "who": "Nigel Ndlovu \u00b7 Professionals Armadale",
+     "agency": "flags-p",
+     "full": false,
+     "fullPhotos": [
+      "dji_fly_20261130_160956_0017_1796026464812_photo_r180.jpg",
+      "dji_fly_20261130_160948_0016_1796026470278_photo_sq.jpg"
+     ],
+     "src": "30-nov-2026/11_henrietta_ave/src/",
+     "map": "11_henrietta_ave_mount_nasura_map.html",
+     "project": "project.json",
+     "photos": [
+      "dji_fly_20261130_160956_0017_1796026464812_photo_r180.jpg",
+      "dji_fly_20261130_160948_0016_1796026470278_photo_sq.jpg",
+      "dji_fly_20261130_161046_0019_1796026462239_photo.jpg",
+      "dji_fly_20261130_161112_0020_1796026461576_photo.jpg",
+      "dji_fly_20261130_161156_0021_1796026460972_photo.jpg",
+      "dji_fly_20261130_161224_0022_1796026460844_photo.jpg",
+      "dji_fly_20261130_161252_0023_1796026459443_photo.jpg",
+      "dji_fly_20261130_161316_0024_1796026458585_photo.jpg",
+      "dji_fly_20261130_161340_0025_1796026457737_photo.jpg",
+      "dji_fly_20261130_161404_0026_1796026457057_photo.jpg",
+      "dji_fly_20261130_161436_0027_1796026456107_photo.jpg",
+      "dji_fly_20261130_161500_0028_1796026455538_photo.jpg"
+     ],
+     "notes": "Premium Package. Entry Notes: Please grab the keys from Professionals Armadale office. Amenities or features to highlight: -. Strata: -. Land size: -. Title and land plan: -. Any specific boundaries or land features to mark on the aerial photos? -. Client Preferences: (blank). Agent email 27 Nov: drone shot, floor plans and pictures, no 3D walkthrough.",
+     "portrait": false,
+     "docs": [
+      {
+       "name": "11_henrietta_ave_mount_nasura_map.html",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/30-11-2026/11 henrietta ave, mount nasura wa 6112, australia/Aerial - Drone Photography/11_henrietta_ave_mount_nasura_map.html"
+      },
+      {
+       "name": "11_henrietta_ave_mount_nasura_qa.txt",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/30-11-2026/11 henrietta ave, mount nasura wa 6112, australia/Aerial - Drone Photography/11_henrietta_ave_mount_nasura_qa.txt"
+      },
+      {
+       "name": "11_henrietta_ave_mount_nasura_directions.txt",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/30-11-2026/11 henrietta ave, mount nasura wa 6112, australia/Aerial - Drone Photography/11_henrietta_ave_mount_nasura_directions.txt"
+      }
+     ],
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/30-11-2026/11 henrietta ave, mount nasura wa 6112, australia/Aerial - Drone Photography",
+     "toEditor": true,
+     "editorReason": "east-facing frames toward the Darling Scarp: our sky swap ghosted/posterised the hills and left seams and haze at the ridge (0019, 0020, 0026, 0027, 0028) \u2014 please re-edit the sky + colour on every frame; remove cars/people/washing on the property",
+     "lot": "Lot outline from Landgate cadastre (about 1,988 m\u00b2) \u2014 no title/plan in Dropbox, so no side lengths or land size printed"
+    },
+    {
+     "slug": "771_forrest_rd",
+     "addr": "771 Forrest Rd, Forrestdale WA 6112",
+     "who": "Nish Jayant \u00b7 FNRS Group",
+     "agency": "grey",
+     "full": false,
+     "fullPhotos": [
+      "dji_fly_20261130_180328_0315_1796033239729_photo_sq.JPG",
+      "dji_fly_20261130_180328_0315_1796033239729_photo_r180_sq.JPG"
+     ],
+     "src": "30-nov-2026/771_forrest_rd/src/",
+     "map": "771_forrest_rd_places.json",
+     "project": "project.json",
+     "photos": [
+      "dji_fly_20261130_180328_0315_1796033239729_photo_sq.JPG",
+      "dji_fly_20261130_180328_0315_1796033239729_photo_r180_sq.JPG",
+      "dji_fly_20261130_180358_0316_1796033238391_photo.JPG",
+      "dji_fly_20261130_180414_0317_1796033237133_photo.JPG",
+      "dji_fly_20261130_180432_0318_1796033235824_photo.JPG",
+      "dji_fly_20261130_180448_0319_1796033234563_photo.JPG",
+      "dji_fly_20261130_180504_0320_1796033233256_photo.JPG",
+      "dji_fly_20261130_180518_0321_1796033232022_photo.JPG",
+      "dji_fly_20261130_180540_0322_1796033230779_photo.JPG",
+      "dji_fly_20261130_180554_0323_1796033229522_photo.JPG"
+     ],
+     "notes": "Premium Package. Entry Notes: meet owner. Amenities or features to highlight: -. Strata: -. Land size: -. Title and land plan: -. Any specific boundaries or land features to mark on the aerial photos? -. Client Preferences: (blank). No amenity map in Dropbox: places built from ArcGIS. fnrsgroup.com.au not in agency_map -> grey.",
+     "portrait": false,
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Yanhua chai/30-11-2026/771 Forrest Rd, Forrestdale WA 6112, Australia/Aerial - Drone Photography",
+     "toEditor": true,
+     "editorReason": "saturated blue/purple cast on the distant hills and a cyan halo above the horizon on several frames; DJI Fly files had no drone data (pose estimated from satellite) \u2014 please re-edit sky + colour on every frame; remove cars/people/washing on the property. VA: 0317 has no house pin",
+     "lot": "Lot outline from Landgate cadastre (about 8,066 m\u00b2, 134 x 60 m) \u2014 no title/plan in Dropbox, so no side lengths or land size printed"
+    }
+   ]
+  },
+  {
    "id": "26-nov-2026",
    "label": "Thu 26 Nov 2026",
    "gallery": "26-nov-2026/",
