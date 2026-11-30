@@ -1,0 +1,355 @@
+{
+ "label": "Mon 30 Nov 2026",
+ "jobs": [
+  {
+   "slug": "2_donald_st",
+   "addr": "2 Donald St, Willetton WA 6155",
+   "who": "Raymond Chen \u00b7 Top Realty",
+   "agency": "orange",
+   "photos": "batch/2_donald_st/jpg",
+   "map": "batch/2_donald_st/docs/2_donald_st_willetton_map.html",
+   "notes": "Social Media Lite Package. Entry Notes: Seller will be home. Amenities or features to highlight: no. Strata: -. Land size: -. Title and land plan: Yes \u2014 I'll email them (Certificate of Title 418/80A + Plan 9300 in Dropbox: Lot 107, 941 m\u00b2). Any specific boundaries or land features to mark on the aerial photos? \"Rossmoyne Senior High School & Willetton Primary School zones / Park / Southlands shopping centre, sports precinct & Willetton Library / Highway\". Client Preferences: (blank).",
+   "must": [
+    "Rossmoyne Senior High School",
+    "Willetton Primary School",
+    "Willetton Park",
+    "Southlands Boulevarde Shopping Centre",
+    "Willetton Sports Precinct",
+    "Willetton Library",
+    "Leach Highway (High Rd intersection)"
+   ],
+   "poly": [
+    [
+     -32.047818644,
+     115.879009146
+    ],
+    [
+     -32.047872847,
+     115.878944995
+    ],
+    [
+     -32.047871885,
+     115.878672359
+    ],
+    [
+     -32.047599754,
+     115.878673672
+    ],
+    [
+     -32.047600925,
+     115.879010192
+    ]
+   ],
+   "area": 941,
+   "areaSource": "Plan 9300 Lot 107 + CT 418/80A",
+   "lens": [
+    "8.53m",
+    "25.75m",
+    "30.18m",
+    "31.78m",
+    "24.14m"
+   ],
+   "nadirSplit": 1,
+   "nadirPick": [
+    "_0293_",
+    "_0294_"
+   ],
+   "streetRot": {
+    "2_donald_st__nadir": 270,
+    "2_donald_st__nadir2": 90
+   },
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/30-11-2026/2 Donald St, Willetton WA 6155, Australia/Aerial - Drone Photography",
+   "docs": [
+    {
+     "name": "2_donald_st_willetton_map.html",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/30-11-2026/2 Donald St, Willetton WA 6155, Australia/Aerial - Drone Photography/2_donald_st_willetton_map.html"
+    },
+    {
+     "name": "2_donald_st_willetton_qa.txt",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/30-11-2026/2 Donald St, Willetton WA 6155, Australia/Aerial - Drone Photography/2_donald_st_willetton_qa.txt"
+    },
+    {
+     "name": "2_donald_st_willetton_directions.txt",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/30-11-2026/2 Donald St, Willetton WA 6155, Australia/Aerial - Drone Photography/2_donald_st_willetton_directions.txt"
+    },
+    {
+     "name": "Plan 9300.pdf",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/30-11-2026/2 Donald St, Willetton WA 6155, Australia/Aerial - Drone Photography/Plan 9300.pdf"
+    },
+    {
+     "name": "Certificate of Title with Sketch 418-80A 2 Donald Street, WILLETTON 6155 - Certificate of Title 418-80A.pdf",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/30-11-2026/2 Donald St, Willetton WA 6155, Australia/Aerial - Drone Photography/Certificate of Title with Sketch 418-80A 2 Donald Street, WILLETTON 6155 - Certificate of Title 418-80A.pdf"
+    }
+   ],
+   "edgeOff": {
+    "0": -0.35,
+    "2": -0.45
+   },
+   "edgeOffs": {
+    "2_donald_st__nadir2": {
+     "0": -0.35
+    }
+   }
+  },
+  {
+   "slug": "16_lyall_st",
+   "addr": "16 Lyall St, Ascot WA 6104",
+   "who": "Devon Kelly \u00b7 Laurie Kelly",
+   "agency": "black",
+   "photos": "batch/16_lyall_st/jpg",
+   "map": "batch/16_lyall_st/16_lyall_st_ascot_map.html",
+   "notes": "Signature Package. Entry Notes: I will meet you onsite. Amenities or features to highlight: \"old shack / horse stables / google image proximity to GEH & Swan River\". Strata: No. Land size: 3852. Title and land plan: yes (CT 1265/874 multi-lot title: Lots 200 & 263 on Plan 4987 in Dropbox). Any specific boundaries or land features to mark on the aerial photos? \"Swan River / Ascot Races / Swan River Hotel / Airport DFO / Redcliffe Station / Garvey Park\". Client Preferences: no. Swan River pin moved onto the water behind the Swan River Hotel (was charted 2 km SW, off-frame).",
+   "must": [
+    "Swan River (Swan Canning Riverpark)",
+    "Ascot Racecourse",
+    "Swan River Hotel",
+    "DFO Perth",
+    "Redcliffe Station",
+    "Garvey Park",
+    "Great Eastern Highway (Ascot)"
+   ],
+   "poly": [
+    [
+     -31.934709115,
+     115.93566439
+    ],
+    [
+     -31.934837608,
+     115.935814621
+    ],
+    [
+     -31.934933707,
+     115.935701577
+    ],
+    [
+     -31.935029805,
+     115.93558852
+    ],
+    [
+     -31.935132231,
+     115.935468058
+    ],
+    [
+     -31.934875242,
+     115.935167625
+    ],
+    [
+     -31.93470618,
+     115.934969995
+    ],
+    [
+     -31.934489785,
+     115.934717031
+    ],
+    [
+     -31.934361627,
+     115.934867765
+    ],
+    [
+     -31.934460561,
+     115.934983435
+    ],
+    [
+     -31.93457552,
+     115.935117823
+    ],
+    [
+     -31.934658431,
+     115.935214759
+    ],
+    [
+     -31.934757365,
+     115.935330414
+    ],
+    [
+     -31.934308922,
+     115.935857733
+    ],
+    [
+     -31.934407855,
+     115.935973389
+    ],
+    [
+     -31.934427149,
+     115.935995936
+    ]
+   ],
+   "area": 3852,
+   "areaSource": "agent booking form (Lots 200 & 263 on P4987, CT 1265/874; cadastre 1087+2753)",
+   "nadirSplit": 1,
+   "nadirPick": [
+    "_0304_",
+    "_0305_"
+   ],
+   "streetRot": {
+    "16_lyall_st__nadir": 0,
+    "16_lyall_st__nadir2": 0
+   },
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/30-11-2026/16 Lyall St, Ascot WA 6104, Australia/Aerial - Drone Photography",
+   "docs": [
+    {
+     "name": "16_lyall_st_ascot_map.html",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/30-11-2026/16 Lyall St, Ascot WA 6104, Australia/Aerial - Drone Photography/16_lyall_st_ascot_map.html"
+    },
+    {
+     "name": "16_lyall_st_ascot_qa.txt",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/30-11-2026/16 Lyall St, Ascot WA 6104, Australia/Aerial - Drone Photography/16_lyall_st_ascot_qa.txt"
+    },
+    {
+     "name": "16_lyall_st_ascot_directions.txt",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/30-11-2026/16 Lyall St, Ascot WA 6104, Australia/Aerial - Drone Photography/16_lyall_st_ascot_directions.txt"
+    },
+    {
+     "name": "Certificate of Title (Public).pdf",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/30-11-2026/16 Lyall St, Ascot WA 6104, Australia/Aerial - Drone Photography/Certificate of Title (Public).pdf"
+    },
+    {
+     "name": "Plan 4987.pdf",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/30-11-2026/16 Lyall St, Ascot WA 6104, Australia/Aerial - Drone Photography/Plan 4987.pdf"
+    },
+    {
+     "name": "Plan 4987 - Title List.pdf",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/30-11-2026/16 Lyall St, Ascot WA 6104, Australia/Aerial - Drone Photography/Plan 4987 - Title List.pdf"
+    }
+   ],
+   "noClean": true,
+   "edgeOff": {
+    "5": -0.4,
+    "10": -0.6
+   },
+   "roof": {
+    "ll": [
+     -31.93458,
+     115.93565
+    ]
+   }
+  },
+  {
+   "slug": "11_henrietta_ave",
+   "addr": "11 Henrietta Ave, Mount Nasura WA 6112",
+   "who": "Nigel Ndlovu \u00b7 Professionals Armadale",
+   "agency": "flags-p",
+   "photos": "batch/11_henrietta_ave/use",
+   "map": "batch/11_henrietta_ave/docs/11_henrietta_ave_mount_nasura_map.html",
+   "notes": "Premium Package. Entry Notes: Please grab the keys from Professionals Armadale office. Amenities or features to highlight: -. Strata: -. Land size: -. Title and land plan: -. Any specific boundaries or land features to mark on the aerial photos? -. Client Preferences: (blank). Agent email 27 Nov: drone shot, floor plans and pictures, no 3D walkthrough.",
+   "poly": [
+    [
+     -32.138180515,
+     116.019543198
+    ],
+    [
+     -32.138179132,
+     116.019575189
+    ],
+    [
+     -32.138157521,
+     116.020075142
+    ],
+    [
+     -32.138517342,
+     116.020044603
+    ],
+    [
+     -32.138538952,
+     116.01954465
+    ],
+    [
+     -32.138540335,
+     116.019512659
+    ],
+    [
+     -32.138481606,
+     116.019517645
+    ],
+    [
+     -32.138266598,
+     116.019535892
+    ]
+   ],
+   "nadirSplit": 1,
+   "nadirPick": [
+    "_0017_",
+    "_0016_"
+   ],
+   "streetRot": {
+    "11_henrietta_ave__nadir": 180,
+    "11_henrietta_ave__nadir2": 0
+   },
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/30-11-2026/11 henrietta ave, mount nasura wa 6112, australia/Aerial - Drone Photography",
+   "docs": [
+    {
+     "name": "11_henrietta_ave_mount_nasura_map.html",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/30-11-2026/11 henrietta ave, mount nasura wa 6112, australia/Aerial - Drone Photography/11_henrietta_ave_mount_nasura_map.html"
+    },
+    {
+     "name": "11_henrietta_ave_mount_nasura_qa.txt",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/30-11-2026/11 henrietta ave, mount nasura wa 6112, australia/Aerial - Drone Photography/11_henrietta_ave_mount_nasura_qa.txt"
+    },
+    {
+     "name": "11_henrietta_ave_mount_nasura_directions.txt",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/30-11-2026/11 henrietta ave, mount nasura wa 6112, australia/Aerial - Drone Photography/11_henrietta_ave_mount_nasura_directions.txt"
+    }
+   ],
+   "tune": {
+    "noSolid": 1
+   },
+   "edgeOff": {
+    "2": -1.55
+   },
+   "edgeOffs": {
+    "11_henrietta_ave__nadir2": {
+     "2": -1.35,
+     "0": 0.35
+    }
+   },
+   "toEditor": true
+  },
+  {
+   "slug": "771_forrest_rd",
+   "addr": "771 Forrest Rd, Forrestdale WA 6112",
+   "who": "Nish Jayant \u00b7 FNRS Group",
+   "agency": "grey",
+   "photos": "batch/771_forrest_rd/jpg",
+   "map": "batch/771_forrest_rd/771_forrest_rd_places.json",
+   "notes": "Premium Package. Entry Notes: meet owner. Amenities or features to highlight: -. Strata: -. Land size: -. Title and land plan: -. Any specific boundaries or land features to mark on the aerial photos? -. Client Preferences: (blank). No amenity map in Dropbox: places built from ArcGIS. fnrsgroup.com.au not in agency_map -> grey.",
+   "poly": [
+    [
+     -32.150019952,
+     115.947005525
+    ],
+    [
+     -32.149163645,
+     115.948009824
+    ],
+    [
+     -32.149548164,
+     115.948462698
+    ],
+    [
+     -32.150404486,
+     115.947458372
+    ]
+   ],
+   "nadirSplit": 1,
+   "nadirPick": [
+    "_0315_"
+   ],
+   "streetRot": {
+    "771_forrest_rd__nadir": 0,
+    "771_forrest_rd__nadir2": 180
+   },
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Yanhua chai/30-11-2026/771 Forrest Rd, Forrestdale WA 6112, Australia/Aerial - Drone Photography",
+   "docs": [],
+   "edgeOff": {
+    "2": 0.7
+   },
+   "roof": {
+    "ll": [
+     -32.150038,
+     115.947523
+    ]
+   },
+   "toEditor": true
+  }
+ ]
+}

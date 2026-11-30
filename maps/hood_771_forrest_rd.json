@@ -1,0 +1,77 @@
+{
+ "sat": "sat/fr_loc",
+ "house": [
+  -32.150038,
+  115.947523
+ ],
+ "W": 3000,
+ "aspect": 1.6,
+ "places": [
+  {
+   "name": "Forrestdale Lake",
+   "lat": -32.15711,
+   "lng": 115.9357,
+   "icon": "lake"
+  },
+  {
+   "name": "The Springs Club",
+   "lat": -32.158407,
+   "lng": 115.959237,
+   "icon": "golf"
+  },
+  {
+   "name": "Stockland Harrisdale",
+   "lat": -32.127589,
+   "lng": 115.926605,
+   "icon": "shop"
+  },
+  {
+   "name": "Forrestdale Central",
+   "lat": -32.143423,
+   "lng": 115.973233,
+   "icon": "shop"
+  },
+  {
+   "name": "Stockland Sienna Wood",
+   "lat": -32.164254,
+   "lng": 115.97593,
+   "icon": "shop"
+  },
+  {
+   "name": "Haynes Shopping Centre",
+   "lat": -32.147915,
+   "lng": 115.986443,
+   "icon": "shop"
+  },
+  {
+   "name": "Armadale Station",
+   "lat": -32.153689,
+   "lng": 116.012962,
+   "icon": "train"
+  },
+  {
+   "name": "Saint John Bosco College",
+   "lat": -32.144879,
+   "lng": 115.929594,
+   "icon": "school"
+  },
+  {
+   "name": "Carey Baptist College Forrestdale",
+   "lat": -32.1602,
+   "lng": 115.9191,
+   "icon": "school"
+  },
+  {
+   "name": "Australian Islamic College Forrestdale",
+   "lat": -32.16802,
+   "lng": 115.92305,
+   "icon": "school"
+  },
+  {
+   "name": "Anstey Keane Bushland",
+   "lat": -32.14011,
+   "lng": 115.94525,
+   "icon": "pine"
+  }
+ ]
+}

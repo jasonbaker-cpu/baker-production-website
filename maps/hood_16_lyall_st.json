@@ -1,0 +1,9 @@
+{"sat":"sat/lyall_loc","house":[-31.93458,115.93565],"W":3000,"aspect":1.6,"places":[
+{"name":"Swan River","lat":-31.9312,"lng":115.934,"icon":"lake"},
+{"name":"Great Eastern Highway","lat":-31.93712,"lng":115.93391,"icon":"track"},
+{"name":"Ascot Racecourse","lat":-31.9349973,"lng":115.9244433,"icon":"racing"},
+{"name":"Swan River Hotel","lat":-31.932576,"lng":115.931189,"icon":"civic"},
+{"name":"DFO Perth","lat":-31.9384,"lng":115.9486,"icon":"shop"},
+{"name":"Redcliffe Station","lat":-31.9336,"lng":115.9497,"icon":"train"},
+{"name":"Garvey Park","lat":-31.9239675,"lng":115.9477164,"icon":"park"},
+{"name":"Redcliffe Primary School","lat":-31.9349284,"lng":115.9444715,"icon":"school"}]}

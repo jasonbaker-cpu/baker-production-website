@@ -1,0 +1,83 @@
+{
+ "sat": "sat/hen_loc",
+ "house": [
+  -32.13835,
+  116.01979
+ ],
+ "W": 3000,
+ "aspect": 1.6,
+ "places": [
+  {
+   "name": "Armadale Health Service",
+   "lat": -32.1331543,
+   "lng": 116.0197193,
+   "icon": "hospital"
+  },
+  {
+   "name": "Good Shepherd Catholic Primary School",
+   "lat": -32.1246621,
+   "lng": 116.0261323,
+   "icon": "school"
+  },
+  {
+   "name": "Carrigg Park",
+   "lat": -32.13167,
+   "lng": 116.02425,
+   "icon": "park"
+  },
+  {
+   "name": "Mazzega Park",
+   "lat": -32.1403599,
+   "lng": 116.0263011,
+   "icon": "park"
+  },
+  {
+   "name": "Minnawarra Park",
+   "lat": -32.148863,
+   "lng": 116.0172861,
+   "icon": "park"
+  },
+  {
+   "name": "Armadale Shopping City",
+   "lat": -32.1525933,
+   "lng": 116.0146789,
+   "icon": "shop"
+  },
+  {
+   "name": "Armadale Station",
+   "lat": -32.153689,
+   "lng": 116.012962,
+   "icon": "train"
+  },
+  {
+   "name": "John Calvin Christian College",
+   "lat": -32.14882,
+   "lng": 116.00733,
+   "icon": "school"
+  },
+  {
+   "name": "Sherwood Station",
+   "lat": -32.1376,
+   "lng": 116.0104,
+   "icon": "train"
+  },
+  {
+   "name": "Kingsley Primary School",
+   "lat": -32.1340627,
+   "lng": 116.0155587,
+   "icon": "school"
+  },
+  {
+   "name": "Challis Station",
+   "lat": -32.126855,
+   "lng": 116.012547,
+   "icon": "train"
+  },
+  {
+   "name": "Armadale Fitness and Aquatic Centre",
+   "lat": -32.127329526528,
+   "lng": 115.997577643021,
+   "icon": "pool"
+  }
+ ]
+}

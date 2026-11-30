@@ -68,8 +68,13 @@ for j in D['jobs']:
                 bn = os.path.basename(f); _cam = cams.get(f) or _xcam(f)
                 if not _cam: _new.append(f); continue
                 out = os.path.join(_cd, bn)
-                cs = _clean(f, out, _cam, _lot, (j.get('remove') or {}).get(bn, []), (j.get('keep') or {}).get(bn, []),
-                            review=f'{_rd}/{j["slug"]}__{os.path.splitext(bn)[0]}.jpg')
+                _ck = f'{j["slug"]}/{bn}'
+                if os.environ.get('CLEANCACHE') and _ck in _log and not (j.get('remove') or {}).get(bn) and not (j.get('keep') or {}).get(bn) \
+                        and (os.path.exists(out) or not any(c['remove'] for c in _log[_ck])):
+                    cs = _log[_ck]   # 1 Dec: CLEANCACHE=1 reuses the last clean of an unchanged photo (each clean takes ~1 min)
+                else:
+                    cs = _clean(f, out, _cam, _lot, (j.get('remove') or {}).get(bn, []), (j.get('keep') or {}).get(bn, []),
+                                review=f'{_rd}/{j["slug"]}__{os.path.splitext(bn)[0]}.jpg')
                 _log[f'{j["slug"]}/{bn}'] = cs
                 if any(c['remove'] for c in cs):
                     if f in cams: cams[out] = cams.pop(f)

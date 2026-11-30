@@ -136,7 +136,7 @@ function autoPoint(p, lat, lng){ const q = projectW(p, lat, lng); if (!inFrame(p
 // Point = middle of the lot (cadastre) when known, else the address point, lifted to roof height:
 // house ~4.5 m, or 3.2 m per storey (apartments: window.__roof.storeys / job.storeys), or an exact roofH.
 // Then the tip is walked up the roof to just under its top edge (region grow on the roof colour), capped at +2 storeys.
-function houseLL(){ const L = window.__lotLL; if (L && L.length > 2){ let a=0,b=0; L.forEach(q=>{ a+=q[0]; b+=q[1]; }); return [a/L.length, b/L.length]; } return job ? [job.lat, job.lng] : null; }
+function houseLL(){ const RL = (window.__roof && window.__roof.ll) || (job && job.roof && job.roof.ll); if (RL && RL.length == 2) return RL;   /* 1 Dec: roof.ll = the house's own point on big lots (lot middle is a paddock) */ const L = window.__lotLL; if (L && L.length > 2){ let a=0,b=0; L.forEach(q=>{ a+=q[0]; b+=q[1]; }); return [a/L.length, b/L.length]; } return job ? [job.lat, job.lng] : null; }
 function housePoint(p){
   const ll = houseLL(); if (!ll) return null;
   const g = autoPoint(p, ll[0], ll[1]); if (!g) return null;
@@ -163,7 +163,7 @@ function housePoint(p){
 // Point = middle of the lot (cadastre) when known, else the address point, lifted to roof height:
 // house ~4.5 m, or 3.2 m per storey (apartments: window.__roof.storeys / job.storeys), or an exact roofH.
 // Then the tip is walked up the roof to just under its top edge (region grow on the roof colour), capped at +2 storeys.
-function houseLL(){ const L = window.__lotLL; if (L && L.length > 2){ let a=0,b=0; L.forEach(q=>{ a+=q[0]; b+=q[1]; }); return [a/L.length, b/L.length]; } return job ? [job.lat, job.lng] : null; }
+function houseLL(){ const RL = (window.__roof && window.__roof.ll) || (job && job.roof && job.roof.ll); if (RL && RL.length == 2) return RL;   /* 1 Dec: roof.ll = the house's own point on big lots (lot middle is a paddock) */ const L = window.__lotLL; if (L && L.length > 2){ let a=0,b=0; L.forEach(q=>{ a+=q[0]; b+=q[1]; }); return [a/L.length, b/L.length]; } return job ? [job.lat, job.lng] : null; }
 function housePoint(p){
   const ll = houseLL(); if (!ll) return null;
   const g = autoPoint(p, ll[0], ll[1]); if (!g) return null;

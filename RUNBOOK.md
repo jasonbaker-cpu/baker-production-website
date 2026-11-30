@@ -393,3 +393,9 @@ Filler: little parks/reserves more than 1.5 km away are never used just to reach
 - mkday: top-downs with no lot boundary (no poly / pxpoly — strata, or cadastre unreachable on a Mac-offline night) skip the fence-check gate (there is no fence line to check). Boundary jobs still need a passing fence file.
 - DJI Fly JPGs with no drone XMP and no satellite (Mac offline): pose estimated by sighting the house in each oblique (yaw = bearing to house minus its horizontal offset, pitch from the horizon, height from the house's depression angle; ~118 m on 318 Wanneroo Rd). Marked `baker:EstimatedPose="house-sighting"`. Always flag for the VA to check the house pins; prefer estpose.py against satellite when the Mac is up.
 - mallison.com.au (Mallison Real Estate, same brand as mallisonre.com.au) → `mallison`.
+
+## 1 Dec 2026 (morning run for Mon 30 Nov)
+- `CLEANCACHE=1 python3 prep_day.py <day>` reuses the last clean_lot result of an unchanged photo (each clean is ~1 min; re-runs were taking 30+ min).
+- Big / L-shaped lots: the house pin used the average of the lot corners, which landed on the paddock (771 Forrest Rd) or the neighbour's house (16 Lyall St, L-shaped Lots 200+263). Set `"roof": {"ll": [lat, lng]}` on the job (the house's own point) — the editor uses it for the house pin.
+- Names with "Hotel"/"Tavern" get the star icon (Swan River Hotel had the water icon from "River").
+- Multi-lot titles (e.g. CT 1265/874 = Lots 200 & 263): query the cadastre around the house point, sum the lot areas to match the booking land size, and draw the outer outline of the lots.
