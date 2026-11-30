@@ -182,11 +182,11 @@ const S=[
 ["Love's Theme","Love Unlimited Orchestra","Luxury","Instrumental","Grand reveals, sweeping strings","n7YQGHHGoXg","Good under voiceover"],
 ["I'm Gonna Love You Just a Little More Baby","Barry White","Luxury","Vocal","Master suites, evening light","x6AL1XnHJZs",""],
 ["Let's Stay Together","Al Green","Luxury","Vocal","Warm family homes, gardens","XXx6RDzR6eM",""],
-["At Last","Etta James","Luxury","Vocal","Classic grand homes, slow pans","cZag0E32is0",""],
+null, // removed: "At Last"
 ["Fly Me to the Moon","Frank Sinatra","Luxury","Vocal","Classic grand homes","JYuyWrkwpok",""],
 ["Feeling Good","Michael Bublé","Luxury","Vocal","Big statement reveals","b3XE0LcdBzM","Featured in a top agency film"],
-["La Vie en Rose","Louis Armstrong","Luxury","Vocal","Period homes, gardens","9n-hyA2-FDg",""],
-["Experience","Ludovico Einaudi","Luxury","Instrumental","Hero films, slow build","1e9B31FLT-s","Good under voiceover"],
+null, // removed: "La Vie en Rose"
+null, // removed: "Experience"
 
 ["Steal My Sunshine","Len","Coastal","Vocal","Fun summer reels, quick cuts","E1fzJ_AYajA",""],
 ["Hot Fun in the Summertime","Sly & The Family Stone","Coastal","Vocal","Retro summer, beach houses","Bg0tFRea0wA",""],
@@ -253,13 +253,13 @@ const S=[
 ["New York New York", "Moby feat. Debbie Harry", "Modern", "Vocal", "Sleek apartments, city views", "Rk1ccWXQG1U", "Used by Oliver Lavers (TRG)"],
 ["Loser", "Tame Impala", "Modern", "Vocal", "Laid-back modern homes", "hziT6fcNOA0", "Used by Oliver Lavers (TRG)"],
 ["Nevermind", "Dennis Lloyd", "Modern", "Vocal", "Moody modern builds", "g4R98q1Yfuw", "Used in a Marshall White film"],
-["Leroy St", "Sammy Virji", "Modern", "Light vocal", "Energetic reels, young buyers", "OAECthLS43A", "Used in a Jellis Craig film"],
-["Sweet Disposition", "The Temper Trap", "Modern", "Vocal", "Big emotional reveals", "cKg8RAmpX_o", "Used in an AC Media film"],
+null, // removed: "Leroy St"
+null, // removed: "Sweet Disposition"
 ["No Place", "RÜFÜS DU SOL", "Modern", "Vocal", "Architectural homes, drone", "2fhj45xf4s4", "Used in an AC Media film"],
-["Forget", "Patrick Topping", "Modern", "Mostly instrumental", "Punchy house edit, new builds", "E9N4-If_QN8", "Used in an AC Media film"],
+null, // removed: "Forget"
 ["Dreams (with Boda)", "Judah Earl", "Modern", "Check", "Clean modern walkthroughs. Artlist", "Qo48fxSMtgg", "Used by Oliver Lavers (TRG)"],
 ["Softly (with Brandon Black)", "Judah Earl", "Modern", "Check", "Smooth modern homes. Artlist", "PWNZgnJdFXE", "Used in a Marshall White film"]
-].map((r,i)=>({i:i+1,song:r[0],artist:r[1],mood:r[2],voc:r[3],use:r[4],yt:r[5],src:r[6]}));
+].map((r,i)=>r&&({i:i+1,song:r[0],artist:r[1],mood:r[2],voc:r[3],use:r[4],yt:r[5],src:r[6]})).filter(Boolean);
 
 const tb=document.querySelector('#t tbody'), cnt=document.getElementById('count'), q=document.getElementById('q');
 let mood='All', voice=false, star=false, key='i', dir=1;
