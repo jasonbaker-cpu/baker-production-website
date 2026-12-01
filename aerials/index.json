@@ -192,6 +192,48 @@
      "toEditor": true,
      "editorReason": "saturated blue/purple cast on the distant hills and a cyan halo above the horizon on several frames; DJI Fly files had no drone data (pose estimated from satellite) \u2014 please re-edit sky + colour on every frame; remove cars/people/washing on the property. VA: 0317 has no house pin",
      "lot": "Lot outline from Landgate cadastre (about 8,066 m\u00b2, 134 x 60 m) \u2014 no title/plan in Dropbox, so no side lengths or land size printed"
+    },
+    {
+     "slug": "9_christine_cres",
+     "addr": "9 Christine Cres, Coogee WA 6166",
+     "who": "Simon Raspa \u00b7 Raspa Property Group",
+     "agency": "charcoal",
+     "full": false,
+     "fullPhotos": [
+      "DJI_20261130165804_0028_D_sq.jpg",
+      "DJI_20261130165755_0027_D.jpg"
+     ],
+     "src": "30-nov-2026/9_christine_cres/src/",
+     "map": "9_christine_cres_coogee_map.html",
+     "project": "project.json",
+     "photos": [
+      "DJI_20261130165804_0028_D_sq.jpg",
+      "DJI_20261130165755_0027_D.jpg",
+      "DJI_20261130165421_0016_D.jpg",
+      "DJI_20261130165441_0017_D.jpg",
+      "DJI_20261130165455_0018_D.jpg",
+      "DJI_20261130165510_0019_D.jpg",
+      "DJI_20261130165523_0020_D.jpg",
+      "DJI_20261130165539_0021_D.jpg",
+      "DJI_20261130165550_0022_D.jpg",
+      "DJI_20261130165607_0023_D.jpg",
+      "DJI_20261130165644_0024_D.jpg",
+      "DJI_20261130165726_0025_D.jpg",
+      "DJI_20261130165738_0026_D.jpg"
+     ],
+     "notes": "Social Media Lite Package (incl. Aerial / Drone Photography). Entry: meet Simon and Amelie. Booking: no places/boundaries asked. Title CT 1323/352 = Lot 59 on Plan 10221 (20.12 x 34.2). Drone DNGs uploaded late (1 Dec 11:30 Perth); edited 1 Dec on Jason's ask. fencefit moved the lot 3-4 m onto the wrong fences; drone GPS position matches the fences, so noFenceFit.",
+     "portrait": false,
+     "docs": [
+      {
+       "name": "Title Docs.pdf",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/30-11-2026/9 Christine Cres, Coogee WA 6166, Australia/Aerial - Drone Photography/Title Docs.pdf"
+      },
+      {
+       "name": "9_christine_cres_coogee_map.html",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/30-11-2026/9 Christine Cres, Coogee WA 6166, Australia/Aerial - Drone Photography/9_christine_cres_coogee_map.html"
+      }
+     ],
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/30-11-2026/9 Christine Cres, Coogee WA 6166, Australia/Aerial - Drone Photography"
     }
    ]
   },
