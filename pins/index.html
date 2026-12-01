@@ -1044,8 +1044,8 @@ const AGENCIES = {
   "black-photo": { name:"Black pins + agent photo (Jayden Cooke)",          kind:"pin",  color:"#060606", house:{ type:"pin", w:236, h:330, mark:"photo", markR:.69 } },
   "navy":        { name:"Navy pins + emblem (Biljana)",                     kind:"pin",  color:"#122068", scale:.88, house:{ type:"board", w:170, h:143, stem:300, mark:"emblem" } },
   "navy-h":      { name:"Harcourts — navy pins + H board (Tim Fidock, Mario Condipodero)",          kind:"pin",  color:"#022048", house:{ type:"board", w:178, h:178, stem:240, mark:"hboard" } },
-  "fn":          { name:"Blue pins + First National board (Suresh Sama, Nish Jayant)",   kind:"pin",  color:"#004480", scale:.88, house:{ type:"board", w:142, h:142, stem:250, mark:"fn" } },
-  "fn-rs":       { name:"First National Real Estate RS Group — navy pins, white labels + FN board on a white post", kind:"pin", color:"#084984", scale:1.2, ownScale:true, house:{ type:"board", w:152, h:152, stem:243, mark:"fn" } },   /* 1 Dec (Jason): RS Group look, measured from his Byford reference (DJI_0077) */
+  "fn":          { name:"First National — blue pins + FN board (Heron Johns; RS Group's old look)",   kind:"pin",  color:"#004480", scale:.88, house:{ type:"board", w:142, h:142, stem:250, mark:"fn" } },
+  "fn-rs":       { name:"First National RS Group — navy pins, white labels + FN board on a white post (Suresh Sama, Nish Jayant, Ronnie, PK)", kind:"pin", color:"#084984", scale:1.2, ownScale:true, labH:103, labFs:64, labPad:27, labR:12, labOp:92, house:{ type:"board", w:152, h:152, stem:243, mark:"fn" } },   /* 1 Dec (Jason): RS Group look, measured from his Byford reference (DJI_0077) */
   "orange":      { name:"Top Realty — orange pins + small black house pin on a white post (Raymond Chen)", kind:"pin",  color:"#F4783C", house:{ type:"pin", w:144, h:196, stem:296, mark:"house", color:"#111111" } },
   "green-belle": { name:"Green pins + belle (Shane Garrett, Cory Garrett, Megan Topham)", kind:"pin", color:"#22644E", house:{ type:"pin", w:176, h:281, mark:"belle", markR:.91 } },
   "flags-p":     { name:"Red flags + P pin (Professionals: Annique Woodford, Nic Pulvirenti, Stephanie Briers, Emma Scharf, James Kennedy; Armadale: Grant Wilson)", kind:"flag", color:"#FF2744", scale:1.3, bigHouse:true, house:{ type:"pin", w:208, h:296, color:"#3C3C3C", mark:"p", markR:.85 } },   /* 11 Nov (Jason): Professionals P pin bigger */
@@ -1101,7 +1101,7 @@ function pinGeom(p, pin){
     }
     return g;
   }
-  const FS = { pin:72, flag:52, pill:64, ylab:52, simple:54 }[kind];
+  const FS = { pin:A.labFs||72, flag:52, pill:64, ylab:52, simple:54 }[kind];
   const text2 = kind === "simple" && !house ? (distText(pin) ? `${text} - ${distText(pin)}` : text) : kind === "cream" ? text.toUpperCase() : text;
   if ("letterSpacing" in ctx) ctx.letterSpacing = kind === "cream" ? `${2.2*s}px` : "0px";
   ctx.font = kind === "cream" ? `600 ${44*s}px ${LABEL_FONT()}` : `${kind==="simple"?600:400} ${FS*s}px ${LABEL_FONT()}`;
@@ -1121,13 +1121,13 @@ function pinGeom(p, pin){
   g.tipY = g.flip ? pin.ey + g.lift : pin.ey - g.lift;
   g.hx = pin.ex; g.hy = g.flip ? g.tipY + mh - R : g.tipY - mh + R;
   g.box = [g.hx-R, g.flip ? g.tipY : g.tipY-mh, mw, mh];
-  const fs = 72*s, lh = 116*s, side = ["left","top","bottom"].includes(pin.side) ? pin.side : "right";
+  const PAD = A.labPad||33, fs = FS*s, lh = (A.labH||116)*s, side = ["left","top","bottom"].includes(pin.side) ? pin.side : "right";
   if (side === "top" || side === "bottom"){ // label centred over (or under) the head, the head tucked into its edge — as in the grey finals
-    const lw = 33*s + tw + 33*s, lx = g.hx - lw/2, ly = side === "top" ? g.hy - R + 13*s - lh : g.hy + R - 13*s;
-    g.label = { x:lx, y:ly, w:lw, h:lh, fs, side, tx: lx + 33*s };
+    const lw = PAD*s + tw + PAD*s, lx = g.hx - lw/2, ly = side === "top" ? g.hy - R + 13*s - lh : g.hy + R - 13*s;
+    g.label = { x:lx, y:ly, w:lw, h:lh, fs, side, tx: lx + PAD*s };
   } else {
-    const lw = R + 34*s + tw + 33*s, lx = side === "right" ? g.hx : g.hx - lw;
-    g.label = { x:lx, y:g.hy - lh/2, w:lw, h:lh, fs, side, tx: side==="right" ? g.hx + R + 34*s : lx + 33*s };
+    const lw = R + 34*s + tw + PAD*s, lx = side === "right" ? g.hx : g.hx - lw;
+    g.label = { x:lx, y:g.hy - lh/2, w:lw, h:lh, fs, side, tx: side==="right" ? g.hx + R + 34*s : lx + PAD*s };
   }
   return g;
 }
@@ -1247,8 +1247,8 @@ function drawPins(c, p){
     const col = pinColour();
     if (g.flag){ drawBoxLabel(c, pin, g, A); c.restore(); continue; }
     const L = g.label;
-    c.fillStyle = `rgba(255,255,255,${prefs.labelOpacity/100})`;
-    roundRect(c, L.x, L.y, L.w, L.h, 6*g.s); c.fill();
+    c.fillStyle = `rgba(255,255,255,${(A.labOp && +prefs.labelOpacity === 86 ? A.labOp : prefs.labelOpacity)/100})`;   /* agency label opacity unless the slider was moved */
+    roundRect(c, L.x, L.y, L.w, L.h, (A.labR||6)*g.s); c.fill();
     c.fillStyle = "#000"; c.textBaseline = "middle"; c.textAlign = "left"; c.font = `400 ${L.fs}px ${LABEL_FONT()}`;
     c.fillText(pin.name||"", L.tx, L.y + L.h/2 + L.fs*0.03);
     c.fillStyle = col;
