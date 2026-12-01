@@ -175,7 +175,7 @@
     ]
    ],
    "area": 3852,
-   "areaSource": "agent booking form (Lots 200 & 263 on P4987, CT 1265/874; cadastre 1087+2753)",
+   "areaSource": "CT 1265/874: Lots 200 (1090) + 263 (2762) on P4987 = 3852",
    "nadirSplit": 1,
    "nadirPick": [
     "_0304_",
@@ -222,7 +222,24 @@
      -31.93458,
      115.93565
     ]
-   }
+   },
+   "lensPlan": [
+    "15.49m",
+    "3.02m",
+    "44.26m",
+    "20.12m",
+    "15.09m",
+    "15.09m",
+    "16.09m",
+    "100.58m",
+    "20.12m",
+    "15.49m",
+    "15.49m",
+    "15.49m",
+    "15.49m",
+    "70.41m"
+   ],
+   "notesFix": "1 Dec: projected outline was undersized/offset; redrawn by fitting the P4987 shape to the fences (pxo, affine fit, resid <10px of 8064) on 0304/0305."
   },
   {
    "slug": "11_henrietta_ave",
