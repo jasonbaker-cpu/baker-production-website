@@ -45,6 +45,16 @@ window.PREMIUM_CLEAN = [ /* Jellis Craig reference photos (hotlinked, not copied
   { img: "https://images.listonce.com.au/custom/l/listings/15-khartoum-street-richmond-vic-3121/393/01997393_img_05.jpg", job: "15 Khartoum St, Richmond", file: "Kitchen", why: "Stone and white joinery, soft window light." },
   { img: "https://images.listonce.com.au/custom/l/listings/10-bowler-street-hawthorn-east-vic-3123/759/02005759_img_03.jpg", job: "10 Bowler St, Hawthorn East", file: "Living", why: "Bright family living, warm accents, clean whites." },
   { img: "https://images.listonce.com.au/custom/l/listings/439-clarke-street-northcote-vic-3070/105/01912105_img_05.jpg", job: "439 Clarke St, Northcote", file: "Dining", why: "Pool and garden visible through glass. Even daylight." },
+  { img: "https://images.listonce.com.au/custom/l/listings/17a-egerton-road-armadale-vic-3143/338/01282338_img_04.jpg", job: "17A Egerton Rd, Armadale", file: "Dining", why: "Straight-on to the garden. Crisp whites, very clean." },
+  { img: "https://images.listonce.com.au/custom/l/listings/17a-egerton-road-armadale-vic-3143/338/01282338_img_05.jpg", job: "17A Egerton Rd, Armadale", file: "Living", why: "Symmetrical, soft even light, pure white joinery." },
+  { img: "https://images.listonce.com.au/custom/l/listings/17a-egerton-road-armadale-vic-3143/338/01282338_img_06.jpg", job: "17A Egerton Rd, Armadale", file: "Living", why: "Garden through glass. Low contrast, calm." },
+  { img: "https://images.listonce.com.au/custom/l/listings/9-morelle-street-research-vic-3095/564/01265564_img_04.jpg", job: "9 Morelle St, Research", file: "Living", why: "Bright, airy, windows pulled to green." },
+  { img: "https://images.listonce.com.au/custom/l/listings/9-morelle-street-research-vic-3095/564/01265564_img_06.jpg", job: "9 Morelle St, Research", file: "Kitchen", why: "Pendants on, clean stone, soft light." },
+  { img: "https://images.listonce.com.au/custom/l/listings/9-morelle-street-research-vic-3095/564/01265564_img_07.jpg", job: "9 Morelle St, Research", file: "Dining", why: "Straight-on, white and timber, garden view." },
+  { img: "https://images.listonce.com.au/custom/l/listings/11-kasouka-road-camberwell-vic-3124/201/01259201_img_07.jpg", job: "11 Kasouka Rd, Camberwell", file: "Living", why: "Heritage room, bright white walls, chandelier on." },
+  { img: "https://images.listonce.com.au/custom/l/listings/11-kasouka-road-camberwell-vic-3124/201/01259201_img_09.jpg", job: "11 Kasouka Rd, Camberwell", file: "Kitchen", why: "Pendants on, bright and even end to end." },
+  { img: "https://images.listonce.com.au/custom/l/listings/16-young-street-glen-iris-vic-3146/308/01279308_img_04.jpg", job: "16 Young St, Glen Iris", file: "Dining", why: "Soft daylight, clean whites, natural timber." },
+  { img: "https://images.listonce.com.au/custom/l/listings/71-bastings-street-northcote-vic-3070/625/01446625_img_10.jpg", job: "71 Bastings St, Northcote", file: "Living", why: "Bright heritage living, fire surround crisp." },
 ];
 window.PREMIUM_GOLDEN = [ /* Jellis Craig reference photos (hotlinked, not copied), Premium Golden, added 1 Dec 2026 */
   { img: "https://images.listonce.com.au/custom/l/listings/28-oamaru-street-northcote-vic-3070/176/02000176_img_03.jpg", job: "28 Oamaru St, Northcote", file: "Front at dusk", why: "Natural sunset sky. Lights glowing inside." },
@@ -64,6 +74,21 @@ window.PREMIUM_GOLDEN = [ /* Jellis Craig reference photos (hotlinked, not copie
   { img: "https://images.listonce.com.au/custom/l/listings/71a-wheatley-road-mckinnon-vic-3204/130/02005130_img_05.jpg", job: "71A Wheatley Rd, McKinnon", file: "Living", why: "Warm lamp light against cool daylight." },
   { img: "https://images.listonce.com.au/custom/l/listings/71a-wheatley-road-mckinnon-vic-3204/130/02005130_img_08.jpg", job: "71A Wheatley Rd, McKinnon", file: "Bathroom", why: "LED strip glowing under the vanity. Warm and soft." },
   { img: "https://images.listonce.com.au/custom/l/listings/439-clarke-street-northcote-vic-3070/105/01912105_img_09.jpg", job: "439 Clarke St, Northcote", file: "Pool at dusk", why: "Interior lights glowing. Natural dusk." },
+  { img: "https://images.listonce.com.au/custom/l/listings/14-alfred-street-preston-vic-3072/745/01277745_img_03.jpg", job: "14 Alfred St, Preston", file: "Living", why: "Warm sun, timber floors, garden through glass." },
+  { img: "https://images.listonce.com.au/custom/l/listings/14-alfred-street-preston-vic-3072/745/01277745_img_04.jpg", job: "14 Alfred St, Preston", file: "Kitchen / dining", why: "Rattan pendant glowing, warm timber, soft sun." },
+  { img: "https://images.listonce.com.au/custom/l/listings/14-alfred-street-preston-vic-3072/745/01277745_img_06.jpg", job: "14 Alfred St, Preston", file: "Dining", why: "Golden light into a green garden. Warm, detailed." },
+  { img: "https://images.listonce.com.au/custom/l/listings/292-cotham-road-kew-vic-3101/819/01115819_img_04.jpg", job: "292 Cotham Rd, Kew", file: "Living", why: "Rich warm heritage. Chandelier and lamps glowing." },
+  { img: "https://images.listonce.com.au/custom/l/listings/292-cotham-road-kew-vic-3101/819/01115819_img_06.jpg", job: "292 Cotham Rd, Kew", file: "Billiard room", why: "Warm timber, chandelier on, rich colour." },
+  { img: "https://images.listonce.com.au/custom/l/listings/86-pigdon-street-carlton-north-vic-3054/293/01275293_img_09.jpg", job: "86 Pigdon St, Carlton North", file: "Living", why: "Warm timber stair, pendants glowing, moody but detailed." },
+  { img: "https://images.listonce.com.au/custom/l/listings/86-pigdon-street-carlton-north-vic-3054/293/01275293_img_10.jpg", job: "86 Pigdon St, Carlton North", file: "Living", why: "Rich timber and green velvet. Low, warm light." },
+  { img: "https://images.listonce.com.au/custom/l/listings/28-oamaru-street-northcote-vic-3070/176/02000176_img_09.jpg", job: "28 Oamaru St, Northcote", file: "Kitchen", why: "Soft warm-neutral light on timber and stone." },
+  { img: "https://images.listonce.com.au/custom/l/listings/28-oamaru-street-northcote-vic-3070/176/02000176_img_18.jpg", job: "28 Oamaru St, Northcote", file: "Bedroom", why: "Warm cream and brown tones, soft glow." },
+  { img: "https://images.listonce.com.au/custom/l/listings/28-oamaru-street-northcote-vic-3070/176/02000176_img_20.jpg", job: "28 Oamaru St, Northcote", file: "Bedroom", why: "Gentle falloff, warm whites, calm." },
+  { img: "https://images.listonce.com.au/custom/l/listings/9-mills-street-albert-park-vic-3206/964/01992964_img_02.jpg", job: "9 Mills St, Albert Park", file: "Living", why: "Lamps glowing, rich colour, open shadows." },
+  { img: "https://images.listonce.com.au/custom/l/listings/9-mills-street-albert-park-vic-3206/964/01992964_img_09.jpg", job: "9 Mills St, Albert Park", file: "Bedroom", why: "Warm plaster walls, soft window light." },
+  { img: "https://images.listonce.com.au/custom/l/listings/9-mills-street-albert-park-vic-3206/964/01992964_img_11.jpg", job: "9 Mills St, Albert Park", file: "Bathroom", why: "Wall light glowing. Rich but not saturated." },
+  { img: "https://images.listonce.com.au/custom/l/listings/63-dundas-place-albert-park-vic-3206/049/01990049_img_02.jpg", job: "63 Dundas Pl, Albert Park", file: "Living", why: "Soft sun shafts, warm timber, crisp whites." },
+  { img: "https://images.listonce.com.au/custom/l/listings/63-dundas-place-albert-park-vic-3206/049/01990049_img_12.jpg", job: "63 Dundas Pl, Albert Park", file: "Bedroom", why: "Warm, soft, calm. Nothing heavy." },
 ];
 window.PREMIUM_CLEAN_LINKS = [
   { title: "Full listing: 317 Richardson St, Middle Park", url: "https://www.jelliscraig.com.au/property-details-317-richardson-street-middle-park/1822358", note: "Bright white, very low contrast." },
@@ -77,6 +102,11 @@ window.PREMIUM_CLEAN_LINKS = [
   { title: "Full listing: 15 Khartoum St, Richmond", url: "https://www.jelliscraig.com.au/property-details-15-khartoum-street-richmond/1997393", note: "Stone and white joinery." },
   { title: "Full listing: 10 Bowler St, Hawthorn East", url: "https://www.jelliscraig.com.au/property-details-10-bowler-street-hawthorn-east/2005759", note: "Bright family home, clean whites." },
   { title: "Full listing: 439 Clarke St, Northcote", url: "https://www.jelliscraig.com.au/property-details-439-clarke-street-northcote/1912105", note: "Even daylight, pool view." },
+  { title: "Full listing: 17A Egerton Rd, Armadale", url: "https://www.jelliscraig.com.au/property-details-17a-egerton-road-armadale/1282338", note: "Crisp, minimal, symmetrical." },
+  { title: "Full listing: 9 Morelle St, Research", url: "https://www.jelliscraig.com.au/property-details-9-morelle-street-research/1265564", note: "Bright, pendants on, garden views." },
+  { title: "Full listing: 11 Kasouka Rd, Camberwell", url: "https://www.jelliscraig.com.au/property-details-11-kasouka-road-camberwell/1259201", note: "Bright heritage, chandeliers on." },
+  { title: "Full listing: 16 Young St, Glen Iris", url: "https://www.jelliscraig.com.au/property-details-16-young-street-glen-iris/1279308", note: "Soft daylight, clean whites." },
+  { title: "Full listing: 71 Bastings St, Northcote", url: "https://www.jelliscraig.com.au/property-details-71-bastings-street-northcote/1446625", note: "Bright heritage living." },
 ];
 window.PREMIUM_GOLDEN_LINKS = [
   { title: "Full listing: 28 Oamaru St, Northcote", url: "https://www.jelliscraig.com.au/property-details-28-oamaru-street-northcote/2000176", note: "Top of the range. Warm, soft, glowing." },
@@ -85,4 +115,7 @@ window.PREMIUM_GOLDEN_LINKS = [
   { title: "Full listing: 57 Deakin St, Essendon", url: "https://www.jelliscraig.com.au/property-details-57-deakin-street-essendon/2003836", note: "Soft creamy light, warm timber." },
   { title: "Full listing: 58 Pender St, Thornbury", url: "https://www.jelliscraig.com.au/property-details-58-pender-street-thornbury/2004976", note: "Golden sun, timber doors, garden." },
   { title: "Full listing: 71A Wheatley Rd, McKinnon", url: "https://www.jelliscraig.com.au/property-details-71a-wheatley-road-mckinnon/2005130", note: "LED and lamp glow, dark kitchen with detail." },
+  { title: "Full listing: 14 Alfred St, Preston", url: "https://www.jelliscraig.com.au/property-details-14-alfred-street-preston/1277745", note: "Warm sun, timber, rattan pendants." },
+  { title: "Full listing: 292 Cotham Rd, Kew", url: "https://www.jelliscraig.com.au/property-details-292-cotham-road-kew/1115819", note: "Rich warm heritage, chandeliers glowing." },
+  { title: "Full listing: 86 Pigdon St, Carlton North", url: "https://www.jelliscraig.com.au/property-details-86-pigdon-street-carlton-north/1275293", note: "Warm timber, moody pendant glow." },
 ];
