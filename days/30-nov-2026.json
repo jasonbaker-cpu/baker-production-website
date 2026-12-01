@@ -325,10 +325,10 @@
    "slug": "771_forrest_rd",
    "addr": "771 Forrest Rd, Forrestdale WA 6112",
    "who": "Nish Jayant \u00b7 FNRS Group",
-   "agency": "grey",
+   "agency": "fn-rs",
    "photos": "batch/771_forrest_rd/jpg",
    "map": "batch/771_forrest_rd/771_forrest_rd_places.json",
-   "notes": "Premium Package. Entry Notes: meet owner. Amenities or features to highlight: -. Strata: -. Land size: -. Title and land plan: -. Any specific boundaries or land features to mark on the aerial photos? -. Client Preferences: (blank). No amenity map in Dropbox: places built from ArcGIS. fnrsgroup.com.au not in agency_map -> grey.",
+   "notes": "Premium Package. Entry Notes: meet owner. Amenities or features to highlight: -. Strata: -. Land size: -. Title and land plan: -. Any specific boundaries or land features to mark on the aerial photos? -. Client Preferences: (blank). No amenity map in Dropbox: places built from ArcGIS. fnrsgroup.com.au not in agency_map -> grey (fixed 1 Dec: fn-rs).",
    "poly": [
     [
      -32.150019952,
