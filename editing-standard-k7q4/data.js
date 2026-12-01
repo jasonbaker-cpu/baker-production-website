@@ -25,9 +25,14 @@ window.BEFORE_AFTER = []; /* cleared 27 Nov 2026: Version 1 uses only the 18 ref
 window.REVIEWS = []; /* cleared 27 Nov 2026: old reviews used old targets. Add new reviews against Version 1 here, newest first */
 
 /* PREMIUM DAY PHOTOGRAPHY: premium tier only. Standard jobs follow the normal rules above. */
-window.PREMIUM_LINKS = [
-  { title: "OUR PREMIUM STANDARD: 4 McGlew Rd, Glen Forrest (full set)", url: "https://www.dropbox.com/scl/fo/yoef1ay7o09n9zn1dvjz2/AOCl-GQjWYJP7Ie6ujobAwQ?rlkey=mrk99kwbx9jfk87en1qwqzk6x&dl=0", note: "Match this on every premium job. May be removed from Dropbox after delivery." },
-  { title: "Brightness target: 91 St Leonards Ave, West Leederville", url: "https://www.domain.com.au/91-st-leonards-avenue-west-leederville-wa-6007-2021224490", note: "Natural light, bright overall, soft falloff. Aim for this brightness." }
+window.PREMIUM_LINKS = [ /* updated 1 Dec 2026: Jellis Craig references */
+  { title: "Clean: 317 Richardson St, Middle Park", url: "https://www.jelliscraig.com.au/property-details-317-richardson-street-middle-park/1822358", note: "Bright white, very low contrast, pure neutral whites." },
+  { title: "Clean: 131 Canterbury Rd, Middle Park", url: "https://www.jelliscraig.com.au/property-details-131-canterbury-road-middle-park/1949290", note: "Warm timber, stone and marble like Burswood. Smooth timber, crisp marble." },
+  { title: "Clean: 31 Edsall St, Malvern", url: "https://www.jelliscraig.com.au/property-details-31-edsall-street-malvern/1998616", note: "Very bright, green garden pulled through every window." },
+  { title: "Clean: 26 Alexandra St, South Yarra", url: "https://www.jelliscraig.com.au/property-details-26-alexandra-street-south-yarra/1995537", note: "Crisp whites, pendants on, rich timber floors." },
+  { title: "Golden: 28 Oamaru St, Northcote", url: "https://www.jelliscraig.com.au/property-details-28-oamaru-street-northcote/2000176", note: "Top of the range. Soft warm-neutral light, glowing pool at dusk." },
+  { title: "Golden: 9 Mills St, Albert Park", url: "https://www.jelliscraig.com.au/property-details-9-mills-street-albert-park/1992964", note: "Lamps glowing, rich colours with open shadows, styled details." },
+  { title: "Golden: 63 Dundas Pl, Albert Park", url: "https://www.jelliscraig.com.au/property-details-63-dundas-place-albert-park/1990049", note: "Soft sun inside; dusk front and courtyard with lights on." },
 ];
 window.PREMIUM = [
   { img: "img/premium/westperth-living.webp", job: "West Perth", file: "Living", why: "Window view held, soft natural light, bright with real shadows. No flash look." },
