@@ -1,0 +1,61 @@
+{
+ "label": "Mon 30 Nov 2026",
+ "jobs": [
+  {
+   "slug": "9_christine_cres",
+   "addr": "9 Christine Cres, Coogee WA 6166",
+   "who": "Simon Raspa \u00b7 Raspa Property Group",
+   "agency": "charcoal",
+   "photos": "batch/9_christine_cres/jpg",
+   "map": "batch/9_christine_cres/docs/9_christine_cres_coogee_map.html",
+   "notes": "Social Media Lite Package (incl. Aerial / Drone Photography). Entry: meet Simon and Amelie. Booking: no places/boundaries asked. Title CT 1323/352 = Lot 59 on Plan 10221 (20.12 x 34.2). Drone DNGs uploaded late (1 Dec 11:30 Perth); edited 1 Dec on Jason's ask. fencefit moved the lot 3-4 m onto the wrong fences; drone GPS position matches the fences, so noFenceFit.",
+   "poly": [
+    [
+     -32.109292699,
+     115.767936449
+    ],
+    [
+     -32.109292307,
+     115.768149601
+    ],
+    [
+     -32.109600732,
+     115.768150955
+    ],
+    [
+     -32.109601123,
+     115.767937804
+    ]
+   ],
+   "lens": [
+    "20.12m",
+    "34.2m",
+    "20.12m",
+    "34.2m"
+   ],
+   "area": 688,
+   "areaSource": "Plan 10221 Lot 59 (20.12 x 34.2; cadastre 688.5)",
+   "nadirSplit": 1,
+   "nadirPick": [
+    "_0028_",
+    "_0027_"
+   ],
+   "streetRot": {
+    "9_christine_cres__nadir": 0,
+    "9_christine_cres__nadir2": 0
+   },
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/30-11-2026/9 Christine Cres, Coogee WA 6166, Australia/Aerial - Drone Photography",
+   "docs": [
+    {
+     "name": "Title Docs.pdf",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/30-11-2026/9 Christine Cres, Coogee WA 6166, Australia/Aerial - Drone Photography/Title Docs.pdf"
+    },
+    {
+     "name": "9_christine_cres_coogee_map.html",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/30-11-2026/9 Christine Cres, Coogee WA 6166, Australia/Aerial - Drone Photography/9_christine_cres_coogee_map.html"
+    }
+   ],
+   "noFenceFit": 1
+  }
+ ]
+}
