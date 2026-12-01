@@ -25,25 +25,34 @@ window.BEFORE_AFTER = []; /* cleared 27 Nov 2026: Version 1 uses only the 18 ref
 window.REVIEWS = []; /* cleared 27 Nov 2026: old reviews used old targets. Add new reviews against Version 1 here, newest first */
 
 /* PREMIUM DAY PHOTOGRAPHY: premium tier only. Standard jobs follow the normal rules above. */
-window.PREMIUM_LINKS = [ /* updated 1 Dec 2026: Jellis Craig references */
-  { title: "Clean: 317 Richardson St, Middle Park", url: "https://www.jelliscraig.com.au/property-details-317-richardson-street-middle-park/1822358", note: "Bright white, very low contrast, pure neutral whites." },
-  { title: "Clean: 131 Canterbury Rd, Middle Park", url: "https://www.jelliscraig.com.au/property-details-131-canterbury-road-middle-park/1949290", note: "Warm timber, stone and marble like Burswood. Smooth timber, crisp marble." },
-  { title: "Clean: 31 Edsall St, Malvern", url: "https://www.jelliscraig.com.au/property-details-31-edsall-street-malvern/1998616", note: "Very bright, green garden pulled through every window." },
-  { title: "Clean: 26 Alexandra St, South Yarra", url: "https://www.jelliscraig.com.au/property-details-26-alexandra-street-south-yarra/1995537", note: "Crisp whites, pendants on, rich timber floors." },
-  { title: "Golden: 28 Oamaru St, Northcote", url: "https://www.jelliscraig.com.au/property-details-28-oamaru-street-northcote/2000176", note: "Top of the range. Soft warm-neutral light, glowing pool at dusk." },
-  { title: "Golden: 9 Mills St, Albert Park", url: "https://www.jelliscraig.com.au/property-details-9-mills-street-albert-park/1992964", note: "Lamps glowing, rich colours with open shadows, styled details." },
-  { title: "Golden: 63 Dundas Pl, Albert Park", url: "https://www.jelliscraig.com.au/property-details-63-dundas-place-albert-park/1990049", note: "Soft sun inside; dusk front and courtyard with lights on." },
+window.PREMIUM_CLEAN = [ /* Jellis Craig reference photos (hotlinked, not copied), Premium Clean, added 1 Dec 2026 */
+  { img: "https://images.listonce.com.au/custom/l/listings/317-richardson-street-middle-park-vic-3206/358/01822358_img_02.jpg", job: "317 Richardson St, Middle Park", file: "Living", why: "Bright white, very low contrast. Pure neutral whites." },
+  { img: "https://images.listonce.com.au/custom/l/listings/317-richardson-street-middle-park-vic-3206/358/01822358_img_06.jpg", job: "317 Richardson St, Middle Park", file: "Kitchen", why: "Straight-on shot. Clean marble, soft even light." },
+  { img: "https://images.listonce.com.au/custom/l/listings/131-canterbury-road-middle-park-vic-3206/290/01949290_img_05.jpg", job: "131 Canterbury Rd, Middle Park", file: "Kitchen", why: "Warm timber + marble like Burswood. Timber smooth, marble crisp." },
+  { img: "https://images.listonce.com.au/custom/l/listings/131-canterbury-road-middle-park-vic-3206/290/01949290_img_09.jpg", job: "131 Canterbury Rd, Middle Park", file: "Living", why: "Dark wall and sofa still show detail. Lamps glowing." },
+  { img: "https://images.listonce.com.au/custom/l/listings/31-edsall-street-malvern-vic-3144/616/01998616_img_02.jpg", job: "31 Edsall St, Malvern", file: "Living", why: "Very bright. Green garden pulled through every window." },
+  { img: "https://images.listonce.com.au/custom/l/listings/26-alexandra-street-south-yarra-vic-3141/537/01995537_img_05.jpg", job: "26 Alexandra St, South Yarra", file: "Dining", why: "Rich timber floor, pendants on, crisp white walls." },
+  { img: "https://images.listonce.com.au/custom/l/listings/317-richardson-street-middle-park-vic-3206/358/01822358_img_09.jpg", job: "317 Richardson St, Middle Park", file: "Bedroom", why: "Calm and even. White bedding not blown." },
+  { img: "https://images.listonce.com.au/custom/l/listings/317-richardson-street-middle-park-vic-3206/358/01822358_img_12.jpg", job: "317 Richardson St, Middle Park", file: "Bathroom", why: "Clean whites, soft light, no grey cast." },
 ];
-window.PREMIUM = [
-  { img: "img/premium/westperth-living.webp", job: "West Perth", file: "Living", why: "Window view held, soft natural light, bright with real shadows. No flash look." },
-  { img: "img/premium/westperth-kitchen.webp", job: "West Perth", file: "Kitchen", why: "Cream whites, true black splashback, light falls off naturally from the window." },
-  { img: "img/premium/westperth-bathroom.webp", job: "West Perth", file: "Bathroom", why: "Clean warm-neutral whites, black tiles stay black, not grey." },
-  { img: "img/premium/wandi-openplan.webp", job: "Wandi", file: "Open plan", why: "Sunlight on the floor kept, room bright end to end, no dark corners." },
-  { img: "img/premium/wandi-kitchen.webp", job: "Wandi", file: "Kitchen", why: "Bright white joinery, natural timber, gentle shadow depth." },
-  { img: "img/premium/highgate-living.webp", job: "Highgate", file: "Living", why: "Soft window light, warm tone, nothing blown." },
-  { img: "img/premium/highgate-bedroom.webp", job: "Highgate", file: "Bedroom", why: "Sheer curtains glowing softly, warm white walls, calm and even." },
-  { img: "img/premium/beeliar-dining.webp", job: "Beeliar", file: "Dining / fireplace", why: "Fire kept warm, brick true colour, windows pulled." },
-  { img: "img/premium/glenforrest-kitchen.webp", job: "4 McGlew Rd, Glen Forrest", file: "Kitchen / dining", why: "Benchmark job. Natural daylight mood, timber and brick true to life." },
-  { img: "img/premium/glenforrest-veranda.webp", job: "4 McGlew Rd, Glen Forrest", file: "Veranda / facade", why: "Clear sky, garden colour natural, shadows lifted under the veranda." },
-  { img: "img/premium/madeley-facade.webp", job: "Madeley", file: "Facade", why: "Natural grass, bright clean facade." }
+window.PREMIUM_GOLDEN = [ /* Jellis Craig reference photos (hotlinked, not copied), Premium Golden, added 1 Dec 2026 */
+  { img: "https://images.listonce.com.au/custom/l/listings/28-oamaru-street-northcote-vic-3070/176/02000176_img_03.jpg", job: "28 Oamaru St, Northcote", file: "Front at dusk", why: "Natural sunset sky. Lights glowing inside." },
+  { img: "https://images.listonce.com.au/custom/l/listings/28-oamaru-street-northcote-vic-3070/176/02000176_img_06.jpg", job: "28 Oamaru St, Northcote", file: "Living", why: "Soft warm-neutral light. Creamy, calm, low contrast." },
+  { img: "https://images.listonce.com.au/custom/l/listings/28-oamaru-street-northcote-vic-3070/176/02000176_img_12.jpg", job: "28 Oamaru St, Northcote", file: "Lounge", why: "Warm light falls off gently. Detail kept everywhere." },
+  { img: "https://images.listonce.com.au/custom/l/listings/28-oamaru-street-northcote-vic-3070/176/02000176_img_14.jpg", job: "28 Oamaru St, Northcote", file: "Bedroom", why: "Warm cream whites, soft glow, nothing heavy." },
+  { img: "https://images.listonce.com.au/custom/l/listings/9-mills-street-albert-park-vic-3206/964/01992964_img_06.jpg", job: "9 Mills St, Albert Park", file: "Kitchen", why: "Dark kitchen still shows detail. Pendants glowing." },
+  { img: "https://images.listonce.com.au/custom/l/listings/9-mills-street-albert-park-vic-3206/964/01992964_img_10.jpg", job: "9 Mills St, Albert Park", file: "Bathroom", why: "Wall light glowing warm. Rich colour, not saturated." },
+  { img: "https://images.listonce.com.au/custom/l/listings/9-mills-street-albert-park-vic-3206/964/01992964_img_15.jpg", job: "9 Mills St, Albert Park", file: "Courtyard at dusk", why: "Warm interior light through the glass. Rich greens." },
+  { img: "https://images.listonce.com.au/custom/l/listings/63-dundas-place-albert-park-vic-3206/049/01990049_img_04.jpg", job: "63 Dundas Pl, Albert Park", file: "Dining", why: "Warm timber, soft sun, crisp white walls." },
+];
+window.PREMIUM_CLEAN_LINKS = [
+  { title: "Full listing: 317 Richardson St, Middle Park", url: "https://www.jelliscraig.com.au/property-details-317-richardson-street-middle-park/1822358", note: "Bright white, very low contrast." },
+  { title: "Full listing: 131 Canterbury Rd, Middle Park", url: "https://www.jelliscraig.com.au/property-details-131-canterbury-road-middle-park/1949290", note: "Timber, stone and marble like Burswood." },
+  { title: "Full listing: 31 Edsall St, Malvern", url: "https://www.jelliscraig.com.au/property-details-31-edsall-street-malvern/1998616", note: "Very bright, gardens pulled through windows." },
+  { title: "Full listing: 26 Alexandra St, South Yarra", url: "https://www.jelliscraig.com.au/property-details-26-alexandra-street-south-yarra/1995537", note: "Crisp whites, pendants on." },
+];
+window.PREMIUM_GOLDEN_LINKS = [
+  { title: "Full listing: 28 Oamaru St, Northcote", url: "https://www.jelliscraig.com.au/property-details-28-oamaru-street-northcote/2000176", note: "Top of the range. Warm, soft, glowing." },
+  { title: "Full listing: 9 Mills St, Albert Park", url: "https://www.jelliscraig.com.au/property-details-9-mills-street-albert-park/1992964", note: "Lamps glowing, rich colour, open shadows." },
+  { title: "Full listing: 63 Dundas Pl, Albert Park", url: "https://www.jelliscraig.com.au/property-details-63-dundas-place-albert-park/1990049", note: "Soft sun inside, dusk courtyard." },
 ];
