@@ -1,0 +1,139 @@
+{
+ "address": "14 Scenic Cres, South Perth WA 6151",
+ "lat": -31.973611,
+ "lng": 115.880929,
+ "pins": [
+  {
+   "name": "Perth CBD",
+   "cat": "landmark",
+   "lat": -31.9545,
+   "lng": 115.858
+  },
+  {
+   "name": "Swan River",
+   "cat": "lake",
+   "lat": -31.968,
+   "lng": 115.877
+  },
+  {
+   "name": "McCallum Park",
+   "cat": "regional_park",
+   "lat": -31.96972,
+   "lng": 115.8828
+  },
+  {
+   "name": "Optus Stadium",
+   "cat": "landmark",
+   "lat": -31.951201,
+   "lng": 115.889195
+  },
+  {
+   "name": "Crown Perth",
+   "cat": "landmark",
+   "lat": -31.960781,
+   "lng": 115.894483
+  },
+  {
+   "name": "Matagarup Bridge",
+   "cat": "landmark",
+   "lat": -31.954851,
+   "lng": 115.884613
+  },
+  {
+   "name": "Kings Park",
+   "cat": "regional_park",
+   "lat": -31.960345,
+   "lng": 115.838966
+  },
+  {
+   "name": "Perth Zoo",
+   "cat": "park",
+   "lat": -31.9755,
+   "lng": 115.8523
+  },
+  {
+   "name": "Sir James Mitchell Park",
+   "cat": "regional_park",
+   "lat": -31.9759,
+   "lng": 115.8637
+  },
+  {
+   "name": "Elizabeth Quay Station",
+   "cat": "train",
+   "lat": -31.956918,
+   "lng": 115.855304
+  },
+  {
+   "name": "Victoria Park Central",
+   "cat": "shopping",
+   "lat": -31.973694,
+   "lng": 115.89793
+  },
+  {
+   "name": "Meadowvale Shopping Centre",
+   "cat": "shopping",
+   "lat": -31.9764876,
+   "lng": 115.8727876
+  },
+  {
+   "name": "Regent College",
+   "cat": "school",
+   "lat": -31.971772,
+   "lng": 115.889552
+  },
+  {
+   "name": "Wesley College",
+   "cat": "school",
+   "lat": -31.979955,
+   "lng": 115.865934
+  },
+  {
+   "name": "St Columba's School",
+   "cat": "school",
+   "lat": -31.978394,
+   "lng": 115.860002
+  },
+  {
+   "name": "Penrhos College",
+   "cat": "school",
+   "lat": -31.997813,
+   "lng": 115.870434
+  },
+  {
+   "name": "Royal Perth Hospital",
+   "cat": "hospital",
+   "lat": -31.953546,
+   "lng": 115.866875
+  },
+  {
+   "name": "Collier Park Golf Course",
+   "cat": "golf",
+   "lat": -32.000406,
+   "lng": 115.881867
+  },
+  {
+   "name": "Royal Perth Golf Club",
+   "cat": "golf",
+   "lat": -31.979538,
+   "lng": 115.853087
+  },
+  {
+   "name": "Curtin University",
+   "cat": "university",
+   "lat": -32.005479,
+   "lng": 115.89205
+  },
+  {
+   "name": "Kensington Bushland",
+   "cat": "regional_park",
+   "lat": -31.988825,
+   "lng": 115.887979
+  },
+  {
+   "name": "South Perth Library",
+   "cat": "library",
+   "lat": -31.98806,
+   "lng": 115.8667
+  }
+ ]
+}

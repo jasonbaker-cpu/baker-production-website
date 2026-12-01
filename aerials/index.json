@@ -1,6 +1,158 @@
 {
  "days": [
   {
+   "id": "01-dec-2026",
+   "label": "Tue 1 Dec 2026",
+   "gallery": "01-dec-2026/",
+   "jobs": [
+    {
+     "slug": "18_rochester_dr",
+     "addr": "18 Rochester Dr, Mindarie WA 6030",
+     "who": "Josh Carroll \u00b7 Professionals",
+     "agency": "flags-p",
+     "full": false,
+     "fullPhotos": [
+      "DJI_20261201174831_0198_D_sq.jpg",
+      "DJI_20261201174821_0197_D_sq.jpg"
+     ],
+     "src": "01-dec-2026/18_rochester_dr/src/",
+     "map": "18_rochester_dr_mindarie_map.html",
+     "project": "project.json",
+     "photos": [
+      "DJI_20261201174831_0198_D_sq.jpg",
+      "DJI_20261201174821_0197_D_sq.jpg",
+      "DJI_20261201174855_0199_D.jpg",
+      "DJI_20261201174913_0200_D.jpg",
+      "DJI_20261201174926_0201_D.jpg",
+      "DJI_20261201175018_0202_D.jpg",
+      "DJI_20261201175047_0203_D.jpg",
+      "DJI_20261201175118_0204_D.jpg",
+      "DJI_20261201175126_0205_D.jpg",
+      "DJI_20261201175145_0206_D.jpg",
+      "DJI_20261201175219_0207_D.jpg",
+      "DJI_20261201175243_0208_D.jpg"
+     ],
+     "notes": "Signature Package. Entry Notes: meet the agent at the property. Amenities or features to highlight: -. Strata: -. Land size: -. Title and land plan: -. Any specific boundaries or land features to mark on the aerial photos? -. Client Preferences: (blank). Dropbox: lot screenshot (Lot 433, 806 m\u00b2) \u2014 no plan/title, so no side lengths.",
+     "portrait": false,
+     "docs": [
+      {
+       "name": "18_rochester_dr_mindarie_map.html",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/01-12-2026/18 Rochester Dr, Mindarie WA 6030, Australia/Aerial - Drone Photography/18_rochester_dr_mindarie_map.html"
+      },
+      {
+       "name": "18_rochester_dr_mindarie_qa.txt",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/01-12-2026/18 Rochester Dr, Mindarie WA 6030, Australia/Aerial - Drone Photography/18_rochester_dr_mindarie_qa.txt"
+      },
+      {
+       "name": "18_rochester_dr_mindarie_directions.txt",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/01-12-2026/18 Rochester Dr, Mindarie WA 6030, Australia/Aerial - Drone Photography/18_rochester_dr_mindarie_directions.txt"
+      },
+      {
+       "name": "Screenshot 2026-12-01 101019.png",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/01-12-2026/18 Rochester Dr, Mindarie WA 6030, Australia/Aerial - Drone Photography/Screenshot 2026-12-01 101019.png"
+      }
+     ],
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/01-12-2026/18 Rochester Dr, Mindarie WA 6030, Australia/Aerial - Drone Photography"
+    },
+    {
+     "slug": "14_scenic_cres",
+     "addr": "14 Scenic Cres, South Perth WA 6151",
+     "who": "Scott Ellwood \u00b7 Sellwood Realty",
+     "agency": "grey",
+     "full": false,
+     "fullPhotos": [
+      "dji_fly_20261201_143644_0060_1796107028708_photo_r180.jpg",
+      "dji_fly_20261201_143652_0061_1796107027808_photo_sq.jpg"
+     ],
+     "src": "01-dec-2026/14_scenic_cres/src/",
+     "map": "14_scenic_cres_places.json",
+     "project": "project.json",
+     "photos": [
+      "dji_fly_20261201_143644_0060_1796107028708_photo_r180.jpg",
+      "dji_fly_20261201_143652_0061_1796107027808_photo_sq.jpg",
+      "dji_fly_20261201_142912_0040_1796107049106_photo.jpg",
+      "dji_fly_20261201_142932_0041_1796107048426_photo.jpg",
+      "dji_fly_20261201_142946_0042_1796107047640_photo.jpg",
+      "dji_fly_20261201_143002_0043_1796107046882_photo.jpg",
+      "dji_fly_20261201_143046_0044_1796107045855_photo.jpg",
+      "dji_fly_20261201_143112_0045_1796107045091_photo.jpg",
+      "dji_fly_20261201_143156_0047_1796107042432_photo.jpg",
+      "dji_fly_20261201_143250_0048_1796107041396_photo.jpg",
+      "dji_fly_20261201_143316_0049_1796107040273_photo.jpg",
+      "dji_fly_20261201_143336_0050_1796107039171_photo.jpg",
+      "dji_fly_20261201_143350_0051_1796107037852_photo.jpg",
+      "dji_fly_20261201_143406_0052_1796107036487_photo.jpg",
+      "dji_fly_20261201_143424_0053_1796107035445_photo.jpg",
+      "dji_fly_20261201_143440_0054_1796107034515_photo.jpg",
+      "dji_fly_20261201_143458_0055_1796107033493_photo.jpg",
+      "dji_fly_20261201_143542_0056_1796107032527_photo.jpg",
+      "dji_fly_20261201_143558_0057_1796107031677_photo.jpg",
+      "dji_fly_20261201_143606_0058_1796107030513_photo.jpg",
+      "dji_fly_20261201_143746_0063_1796107025666_photo.jpg",
+      "dji_fly_20261201_143800_0064_1796107024632_photo.jpg",
+      "dji_fly_20261201_143824_0065_1796107023613_photo.jpg"
+     ],
+     "notes": "(a la cart) Aerial / Drone Photography. Entry Notes: -. Amenities or features to highlight: -. Land size: -. Title and land plan: -. Any specific boundaries or land features to mark on the aerial photos? -. Client Preferences: (blank). No amenity map in Dropbox \u2014 places built from ArcGIS (river, CBD, stadium, Crown, zoo, private schools).",
+     "portrait": false,
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/01-12-2026/14 scenic cres, south perth wa 6151, australia/Aerial - Drone Photography",
+     "toEditor": true,
+     "editorReason": "Sky swap ghosts/smears the Perth CBD skyline on the river-facing frames (0043, 0048, 0056, 0057); remove the car on the driveway in the close-ups; 0048/0052/0057 have no pins and Perth CBD isn't pinned",
+     "lot": "468 m\u00b2 approx (cadastre, no plan) \u2014 boundary left off: it wouldn't line up on the drone top-downs"
+    },
+    {
+     "slug": "4_20_ivanhoe_st",
+     "addr": "4/20 Ivanhoe St, Bassendean WA 6054",
+     "who": "Nic Pulvirenti \u00b7 Professionals TWT",
+     "agency": "flags-p",
+     "full": false,
+     "fullPhotos": [
+      "dji_fly_20261201_112656_0031_1796095785530_photo_r90.jpg",
+      "dji_fly_20261201_112632_0030_1796095787067_photo.jpg"
+     ],
+     "src": "01-dec-2026/4_20_ivanhoe_st/src/",
+     "map": "4_20_ivanhoe_st_bassendean_map.html",
+     "project": "project.json",
+     "photos": [
+      "dji_fly_20261201_112656_0031_1796095785530_photo_r90.jpg",
+      "dji_fly_20261201_112632_0030_1796095787067_photo.jpg",
+      "dji_fly_20261201_112722_0032_1796095784757_photo.jpg",
+      "dji_fly_20261201_112744_0033_1796095783848_photo.jpg",
+      "dji_fly_20261201_112808_0034_1796095783060_photo.jpg",
+      "dji_fly_20261201_112832_0035_1796095782371_photo.jpg",
+      "dji_fly_20261201_112906_0036_1796095781067_photo.jpg",
+      "dji_fly_20261201_112936_0037_1796095779964_photo.jpg",
+      "dji_fly_20261201_113010_0038_1796095779199_photo.jpg",
+      "dji_fly_20261201_113032_0039_1796095778470_photo.jpg"
+     ],
+     "notes": "Premium Package. Entry Notes: Seller will work from home and open up. Amenities or features to highlight: -. Strata: -. Land size: -. Title and land plan: - (CT 2567/131 = Lot 4 on built Strata Plan 45950 in Dropbox \u2014 no land lot, pins only). Any specific boundaries or land features to mark on the aerial photos? -. Client Preferences: (blank).",
+     "portrait": false,
+     "docs": [
+      {
+       "name": "4_20_ivanhoe_st_bassendean_map.html",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/01-12-2026/4-20 Ivanhoe St, Bassendean WA 6054, Australia/Aerial - Drone Photography/4_20_ivanhoe_st_bassendean_map.html"
+      },
+      {
+       "name": "4_20_ivanhoe_st_bassendean_qa.txt",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/01-12-2026/4-20 Ivanhoe St, Bassendean WA 6054, Australia/Aerial - Drone Photography/4_20_ivanhoe_st_bassendean_qa.txt"
+      },
+      {
+       "name": "4_20_ivanhoe_st_bassendean_directions.txt",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/01-12-2026/4-20 Ivanhoe St, Bassendean WA 6054, Australia/Aerial - Drone Photography/4_20_ivanhoe_st_bassendean_directions.txt"
+      },
+      {
+       "name": "Certificate of Title 2567-131 Unit 4, 20 Ivanhoe Street, BASSENDEAN 6054.pdf",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/01-12-2026/4-20 Ivanhoe St, Bassendean WA 6054, Australia/Aerial - Drone Photography/Certificate of Title 2567-131 Unit 4, 20 Ivanhoe Street, BASSENDEAN 6054.pdf"
+      },
+      {
+       "name": "Strata Plan 45950.pdf",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/01-12-2026/4-20 Ivanhoe St, Bassendean WA 6054, Australia/Aerial - Drone Photography/Strata Plan 45950.pdf"
+      }
+     ],
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/01-12-2026/4-20 Ivanhoe St, Bassendean WA 6054, Australia/Aerial - Drone Photography"
+    }
+   ]
+  },
+  {
    "id": "30-nov-2026",
    "label": "Mon 30 Nov 2026",
    "gallery": "30-nov-2026/",
