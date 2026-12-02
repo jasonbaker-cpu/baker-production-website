@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Check · 20 Kilkenny St, Wellard WA 6170</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>html,body{margin:0;height:100%;font:13px/1.35 system-ui,-apple-system,Segoe UI,sans-serif;background:#111;color:#eee}
+.w{display:grid;grid-template-columns:1fr 1.4fr;gap:6px;height:100%}@media(max-width:700px){.w{grid-template-columns:1fr;grid-auto-rows:300px}}
+.p{position:relative}.m{position:absolute;inset:0}.h{position:absolute;z-index:500;left:8px;top:8px;background:rgba(0,0,0,.72);padding:4px 9px;border-radius:5px;font-weight:600}
+.leaflet-tooltip.t{background:rgba(30,32,36,.9);color:#fff;border:0;font-weight:600;box-shadow:none;padding:2px 6px}.leaflet-tooltip.t:before{display:none}</style></head>
+<body><div class="w"><div class="p"><div id="b" class="m"></div><div class="h">Boundary · 310 m²</div></div><div class="p"><div id="a" class="m"></div><div class="h">Pinned places (15)</div></div></div>
+<script>const D={"lat": -32.2528808, "lng": 115.8351893, "poly": [[-32.252936216, 115.83531506], [-32.252899905, 115.835628731], [-32.252993275, 115.835644007], [-32.253029153, 115.835336956]], "places": [{"name": "Bertram Central", "lat": -32.2464428, "lng": 115.8465416, "d": "1.3 km"}, {"name": "Centennial Park", "lat": -32.2523342, "lng": 115.844564, "d": "880 m"}, {"name": "Prince Regent Park", "lat": -32.2508994, "lng": 115.84967669999999, "d": "1.4 km"}, {"name": "Bulrush Park", "lat": -32.2670682, "lng": 115.83992350000001, "d": "1.6 km"}, {"name": "Oakebella Park", "lat": -32.2578611, "lng": 115.8464239, "d": "1.2 km"}, {"name": "Wellard Station", "lat": -32.26392, "lng": 115.81730999999999, "d": "2.1 km"}, {"name": "Quarry Park", "lat": -32.2550387, "lng": 115.82667579999999, "d": "840 m"}, {"name": "Homestead Park", "lat": -32.2599115, "lng": 115.8286039, "d": "1000 m"}, {"name": "Kwinana Bus Station", "lat": -32.2462747, "lng": 115.8124126, "d": "2.3 km"}, {"name": "St Vincent's School", "lat": -32.2527385, "lng": 115.82603749999998, "d": "860 m"}, {"name": "Kwinana Recquatic", "lat": -32.2428445, "lng": 115.81343040000002, "d": "2.3 km"}, {"name": "Brandon Park", "lat": -32.245772599999995, "lng": 115.83334479999999, "d": "810 m"}, {"name": "Kwinana Station", "lat": -32.2349423, "lng": 115.84264689999998, "d": "2.1 km"}, {"name": "The Spectacles", "lat": -32.2212455, "lng": 115.84043249999999, "d": "3.6 km"}, {"name": "Moombaki Park", "lat": -32.248636399999995, "lng": 115.83979179999999, "d": "640 m"}]};
+const T='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', O={maxZoom:21,maxNativeZoom:19,attribution:'Esri World Imagery'};
+const H=[D.lat,D.lng];
+const b=L.map('b',{zoomControl:false,attributionControl:false}); L.tileLayer(T,O).addTo(b);
+if(D.poly&&D.poly.length){const pg=L.polygon(D.poly,{color:'#ffd400',weight:3,fill:false}).addTo(b); b.fitBounds(pg.getBounds(),{padding:[40,40],maxZoom:20});}
+else{b.setView(H,19); L.marker(H).addTo(b).bindTooltip('No boundary (strata / pins only)',{permanent:true,className:'t'});}
+L.circleMarker(H,{radius:5,color:'#fff',weight:2,fillColor:'#e33',fillOpacity:1}).addTo(b);
+const a=L.map('a',{attributionControl:false}); L.tileLayer(T,O).addTo(a);
+L.circleMarker(H,{radius:8,color:'#fff',weight:3,fillColor:'#e33',fillOpacity:1}).addTo(a).bindTooltip('House',{permanent:true,direction:'top',className:'t'});
+const pts=[H]; D.places.forEach(q=>{pts.push([q.lat,q.lng]); L.polyline([H,[q.lat,q.lng]],{color:'#fff',weight:1.5,dashArray:'6 6',opacity:.7}).addTo(a);
+ L.circleMarker([q.lat,q.lng],{radius:6,color:'#fff',weight:2,fillColor:'#1f5fbf',fillOpacity:1}).addTo(a).bindTooltip(q.name+' · '+q.d,{permanent:true,direction:'right',className:'t'});});
+a.fitBounds(L.latLngBounds(pts),{paddingTopLeft:[40,50],paddingBottomRight:[230,40]});
+</script></body></html>

@@ -1,6 +1,119 @@
 {
  "days": [
   {
+   "id": "02-dec-2026",
+   "label": "Wed 2 Dec 2026",
+   "gallery": "02-dec-2026/",
+   "jobs": [
+    {
+     "slug": "20_kilkenny_st",
+     "addr": "20 Kilkenny St, Wellard WA 6170",
+     "who": "Brodie Morris \u00b7 Professionals Northern Coast",
+     "agency": "flags-p",
+     "full": false,
+     "fullPhotos": [
+      "dji_fly_20261202_120344_0068_photo_r180.jpg",
+      "dji_fly_20261202_121334_0082_photo.jpg"
+     ],
+     "src": "02-dec-2026/20_kilkenny_st/src/",
+     "map": "20_kilkenny_st_wellard_map.html",
+     "project": "project.json",
+     "photos": [
+      "dji_fly_20261202_120344_0068_photo_r180.jpg",
+      "dji_fly_20261202_121334_0082_photo.jpg",
+      "dji_fly_20261202_120842_0074_photo.jpg",
+      "dji_fly_20261202_120908_0075_photo.jpg",
+      "dji_fly_20261202_120932_0076_photo.jpg",
+      "dji_fly_20261202_120958_0077_photo.jpg",
+      "dji_fly_20261202_121028_0078_photo.jpg",
+      "dji_fly_20261202_121106_0079_photo.jpg",
+      "dji_fly_20261202_121140_0080_photo.jpg",
+      "dji_fly_20261202_121216_0081_photo.jpg"
+     ],
+     "notes": "Booking: (a la cart) Aerial / Drone Photography. Entry Notes: its just a block of land. Amenities or features to highlight: Can you please ensure to get an aerial photo of the whole stage please, bordered by Sutton Blvd and Kilkenny Street. Land size: 313. Any specific boundaries or land features to mark on the aerial photos? its lot 49 on the plan of sub that will be sent over to you shortly. Agent email 1 Dec (Shelley Hedwards): \"It is lot 49 (highlighted) on the plan. Can you please ensure to get an aerial photo of the whole stage please, bordered by Sutton Blvd and Kilkenny Street.\" Dropbox: DP 430290 sheet 4 \u2014 Lot 49 = 310 m\u00b2 (N 29.8, E 10.5 Kilkenny St, S 29.141, W 2.121 + 8.405). Lot 49 is NOT in the Landgate cadastre yet \u2014 draw it by hand from the plan.",
+     "portrait": false,
+     "docs": [
+      {
+       "name": "20Kilkennysiteplan.pdf",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Yanhua chai/02-12-2026/20 Kilkenny Street, Wellard, Western Australia 6152, AU land/Aerial - Drone Photography/20Kilkennysiteplan.pdf"
+      },
+      {
+       "name": "Wellard Green Masterplan - Stage One.pdf",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Yanhua chai/02-12-2026/20 Kilkenny Street, Wellard, Western Australia 6152, AU land/Aerial - Drone Photography/Wellard Green Masterplan - Stage One.pdf"
+      },
+      {
+       "name": "20_kilkenny_st_wellard_map.html",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Yanhua chai/02-12-2026/20 Kilkenny Street, Wellard, Western Australia 6152, AU land/Aerial - Drone Photography/20_kilkenny_st_wellard_map.html"
+      }
+     ],
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/02-12-2026/20 Kilkenny Street, Wellard, Western Australia 6152, AU"
+    },
+    {
+     "slug": "133a_westfield_st",
+     "addr": "133A Westfield St, Maddington WA 6109",
+     "who": "Sajid Fayazi \u00b7 Ray White",
+     "agency": "grey",
+     "full": false,
+     "fullPhotos": [
+      "DJI_20261202194306_0215_D_r180_sq.jpg",
+      "DJI_20261202194258_0214_D.jpg"
+     ],
+     "src": "02-dec-2026/133a_westfield_st/src/",
+     "map": "133a_westfield_st_places.json",
+     "project": "project.json",
+     "photos": [
+      "DJI_20261202194306_0215_D_r180_sq.jpg",
+      "DJI_20261202194258_0214_D.jpg",
+      "DJI_20261202194334_0216_D.jpg",
+      "DJI_20261202194357_0217_D.jpg",
+      "DJI_20261202194412_0218_D.jpg",
+      "DJI_20261202194430_0219_D.jpg",
+      "DJI_20261202194448_0220_D.jpg",
+      "DJI_20261202194502_0221_D.jpg",
+      "DJI_20261202194517_0222_D.jpg",
+      "DJI_20261202194530_0223_D.jpg",
+      "DJI_20261202194544_0224_D.jpg",
+      "DJI_20261202194558_0225_D.jpg"
+     ],
+     "notes": "Booking: (a la cart) Aerial / Drone Photography. Entry Notes: -. Amenities or features to highlight: -. Land size: -. Title and land plan: -. Any specific boundaries or land features to mark on the aerial photos? -. Client Preferences: (blank). No documents in Dropbox. Cadastre shows a survey-strata split of the parent lot (no plan supplied) \u2014 pins only, no boundary.",
+     "portrait": false,
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/02-12-2026/133A Westfield Street, Maddington, Western Australia 6109, AU/Aerial - Drone Photography"
+    },
+    {
+     "slug": "6_hilton_cres",
+     "addr": "6 Hilton Cres, Maddington WA 6109",
+     "who": "Sajid Fayazi \u00b7 Ray White",
+     "agency": "grey",
+     "full": false,
+     "fullPhotos": [
+      "DJI_20261202205221_0226_D_r180.jpg",
+      "DJI_20261202205230_0227_D.jpg"
+     ],
+     "src": "02-dec-2026/6_hilton_cres/src/",
+     "map": "6_hilton_cres_places.json",
+     "project": "project.json",
+     "photos": [
+      "DJI_20261202205221_0226_D_r180.jpg",
+      "DJI_20261202205230_0227_D.jpg",
+      "DJI_20261202205259_0229_D.jpg",
+      "DJI_20261202205319_0230_D.jpg",
+      "DJI_20261202205333_0231_D.jpg",
+      "DJI_20261202205348_0232_D.jpg",
+      "DJI_20261202205407_0233_D.jpg",
+      "DJI_20261202205420_0234_D.jpg",
+      "DJI_20261202205439_0235_D.jpg",
+      "DJI_20261202205453_0236_D.jpg"
+     ],
+     "notes": "Social Media Lite Package. Entry Notes: meet agent at the property. Amenities or features to highlight: -. Strata: -. Land size: -. Title and land plan: -. Any specific boundaries or land features to mark on the aerial photos? -. Client Preferences: (blank). No title/plan in Dropbox \u2014 boundary from cadastre, no side lengths or m\u00b2.",
+     "portrait": false,
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/02-12-2026/6 hilton cres, maddington wa 6109, australia/Aerial - Drone Photography",
+     "toEditor": true,
+     "editorReason": "Late-afternoon sun-glare frames (0233, 0234) blown/hazy and warm; washed-out haze band over the hills on 0229\u20130231 and 0235 \u2014 please redo the sky/horizon (no graphics; keep the line, remove nothing else)",
+     "lot": "682 m\u00b2 approx (cadastre, no plan supplied) \u2014 boundary fence-checked, no side lengths/m\u00b2 shown"
+    }
+   ]
+  },
+  {
    "id": "01-dec-2026",
    "label": "Tue 1 Dec 2026",
    "gallery": "01-dec-2026/",
