@@ -108,6 +108,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 
 .must{background:var(--good-soft);border:2px solid var(--good);border-radius:14px;padding:14px 16px;font-size:14px;display:grid;gap:6px}
 .must b.h{font:600 15px var(--display);color:var(--good);letter-spacing:.02em}
+
 </style>
 </head>
 <body>
@@ -186,7 +187,7 @@ Cooper [SURNAME]
     <div class="warn">Talking to a seller who's still signed with another agent can breach the REIWA Code. Confirm with REIWA what's allowed, and focus your pitch on listings that have ended.</div>
   </details>
   <div class="goal">
-    <div class="goal-top"><div class="goal-num"><span id="gList">0</span> <small>/ 5 listings this month</small></div><span class="sub" id="gMonth"></span></div>
+    <div class="goal-top"><div class="goal-num"><span id="gList">0</span> <small>/ 1 listing this month</small></div><span class="sub" id="gMonth"></span></div>
     <div class="bar"><i id="bar"></i></div>
     <div class="kpis">
       <div class="kpi"><b id="kDue">0</b><span>due today</span></div>
@@ -278,10 +279,10 @@ function render(){
   const appr = recs.filter(r => r.apprAt && r.apprAt>=mStart).length;
   const touches = recs.reduce((a,r) => a + r.touches.filter(x => x.t>=wStart).length, 0);
   $('gList').textContent = listed; $('gMonth').textContent = now.toLocaleDateString('en-AU',{month:'long'});
-  $('bar').style.width = Math.min(100, listed/5*100)+'%';
+  $('bar').style.width = Math.min(100, listed/1*100)+'%';
   $('kDue').textContent = recs.filter(isDue).length; $('kTouch').textContent = touches;
   $('kTalk').textContent = recs.filter(r => r.status==='talking').length; $('kAppr').textContent = appr;
-  $('gPace').textContent = touches >= 100 ? 'On pace – keep it up.' : `Pace for 5 a month: about 100+ touches a week. ${Math.max(0,100-touches)} to go this week.`;
+  $('gPace').textContent = touches >= 30 ? 'On pace – keep it up.' : `Pace for 1 a month: about 30 touches a week (6 a day). ${Math.max(0,30-touches)} to go this week.`;
   renderTabs();
   let list = DATA.filter(d => (filter==='All'||d.suburb===filter) && bucket(d)===tab);
   if (tab==='waiting') list.sort((a,b) => rec(a.id).next - rec(b.id).next);
