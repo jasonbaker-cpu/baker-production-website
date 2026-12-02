@@ -76,6 +76,16 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 .rbtns .btn{min-height:44px;font-size:15px;border-radius:11px}
 .row .num{min-height:44px;font-size:15px}
 .sec{font:600 13px var(--body);color:var(--muted);margin:6px 2px 0;letter-spacing:.02em}
+
+.guide{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.guide summary{font:600 15px var(--body);cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary::after{content:"Open";color:var(--accent);font-size:13px}
+.guide[open] summary::after{content:"Close"}
+.guide h3{font:600 14px var(--display);margin:16px 0 6px;color:var(--accent)}
+.guide ol,.guide ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px}
+.guide .say{background:var(--bg);border-left:3px solid var(--accent);border-radius:8px;padding:10px 12px;font-size:14px;margin:8px 0;font-style:italic}
+.guide .warn{background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:13px;margin-top:14px}
 </style>
 </head>
 <body>
@@ -84,6 +94,41 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
     <h1>Seller calls – Belmont &amp; High Wycombe</h1>
     <div class="sub">Sellers whose listing has sat 45+ days · longest first · Laurie Kelly listings excluded</div>
   </div>
+  <details class="guide" id="guide">
+    <summary>Cooper's guide – how to win these</summary>
+    <h3>1. Timing is everything</h3>
+    <ul>
+      <li>These sellers are still signed with another agent. Don't pitch to list while that agreement is running.</li>
+      <li>Every Monday, open each listing's REIWA link. If it's gone (withdrawn or expired), that seller is <b>hot</b> – contact them that week.</li>
+      <li>Until then, build the relationship: a letter, a nearby sold result, a market update. Be the name they remember.</li>
+    </ul>
+    <h3>2. Before you call or knock</h3>
+    <ul>
+      <li>Check the number against the Do Not Call Register.</li>
+      <li>Look at the REIWA listing: price history, photos, how long it's sat, what's weak.</li>
+      <li>Find 3–4 nearby homes that sold in under 30 days. Know what they did differently.</li>
+    </ul>
+    <h3>3. Open with a question, not a pitch</h3>
+    <div class="say">"Hi, it's Cooper. I noticed your home on Riversdale Road has been on the market a while – I'm not calling to criticise anyone, I'm just curious: what feedback have you been getting from buyers?"</div>
+    <ul>
+      <li>Then listen. Find the real reason: price, presentation, the agent going quiet, or the wrong buyers.</li>
+      <li>Never bag their current agent – they chose them.</li>
+    </ul>
+    <h3>4. Show the plan</h3>
+    <ul>
+      <li><b>Relaunch it as new:</b> buyers have scrolled past the current photos for months. Fresh photos, twilight, video and a floor plan (Baker Production) make it a new listing again.</li>
+      <li>Show a before/after on your phone: their current photos vs what we'd shoot.</li>
+      <li><b>Price with a review date:</b> "We launch at X. If enquiry isn't there by day 14, we adjust together."</li>
+      <li>Bring the nearby fast sales as proof.</li>
+    </ul>
+    <h3>5. Close and follow up</h3>
+    <ul>
+      <li>Ask for the appraisal visit on the first call: "Can I pop past Thursday at 4 and show you the plan in person?"</li>
+      <li>Written proposal within 24 hours of the visit. Text the next day.</li>
+      <li>Most sellers take 3–5 touches. Mark each one here and keep going.</li>
+    </ul>
+    <div class="warn">Talking to a seller who's still signed with another agent can breach the REIWA Code. Confirm with REIWA what's allowed, and focus your pitch on listings that have ended.</div>
+  </details>
   <div class="bar"><i id="bar"></i></div>
   <div class="stats"><span><b id="sLeft">0</b> to go</span><span><b id="sCalled">0</b> called</span><span><b id="sSkipped">0</b> skipped</span></div>
   <div class="filters" id="filters"></div>
