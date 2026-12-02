@@ -407,3 +407,4 @@ If none of those says it, ask before drawing. Also: a plan side may be measured 
 use the boundary figure, and DJI gimbal yaw can be ~36° off flight yaw on top-downs (check the outline lands on the fences).
 
 - First National RS Group (fnrsgroup.com.au: Suresh Sama, Nish Jayant, Ronnie, PK) = agency `fn-rs` (Jason 1 Dec 2026, from his Byford reference): navy #084984 pins, white labels, FN board on a white post. Not the older `fn` look (Heron Johns keeps `fn`).
+- Sellwood Realty (sellwoodrealty.com: Scott Ellwood) = agency `sellwood` (Jason 2 Dec 2026, from his Sheldrake Reserve reference): navy #1C4489 pins, big white labels, navy SE house pin.
