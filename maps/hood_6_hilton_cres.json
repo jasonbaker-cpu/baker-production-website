@@ -1,0 +1,133 @@
+{
+ "sat": "sat/6_hilton_cres_loc",
+ "house": [
+  -32.049465,
+  115.994535
+ ],
+ "photo": "e2e/6_hilton_cres__nadir2/DJI_20261202205230_0227_D.jpg",
+ "W": 3000,
+ "aspect": 1.6,
+ "photoCorner": "auto",
+ "places": [
+  {
+   "name": "Maddington Station",
+   "lat": -32.04917,
+   "lng": 115.9825,
+   "icon": "train"
+  },
+  {
+   "name": "Gosnells Station",
+   "lat": -32.071279,
+   "lng": 115.999676,
+   "icon": "train"
+  },
+  {
+   "name": "Kenwick Station",
+   "lat": -32.035699,
+   "lng": 115.968702,
+   "icon": "train"
+  },
+  {
+   "name": "Maddington Central",
+   "lat": -32.053358,
+   "lng": 115.978475,
+   "icon": "mall"
+  },
+  {
+   "name": "Foothills Shopping Centre",
+   "lat": -32.072001,
+   "lng": 116.00209,
+   "icon": "mall"
+  },
+  {
+   "name": "St Francis' School",
+   "lat": -32.0461,
+   "lng": 115.98433,
+   "icon": "school"
+  },
+  {
+   "name": "Hartfield Golf Club",
+   "lat": -31.998871,
+   "lng": 116.005486,
+   "icon": "golf"
+  },
+  {
+   "name": "Gibbs Park",
+   "lat": -32.047469,
+   "lng": 115.99824,
+   "icon": "park"
+  },
+  {
+   "name": "Weston Park",
+   "lat": -32.04826,
+   "lng": 115.99177,
+   "icon": "park"
+  },
+  {
+   "name": "Ashford Park",
+   "lat": -32.05518,
+   "lng": 115.99544,
+   "icon": "park"
+  },
+  {
+   "name": "Simms Park",
+   "lat": -32.057286,
+   "lng": 115.993469,
+   "icon": "park"
+  },
+  {
+   "name": "Maddington Oval",
+   "lat": -32.046327,
+   "lng": 115.986147,
+   "icon": "park"
+  },
+  {
+   "name": "Grebe Park",
+   "lat": -32.0438,
+   "lng": 116.0017,
+   "icon": "park"
+  },
+  {
+   "name": "Peace Park",
+   "lat": -32.045,
+   "lng": 116.0064,
+   "icon": "park"
+  },
+  {
+   "name": "Ellis Brook Valley Reserve",
+   "lat": -32.057129,
+   "lng": 116.027838,
+   "icon": "pine"
+  },
+  {
+   "name": "Lumen Christi College",
+   "lat": -32.069321,
+   "lng": 116.013834,
+   "icon": "school"
+  },
+  {
+   "name": "Maddington Skate Park",
+   "lat": -32.052829,
+   "lng": 116.000364,
+   "icon": "park"
+  },
+  {
+   "name": "Mills Park",
+   "lat": -32.02481,
+   "lng": 115.96932,
+   "icon": "park"
+  },
+  {
+   "name": "Hovea Place Reserve",
+   "lat": -32.05141,
+   "lng": 116.00414,
+   "icon": "pine"
+  },
+  {
+   "name": "Parakeela Reserve",
+   "lat": -32.049428,
+   "lng": 116.013222,
+   "icon": "pine"
+  }
+ ]
+}

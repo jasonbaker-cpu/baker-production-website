@@ -145,6 +145,11 @@ for j in D['jobs']:
             if (rot or fine) and n0 not in cams:   # 4 Nov: no satellite line-up (cloud run / no Mac) -> turn using the drone's own gimbal yaw
                 _x = open(n0,'rb').read(400000).decode('latin1'); _f = re.search(r'FocalLength="35mm[^"]*"|FocalLengthIn35mmFormat="([\d.]+)"', _x)
                 cams[n0] = {'yaw': yaw(n0), 'f35': float(_f.group(1)) if _f and _f.group(1) else 24.0}
+                try:   # 3 Dec 2026: DJI Fly / Mavic 4 (FC9313) DNGs record GimbalYaw ~90 deg off; FlightYaw is the true heading — use clean_lot.xmp_cam's choice
+                    from clean_lot import xmp_cam as _xc2
+                    _c2 = _xc2(n0)
+                    if _c2 and _c2.get('yaw') is not None: cams[n0]['yaw'] = _c2['yaw']
+                except Exception: pass
             if (rot or fine) and n0 in cams:
                 ex_ = im_.getexif(); ex_[274] = 1
                 tag = (f'_r{rot}' if rot else '') + ('_sq' if fine else '')

@@ -23,7 +23,7 @@ for day in idx['days']:
         ph = next((q for q in P['photos'] if q['name'] == top), None)
         poly = next((s for s in (ph or {}).get('shapes', []) if s.get('type') == 'poly'), None)
         if not poly or not os.path.exists(f"{d}/src/{top}"): print(slug, 'skip: no boundary on top-down'); continue
-        pts = np.array(poly['pts'], float); lens = [float(re.sub(r'[^\d.]', '', l) or 0) for l in poly.get('lens') or []]
+        pts = np.array(poly['pts'], float); lens = [sum(float(x) for x in re.findall(r'\d+(?:\.\d+)?', l)) for l in poly.get('lens') or []]   # 3 Dec: labels like '2.12m + 8.41m' (two plan segments) crashed the parse
         # metres per pixel from the labelled edges
         el = [np.linalg.norm(pts[(i+1) % len(pts)] - pts[i]) for i in range(len(pts))]
         mpp = np.median([lens[i] / el[i] for i in range(min(len(lens), len(el))) if lens[i] > 0]) if any(lens) else None
