@@ -22,6 +22,7 @@ Disallow: /content-kit/
 Disallow: /external-areas/
 Disallow: /shooters/
 Disallow: /shooting-standard-m3x8/
+Disallow: /calls/
 
 # --- AI answer engines: explicitly welcome (private paths still blocked —
 # a named group replaces the * group, so the disallows must be repeated here)
@@ -61,5 +62,6 @@ Disallow: /content-kit/
 Disallow: /external-areas/
 Disallow: /shooters/
 Disallow: /shooting-standard-m3x8/
+Disallow: /calls/
 
 Sitemap: https://www.bakerproduction.com/sitemap.xml
