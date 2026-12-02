@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#141412" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
-<title>Baker Call List – City of Belmont</title>
+<title>Seller Call List – City of Belmont</title>
 <link rel="icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
@@ -41,6 +41,8 @@ h1{font-family:var(--display);font-size:22px;font-weight:600;margin:0}
 .days{display:inline-flex;align-self:flex-start;gap:6px;align-items:baseline;background:var(--warn-soft);color:var(--warn);border-radius:999px;padding:4px 12px;font:600 13px var(--body)}
 .agent{font-family:var(--display);font-size:26px;font-weight:600;line-height:1.15;margin:0}
 .agency{color:var(--muted);margin-top:2px}
+.num{width:100%;min-height:50px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);font:500 17px var(--body);padding:0 14px}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
 .prop{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:4px}
 .addr{font-weight:600;font-size:16px}
 .meta{color:var(--muted);font-size:13px}
@@ -63,23 +65,30 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 .tag.skipped{background:var(--skip-soft);color:var(--skip)}
 .toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--fg);color:var(--bg);border-radius:12px;padding:10px 14px;font-size:14px;display:none;gap:14px;align-items:center;z-index:5}
 .toast button{background:none;border:0;color:var(--accent);font:600 14px var(--body);cursor:pointer}
+
+.list{display:grid;gap:10px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px}
+.row.is-done{opacity:.55}
+.rtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.raddr{font-weight:600;font-size:16px;line-height:1.25}
+.rdays{flex:none;background:var(--warn-soft);color:var(--warn);border-radius:999px;padding:2px 10px;font:600 12px var(--body)}
+.rbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rbtns .btn{min-height:44px;font-size:15px;border-radius:11px}
+.row .num{min-height:44px;font-size:15px}
+.sec{font:600 13px var(--body);color:var(--muted);margin:6px 2px 0;letter-spacing:.02em}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div>
-    <h1>City of Belmont call list</h1>
-    <div class="sub">Listings 45+ days on market · longest first · Laurie Kelly excluded</div>
+    <h1>City of Belmont seller calls</h1>
+    <div class="sub">Sellers whose listing has sat 45+ days · longest first · Laurie Kelly listings excluded</div>
   </div>
   <div class="bar"><i id="bar"></i></div>
   <div class="stats"><span><b id="sLeft">0</b> to go</span><span><b id="sCalled">0</b> called</span><span><b id="sSkipped">0</b> skipped</span></div>
   <div class="filters" id="filters"></div>
   <div id="stage"></div>
-  <details>
-    <summary>Done so far</summary>
-    <ul class="log" id="log"></ul>
-  </details>
-  <div class="sub">Days on market are estimated from REIWA listing order. Your progress saves on this phone.</div>
+  <div class="sub">Days on market are estimated from REIWA listing order. Seller numbers you type and your progress save on this phone only. Check numbers against the Do Not Call Register before calling.</div>
 </div>
 <div class="toast" id="toast"><span id="toastMsg"></span><button id="undoBtn">Undo</button></div>
 <script>
@@ -103,50 +112,45 @@ function renderFilters(){
     return `<button class="chip" aria-pressed="${s===filter}" data-s="${esc(s)}">${esc(s)} · ${n}</button>`;
   }).join('');
 }
+function rowHtml(d){
+  const st = state[d.id], num = (state['n'+d.id]||'').trim(), tel = num.replace(/[^0-9+]/g,'');
+  return `<div class="row${st?' is-done':''}" data-id="${d.id}">
+    <div class="rtop"><div class="raddr">${esc(d.address)}, ${esc(d.suburb)}</div><span class="rdays">${esc(d.days)} days</span></div>
+    <div class="meta">${esc(d.price)} · with ${esc(d.agency)}${d.note?' · '+esc(d.note):''}</div>
+    ${st ? `<div class="meta" style="display:flex;justify-content:space-between;align-items:center"><span class="tag ${st.s}">${st.s}</span><button class="linkbtn" data-undo="${d.id}">Undo</button></div>` : `
+    <input class="num" type="tel" inputmode="tel" placeholder="Seller's number" value="${esc(num)}" data-num="${d.id}" autocomplete="off">
+    <div class="rbtns">
+      <a class="btn btn-call" data-call="${d.id}" href="${tel?'tel:'+tel:'#'}" aria-disabled="${!tel}">📞 Call</a>
+      <button class="btn btn-skip" data-skip="${d.id}">Don't call</button>
+    </div>
+    <a class="meta" style="color:var(--accent)" href="${esc(d.url)}" target="_blank" rel="noopener">View listing on REIWA</a>`}
+  </div>`;
+}
 function render(){
-  const all = DATA.length, vals = Object.values(state);
+  const all = DATA.length, vals = DATA.map(x => state[x.id]).filter(Boolean);
   const called = vals.filter(v => v.s==='called').length, skipped = vals.filter(v => v.s==='skipped').length;
   $('sLeft').textContent = all - called - skipped; $('sCalled').textContent = called; $('sSkipped').textContent = skipped;
   $('bar').style.width = ((called+skipped)/all*100)+'%';
   renderFilters();
-  const d = next();
-  if (!d) {
-    $('stage').innerHTML = `<div class="card done"><h2>All done${filter==='All'?'':' in '+esc(filter)}</h2><div class="sub">Nothing left to call here.</div></div>`;
-  } else {
-    const tel = d.phone || d.office;
-    const callHref = tel ? 'tel:'+tel : d.url;
-    const callLabel = d.phone ? 'Call' : (d.office ? 'Call office' : 'Call');
-    $('stage').innerHTML = `
-      <div class="card">
-        <span class="days">${esc(d.days)} days on market</span>
-        <div><h2 class="agent">${esc(d.agent)}</h2><div class="agency">${esc(d.agency)}</div></div>
-        <div class="prop">
-          <div class="addr">${esc(d.address)}, ${esc(d.suburb)}</div>
-          <div class="meta">${esc(d.price)} · listed ${esc(d.listed)}</div>
-          ${tel ? `<div class="meta">${d.phone?'Mobile':'Office'} ${fmtPhone(tel)}</div>` : `<div class="meta">No number saved – Call opens the REIWA listing with the agent's number</div>`}
-        </div>
-        ${d.note ? `<div class="note">${esc(d.note)}</div>` : ''}
-        <div class="btns">
-          <a class="btn btn-call" id="callBtn" href="${esc(callHref)}" ${tel?'':'target="_blank" rel="noopener"'}>📞 ${callLabel}</a>
-          <button class="btn btn-skip" id="skipBtn">Don't call · Skip</button>
-        </div>
-        <div class="links"><a href="${esc(d.url)}" target="_blank" rel="noopener">View listing on REIWA</a></div>
-      </div>`;
-    $('callBtn').addEventListener('click', () => mark(d.id, 'called'));
-    $('skipBtn').addEventListener('click', () => mark(d.id, 'skipped'));
-  }
-  const done = DATA.filter(x => state[x.id]).sort((a,b) => state[b.id].t - state[a.id].t);
-  $('log').innerHTML = done.length ? done.map(x => `<li><span>${esc(x.agent)} – ${esc(x.address)}</span><span style="display:flex;gap:8px;align-items:center"><span class="tag ${state[x.id].s}">${state[x.id].s}</span><button class="linkbtn" data-undo="${x.id}">Undo</button></span></li>`).join('') : '<li class="sub">Nothing yet.</li>';
+  const p = pool(), todo = p.filter(d => !state[d.id]), done = p.filter(d => state[d.id]);
+  $('stage').innerHTML = `<div class="list">${todo.length ? todo.map(rowHtml).join('') : '<div class="card done"><h2>All done</h2><div class="sub">Nothing left to call here.</div></div>'}
+    ${done.length ? `<div class="sec">Done (${done.length})</div>`+done.map(rowHtml).join('') : ''}</div>`;
 }
+$('stage').addEventListener('input', e => { const i = e.target.closest('[data-num]'); if (!i) return; const id=i.dataset.num, v=i.value.trim(); if (v) state['n'+id]=v; else delete state['n'+id]; save(); const c=document.querySelector(`[data-call="${id}"]`), tel=v.replace(/[^0-9+]/g,''); c.href = tel?'tel:'+tel:'#'; c.setAttribute('aria-disabled', String(!tel)); });
+$('stage').addEventListener('click', e => {
+  const c = e.target.closest('[data-call]'), s = e.target.closest('[data-skip]'), u = e.target.closest('[data-undo]');
+  if (c) mark(+c.dataset.call, 'called');
+  if (s) mark(+s.dataset.skip, 'skipped');
+  if (u) { delete state[u.dataset.undo]; save(); render(); }
+});
 function mark(id, s){
   // let the tel:/listing link open first, then move on
-  setTimeout(() => { state[id] = {s, t: Date.now()}; save(); lastId = id; render(); toast(s==='called' ? 'Marked as called' : 'Skipped'); }, 150);
+  setTimeout(() => { const y=scrollY; state[id] = {s, t: Date.now()}; save(); lastId = id; render(); scrollTo(0,y); toast(s==='called' ? 'Marked as called' : 'Skipped'); }, 150);
 }
 let tt;
 function toast(msg){ $('toastMsg').textContent = msg; $('toast').style.display='flex'; clearTimeout(tt); tt = setTimeout(() => $('toast').style.display='none', 4000); }
 $('undoBtn').addEventListener('click', () => { if (lastId!=null){ delete state[lastId]; save(); lastId=null; render(); } $('toast').style.display='none'; });
 $('filters').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b){ filter = b.dataset.s; render(); } });
-$('log').addEventListener('click', e => { const b = e.target.closest('[data-undo]'); if (b){ delete state[b.dataset.undo]; save(); render(); } });
 render();
 </script>
 </body>
