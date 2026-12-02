@@ -86,6 +86,9 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 .guide ol,.guide ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px}
 .guide .say{background:var(--bg);border-left:3px solid var(--accent);border-radius:8px;padding:10px 12px;font-size:14px;margin:8px 0;font-style:italic}
 .guide .warn{background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:13px;margin-top:14px}
+
+.letter{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:14px;white-space:pre-wrap;line-height:1.5;margin-top:8px}
+.copy{margin-top:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:8px 14px;font:600 13px var(--body);cursor:pointer}
 </style>
 </head>
 <body>
@@ -127,6 +130,30 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
       <li>Written proposal within 24 hours of the visit. Text the next day.</li>
       <li>Most sellers take 3–5 touches. Mark each one here and keep going.</li>
     </ul>
+    <h3>6. Letterbox drop template</h3>
+    <ul>
+      <li>Use this while the seller is still signed – it's an introduction, not a pitch to list.</li>
+      <li>Fill in the [brackets], print on letterhead, and handwrite the first name if you know it. Add a sticky note: "Happy to chat – Cooper".</li>
+      <li>Follow up 7 days later with a second card (a nearby sold result), then again when the listing drops off REIWA.</li>
+    </ul>
+    <div class="letter" id="letterText">Dear Homeowner,
+
+I noticed your home at [ADDRESS] has been on the market for a little while, and I wanted to reach out with something useful rather than a sales pitch.
+
+In the past few months, homes nearby like [NEARBY SALE 1] and [NEARBY SALE 2] sold in under [X] days. In my experience, when a home sits longer than that, it's rarely the home itself. It's usually one of three things: the price, how it's presented online, or how it was launched to buyers.
+
+Buyers have now seen your current photos many times, and they scroll past them. A fresh relaunch – new professional photos, a twilight shot, video and a floor plan, with an updated price strategy – can make your home feel brand new to the market again.
+
+When the time is right for you, I'd be happy to share a free, no-obligation plan showing exactly what I would do differently. No pressure – just a second opinion.
+
+Feel free to call or text me anytime on [YOUR MOBILE].
+
+Kind regards,
+
+Cooper [SURNAME]
+[AGENCY]
+[MOBILE] · [EMAIL]</div>
+    <button class="copy" id="copyLetter">Copy letter</button>
     <div class="warn">Talking to a seller who's still signed with another agent can breach the REIWA Code. Confirm with REIWA what's allowed, and focus your pitch on listings that have ended.</div>
   </details>
   <div class="bar"><i id="bar"></i></div>
@@ -197,6 +224,7 @@ let tt;
 function toast(msg){ $('toastMsg').textContent = msg; $('toast').style.display='flex'; clearTimeout(tt); tt = setTimeout(() => $('toast').style.display='none', 4000); }
 $('undoBtn').addEventListener('click', () => { if (lastId!=null){ delete state[lastId]; save(); lastId=null; render(); } $('toast').style.display='none'; });
 $('filters').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b){ filter = b.dataset.s; render(); } });
+$('copyLetter').addEventListener('click', async () => { const txt=$('letterText').innerText; try { await navigator.clipboard.writeText(txt); toast('Letter copied'); } catch(e) { const r=document.createRange(); r.selectNodeContents($('letterText')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast('Selected – tap Copy'); } });
 render();
 </script>
 </body>
