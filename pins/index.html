@@ -518,7 +518,14 @@ let LUT = null;
 function lut(){ if (LUT) return LUT; const bin = atob(LUT_B64); LUT = new Int8Array(bin.length); for (let i=0;i<bin.length;i++){ const c = bin.charCodeAt(i); LUT[i] = c>127 ? c-256 : c; } return LUT; }
 function boxesForGauss(sigma, n){ const wIdeal = Math.sqrt((12*sigma*sigma/n)+1); let wl = Math.floor(wIdeal); if (wl%2===0) wl--; const wu = wl+2; const mIdeal = (12*sigma*sigma - n*wl*wl - 4*n*wl - 3*n)/(-4*wl - 4); const m = Math.round(mIdeal); const out=[]; for (let i=0;i<n;i++) out.push(i<m?wl:wu); return out; }
 function boxH(src, dst, w, h, r){ const iarr = 1/(r+r+1); for (let i=0;i<h;i++){ let ti=i*w, li=ti, ri=ti+r; const fv=src[ti], lv=src[ti+w-1]; let val=(r+1)*fv; for (let j=0;j<r;j++) val+=src[ti+Math.min(j,w-1)]; for (let j=0;j<=r;j++){ val+=src[Math.min(ri++, ti+w-1)]-fv; dst[ti++]=val*iarr; } for (let j=r+1;j<w-r;j++){ val+=src[ri++]-src[li++]; dst[ti++]=val*iarr; } for (let j=w-r;j<w;j++){ val+=lv-src[li++]; dst[ti++]=val*iarr; } } }
-function boxV(src, dst, w, h, r){ const iarr = 1/(r+r+1); for (let i=0;i<w;i++){ let ti=i, li=ti, ri=ti+r*w; const fv=src[ti], lv=src[ti+w*(h-1)]; let val=(r+1)*fv; for (let j=0;j<r;j++) val+=src[ti+Math.min(j,h-1)*w]; for (let j=0;j<=r;j++){ val+=src[Math.min(ri, ti+w*(h-1))]-fv; dst[ti]=val*iarr; ri+=w; ti+=w; } for (let j=r+1;j<h-r;j++){ val+=src[ri]-src[li]; dst[ti]=val*iarr; li+=w; ri+=w; ti+=w; } for (let j=h-r;j<h;j++){ val+=lv-src[li]; dst[ti]=val*iarr; li+=w; ti+=w; } } }
+function boxV(src, dst, w, h, r){ if (h < 2*r+2) return boxV0(src, dst, w, h, r);   /* 2 Dec: row-major running sums (same maths as boxV0, ~4x faster on big photos) */
+  const iarr = 1/(r+r+1), acc = new Float64Array(w), L = (h-1)*w;
+  for (let x=0;x<w;x++) acc[x] = (r+1)*src[x];
+  for (let j=0;j<r;j++){ const o = Math.min(j,h-1)*w; for (let x=0;x<w;x++) acc[x] += src[o+x]; }
+  for (let y=0;y<=r;y++){ const a = Math.min(y+r,h-1)*w, o = y*w; for (let x=0;x<w;x++){ acc[x] += src[a+x]-src[x]; dst[o+x] = acc[x]*iarr; } }
+  for (let y=r+1;y<h-r;y++){ const a = (y+r)*w, b = (y-r-1)*w, o = y*w; for (let x=0;x<w;x++){ acc[x] += src[a+x]-src[b+x]; dst[o+x] = acc[x]*iarr; } }
+  for (let y=h-r;y<h;y++){ const b = (y-r-1)*w, o = y*w; for (let x=0;x<w;x++){ acc[x] += src[L+x]-src[b+x]; dst[o+x] = acc[x]*iarr; } } }
+function boxV0(src, dst, w, h, r){ const iarr = 1/(r+r+1); for (let i=0;i<w;i++){ let ti=i, li=ti, ri=ti+r*w; const fv=src[ti], lv=src[ti+w*(h-1)]; let val=(r+1)*fv; for (let j=0;j<r;j++) val+=src[ti+Math.min(j,h-1)*w]; for (let j=0;j<=r;j++){ val+=src[Math.min(ri, ti+w*(h-1))]-fv; dst[ti]=val*iarr; ri+=w; ti+=w; } for (let j=r+1;j<h-r;j++){ val+=src[ri]-src[li]; dst[ti]=val*iarr; li+=w; ri+=w; ti+=w; } for (let j=h-r;j<h;j++){ val+=lv-src[li]; dst[ti]=val*iarr; li+=w; ti+=w; } } }
 function gaussBlur(src, w, h, sigma){
   const a = Float32Array.from(src), b = new Float32Array(src.length);
   for (const bx of boxesForGauss(sigma, 3)){ const r = (bx-1)/2; if (r<1) continue; boxH(a, b, w, h, r); boxV(b, a, w, h, r); }
@@ -1602,7 +1609,7 @@ function autoBright(src){   /* 5 Nov (Jason): "auto make the highlights go down 
   return { bright:Math.max(br, brL), hl };
 }
 function autoAdj(p, src){ if (p.brightSet || p._autoDone===src || (p.adj && p.adj.bright) || p.editorPhoto || p.extraEdited) return; p._autoDone=src; const ab = autoBright(src); p.adj = Object.assign({}, ADJ0, p.adj||{}, { bright:Math.round(ab.bright*0.35) }   /* 11 Nov: reference look keeps whites + sky bright — the bright-parts mask is now light by default */, (p.adj && p.adj.hl) ? {} : { hl:ab.hl });   /* 5 Nov: land evened by default */ p._adj = null; }
-function ensureFinish(p){ if (p && (p.editorPhoto || p.extraEdited)){ p.finishOn = false; p.fin = null; return; }   /* 31 Oct: editor photos are never re-finished */
+function ensureFinish(p, quiet){ if (p && (p.editorPhoto || p.extraEdited)){ p.finishOn = false; p.fin = null; return; }   /* 31 Oct: editor photos are never re-finished */
   if (!p.finishOn && !p.sample && p.base) autoAdj(p, p.base);   /* auto highlights also on unfinished photos */
   if (!p.finishOn || p.sample) return;
   const key = p.skyOn ? "skyP"+(prefs.skyPlate||"C") : "nosky";
@@ -1610,7 +1617,7 @@ function ensureFinish(p){ if (p && (p.editorPhoto || p.extraEdited)){ p.finishOn
   if (p._finPending === key) return;
   // 26 Oct: never finish before the sky plate is decoded (that fallback drew blocky grey boxes in the portal)
   if (p.skyOn && typeof SKYP_CACHE !== "undefined" && !SKYP_CACHE[prefs.skyPlate||"C"]){ $("busy").hidden = false; if (!p._waitSky){ p._waitSky = true; loadSkyPlate(prefs.skyPlate||"C", ()=>{ p._waitSky = false; ensureFinish(p); requestDraw(); }); } return; }
-  p._finPending = key; finishing++; $("busy").hidden = false;
+  p._finPending = key; finishing++; if (!quiet) $("busy").hidden = false;
   setTimeout(()=>{
     try{ const r = finishImage(p.base, p); p.fin = r.canvas; p.finKey = key; p._blur = null; autoAdj(p, p.fin); p.skyLine = r.sky ? { m:r.sky.m, b:r.sky.b, h:p.base.height } : null; clampPinsToLand(p); makeThumb(p); }
     catch(err){ console.error(err); p.finishOn = false; toast("The finish couldn't run on this photo. It's shown unfinished."); }
@@ -2391,6 +2398,19 @@ function refreshStrip(){
   const add = el(`<button class="addthumb">+ Add</button>`); add.onclick=()=>$("fileIn").click(); s.appendChild(add);
   $("exportAllBtn").disabled = photos.length<2; $("exportBtn").disabled = !photos.length;
 }
+/* 2 Dec (Jason: editor too slow to load): photos are finished on demand. The one on screen finishes now;
+   the other aerials finish one at a time in quiet gaps; big top-downs (48 MP) wait until they're opened or exported. */
+const _finQ = new Set(); let _finT = null, _lastInput = 0;
+["pointerdown","keydown","wheel"].forEach(t=>addEventListener(t, ()=>{ _lastInput = Date.now(); }, { passive:true, capture:true }));
+function queueFinish(q){ if (!q) return; _finQ.add(q); if (!_finT) _finT = setTimeout(finishNext, 1500); }
+function finishNext(){ _finT = null;
+  if (finishing || Date.now()-_lastInput < 3000 || document.hidden){ _finT = setTimeout(finishNext, 1000); return; }
+  const key = q=>q.skyOn ? "skyP"+(prefs.skyPlate||"C") : "nosky";
+  const todo = [..._finQ].filter(q=>photos.includes(q) && q.finishOn && !q.sample && !q.editorPhoto && !q.extraEdited && !(q.fin && q.finKey===key(q)) && q._finPending!==key(q));
+  _finQ.clear(); todo.forEach(q=>_finQ.add(q));
+  const next = todo.filter(q=>q.w*q.h <= 9e6).sort((a,b)=>a.w*a.h-b.w*b.h)[0];
+  if (!next) return;
+  _finQ.delete(next); ensureFinish(next, true); _finT = setTimeout(finishNext, 600); }
 function selectPhoto(i){ if (draft) cancelDraft(); armed=null; cur=i; sel=null; $("sampleTag").hidden = !(P()&&P().sample); ensureFinish(P()); refreshAll(); fit(); }
 function removePhoto(i){ photos.splice(i,1); if (!photos.length){ cur=-1; refreshAll(); return; } selectPhoto(Math.min(cur>i?cur-1:cur, photos.length-1)); }
 
@@ -2427,7 +2447,7 @@ fileIn.onchange=()=>{ addFiles([...fileIn.files]); fileIn.value=""; };
 function projectJSON(){ return JSON.stringify({ bakerProject:1, saved:new Date().toISOString(), job: job||null, agency: prefs.agency, skyPlate: prefs.skyPlate||"C", photos: photos.filter(q=>!q.sample).map(q=>{ const o={ name:q.name }; SNAP_KEYS.forEach(k=>o[k]=q[k]); return o; }) }); }
 let pendingProject = null;
 function applyProject(){ if (!pendingProject) return 0; let n=0;
-  photos.forEach(q=>{ const s = pendingProject.photos.find(o=>o.name===q.name); if (!s) return; SNAP_KEYS.forEach(k=>{ if (s[k]!==undefined) q[k]=JSON.parse(JSON.stringify(s[k])); }); q.fin=null; q.finKey=null; q._blur=null; q._adj=null; if (q.straight) buildStraightBase(q); ensureFinish(q); n++; });
+  photos.forEach(q=>{ const s = pendingProject.photos.find(o=>o.name===q.name); if (!s) return; SNAP_KEYS.forEach(k=>{ if (s[k]!==undefined) q[k]=JSON.parse(JSON.stringify(s[k])); }); q.fin=null; q.finKey=null; q._blur=null; q._adj=null; if (q.straight) buildStraightBase(q); queueFinish(q); n++; });   /* 2 Dec: finish on demand, not all at once */
   return n; }
 async function addFiles(files){
   const pf = []; for (const f of files){ if (/\.json$/i.test(f.name)){ try{ const o=JSON.parse(await f.text()); if (o && o.bakerProject){ pendingProject=o; if (o.job) job=o.job; if (o.skyPlate && typeof SKY_PLATES!=="undefined" && SKY_PLATES[o.skyPlate]) prefs.skyPlate=o.skyPlate; if (o.agency) { prefs.agency=o.agency; savePrefs(); } pf.push(f); } }catch(e){} } }
@@ -2499,7 +2519,8 @@ async function addFiles(files){
   if (pendingProject){ const n=applyProject(); if (n) toast(`Project restored on ${n} photo${n>1?"s":""}`); }
   $("busy").textContent = "Finishing photo…"; $("busy").hidden = !finishing;
   if (photos.length > first){
-    selectPhoto(first);
+    let pick = first; for (let i=first;i<photos.length;i++){ if (photos[i].w*photos[i].h <= 9e6){ pick = i; break; } }   /* 2 Dec: open on a normal aerial, not the 48 MP top-down */
+    selectPhoto(pick);
     const nocam = photos.slice(first).filter(p=>!p.cam).length;
     toast(nocam ? `${photos.length-first} added. ${nocam} have no GPS, so their pins are placed by hand.` : job ? `${photos.length-first} added. Click the house on each photo to line it up.` : `${photos.length-first} added. Load the amenity map on the Pins tab.`, 4500);
   }
@@ -2880,7 +2901,8 @@ async function openRemoteJob(entry){
     const files = [];
     if (entry.map) files.push(await get(entry.map, entry.map.endsWith(".json") ? "application/json" : "text/html"));
     files.push(await get(entry.project || "project.json", "application/json"));
-    for (let i=0;i<entry.photos.length;i++){ $("busy").textContent = `Downloading photo ${i+1} of ${entry.photos.length}…`; files.push(await get(entry.photos[i], "image/jpeg")); }
+    { let got = 0; const tot = entry.photos.length; $("busy").textContent = `Downloading ${tot} photos…`;   /* 2 Dec: all at once, not one after another */
+      files.push(...await Promise.all(entry.photos.map(n=>get(n, "image/jpeg").then(f=>{ got++; $("busy").textContent = `Downloading photos… ${got} of ${tot}`; return f; })))); }
     // the map loads first so places are ready, then the saved project, then the photos
     const mapF = files[0] && !/project\.json$/.test(files[0].name) && entry.map ? files.shift() : null;
     if (mapF) await loadJobFile(mapF);
