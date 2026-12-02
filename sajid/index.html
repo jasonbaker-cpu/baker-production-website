@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141412" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>Seller Calls – Sajid – Maddington, Gosnells, Kenwick &amp; Beckenham</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{
+  --bg:#f7f6f3; --card:#fff; --fg:#1d1c19; --muted:#6b675f; --line:#e4e1da;
+  --accent:#8a5a00; --accent-soft:#f3e7cc;
+  --good:#1f7a4d; --good-soft:#dff1e7; --skip:#6b675f; --skip-soft:#ecebe7; --warn:#a4541a; --warn-soft:#f7e6d8;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#141412; --card:#1e1d1a; --fg:#f1efe9; --muted:#a39e93; --line:#33312c;
+  --accent:#e0a93a; --accent-soft:#3a2f14;
+  --good:#5fc892; --good-soft:#173326; --skip:#a39e93; --skip-soft:#2a2926; --warn:#e59a5c; --warn-soft:#3a2617; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.45;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 16px max(40px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--display);font-size:22px;font-weight:600;margin:0}
+.sub{color:var(--muted);font-size:13px}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--good);width:0;transition:width .3s}
+.stats{display:flex;gap:14px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.stats b{color:var(--fg);font-weight:600}
+.filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 12px;font:500 13px var(--body);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.days{display:inline-flex;align-self:flex-start;gap:6px;align-items:baseline;background:var(--warn-soft);color:var(--warn);border-radius:999px;padding:4px 12px;font:600 13px var(--body)}
+.agent{font-family:var(--display);font-size:26px;font-weight:600;line-height:1.15;margin:0}
+.agency{color:var(--muted);margin-top:2px}
+.num{width:100%;min-height:50px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);font:500 17px var(--body);padding:0 14px}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.prop{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:4px}
+.addr{font-weight:600;font-size:16px}
+.meta{color:var(--muted);font-size:13px}
+.note{background:var(--accent-soft);color:var(--accent);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:500}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;border-radius:14px;border:0;font:600 17px var(--body);cursor:pointer;text-decoration:none}
+.btn-call{background:var(--good);color:#fff}
+.btn-skip{background:var(--skip-soft);color:var(--fg)}
+.btn:active{transform:scale(.98)}
+.links{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+.links a,.linkbtn{color:var(--accent);font-weight:500;text-decoration:none;background:none;border:0;padding:0;font:500 14px var(--body);cursor:pointer}
+.done{text-align:center;padding:36px 20px}
+.done h2{font-family:var(--display);margin:0 0 6px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.log{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.log li{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:13px;border-top:1px solid var(--line);padding-top:8px}
+.tag{font-size:11px;font-weight:600;border-radius:6px;padding:2px 7px;flex:none}
+.tag.called{background:var(--good-soft);color:var(--good)}
+.tag.skipped{background:var(--skip-soft);color:var(--skip)}
+.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--fg);color:var(--bg);border-radius:12px;padding:10px 14px;font-size:14px;display:none;gap:14px;align-items:center;z-index:5}
+.toast button{background:none;border:0;color:var(--accent);font:600 14px var(--body);cursor:pointer}
+
+.list{display:grid;gap:10px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px}
+.row.is-done{opacity:.55}
+.rtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.raddr{font-weight:600;font-size:16px;line-height:1.25}
+.rdays{flex:none;background:var(--warn-soft);color:var(--warn);border-radius:999px;padding:2px 10px;font:600 12px var(--body)}
+.rbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rbtns .btn{min-height:44px;font-size:15px;border-radius:11px}
+.row .num{min-height:44px;font-size:15px}
+.sec{font:600 13px var(--body);color:var(--muted);margin:6px 2px 0;letter-spacing:.02em}
+
+.guide{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.guide summary{font:600 15px var(--body);cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary::after{content:"Open";color:var(--accent);font-size:13px}
+.guide[open] summary::after{content:"Close"}
+.guide h3{font:600 14px var(--display);margin:16px 0 6px;color:var(--accent)}
+.guide ol,.guide ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px}
+.guide .say{background:var(--bg);border-left:3px solid var(--accent);border-radius:8px;padding:10px 12px;font-size:14px;margin:8px 0;font-style:italic}
+.guide .warn{background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:13px;margin-top:14px}
+
+.letter{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:14px;white-space:pre-wrap;line-height:1.5;margin-top:8px}
+.copy{margin-top:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:8px 14px;font:600 13px var(--body);cursor:pointer}
+
+.goal{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:10px}
+.goal-top{display:flex;justify-content:space-between;align-items:baseline}
+.goal-num{font:600 28px var(--display)}
+.goal-num small{font-size:15px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.kpi b{display:block;font:600 18px var(--display)}
+.kpi span{font-size:11px;color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:8px 4px;font:600 13px var(--body);cursor:pointer}
+.tab[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.act{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;min-height:42px;font:600 13px var(--body);cursor:pointer}
+.sel{width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);font:500 14px var(--body);padding:0 10px}
+.hist{font-size:12px;color:var(--muted)}
+.due{color:var(--warn);font-weight:600}
+
+.must{background:var(--good-soft);border:2px solid var(--good);border-radius:14px;padding:14px 16px;font-size:14px;display:grid;gap:6px}
+.must b.h{font:600 15px var(--display);color:var(--good);letter-spacing:.02em}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <h1>Seller calls – Maddington, Gosnells, Kenwick &amp; Beckenham</h1>
+    <div class="sub">Sellers whose listing has sat 45+ days · longest first · Baker Production clients' listings excluded</div>
+  </div>
+  <div class="must"><b class="h">⭐ MOST IMPORTANT – make your first listing look great</b><div>Do the full relaunch with Baker Production: <b>photos, twilight, video and floor plan</b>. That first listing becomes your proof for every pitch after it – show it on your phone at every door and every appraisal.</div></div>
+  <details class="guide" id="guide">
+    <summary>Sajid's guide – how to win these</summary>
+    <div class="must"><b class="h">⭐ MOST IMPORTANT – make your first listing look great</b><div>Do the full relaunch with Baker Production: <b>photos, twilight, video and floor plan</b>. That first listing becomes your proof for every pitch after it – show it on your phone at every door and every appraisal.</div></div>
+    <h3>1. Timing is everything</h3>
+    <ul>
+      <li>These sellers are still signed with another agent. Don't pitch to list while that agreement is running.</li>
+      <li>Every Monday, open each listing's REIWA link. If it's gone (withdrawn or expired), that seller is <b>hot</b> – contact them that week.</li>
+      <li>Until then, build the relationship: a letter, a nearby sold result, a market update. Be the name they remember.</li>
+    </ul>
+    <h3>2. Before you call or knock</h3>
+    <ul>
+      <li>Check the number against the Do Not Call Register.</li>
+      <li>Look at the REIWA listing: price history, photos, how long it's sat, what's weak.</li>
+      <li>Find 3–4 nearby homes that sold in under 30 days. Know what they did differently.</li>
+    </ul>
+    <h3>3. Open with a question, not a pitch</h3>
+    <div class="say">"Hi, it's Sajid. I noticed your home on Westfield Street has been on the market a while – I'm not calling to criticise anyone, I'm just curious: what feedback have you been getting from buyers?"</div>
+    <ul>
+      <li>Then listen. Find the real reason: price, presentation, the agent going quiet, or the wrong buyers.</li>
+      <li>Never bag their current agent – they chose them.</li>
+    </ul>
+    <h3>4. Show the plan</h3>
+    <ul>
+      <li><b>Relaunch it as new:</b> buyers have scrolled past the current photos for months. Fresh photos, twilight, video and a floor plan (Baker Production) make it a new listing again.</li>
+      <li>Show a before/after on your phone: their current photos vs what we'd shoot.</li>
+      <li><b>Price with a review date:</b> "We launch at X. If enquiry isn't there by day 14, we adjust together."</li>
+      <li>Bring the nearby fast sales as proof.</li>
+    </ul>
+    <h3>5. Close and follow up</h3>
+    <ul>
+      <li>Ask for the appraisal visit on the first call: "Can I pop past Thursday at 4 and show you the plan in person?"</li>
+      <li>Written proposal within 24 hours of the visit. Text the next day.</li>
+      <li>Most sellers take 3–5 touches. Mark each one here and keep going.</li>
+    </ul>
+    <h3>6. Letterbox drop template</h3>
+    <ul>
+      <li>Use this while the seller is still signed – it's an introduction, not a pitch to list.</li>
+      <li>Fill in the [brackets], print on letterhead, and handwrite the first name if you know it. Add a sticky note: "Happy to chat – Sajid".</li>
+      <li>Follow up 7 days later with a second card (a nearby sold result), then again when the listing drops off REIWA.</li>
+    </ul>
+    <div class="letter" id="letterText">Dear Homeowner,
+
+I noticed your home at [ADDRESS] has been on the market for a little while, and I wanted to reach out with something useful rather than a sales pitch.
+
+In the past few months, homes nearby like [NEARBY SALE 1] and [NEARBY SALE 2] sold in under [X] days. In my experience, when a home sits longer than that, it's rarely the home itself. It's usually one of three things: the price, how it's presented online, or how it was launched to buyers.
+
+Buyers have now seen your current photos many times, and they scroll past them. A fresh relaunch – new professional photos, a twilight shot, video and a floor plan, with an updated price strategy – can make your home feel brand new to the market again.
+
+When the time is right for you, I'd be happy to share a free, no-obligation plan showing exactly what I would do differently. No pressure – just a second opinion.
+
+Feel free to call or text me anytime on [YOUR MOBILE].
+
+Kind regards,
+
+Sajid [SURNAME]
+[AGENCY]
+[MOBILE] · [EMAIL]</div>
+    <button class="copy" id="copyLetter">Copy letter</button>
+    <h3>7. The follow-up system (on this page)</h3>
+    <ul>
+      <li>Every time you do something, tap it: <b>Letter</b>, <b>Knock</b>, <b>Text</b> or <b>Called</b>. The page sets the next follow-up for you (letter 7 days, knock 5 days, call or text 3 days).</li>
+      <li>Start each day on <b>Due today</b> and clear it. Then work through <b>New</b>.</li>
+      <li>Move each seller along with the dropdown: Contacted → Talking → Appraisal booked → Listed with Sajid. "Not interested" takes them off the list.</li>
+      <li>Use the notes box for anything you learn (when their agreement ends, the price they want, who decides).</li>
+      <li>Cadence for each seller: letter → knock a week later → card with a nearby sale → knock again when the listing drops off REIWA.</li>
+    </ul>
+    <div class="warn">Talking to a seller who's still signed with another agent can breach the REIWA Code. Confirm with REIWA what's allowed, and focus your pitch on listings that have ended.</div>
+  </details>
+  <div class="goal">
+    <div class="goal-top"><div class="goal-num"><span id="gList">0</span> <small>/ 1 listing this month</small></div><span class="sub" id="gMonth"></span></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="kpis">
+      <div class="kpi"><b id="kDue">0</b><span>due today</span></div>
+      <div class="kpi"><b id="kTouch">0</b><span>touches this week</span></div>
+      <div class="kpi"><b id="kTalk">0</b><span>talking</span></div>
+      <div class="kpi"><b id="kAppr">0</b><span>appraisals this month</span></div>
+    </div>
+    <div class="sub" id="gPace"></div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="filters" id="filters"></div>
+  <div id="stage"></div>
+  <div class="sub">Days on market are estimated from REIWA listing order. Numbers, notes and progress save on this phone only. Check numbers against the Do Not Call Register before calling.</div>
+</div>
+<div class="toast" id="toast"><span id="toastMsg"></span><button id="undoBtn">Undo</button></div>
+<script>
+const DATA = [{"id": 4977465, "agent": "John Rechichi", "agency": "LJ Hooker Harrisdale", "address": "66 Panozza Circle (land)", "suburb": "Maddington", "days": 332, "price": "From $850,000", "note": "", "listed": "4 Jan 2026", "url": "https://reiwa.com.au/66-panozza-circle-maddington-4977465/", "phone": "", "office": ""}, {"id": 4990182, "agent": "Nathan Frisina", "agency": "LJ Hooker Thornlie - Canning Vale", "address": "29 Percy Street", "suburb": "Gosnells", "days": 293, "price": "From $1,290,000", "note": "", "listed": "12 Feb 2026", "url": "https://reiwa.com.au/29-percy-street-gosnells-4990182/", "phone": "", "office": ""}, {"id": 4998576, "agent": "Dahlia Rechichi", "agency": "LJ Hooker Harrisdale", "address": "46A Helm Street", "suburb": "Maddington", "days": 268, "price": "Price reduction – offers", "note": "", "listed": "9 Mar 2026", "url": "https://reiwa.com.au/46a-helm-street-maddington-4998576/", "phone": "", "office": ""}, {"id": 5004503, "agent": "Craig Phillips", "agency": "RE/MAX Extreme", "address": "70 Carisbrooke Street", "suburb": "Maddington", "days": 250, "price": "From $789,000", "note": "", "listed": "27 Mar 2026", "url": "https://reiwa.com.au/70-carisbrooke-street-maddington-5004503/", "phone": "", "office": ""}, {"id": 5007755, "agent": "Vicktor Sutrisno", "agency": "Stratton Realty", "address": "72 Stalker Road", "suburb": "Gosnells", "days": 240, "price": "All offers presented", "note": "", "listed": "6 Apr 2026", "url": "https://reiwa.com.au/72-stalker-road-gosnells-5007755/", "phone": "", "office": ""}, {"id": 5017716, "agent": "Vicktor Sutrisno", "agency": "Stratton Realty", "address": "123 Wheatley Street", "suburb": "Gosnells", "days": 210, "price": "Expressions of interest", "note": "", "listed": "6 May 2026", "url": "https://reiwa.com.au/123-wheatley-street-gosnells-5017716/", "phone": "", "office": ""}, {"id": 5017855, "agent": "Raveen Liyanage", "agency": "Porter Matthews Metro", "address": "11/65 Orr Street", "suburb": "Maddington", "days": 209, "price": "FROM $529,000", "note": "", "listed": "7 May 2026", "url": "https://reiwa.com.au/11-65-orr-street-maddington-5017855/", "phone": "", "office": ""}, {"id": 5018214, "agent": "Vicktor Sutrisno", "agency": "Stratton Realty", "address": "31 Baron Way", "suburb": "Gosnells", "days": 208, "price": "Offers invited", "note": "", "listed": "8 May 2026", "url": "https://reiwa.com.au/31-baron-way-gosnells-5018214/", "phone": "", "office": ""}, {"id": 5019025, "agent": "Lijo Jose", "agency": "O'Neil Real Estate", "address": "10 Anaconda Drive", "suburb": "Gosnells", "days": 206, "price": "Offers from $780,000", "note": "", "listed": "10 May 2026", "url": "https://reiwa.com.au/10-anaconda-drive-gosnells-5019025/", "phone": "", "office": ""}, {"id": 5019527, "agent": "Hasi Kodagoda", "agency": "Porter Matthews Metro", "address": "8 Chevening Place", "suburb": "Beckenham", "days": 204, "price": "From $1,000,000", "note": "", "listed": "12 May 2026", "url": "https://reiwa.com.au/8-chevening-place-beckenham-5019527/", "phone": "", "office": ""}, {"id": 5021674, "agent": "Hakim Mousavi", "agency": "H-Realty", "address": "26 Gaskin Road", "suburb": "Kenwick", "days": 197, "price": "From $1,690,000", "note": "", "listed": "19 May 2026", "url": "https://reiwa.com.au/26-gaskin-road-kenwick-5021674/", "phone": "", "office": ""}, {"id": 5022351, "agent": "Gurwinder Grewal", "agency": "Harcourts Prestige South", "address": "67 Virginia Avenue", "suburb": "Maddington", "days": 195, "price": "Offers from $699,000 – must sell", "note": "", "listed": "21 May 2026", "url": "https://reiwa.com.au/67-virginia-avenue-maddington-5022351/", "phone": "", "office": ""}, {"id": 5024123, "agent": "Raveen Liyanage", "agency": "Porter Matthews Metro", "address": "5/38 Stafford Road", "suburb": "Kenwick", "days": 190, "price": "$600,000's", "note": "", "listed": "26 May 2026", "url": "https://reiwa.com.au/5-38-stafford-road-kenwick-5024123/", "phone": "", "office": ""}, {"id": 5024126, "agent": "Raveen Liyanage", "agency": "Porter Matthews Metro", "address": "22/38 Stafford Road", "suburb": "Kenwick", "days": 190, "price": "$500,000's", "note": "", "listed": "26 May 2026", "url": "https://reiwa.com.au/22-38-stafford-road-kenwick-5024126/", "phone": "", "office": ""}, {"id": 5024127, "agent": "Raveen Liyanage", "agency": "Porter Matthews Metro", "address": "16/38 Stafford Road", "suburb": "Kenwick", "days": 190, "price": "$500,000's", "note": "", "listed": "26 May 2026", "url": "https://reiwa.com.au/16-38-stafford-road-kenwick-5024127/", "phone": "", "office": ""}, {"id": 5025922, "agent": "Thomas Bettison", "agency": "HouseSmart Real Estate", "address": "5 Belyea Street", "suburb": "Gosnells", "days": 184, "price": "Offers welcome", "note": "", "listed": "1 Jun 2026", "url": "https://reiwa.com.au/5-belyea-st-gosnells-5025922/", "phone": "", "office": ""}, {"id": 5027262, "agent": "Hakim Mousavi", "agency": "H-Realty", "address": "61E Bert Street", "suburb": "Gosnells", "days": 180, "price": "Offers in the $600's", "note": "", "listed": "5 Jun 2026", "url": "https://reiwa.com.au/61e-bert-street-gosnells-5027262/", "phone": "", "office": ""}, {"id": 5032213, "agent": "Iqbal Singh", "agency": "Happy Realty", "address": "29 Sheoak Road", "suburb": "Maddington", "days": 165, "price": "From $899,000", "note": "", "listed": "20 Jun 2026", "url": "https://reiwa.com.au/29-sheoak-road-maddington-5032213/", "phone": "", "office": ""}, {"id": 5032468, "agent": "Pam Herron", "agency": "Nesti Realty", "address": "111 Eudoria Street", "suburb": "Gosnells", "days": 164, "price": "Offers from $475,000", "note": "", "listed": "21 Jun 2026", "url": "https://reiwa.com.au/111-eudoria-street-gosnells-5032468/", "phone": "", "office": ""}, {"id": 5032546, "agent": "Michelle Skene", "agency": "Focus West Property", "address": "3/30 Central Terrace", "suburb": "Beckenham", "days": 164, "price": "Offers from $499,000", "note": "Same address relisted with Assure Property Group (Dec) – check if this one ended", "listed": "21 Jun 2026", "url": "https://reiwa.com.au/3-30-central-terrace-beckenham-5032546/", "phone": "", "office": ""}, {"id": 5033083, "agent": "Christy Sajan", "agency": "Stratton Realty", "address": "13B Farnaby Lane", "suburb": "Beckenham", "days": 162, "price": "$649,000 – $699,000", "note": "", "listed": "23 Jun 2026", "url": "https://reiwa.com.au/13b-farnaby-lane-beckenham-5033083/", "phone": "", "office": ""}, {"id": 5033085, "agent": "Namat Mahrami", "agency": "Stratton Realty", "address": "41 Phoenix Drive", "suburb": "Kenwick", "days": 162, "price": "From $729,000", "note": "", "listed": "23 Jun 2026", "url": "https://reiwa.com.au/41-phoenix-drive-kenwick-5033085/", "phone": "", "office": ""}, {"id": 5036862, "agent": "Eddie James", "agency": "Professionals Armadale Real Estate", "address": "222 Hicks Street", "suburb": "Gosnells", "days": 151, "price": "Offers over $1.55m", "note": "", "listed": "4 Jul 2026", "url": "https://reiwa.com.au/222-hicks-street-gosnells-5036862/", "phone": "", "office": ""}, {"id": 5037573, "agent": "Peter Swain", "agency": "Sanctuary Real Estate", "address": "33 Gravity Street", "suburb": "Beckenham", "days": 148, "price": "From $795,000", "note": "", "listed": "7 Jul 2026", "url": "https://reiwa.com.au/33-gravity-street-beckenham-5037573/", "phone": "", "office": ""}, {"id": 5038057, "agent": "David Milkovits", "agency": "Maxpro Real Estate", "address": "12 Redmond Road", "suburb": "Gosnells", "days": 147, "price": "Offers invited", "note": "", "listed": "8 Jul 2026", "url": "https://reiwa.com.au/12-redmond-road-gosnells-5038057/", "phone": "", "office": ""}, {"id": 5039418, "agent": "Christy Sajan", "agency": "Stratton Realty", "address": "1/1542B Albany Highway", "suburb": "Beckenham", "days": 143, "price": "From $849,000", "note": "", "listed": "12 Jul 2026", "url": "https://reiwa.com.au/1-1542b-albany-highway-beckenham-5039418/", "phone": "", "office": ""}, {"id": 5040245, "agent": "Adam Bettison", "agency": "HouseSmart Real Estate", "address": "10B Denford Street", "suburb": "Kenwick", "days": 140, "price": "From $599,000", "note": "", "listed": "15 Jul 2026", "url": "https://reiwa.com.au/10b-denford-street-kenwick-5040245/", "phone": "", "office": ""}, {"id": 5040306, "agent": "John Rechichi", "agency": "LJ Hooker Harrisdale", "address": "49 Wheatley Street", "suburb": "Gosnells", "days": 140, "price": "$995,000 + GST", "note": "", "listed": "15 Jul 2026", "url": "https://reiwa.com.au/49-wheatley-street-gosnells-5040306/", "phone": "", "office": ""}, {"id": 5040840, "agent": "Hasi Kodagoda", "agency": "Porter Matthews Metro", "address": "Proposed Lot 2 Brixton Street (land)", "suburb": "Beckenham", "days": 138, "price": "From $399,000", "note": "", "listed": "17 Jul 2026", "url": "https://reiwa.com.au/proposed-lot-2--brixton-street-beckenham-5040840/", "phone": "", "office": ""}, {"id": 5041130, "agent": "Shane Beaumont", "agency": "Haiven Property South", "address": "19 James Street", "suburb": "Gosnells", "days": 137, "price": "Offers from $800,000", "note": "", "listed": "18 Jul 2026", "url": "https://reiwa.com.au/19-james-street-gosnells-5041130/", "phone": "", "office": ""}, {"id": 5041465, "agent": "Adam Bettison", "agency": "HouseSmart Real Estate", "address": "48/33 Seaforth Avenue", "suburb": "Gosnells", "days": 136, "price": "$599,000", "note": "", "listed": "19 Jul 2026", "url": "https://reiwa.com.au/48-33-seaforth-ave-gosnells-5041465/", "phone": "", "office": ""}, {"id": 5041788, "agent": "Joeanne Adams", "agency": "The Property Pod", "address": "61 King Street", "suburb": "Gosnells", "days": 135, "price": "Offers", "note": "", "listed": "20 Jul 2026", "url": "https://reiwa.com.au/61-king-street-gosnells-5041788/", "phone": "", "office": ""}, {"id": 5042592, "agent": "Craig Hornsby", "agency": "Juice Real Estate", "address": "3/126 Wheatley Street", "suburb": "Gosnells", "days": 133, "price": "From $650,000", "note": "", "listed": "22 Jul 2026", "url": "https://reiwa.com.au/3-126-wheatley-street-gosnells-5042592/", "phone": "", "office": ""}, {"id": 5042992, "agent": "Hasi Kodagoda", "agency": "Porter Matthews Metro", "address": "Lots 1-7/94 Streatham Street", "suburb": "Beckenham", "days": 132, "price": "Price on application", "note": "", "listed": "23 Jul 2026", "url": "https://reiwa.com.au/lots-1-7-94-streatham-street-beckenham-5042992/", "phone": "", "office": ""}, {"id": 5046733, "agent": "Shane Beaumont", "agency": "Haiven Property South", "address": "4/13 Muriel Street", "suburb": "Gosnells", "days": 121, "price": "From $500,000", "note": "", "listed": "3 Aug 2026", "url": "https://reiwa.com.au/4-13-muriel-street-gosnells-5046733/", "phone": "", "office": ""}, {"id": 5047541, "agent": "Raveen Liyanage", "agency": "Porter Matthews Metro", "address": "20/38 Stafford Road", "suburb": "Kenwick", "days": 118, "price": "$500,000's", "note": "", "listed": "6 Aug 2026", "url": "https://reiwa.com.au/20-38-stafford-road-kenwick-5047541/", "phone": "", "office": ""}, {"id": 5048060, "agent": "Allan Rowland", "agency": "Border Real Estate", "address": "2/25 Apley Street", "suburb": "Maddington", "days": 117, "price": "From $600,000", "note": "", "listed": "7 Aug 2026", "url": "https://reiwa.com.au/2-25-apley-street-maddington-5048060/", "phone": "", "office": ""}, {"id": 5048198, "agent": "Vicktor Sutrisno", "agency": "Stratton Realty", "address": "Lot 3 & 4/57 Westfield Street", "suburb": "Maddington", "days": 116, "price": "New price – from $799,000 each", "note": "", "listed": "8 Aug 2026", "url": "https://reiwa.com.au/lot-3-4-57-westfield-street-maddington-5048198/", "phone": "", "office": ""}, {"id": 5048971, "agent": "Michelle Gatani", "agency": "Heritage Realty", "address": "6/7 Hartley Street", "suburb": "Gosnells", "days": 114, "price": "$549,000", "note": "", "listed": "10 Aug 2026", "url": "https://reiwa.com.au/6-7-hartley-street-gosnells-5048971/", "phone": "", "office": ""}, {"id": 5049232, "agent": "Kajal Kamboj", "agency": "First National Swans Residential", "address": "29 Temby Street", "suburb": "Beckenham", "days": 113, "price": "Low $800,000s – offers invited", "note": "", "listed": "11 Aug 2026", "url": "https://reiwa.com.au/29-temby-street-beckenham-5049232/", "phone": "", "office": ""}, {"id": 5049325, "agent": "Joss Egerton", "agency": "Omeo Property Group", "address": "1/129 Bickley Road", "suburb": "Beckenham", "days": 113, "price": "From $500,000", "note": "", "listed": "11 Aug 2026", "url": "https://reiwa.com.au/1-129-bickley-beckenham-5049325/", "phone": "", "office": ""}, {"id": 5049740, "agent": "Jarrad Eaton", "agency": "Eaton Property", "address": "27 Celebration Street", "suburb": "Beckenham", "days": 112, "price": "Offers over $750,000", "note": "", "listed": "12 Aug 2026", "url": "https://reiwa.com.au/27-celebration-street-beckenham-5049740/", "phone": "", "office": ""}, {"id": 5050854, "agent": "Team Mark Merenda", "agency": "Bellmerenda Real Estate", "address": "63 Eudoria Street", "suburb": "Gosnells", "days": 107, "price": "$449,000", "note": "", "listed": "17 Aug 2026", "url": "https://reiwa.com.au/63-eudoria-street-gosnells-5050854/", "phone": "", "office": ""}, {"id": 5051611, "agent": "Qi Li", "agency": "Honsun Realty", "address": "41 Blanche Street", "suburb": "Gosnells", "days": 105, "price": "From $789,000", "note": "", "listed": "19 Aug 2026", "url": "https://reiwa.com.au/41-blanche-street-gosnells-5051611/", "phone": "", "office": ""}, {"id": 5052951, "agent": "Helga Lucas", "agency": "Celsius Property", "address": "1D Willaring Drive", "suburb": "Beckenham", "days": 102, "price": "All written offers presented", "note": "", "listed": "22 Aug 2026", "url": "https://reiwa.com.au/1d-willaring-drive-beckenham-5052951/", "phone": "", "office": ""}, {"id": 5052952, "agent": "Darren Khose", "agency": "Real Estate Express With Andy Brown", "address": "Lot 427, 57 Crosby Chase", "suburb": "Beckenham", "days": 102, "price": "New price – offers from $549,000", "note": "", "listed": "22 Aug 2026", "url": "https://reiwa.com.au/lot-427-57-crosby-chase-beckenham-5052952/", "phone": "", "office": ""}, {"id": 5053504, "agent": "Ryan Jaura", "agency": "Harcourts District", "address": "16 Carpenteria Crescent", "suburb": "Kenwick", "days": 100, "price": "From $1.25M", "note": "", "listed": "24 Aug 2026", "url": "https://reiwa.com.au/16-carpenteria-crescent-kenwick-5053504/", "phone": "", "office": ""}, {"id": 5054204, "agent": "Vicktor Sutrisno", "agency": "Stratton Realty", "address": "102/348 Railway Parade", "suburb": "Beckenham", "days": 97, "price": "From $490,000", "note": "", "listed": "27 Aug 2026", "url": "https://reiwa.com.au/102-348-railway-parade-beckenham-5054204/", "phone": "", "office": ""}, {"id": 5054223, "agent": "Lian Nurliansyah", "agency": "Stratton Realty", "address": "18 Woodside Loop", "suburb": "Beckenham", "days": 97, "price": "Offers over $900,000", "note": "", "listed": "27 Aug 2026", "url": "https://reiwa.com.au/18-woodside-loop-beckenham-5054223/", "phone": "", "office": ""}, {"id": 5055127, "agent": "Team Benwath", "agency": "Beyond Real Estate", "address": "35A Terence Street", "suburb": "Gosnells", "days": 94, "price": "$695,000", "note": "", "listed": "30 Aug 2026", "url": "https://reiwa.com.au/35a-terence-street-gosnells-5055127/", "phone": "", "office": ""}, {"id": 5055750, "agent": "Sharif Dowlat", "agency": "Sherlock Homes Group", "address": "69 Chamberlain Street", "suburb": "Gosnells", "days": 92, "price": "Offers in the $900,000's", "note": "", "listed": "1 Sep 2026", "url": "https://reiwa.com.au/69-chamberlain-street-gosnells-5055750/", "phone": "", "office": ""}, {"id": 5056387, "agent": "Raveen Liyanage", "agency": "Porter Matthews Metro", "address": "6/38 Stafford Road", "suburb": "Kenwick", "days": 90, "price": "$600,000's", "note": "", "listed": "3 Sep 2026", "url": "https://reiwa.com.au/6-38-stafford-road-kenwick-5056387/", "phone": "", "office": ""}, {"id": 5056509, "agent": "Raveen Liyanage", "agency": "Porter Matthews Metro", "address": "26 Westfield Street", "suburb": "Maddington", "days": 90, "price": "Offers from high $1M's", "note": "", "listed": "3 Sep 2026", "url": "https://reiwa.com.au/26-westfield-st-maddington-5056509/", "phone": "", "office": ""}, {"id": 5057223, "agent": "Leigh Choo", "agency": "Perth One Real Estate", "address": "18 Dulwich Street", "suburb": "Beckenham", "days": 87, "price": "From $899,000", "note": "", "listed": "6 Sep 2026", "url": "https://reiwa.com.au/18-dulwich-street-beckenham-5057223/", "phone": "", "office": ""}, {"id": 5057497, "agent": "Iqbal Singh", "agency": "Happy Realty", "address": "32 Blanche Street", "suburb": "Gosnells", "days": 87, "price": "Offers", "note": "", "listed": "6 Sep 2026", "url": "https://reiwa.com.au/32-blanche-street-gosnells-5057497/", "phone": "", "office": ""}, {"id": 5057845, "agent": "Shane Beaumont", "agency": "Haiven Property South", "address": "168B Hicks Street", "suburb": "Gosnells", "days": 85, "price": "From high $600,000's", "note": "", "listed": "8 Sep 2026", "url": "https://reiwa.com.au/168b-hicks-street-gosnells-5057845/", "phone": "", "office": ""}, {"id": 5057857, "agent": "Paul and Danuta Williams", "agency": "Quinn Real Estate", "address": "57 Virginia Avenue", "suburb": "Maddington", "days": 85, "price": "New price – from $879,000", "note": "", "listed": "8 Sep 2026", "url": "https://reiwa.com.au/57-virginia-avenue-maddington-5057857/", "phone": "", "office": ""}, {"id": 5057887, "agent": "Robert Harris", "agency": "Coronis WA", "address": "12 Avila Place", "suburb": "Kenwick", "days": 85, "price": "$650,000", "note": "", "listed": "8 Sep 2026", "url": "https://reiwa.com.au/12-avila-place-kenwick-5057887/", "phone": "", "office": ""}, {"id": 5057928, "agent": "Eddie James", "agency": "Professionals Armadale Real Estate", "address": "34 Eileen Street", "suburb": "Gosnells", "days": 85, "price": "Offers over $1.55m", "note": "", "listed": "8 Sep 2026", "url": "https://reiwa.com.au/34-eileen-street-gosnells-5057928/", "phone": "", "office": ""}, {"id": 5058223, "agent": "Vicky Yang", "agency": "Happy Realty", "address": "26/35 Camberwell Street", "suburb": "Beckenham", "days": 84, "price": "From $559,000", "note": "", "listed": "9 Sep 2026", "url": "https://reiwa.com.au/26-35-camberwell-street-beckenham-5058223/", "phone": "", "office": ""}, {"id": 5058806, "agent": "Darren Khose", "agency": "Real Estate Express With Andy Brown", "address": "56 Kirin Way", "suburb": "Maddington", "days": 82, "price": "$850,000+", "note": "", "listed": "11 Sep 2026", "url": "https://reiwa.com.au/56-kirin-way-maddington-5058806/", "phone": "", "office": ""}, {"id": 5059375, "agent": "Vicktor Sutrisno", "agency": "Stratton Realty", "address": "121 Chamberlain Street", "suburb": "Gosnells", "days": 81, "price": "From $649,000", "note": "", "listed": "12 Sep 2026", "url": "https://reiwa.com.au/121-chamberlain-street-gosnells-5059375/", "phone": "", "office": ""}, {"id": 5059752, "agent": "Christopher Tana", "agency": "ProProperty Group", "address": "112-118 Bickley Road", "suburb": "Beckenham", "days": 79, "price": "Contact agent", "note": "", "listed": "14 Sep 2026", "url": "https://reiwa.com.au/112-118-bickley-road-beckenham-5059752/", "phone": "", "office": ""}, {"id": 5060770, "agent": "Team Minic Perth", "agency": "Minic Property Group", "address": "1 Nardoo Way", "suburb": "Maddington", "days": 76, "price": "New price – from $729K, must sell", "note": "", "listed": "17 Sep 2026", "url": "https://reiwa.com.au/1-nardoo-way-maddington-5060770/", "phone": "", "office": ""}, {"id": 5061450, "agent": "Vicktor Sutrisno", "agency": "Stratton Realty", "address": "19 Hinkler Street", "suburb": "Kenwick", "days": 74, "price": "From $709,000", "note": "", "listed": "19 Sep 2026", "url": "https://reiwa.com.au/19-hinkler-street-kenwick-5061450/", "phone": "", "office": ""}, {"id": 5062057, "agent": "Nigel Aldridge", "agency": "Ray White Aldridge & Associates", "address": "28 Brixton Street", "suburb": "Beckenham", "days": 72, "price": "$799,000+", "note": "", "listed": "21 Sep 2026", "url": "https://reiwa.com.au/28-brixton-street-beckenham-5062057/", "phone": "", "office": ""}, {"id": 5062062, "agent": "Anthony Crutchley", "agency": "LJ Hooker Thornlie - Canning Vale", "address": "3/37 Beckenham Street", "suburb": "Beckenham", "days": 72, "price": "Open to offers", "note": "", "listed": "21 Sep 2026", "url": "https://reiwa.com.au/3-37-beckenham-street-beckenham-5062062/", "phone": "", "office": ""}, {"id": 5062215, "agent": "Team Minic Perth", "agency": "Minic Property Group", "address": "Lot 2, 121 Fremantle Road", "suburb": "Gosnells", "days": 72, "price": "Offers", "note": "", "listed": "21 Sep 2026", "url": "https://reiwa.com.au/lot-2-121-fremantle-road-gosnells-5062215/", "phone": "", "office": ""}, {"id": 5062282, "agent": "Julian Leach", "agency": "Verse Property Group", "address": "7/13 Lena Street", "suburb": "Beckenham", "days": 71, "price": "$610,000 – $620,000", "note": "", "listed": "22 Sep 2026", "url": "https://reiwa.com.au/7-13-lena-street-beckenham-5062282/", "phone": "", "office": ""}, {"id": 5062484, "agent": "Raveen Liyanage", "agency": "Porter Matthews Metro", "address": "9 Nicholas Street", "suburb": "Gosnells", "days": 71, "price": "$630,000+", "note": "", "listed": "22 Sep 2026", "url": "https://reiwa.com.au/9-nicholas-street-gosnells-5062484/", "phone": "", "office": ""}, {"id": 5062615, "agent": "Agnes Lee", "agency": "Maxi Realty", "address": "29 Central Terrace", "suburb": "Beckenham", "days": 70, "price": "Contact agent", "note": "", "listed": "23 Sep 2026", "url": "https://reiwa.com.au/29-central-terrace-beckenham-5062615/", "phone": "", "office": ""}, {"id": 5062674, "agent": "Vicky Yang", "agency": "Happy Realty", "address": "5/30 Orr Street", "suburb": "Maddington", "days": 70, "price": "New price – $549,000", "note": "", "listed": "23 Sep 2026", "url": "https://reiwa.com.au/5-30-orr-street-maddington-5062674/", "phone": "", "office": ""}, {"id": 5062849, "agent": "Scott Jordan", "agency": "Professionals Stirling Clark", "address": "16 Starlet Court", "suburb": "Maddington", "days": 69, "price": "$699,000+", "note": "", "listed": "24 Sep 2026", "url": "https://reiwa.com.au/16-starlet-court-maddington-5062849/", "phone": "", "office": ""}, {"id": 5063221, "agent": "Jenn Ruggiero", "agency": "Professionals Armadale Real Estate", "address": "28 Eileen Street", "suburb": "Gosnells", "days": 68, "price": "Buyers above $819,950", "note": "", "listed": "25 Sep 2026", "url": "https://reiwa.com.au/28-eileen-street-gosnells-5063221/", "phone": "", "office": ""}, {"id": 5063978, "agent": "Dahlia Rechichi", "agency": "LJ Hooker Harrisdale", "address": "5/9 Hartley Street", "suburb": "Gosnells", "days": 66, "price": "From $520,000", "note": "", "listed": "27 Sep 2026", "url": "https://reiwa.com.au/unit-5-9-hartley-street-gosnells-5063978/", "phone": "", "office": ""}, {"id": 5064563, "agent": "Nathan Frisina", "agency": "LJ Hooker Thornlie - Canning Vale", "address": "34 Lawrence Street", "suburb": "Gosnells", "days": 64, "price": "From $620,000", "note": "", "listed": "29 Sep 2026", "url": "https://reiwa.com.au/34-lawrence-street-gosnells-5064563/", "phone": "", "office": ""}, {"id": 5064632, "agent": "Jag Randhawa", "agency": "The Agency", "address": "45 Orlestone Street", "suburb": "Gosnells", "days": 64, "price": "From $769,000", "note": "", "listed": "29 Sep 2026", "url": "https://reiwa.com.au/45-orlestone-street-gosnells-5064632/", "phone": "", "office": ""}, {"id": 5064638, "agent": "Paul Owen", "agency": "Beaucott Property Group", "address": "139D Attfield Street", "suburb": "Maddington", "days": 64, "price": "Buyers from $699,000", "note": "", "listed": "29 Sep 2026", "url": "https://reiwa.com.au/139d-attfield-street-maddington-5064638/", "phone": "", "office": ""}, {"id": 5064694, "agent": "Team Minic Perth", "agency": "Minic Property Group", "address": "140A Eudoria Street", "suburb": "Gosnells", "days": 63, "price": "From $649K", "note": "", "listed": "30 Sep 2026", "url": "https://reiwa.com.au/140a-eudoria-street-gosnells-5064694/", "phone": "", "office": ""}, {"id": 5065572, "agent": "Andrew Patterson", "agency": "Insite Property", "address": "56 Eclipse Way", "suburb": "Beckenham", "days": 60, "price": "$899,000", "note": "", "listed": "3 Oct 2026", "url": "https://reiwa.com.au/56-eclipse-way-beckenham-5065572/", "phone": "", "office": ""}, {"id": 5065802, "agent": "Raveen Liyanage", "agency": "Porter Matthews Metro", "address": "6D Muriel Street", "suburb": "Gosnells", "days": 60, "price": "From $599,000", "note": "", "listed": "3 Oct 2026", "url": "https://reiwa.com.au/6d-muriel-street-gosnells-5065802/", "phone": "", "office": ""}, {"id": 5065820, "agent": "Brian Scott", "agency": "LJ Hooker Thornlie - Canning Vale", "address": "174/2462 Albany Highway", "suburb": "Gosnells", "days": 60, "price": "Mid $400,000's", "note": "", "listed": "3 Oct 2026", "url": "https://reiwa.com.au/174-2462-albany--highway-gosnells-5065820/", "phone": "", "office": ""}, {"id": 5066192, "agent": "Aimee Marland", "agency": "Attree Real Estate", "address": "23 Aldington Street", "suburb": "Maddington", "days": 59, "price": "$700,000", "note": "", "listed": "4 Oct 2026", "url": "https://reiwa.com.au/23-aldington-street-maddington-5066192/", "phone": "", "office": ""}, {"id": 5066256, "agent": "Shane Beaumont", "agency": "Haiven Property South", "address": "80 Blanche Street", "suburb": "Gosnells", "days": 58, "price": "From $700,000", "note": "", "listed": "5 Oct 2026", "url": "https://reiwa.com.au/80-blanche-street-gosnells-5066256/", "phone": "", "office": ""}, {"id": 5066347, "agent": "Tyla Lindon", "agency": "Centurion Real Estate", "address": "28 Coorain Street", "suburb": "Maddington", "days": 58, "price": "Offers", "note": "", "listed": "5 Oct 2026", "url": "https://reiwa.com.au/28-coorain-street-maddington-5066347/", "phone": "", "office": ""}, {"id": 5066404, "agent": "Surender Kumar", "agency": "Ray White Midland & Hills", "address": "15/8 Blackburn Street", "suburb": "Maddington", "days": 58, "price": "From $479,000", "note": "", "listed": "5 Oct 2026", "url": "https://reiwa.com.au/15-8-blackburn-street-maddington-5066404/", "phone": "", "office": ""}, {"id": 5066453, "agent": "Andre Pavlovic", "agency": "The Agency", "address": "34 Revesby Street", "suburb": "Maddington", "days": 57, "price": "Last chance – from $799K", "note": "", "listed": "6 Oct 2026", "url": "https://reiwa.com.au/34-revesby-street-maddington-5066453/", "phone": "", "office": ""}, {"id": 5066529, "agent": "Christy Sajan", "agency": "Stratton Realty", "address": "3 Chapman Way", "suburb": "Gosnells", "days": 57, "price": "From $999K", "note": "", "listed": "6 Oct 2026", "url": "https://reiwa.com.au/3-chapman-way-gosnells-5066529/", "phone": "", "office": ""}, {"id": 5067620, "agent": "Team Rash", "agency": "The Agency", "address": "181 Eudoria Street", "suburb": "Gosnells", "days": 54, "price": "Offers from $599,000", "note": "", "listed": "9 Oct 2026", "url": "https://reiwa.com.au/181-eudoria-street-gosnells-5067620/", "phone": "", "office": ""}, {"id": 5067823, "agent": "Adam Bettison", "agency": "HouseSmart Real Estate", "address": "3 Mimy Court", "suburb": "Gosnells", "days": 53, "price": "$719,000", "note": "", "listed": "10 Oct 2026", "url": "https://reiwa.com.au/3-mimy-ct-gosnells-5067823/", "phone": "", "office": ""}, {"id": 5068066, "agent": "Brian Scott", "agency": "LJ Hooker Thornlie - Canning Vale", "address": "49B Gaskin Road", "suburb": "Kenwick", "days": 52, "price": "From $700,000", "note": "", "listed": "11 Oct 2026", "url": "https://reiwa.com.au/49b-gaskin-road-kenwick-5068066/", "phone": "", "office": ""}, {"id": 5068821, "agent": "Andrew Baylee", "agency": "Roleystone Real Estate", "address": "19A Brabourne Street", "suburb": "Maddington", "days": 50, "price": "From $569,000", "note": "", "listed": "13 Oct 2026", "url": "https://reiwa.com.au/19a-brabourne-street-maddington-5068821/", "phone": "", "office": ""}, {"id": 5068860, "agent": "Rob Day", "agency": "Attree Real Estate", "address": "29 Brabourne Street", "suburb": "Maddington", "days": 50, "price": "From $1,275,000", "note": "", "listed": "13 Oct 2026", "url": "https://reiwa.com.au/29-brabourne-street-maddington-5068860/", "phone": "", "office": ""}, {"id": 5068903, "agent": "Team Minic Perth", "agency": "Minic Property Group", "address": "30 Goodall Street", "suburb": "Gosnells", "days": 50, "price": "Large lots – offers welcome", "note": "", "listed": "13 Oct 2026", "url": "https://reiwa.com.au/30-goodall-street-gosnells-5068903/", "phone": "", "office": ""}, {"id": 5068930, "agent": "Frank Frisina", "agency": "LJ Hooker Thornlie - Canning Vale", "address": "13/11 Firetail Place", "suburb": "Kenwick", "days": 50, "price": "$530,000", "note": "", "listed": "13 Oct 2026", "url": "https://reiwa.com.au/13-11-firetail-place-kenwick-5068930/", "phone": "", "office": ""}, {"id": 5068970, "agent": "Raveen Liyanage", "agency": "Porter Matthews Metro", "address": "18 Oleander Street", "suburb": "Maddington", "days": 50, "price": "$709,000+", "note": "", "listed": "13 Oct 2026", "url": "https://reiwa.com.au/18-oleander-st-maddington-5068970/", "phone": "", "office": ""}, {"id": 5069224, "agent": "Tenz David", "agency": "Professionals Stirling Clark", "address": "41 Lynstead Street", "suburb": "Beckenham", "days": 49, "price": "Best offer over $700,000", "note": "", "listed": "14 Oct 2026", "url": "https://reiwa.com.au/41-lynstead-street-beckenham-5069224/", "phone": "", "office": ""}, {"id": 5069276, "agent": "Andrew Baylee", "agency": "Roleystone Real Estate", "address": "19B Brabourne Street", "suburb": "Maddington", "days": 49, "price": "From $559,000", "note": "", "listed": "14 Oct 2026", "url": "https://reiwa.com.au/19b-brabourne-street-maddington-5069276/", "phone": "", "office": ""}, {"id": 5069286, "agent": "Sharon Zeng", "agency": "Heritage Realty", "address": "4/60 Dorothy Street", "suburb": "Gosnells", "days": 49, "price": "High $600,000", "note": "", "listed": "14 Oct 2026", "url": "https://reiwa.com.au/4-60-dorothy-street-gosnells-5069286/", "phone": "", "office": ""}, {"id": 5069628, "agent": "Team Minic Perth", "agency": "Minic Property Group", "address": "6/4 Heron Place", "suburb": "Maddington", "days": 47, "price": "From $599,000 – offers invited", "note": "", "listed": "16 Oct 2026", "url": "https://reiwa.com.au/6-4-heron-place-maddington-5069628/", "phone": "", "office": ""}, {"id": 5069649, "agent": "Team Minic Perth", "agency": "Minic Property Group", "address": "2 Rainbird Road", "suburb": "Gosnells", "days": 47, "price": "Offers", "note": "", "listed": "16 Oct 2026", "url": "https://reiwa.com.au/2-rainbird-road-gosnells-5069649/", "phone": "", "office": ""}, {"id": 5069732, "agent": "Shane Beaumont", "agency": "Haiven Property South", "address": "52 Kellerman Way", "suburb": "Gosnells", "days": 47, "price": "Offers in the $700,000's", "note": "", "listed": "16 Oct 2026", "url": "https://reiwa.com.au/52-kellerman-way-gosnells-5069732/", "phone": "", "office": ""}, {"id": 5069844, "agent": "Aman Singh", "agency": "The Best Realty Group", "address": "9/7 Streatham Street", "suburb": "Beckenham", "days": 46, "price": "Offers over $500k", "note": "", "listed": "17 Oct 2026", "url": "https://reiwa.com.au/9-7-streatham-street-beckenham-5069844/", "phone": "", "office": ""}, {"id": 5070189, "agent": "Roy Li", "agency": "Ideal Realty WA", "address": "5A North Street", "suburb": "Beckenham", "days": 45, "price": "All offers presented", "note": "", "listed": "18 Oct 2026", "url": "https://reiwa.com.au/5a-north-street-beckenham-5070189/", "phone": "", "office": ""}, {"id": 5070241, "agent": "Raveen Liyanage", "agency": "Porter Matthews Metro", "address": "15 Conifer Street", "suburb": "Maddington", "days": 45, "price": "$699,000+", "note": "", "listed": "18 Oct 2026", "url": "https://reiwa.com.au/15-conifer-st-maddington-5070241/", "phone": "", "office": ""}];
+const KEY = 'baker-calls-sajid-v1';
+const DAY = 864e5;
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { state = {}; }
+// migrate old called/skipped records
+for (const d of DATA) { const s = state[d.id]; if (s && s.s && !s.status) state[d.id] = {status: s.s==='skipped'?'not':'contacted', touches: s.s==='called'?[{k:'call',t:s.t}]:[], next: s.s==='called'? s.t+3*DAY : null}; }
+let filter = 'All', tab = 'due', undoSnap = null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const STAGES = {new:'New', contacted:'Contacted', talking:'Talking', appraisal:'Appraisal booked', listed:'Listed with Sajid', not:'Not interested'};
+const GAP = {letter:7, knock:5, call:3, text:3};   // days until next follow-up
+const LABEL = {letter:'Letter', knock:'Door-knock', call:'Call', text:'Text'};
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+function rec(id){ return state[id] || {status:'new', touches:[], next:null}; }
+function startOfDay(){ const d=new Date(); d.setHours(0,0,0,0); return +d; }
+function fmt(t){ return new Date(t).toLocaleDateString('en-AU',{day:'numeric',month:'short'}); }
+function isOpen(r){ return r.status!=='listed' && r.status!=='not'; }
+function isDue(r){ return isOpen(r) && r.next && r.next < startOfDay()+DAY; }
+function bucket(d){ const r=rec(d.id); if(!isOpen(r)) return 'done'; if(isDue(r)) return 'due'; if(!r.touches.length && r.status==='new') return 'new'; return 'waiting'; }
+
+function snapshot(id){ undoSnap = {id, prev: state[id] ? JSON.parse(JSON.stringify(state[id])) : null}; }
+function log(id, k){
+  snapshot(id); const r = rec(id); const now = Date.now();
+  r.touches.push({k, t: now}); r.next = now + GAP[k]*DAY;
+  if (r.status==='new') r.status='contacted';
+  state[id]=r; save(); render(); toast(LABEL[k]+' logged · next follow-up '+fmt(r.next));
+}
+function setStatus(id, s){
+  snapshot(id); const r = rec(id); r.status = s; if (s==='listed') r.listedAt = Date.now(); if (s==='appraisal') r.apprAt = Date.now();
+  if (!isOpen(r)) r.next = null; else if (!r.next) r.next = Date.now()+3*DAY;
+  state[id]=r; save(); render(); toast('Marked: '+STAGES[s]);
+}
+function rowHtml(d){
+  const r = rec(d.id), num = (state['n'+d.id]||'').trim(), tel = num.replace(/[^0-9+]/g,''), note = state['m'+d.id]||'';
+  const last = r.touches[r.touches.length-1];
+  const hist = r.touches.length ? `${r.touches.length} touch${r.touches.length>1?'es':''} · last ${LABEL[last.k].toLowerCase()} ${fmt(last.t)}` : 'Not contacted yet';
+  const nxt = r.next ? (isDue(r) ? `<span class="due"> · follow up today</span>` : ` · next ${fmt(r.next)}`) : '';
+  return `<div class="row${isOpen(r)?'':' is-done'}" data-id="${d.id}">
+    <div class="rtop"><div class="raddr">${esc(d.address)}, ${esc(d.suburb)}</div><span class="rdays">${esc(d.days)} days</span></div>
+    <div class="meta"><b style="color:var(--fg);font-weight:600">${esc(d.agent)}</b> · ${esc(d.agency)}</div>
+    <div class="meta">${esc(d.price)} · listed ${esc(d.listed)}${d.note?' · '+esc(d.note):''}</div>
+    <div class="hist">${hist}${nxt}</div>
+    <select class="sel" data-status="${d.id}">${Object.entries(STAGES).map(([k,v])=>`<option value="${k}"${k===r.status?' selected':''}>${v}</option>`).join('')}</select>
+    ${isOpen(r) ? `
+    <input class="num" type="tel" inputmode="tel" placeholder="Seller's number" value="${esc(num)}" data-num="${d.id}" autocomplete="off">
+    <div class="rbtns">
+      <a class="btn btn-call" data-call="${d.id}" href="${tel?'tel:'+tel:'#'}" aria-disabled="${!tel}">📞 Call</a>
+      <button class="btn btn-skip" data-skip="${d.id}">Don't call</button>
+    </div>
+    <div class="acts">
+      <button class="act" data-log="letter" data-lid="${d.id}">✉️ Letter</button>
+      <button class="act" data-log="knock" data-lid="${d.id}">🚪 Knock</button>
+      <button class="act" data-log="text" data-lid="${d.id}">💬 Text</button>
+      <button class="act" data-log="call" data-lid="${d.id}">☎️ Called</button>
+    </div>
+    <input class="num" placeholder="Notes (e.g. agreement ends Jan, wants $750k)" value="${esc(note)}" data-note="${d.id}" autocomplete="off">
+    <a class="meta" style="color:var(--accent)" href="${esc(d.url)}" target="_blank" rel="noopener">View listing on REIWA</a>` : ''}
+  </div>`;
+}
+function renderTabs(){
+  const p = DATA.filter(d => filter==='All'||d.suburb===filter);
+  const n = k => p.filter(d => bucket(d)===k).length;
+  const T = [['due','Due today'],['new','New'],['waiting','Waiting'],['done','Done']];
+  $('tabs').innerHTML = T.map(([k,l]) => `<button class="tab" aria-pressed="${k===tab}" data-tab="${k}">${l} · ${n(k)}</button>`).join('');
+  const subs = ['All', ...new Set(DATA.map(d => d.suburb))];
+  $('filters').innerHTML = subs.map(s => `<button class="chip" aria-pressed="${s===filter}" data-s="${esc(s)}">${esc(s)}</button>`).join('');
+}
+function render(){
+  const now = new Date(), mStart = +new Date(now.getFullYear(), now.getMonth(), 1), wStart = Date.now()-7*DAY;
+  const recs = DATA.map(d => rec(d.id));
+  const listed = recs.filter(r => r.listedAt && r.listedAt>=mStart).length;
+  const appr = recs.filter(r => r.apprAt && r.apprAt>=mStart).length;
+  const touches = recs.reduce((a,r) => a + r.touches.filter(x => x.t>=wStart).length, 0);
+  $('gList').textContent = listed; $('gMonth').textContent = now.toLocaleDateString('en-AU',{month:'long'});
+  $('bar').style.width = Math.min(100, listed/1*100)+'%';
+  $('kDue').textContent = recs.filter(isDue).length; $('kTouch').textContent = touches;
+  $('kTalk').textContent = recs.filter(r => r.status==='talking').length; $('kAppr').textContent = appr;
+  $('gPace').textContent = touches >= 30 ? 'On pace – keep it up.' : `Pace for 1 a month: about 30 touches a week (6 a day). ${Math.max(0,30-touches)} to go this week.`;
+  renderTabs();
+  let list = DATA.filter(d => (filter==='All'||d.suburb===filter) && bucket(d)===tab);
+  if (tab==='waiting') list.sort((a,b) => rec(a.id).next - rec(b.id).next);
+  const empty = {due:'Nothing due today. Start on the New tab.', new:'Everyone here has been contacted.', waiting:'No one waiting on a follow-up yet.', done:'Nothing finished yet.'}[tab];
+  $('stage').innerHTML = `<div class="list">${list.length ? list.map(rowHtml).join('') : `<div class="card done"><div class="sub">${empty}</div></div>`}</div>`;
+}
+let tt;
+function toast(msg){ $('toastMsg').textContent = msg; $('toast').style.display='flex'; clearTimeout(tt); tt = setTimeout(() => $('toast').style.display='none', 4000); }
+$('undoBtn').addEventListener('click', () => { if (undoSnap){ if (undoSnap.prev) state[undoSnap.id]=undoSnap.prev; else delete state[undoSnap.id]; save(); undoSnap=null; render(); } $('toast').style.display='none'; });
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b){ tab=b.dataset.tab; render(); } });
+$('filters').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b){ filter=b.dataset.s; render(); } });
+$('stage').addEventListener('input', e => {
+  const i = e.target.closest('[data-num]'), n = e.target.closest('[data-note]');
+  if (i){ const id=i.dataset.num, v=i.value.trim(); if (v) state['n'+id]=v; else delete state['n'+id]; save(); const c=document.querySelector(`[data-call="${id}"]`), tel=v.replace(/[^0-9+]/g,''); c.href = tel?'tel:'+tel:'#'; c.setAttribute('aria-disabled', String(!tel)); }
+  if (n){ const id=n.dataset.note, v=n.value; if (v.trim()) state['m'+id]=v; else delete state['m'+id]; save(); }
+});
+$('stage').addEventListener('change', e => { const s = e.target.closest('[data-status]'); if (s) setStatus(+s.dataset.status, s.value); });
+$('stage').addEventListener('click', e => {
+  const c = e.target.closest('[data-call]'), k = e.target.closest('[data-skip]'), l = e.target.closest('[data-log]');
+  if (c) setTimeout(() => log(+c.dataset.call, 'call'), 150);
+  if (k) setStatus(+k.dataset.skip, 'not');
+  if (l) log(+l.dataset.lid, l.dataset.log);
+});
+$('copyLetter').addEventListener('click', async () => { const txt=$('letterText').innerText; try { await navigator.clipboard.writeText(txt); toast('Letter copied'); } catch(e) { const r=document.createRange(); r.selectNodeContents($('letterText')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast('Selected – tap Copy'); } });
+// first open: land on New if nothing is due
+if (!DATA.some(d => bucket(d)==='due')) tab = 'new';
+render();
+</script>
+</body>
+</html>
