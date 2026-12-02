@@ -69,6 +69,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 .list{display:grid;gap:10px}
 .row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px}
 .row.is-done{opacity:.55}
+.gone{background:#fde8e4;color:#b3261e;border-radius:8px;padding:6px 10px;font:600 13px var(--body);margin-top:6px}
 .rtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .raddr{font-weight:600;font-size:16px;line-height:1.25}
 .rdays{flex:none;background:var(--warn-soft);color:var(--warn);border-radius:999px;padding:2px 10px;font:600 12px var(--body)}
@@ -363,7 +364,8 @@ function startOfDay(){ const d=new Date(); d.setHours(0,0,0,0); return +d; }
 function fmt(t){ return new Date(t).toLocaleDateString('en-AU',{day:'numeric',month:'short'}); }
 function isOpen(r){ return r.status!=='listed' && r.status!=='not'; }
 function isDue(r){ return isOpen(r) && r.next && r.next < startOfDay()+DAY; }
-function bucket(d){ const r=rec(d.id); if(!isOpen(r)) return 'done'; if(isDue(r)) return 'due'; if(!r.touches.length && r.status==='new') return 'new'; return 'waiting'; }
+function goneHot(d,r){ if(!d.gone) return false; const g=Date.parse(d.gone); return isOpen(r) && !r.touches.some(x=>x.t>=g); }
+function bucket(d){ const r=rec(d.id); if(!isOpen(r)) return 'done'; if(isDue(r)||goneHot(d,r)) return 'due'; if(!r.touches.length && r.status==='new') return 'new'; return 'waiting'; }
 
 function snapshot(id){ undoSnap = {id, prev: state[id] ? JSON.parse(JSON.stringify(state[id])) : null}; }
 function log(id, k){
@@ -383,7 +385,7 @@ function rowHtml(d){
   const hist = r.touches.length ? `${r.touches.length} touch${r.touches.length>1?'es':''} · last ${LABEL[last.k].toLowerCase()} ${fmt(last.t)}` : 'Not contacted yet';
   const nxt = r.next ? (isDue(r) ? `<span class="due"> · follow up today</span>` : ` · next ${fmt(r.next)}`) : '';
   return `<div class="row${isOpen(r)?'':' is-done'}" data-id="${d.id}">
-    <div class="rtop"><div class="raddr">${esc(d.address)}, ${esc(d.suburb)}</div><span class="rdays">${esc(d.days)} days</span></div>
+    <div class="rtop"><div class="raddr">${esc(d.address)}, ${esc(d.suburb)}</div><span class="rdays">${esc(d.days)} days</span></div>${d.gone?`<div class="gone">🔥 Off REIWA since ${esc(fmt(Date.parse(d.gone)))} – likely expired or withdrawn. Contact this week.</div>`:''}
     <div class="meta"><b style="color:var(--fg);font-weight:600">${esc(d.agent)}</b> · ${esc(d.agency)}</div>
     <div class="meta">${esc(d.price)} · listed ${esc(d.listed)}${d.note?' · '+esc(d.note):''}</div>
     <div class="hist">${hist}${nxt}</div>
@@ -426,6 +428,7 @@ function render(){
   renderTabs();
   let list = DATA.filter(d => (filter==='All'||d.suburb===filter) && bucket(d)===tab);
   if (tab==='waiting') list.sort((a,b) => rec(a.id).next - rec(b.id).next);
+  list.sort((a,b) => (b.gone?1:0) - (a.gone?1:0));
   const empty = {due:'Nothing due today. Start on the New tab.', new:'Everyone here has been contacted.', waiting:'No one waiting on a follow-up yet.', done:'Nothing finished yet.'}[tab];
   $('stage').innerHTML = `<div class="list">${list.length ? list.map(rowHtml).join('') : `<div class="card done"><div class="sub">${empty}</div></div>`}</div>`;
 }
