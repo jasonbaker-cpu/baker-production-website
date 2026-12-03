@@ -1,0 +1,43 @@
+{
+ "sat": "sat/12_hannan_pl_loc",
+ "house": [
+  -32.0802066,
+  115.9690207
+ ],
+ "W": 3000,
+ "aspect": 1.6,
+ "photoCorner": "auto",
+ "photo": "e2e/12_hannan_pl/dji_fly_20261203_182746_0102_1796298035230_photo.jpg",
+ "places": [
+  {
+   "name": "Alta-1 Huntingdale",
+   "lat": -32.0783675,
+   "lng": 115.95804009999999,
+   "icon": "school"
+  },
+  {
+   "name": "Southern River College",
+   "lat": -32.0849516,
+   "lng": 115.9818903,
+   "icon": "school"
+  },
+  {
+   "name": "West Gosnells Shopping Centre",
+   "lat": -32.0677933,
+   "lng": 115.9825477,
+   "icon": "mall"
+  },
+  {
+   "name": "Gosnells Golf Club",
+   "lat": -32.093750899999996,
+   "lng": 115.93744290000001,
+   "icon": "golf"
+  },
+  {
+   "name": "Huntingdale Primary School",
+   "lat": -32.07763465,
+   "lng": 115.97170109,
+   "icon": "school"
+  }
+ ]
+}

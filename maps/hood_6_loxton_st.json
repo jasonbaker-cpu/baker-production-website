@@ -1,0 +1,73 @@
+{
+ "sat": "sat/6_loxton_st_loc",
+ "house": [
+  -32.5381752,
+  115.7249539
+ ],
+ "W": 3000,
+ "aspect": 1.6,
+ "photoCorner": "auto",
+ "photo": "batch/6_loxton_st/jpg/DJI_20261203223703_0258_D.jpg",
+ "places": [
+  {
+   "name": "Harold Thompson Park",
+   "lat": -32.5385854,
+   "lng": 115.7283949,
+   "icon": "park"
+  },
+  {
+   "name": "Mandurah Central",
+   "lat": -32.533034,
+   "lng": 115.7207417,
+   "icon": "mall"
+  },
+  {
+   "name": "Mandurah Eastern Foreshore",
+   "lat": -32.5326461,
+   "lng": 115.7191502,
+   "icon": "lake"
+  },
+  {
+   "name": "Mandurah Catholic College",
+   "lat": -32.5475146,
+   "lng": 115.7396019,
+   "icon": "school"
+  },
+  {
+   "name": "Mandurah Forum",
+   "lat": -32.5355296,
+   "lng": 115.7444188,
+   "icon": "mall"
+  },
+  {
+   "name": "Creery Wetlands Reserve",
+   "lat": -32.5545944,
+   "lng": 115.7335404,
+   "icon": "lake"
+  },
+  {
+   "name": "Town Beach",
+   "lat": -32.5192324,
+   "lng": 115.7248812,
+   "icon": "beach"
+  },
+  {
+   "name": "Mandurah Station",
+   "lat": -32.5269148,
+   "lng": 115.7467314,
+   "icon": "train"
+  },
+  {
+   "name": "Dudley Park Primary School",
+   "lat": -32.54121027,
+   "lng": 115.735351,
+   "icon": "school"
+  },
+  {
+   "name": "Coodanup College",
+   "lat": -32.54610231,
+   "lng": 115.7489824,
+   "icon": "school"
+  }
+ ]
+}

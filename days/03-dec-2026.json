@@ -1,0 +1,149 @@
+{
+ "label": "Thu 3 Dec 2026",
+ "jobs": [
+  {
+   "slug": "6_loxton_st",
+   "addr": "6 Loxton St, Dudley Park WA 6210",
+   "who": "Addy Riyat \u00b7 Beshay Realty",
+   "agency": "beshay",
+   "photos": "batch/6_loxton_st/jpg",
+   "map": "batch/6_loxton_st/6_loxton_st_places.json",
+   "poly": [
+    [
+     -32.538196751,
+     115.724767766
+    ],
+    [
+     -32.53798026,
+     115.725119483
+    ],
+    [
+     -32.538113813,
+     115.72523405
+    ],
+    [
+     -32.538330303,
+     115.724882318
+    ]
+   ],
+   "area": 748,
+   "areaSource": "SSP 88539 outer boundary: Lot 1 349 m\u00b2 + Lot 2 315 m\u00b2 + CP3 84 m\u00b2 (CTs for Lots 1 & 2 in Dropbox)",
+   "lens": [
+    "40.84m",
+    "18.31m",
+    "40.84m",
+    "18.31m"
+   ],
+   "twilight": true,
+   "noMatch": 1,
+   "notes": "Booking: Signature Package (Sales Photography, Floorplan, Aerial / Drone Photography, Listing Video, Interior Virtual Tour) + (a la cart) Twilight Add-On. Entry Notes: -. Amenities or features to highlight: -. Strata: -. Land size: -. Title and land plan: -. Boundaries/land features to mark: -. No agent emails with places. Dropbox: CTs for Lot 1 and Lot 2 on Survey-Strata Plan 88539 (Lot 1 349 m\u00b2 front, Lot 2 315 m\u00b2 rear, CP3 84 m\u00b2 driveway) \u2014 boundary drawn as the outer scheme lot (748 m\u00b2). Drone flown at dusk (twilight add-on) \u2014 edited by the photo editor.",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/03-12-2026/6 Loxton St, Dudley Park WA 6210, Australia/Aerial - Drone Photography",
+   "docs": [
+    {
+     "name": "Certificate-of-Title_dee8-57f1-0c79-3653-d16e-0f29-56af-a048_20261130042006.pdf",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/03-12-2026/6 Loxton St, Dudley Park WA 6210, Australia/Aerial - Drone Photography/Certificate-of-Title_dee8-57f1-0c79-3653-d16e-0f29-56af-a048_20261130042006.pdf"
+    },
+    {
+     "name": "Certificate-of-Title_05a1-3973-7689-61ff-dad5-50cc-7f54-92a7_20261130042006.pdf",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/03-12-2026/6 Loxton St, Dudley Park WA 6210, Australia/Aerial - Drone Photography/Certificate-of-Title_05a1-3973-7689-61ff-dad5-50cc-7f54-92a7_20261130042006.pdf"
+    },
+    {
+     "name": "6_loxton_st_dudley_park_map.html",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/03-12-2026/6 Loxton St, Dudley Park WA 6210, Australia/Aerial - Drone Photography/6_loxton_st_dudley_park_map.html"
+    },
+    {
+     "name": "6_loxton_st_dudley_park_qa.txt",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/03-12-2026/6 Loxton St, Dudley Park WA 6210, Australia/Aerial - Drone Photography/6_loxton_st_dudley_park_qa.txt"
+    },
+    {
+     "name": "6_loxton_st_dudley_park_directions.txt",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/03-12-2026/6 Loxton St, Dudley Park WA 6210, Australia/Aerial - Drone Photography/6_loxton_st_dudley_park_directions.txt"
+    }
+   ],
+   "nadirPick": [
+    "_0257_",
+    "_0256_"
+   ],
+   "streetRot": {
+    "6_loxton_st__nadir": 0,
+    "6_loxton_st__nadir2": 0
+   },
+   "edgeOff": {
+    "1": -0.4
+   },
+   "edgeOffs": {
+    "6_loxton_st__nadir2": {
+     "1": -0.4
+    }
+   }
+  },
+  {
+   "slug": "12_hannan_pl",
+   "addr": "12 Hannan Pl, Huntingdale WA 6110",
+   "who": "Danny Sharrett \u00b7 Century 21",
+   "agency": "c21",
+   "photos": "batch/12_hannan_pl/jpg",
+   "map": "batch/12_hannan_pl/12_hannan_pl_places.json",
+   "poly": [
+    [
+     -32.080246884,
+     115.968807908
+    ],
+    [
+     -32.080044908,
+     115.969044937
+    ],
+    [
+     -32.080181826,
+     115.969205882
+    ],
+    [
+     -32.080383803,
+     115.968968853
+    ]
+   ],
+   "area": 680,
+   "areaSource": "title (CT 1916/108, Lot 328 on Plan 14126)",
+   "lens": [
+    "31.66m",
+    "21.48m",
+    "31.66m",
+    "21.48m"
+   ],
+   "notes": "Booking: Premium Package (Sales Photography, Aerial / Drone Photography, Floorplan, Interior Virtual Tour). Entry Notes: meet danny. Amenities or features to highlight: -. Strata: -. Land size: -. Title and land plan: -. Boundaries/land features to mark: -. No agent emails with places. Dropbox: Complete_COT.pdf \u2014 Lot 328 on Plan 14126, 680 m\u00b2, 21.48 \u00d7 31.66 m. No edit notes for the drone photos.",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/03-12-2026/12 hannan pl, huntingdale wa 6110, australia/Aerial - Drone Photography",
+   "docs": [
+    {
+     "name": "Complete_COT.pdf",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/03-12-2026/12 hannan pl, huntingdale wa 6110, australia/Aerial - Drone Photography/Complete_COT.pdf"
+    },
+    {
+     "name": "12_hannan_pl_huntingdale_map.html",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/03-12-2026/12 hannan pl, huntingdale wa 6110, australia/Aerial - Drone Photography/12_hannan_pl_huntingdale_map.html"
+    },
+    {
+     "name": "12_hannan_pl_huntingdale_qa.txt",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/03-12-2026/12 hannan pl, huntingdale wa 6110, australia/Aerial - Drone Photography/12_hannan_pl_huntingdale_qa.txt"
+    },
+    {
+     "name": "12_hannan_pl_huntingdale_directions.txt",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/03-12-2026/12 hannan pl, huntingdale wa 6110, australia/Aerial - Drone Photography/12_hannan_pl_huntingdale_directions.txt"
+    }
+   ],
+   "nadirPick": [
+    "_0084_",
+    "_0083_"
+   ],
+   "streetRot": {
+    "12_hannan_pl__nadir": 180,
+    "12_hannan_pl__nadir2": 0
+   },
+   "skyPlate": "C",
+   "keep": {
+    "dji_fly_20261203_182212_0094_1796298040684_photo.jpg": [
+     "c1"
+    ]
+   }
+  }
+ ]
+}

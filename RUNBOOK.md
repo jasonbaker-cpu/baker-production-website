@@ -408,3 +408,9 @@ use the boundary figure, and DJI gimbal yaw can be ~36° off flight yaw on top-d
 
 - First National RS Group (fnrsgroup.com.au: Suresh Sama, Nish Jayant, Ronnie, PK) = agency `fn-rs` (Jason 1 Dec 2026, from his Byford reference): navy #084984 pins, white labels, FN board on a white post. Not the older `fn` look (Heron Johns keeps `fn`).
 - Sellwood Realty (sellwoodrealty.com: Scott Ellwood) = agency `sellwood` (Jason 2 Dec 2026, from his Sheldrake Reserve reference): navy #1C4489 pins, big white labels, navy SE house pin.
+
+## 4 Dec 2026 (morning run for Thu 3 Dec)
+- Editor icon fix: "Redfox Park" got the shop icon (the `dfo` shopping rule matched inside "reDFOx") and "Rusthall Way Reserve" the hall icon ("hall" inside "Rusthall"). render.js NAME_ICON now uses \bdfo\b and \bhall\b. The live /pins editor on main still has the old rule until the editor build is deployed there — the portal shows those two with the wrong icons.
+- 6 Loxton St, Dudley Park: Survey-Strata Plan 88539 (Lot 1 front 349 m², Lot 2 rear 315 m², CP3 84 m²) with both CTs supplied → drawn as the outer scheme lot 748 m². Mavic 3 Pro clock reads ~UTC+? (files named 22:36 for a 7pm flight) — ignore DJI filename times.
+- Sparse site checkout: `git clone --filter=blob:none --no-checkout` + sparse-checkout keeps the clone small, but then `git add` needs `--sparse` for the new day folder (index.json went up first without the gallery files on 4 Dec).
+- scripts_local/dl.py downloads every Dropbox download_link from this session's log; scripts_local/mkplaces.py builds a places .json from either amenity-map html format (+ extra/drop lists).
