@@ -1,0 +1,205 @@
+{
+ "address": "12 Hannan Pl, Huntingdale WA 6110",
+ "lat": -32.0802066,
+ "lng": 115.9690207,
+ "pins": [
+  {
+   "name": "Kingsford Way Reserve",
+   "cat": "park",
+   "lat": -32.0788037,
+   "lng": 115.9679728
+  },
+  {
+   "name": "Redfox Park",
+   "cat": "park",
+   "lat": -32.0822395,
+   "lng": 115.9673093
+  },
+  {
+   "name": "Isaacs Court Reserve",
+   "cat": "park",
+   "lat": -32.079043,
+   "lng": 115.9738684
+  },
+  {
+   "name": "Rusthall Way Reserve",
+   "cat": "park",
+   "lat": -32.082186899999996,
+   "lng": 115.9744868
+  },
+  {
+   "name": "Limbee Glade Reserve",
+   "cat": "park",
+   "lat": -32.083639399999996,
+   "lng": 115.96374150000001
+  },
+  {
+   "name": "Nethercott Park",
+   "cat": "park",
+   "lat": -32.0741833,
+   "lng": 115.9694842
+  },
+  {
+   "name": "Armstrong Park",
+   "cat": "park",
+   "lat": -32.0748736,
+   "lng": 115.96342920000001
+  },
+  {
+   "name": "Brushbox Park",
+   "cat": "park",
+   "lat": -32.0863095,
+   "lng": 115.9636525
+  },
+  {
+   "name": "Rosebud Park",
+   "cat": "park",
+   "lat": -32.08381240000001,
+   "lng": 115.9596139
+  },
+  {
+   "name": "Alta-1 Huntingdale",
+   "cat": "school",
+   "lat": -32.0783675,
+   "lng": 115.95804009999999
+  },
+  {
+   "name": "Leatherwood Way Reserve",
+   "cat": "park",
+   "lat": -32.0814999,
+   "lng": 115.9573333
+  },
+  {
+   "name": "Southern River College",
+   "cat": "school",
+   "lat": -32.0849516,
+   "lng": 115.9818903
+  },
+  {
+   "name": "Empire Park",
+   "cat": "park",
+   "lat": -32.067305,
+   "lng": 115.9690367
+  },
+  {
+   "name": "Sutherlands Park",
+   "cat": "park",
+   "lat": -32.093333099999995,
+   "lng": 115.96303970000001
+  },
+  {
+   "name": "St. Munchin\u2019s Catholic School Gosnells",
+   "cat": "school",
+   "lat": -32.0821314,
+   "lng": 115.987191
+  },
+  {
+   "name": "West Gosnells Shopping Centre",
+   "cat": "shopping",
+   "lat": -32.0677933,
+   "lng": 115.9825477
+  },
+  {
+   "name": "Wyandotte Street Reserve",
+   "cat": "park",
+   "lat": -32.0989979,
+   "lng": 115.97037899999998
+  },
+  {
+   "name": "South Metropolitan TAFE Thornlie campus",
+   "cat": "school",
+   "lat": -32.06005,
+   "lng": 115.97479
+  },
+  {
+   "name": "Thornlie Square Shopping Centre",
+   "cat": "shopping",
+   "lat": -32.056471099999996,
+   "lng": 115.9626977
+  },
+  {
+   "name": "Thornlie Library",
+   "cat": "park",
+   "lat": -32.0553078,
+   "lng": 115.96524009999999
+  },
+  {
+   "name": "Admiralty Park",
+   "cat": "park",
+   "lat": -32.074659499999996,
+   "lng": 115.93758199999999
+  },
+  {
+   "name": "Gosnells Station",
+   "cat": "train",
+   "lat": -32.0714994,
+   "lng": 115.99985069999998
+  },
+  {
+   "name": "Maddington Central",
+   "cat": "shopping",
+   "lat": -32.0534655,
+   "lng": 115.97886570000001
+  },
+  {
+   "name": "Centuria Gosnells Central",
+   "cat": "shopping",
+   "lat": -32.0689868,
+   "lng": 116.000402
+  },
+  {
+   "name": "Castlewood Parkway Reserve",
+   "cat": "park",
+   "lat": -32.1050089,
+   "lng": 115.9507913
+  },
+  {
+   "name": "Gosnells Golf Club",
+   "cat": "golf",
+   "lat": -32.093750899999996,
+   "lng": 115.93744290000001
+  },
+  {
+   "name": "Wright Lake",
+   "cat": "lake",
+   "lat": -32.107422899999996,
+   "lng": 115.99594610000001
+  },
+  {
+   "name": "Thornlie Station",
+   "cat": "train",
+   "lat": -32.0472457,
+   "lng": 115.95232929999997
+  },
+  {
+   "name": "Astley Street River Foreshore",
+   "cat": "lake",
+   "lat": -32.0764648,
+   "lng": 116.0123095
+  },
+  {
+   "name": "Tom Bateman Wetlands",
+   "cat": "lake",
+   "lat": -32.0535731,
+   "lng": 115.9368144
+  },
+  {
+   "name": "Pinaster Park",
+   "cat": "park",
+   "lat": -32.0798251,
+   "lng": 115.92342180000001
+  },
+  {
+   "name": "Livingston Marketplace",
+   "cat": "shopping",
+   "lat": -32.0855473,
+   "lng": 115.9171886
+  },
+  {
+   "name": "Huntingdale Primary School",
+   "cat": "school",
+   "lat": -32.07763465,
+   "lng": 115.97170109
+  }
+ ]
+}

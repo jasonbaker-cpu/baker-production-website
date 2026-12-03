@@ -1,0 +1,187 @@
+{
+ "address": "6 Loxton St, Dudley Park WA 6210",
+ "lat": -32.5381752,
+ "lng": 115.7249539,
+ "pins": [
+  {
+   "name": "Harold Thompson Park",
+   "cat": "park",
+   "lat": -32.5385854,
+   "lng": 115.7283949
+  },
+  {
+   "name": "Winjan Reserve",
+   "cat": "park",
+   "lat": -32.5375909,
+   "lng": 115.7210855
+  },
+  {
+   "name": "Soldiers Cove",
+   "cat": "lake",
+   "lat": -32.5416195,
+   "lng": 115.72256
+  },
+  {
+   "name": "SMYL Community College Mandurah",
+   "cat": "school",
+   "lat": -32.5340362,
+   "lng": 115.7227917
+  },
+  {
+   "name": "Blackwood Park",
+   "cat": "park",
+   "lat": -32.5433261,
+   "lng": 115.7236792
+  },
+  {
+   "name": "Mandurah Museum",
+   "cat": "park",
+   "lat": -32.535017,
+   "lng": 115.719595
+  },
+  {
+   "name": "Dalrymple Park",
+   "cat": "park",
+   "lat": -32.5350917,
+   "lng": 115.719287
+  },
+  {
+   "name": "George Robinson Gardens",
+   "cat": "park",
+   "lat": -32.532868,
+   "lng": 115.72137
+  },
+  {
+   "name": "Mandurah Central",
+   "cat": "shopping",
+   "lat": -32.533034,
+   "lng": 115.7207417
+  },
+  {
+   "name": "Mandurah Eastern Foreshore",
+   "cat": "lake",
+   "lat": -32.5326461,
+   "lng": 115.7191502
+  },
+  {
+   "name": "Waterside Reserve",
+   "cat": "park",
+   "lat": -32.544899,
+   "lng": 115.720065
+  },
+  {
+   "name": "Koolaanga Waabiny Playground",
+   "cat": "park",
+   "lat": -32.534237,
+   "lng": 115.716031
+  },
+  {
+   "name": "Blythewood Reserve",
+   "cat": "park",
+   "lat": -32.545131,
+   "lng": 115.731245
+  },
+  {
+   "name": "Hall Park",
+   "cat": "park",
+   "lat": -32.5351464,
+   "lng": 115.7146195
+  },
+  {
+   "name": "Mandurah Aquatic And Recreation Centre",
+   "cat": "park",
+   "lat": -32.5369825,
+   "lng": 115.7369599
+  },
+  {
+   "name": "City of Mandurah - Mandurah Library",
+   "cat": "park",
+   "lat": -32.5376634,
+   "lng": 115.7413713
+  },
+  {
+   "name": "Samphire Cove Reserve",
+   "cat": "park",
+   "lat": -32.5482949,
+   "lng": 115.7137189
+  },
+  {
+   "name": "Mandurah Catholic College",
+   "cat": "school",
+   "lat": -32.5475146,
+   "lng": 115.7396019
+  },
+  {
+   "name": "Mandurah Ocean Marina",
+   "cat": "lake",
+   "lat": -32.5234062,
+   "lng": 115.7162134
+  },
+  {
+   "name": "Mandurah Forum",
+   "cat": "shopping",
+   "lat": -32.5355296,
+   "lng": 115.7444188
+  },
+  {
+   "name": "Creery Wetlands Reserve",
+   "cat": "lake",
+   "lat": -32.5545944,
+   "lng": 115.7335404
+  },
+  {
+   "name": "Town Beach",
+   "cat": "beach",
+   "lat": -32.5192324,
+   "lng": 115.7248812
+  },
+  {
+   "name": "Mandurah Country Club",
+   "cat": "golf",
+   "lat": -32.5334616,
+   "lng": 115.7007679
+  },
+  {
+   "name": "Centuria Halls Head Central",
+   "cat": "shopping",
+   "lat": -32.548838,
+   "lng": 115.703513
+  },
+  {
+   "name": "Mandurah Station",
+   "cat": "train",
+   "lat": -32.5269148,
+   "lng": 115.7467314
+  },
+  {
+   "name": "Coodanup Foreshore",
+   "cat": "lake",
+   "lat": -32.5628844,
+   "lng": 115.7443105
+  },
+  {
+   "name": "South Metropolitan TAFE Mandurah campus",
+   "cat": "school",
+   "lat": -32.5169847,
+   "lng": 115.7558813
+  },
+  {
+   "name": "Murdoch University, Mandurah Campus",
+   "cat": "school",
+   "lat": -32.515797,
+   "lng": 115.7559436
+  },
+  {
+   "name": "Dudley Park Primary School",
+   "cat": "school",
+   "lat": -32.54121027,
+   "lng": 115.735351
+  },
+  {
+   "name": "Coodanup College",
+   "cat": "school",
+   "lat": -32.54610231,
+   "lng": 115.7489824
+  }
+ ]
+}
