@@ -1245,9 +1245,10 @@ function drawBoxLabel(c, pin, g, A){
   c.textBaseline = "middle"; c.textAlign = "left"; c.font = `400 ${F.fs}px ${LABEL_FONT()}`;
   c.fillText(F.text, F.tx, F.y + F.h/2 + F.fs*0.03);
 }
+function pinInFrame(p, pin){ return pin.ex >= 0 && pin.ex <= p.w && pin.ey >= 0 && pin.ey <= p.h; }
 function drawPins(c, p){
   const A = agency();
-  const list = p.pins.slice().sort((a,b)=>(a.house?1:0)-(b.house?1:0) || a.ey-b.ey);
+  const list = p.pins.filter(x=>x.house || pinInFrame(p, x)).sort((a,b)=>(a.house?1:0)-(b.house?1:0) || a.ey-b.ey);   /* 3 Dec: a pin whose point is outside the photo is never drawn (no half labels at the edge) */
   for (const pin of list){
     const g = pinGeom(p, pin);
     c.save();
@@ -1317,7 +1318,7 @@ function tidySides(p){
   for (const pin of list){ if (!pin.layoutLocked) place(pin, done.map(q=>pinParts(p,q))); done.push(pin); }
   for (let it=0; it<2; it++) for (const pin of list){ if (pin.layoutLocked) continue; place(pin, p.pins.filter(q=>q!==pin).map(q=>pinParts(p,q))); }
   // flag anything still overlapping so the editor can drop a place (the finals never have overlapping labels)
-  p.pins.forEach(a=>{ a.clash = false; if (!a.house){ const m = 0.012*p.h; for (const r of pinParts(p,a)) if (r[0] < m || r[2] > p.w-m || r[1] < 1.6*m) a.clash = true; } });
+  p.pins.forEach(a=>{ a.clash = false; if (!a.house && pinInFrame(p, a)){ const m = 0.012*p.h; for (const r of pinParts(p,a)) if (r[0] < m || r[2] > p.w-m || r[1] < 1.6*m) a.clash = true; } });
   { const cb = cbdBox(p); if (cb) p.pins.forEach(a=>{ if (a.house) return; for (const r of (isCbdPin(a) ? [pinParts(p,a)[0]] : pinParts(p,a))){ const ox = Math.min(r[2],cb[2])-Math.max(r[0],cb[0]), oy = Math.min(r[3],cb[3])-Math.max(r[1],cb[1]); if (ox > 0 && oy > 0) a.clash = true; } }); }   /* 25 Nov: a label over the CBD counts as a clash */
   { const cb = cbdBox(p); if (cb) p.pins.forEach(a=>{ if (a.house || isCbdPin(a)) return; for (const r of pinParts(p,a)){ const ox = Math.min(r[2],cb[2])-Math.max(r[0],cb[0]), oy = Math.min(r[3],cb[3])-Math.max(r[1],cb[1]); if (ox > 0 && oy > 0) a.clash = true; } }); }   /* 25 Nov: a label over the CBD counts as a clash */   // any part touching the frame edge counts as a clash   // label hanging off the frame counts as a clash too
   for (const a of p.pins) for (const b of p.pins){ if (a===b) continue; let o=0; for (const x of pinParts(p,a)) for (const y of pinParts(p,b)) { const ox = Math.min(x[2],y[2])-Math.max(x[0],y[0]), oy = Math.min(x[3],y[3])-Math.max(x[1],y[1]); if (A.kind==="simple" ? (ox > 2*s && oy > 2*s) : (ox > -30*s && oy > -30*s)) o++;   /* simple: thin lines may pass close to other labels, as in the reference; only real overlaps count */ } if (o){ a.clash = b.clash = true; } }
@@ -2428,7 +2429,7 @@ async function decodeToWorking(file){
     if (ow/oh > 1.5){ cw = Math.round(oh*1.5); x0 = Math.round((ow-cw)/2); }
     else if (ow/oh < 1.5 && ow>=oh){ ch = Math.round(ow/1.5); y0 = Math.round((oh-ch)/2); }
   }
-  const tw = mode === "finals" ? Math.min(window.__portrait ? 2400 : 3000, cw) : cw;
+  const tw = mode === "finals" ? (window.__portrait ? Math.min(2400, cw) : 3000) : cw;   /* 3 Dec: always 3000 wide in finals mode. A 16:9 file under 4500 px wide used to give a 2532 px frame, so pins placed by the pipeline (3000 px frame) landed 16% off and finals came out 2532 x 1688 */
   const k = tw/cw, th = Math.round(ch*k);
   // step down in halves for a clean downscale
   let src = bmp, sx=x0, sy=y0, sw=cw, sh=ch;
