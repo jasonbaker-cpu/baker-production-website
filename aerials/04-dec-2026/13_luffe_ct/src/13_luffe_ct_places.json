@@ -1,0 +1,205 @@
+{
+ "address": "13 Luffe Ct, Swan View WA 6056",
+ "lat": -31.891029971601,
+ "lng": 116.041750021298,
+ "pins": [
+  {
+   "name": "Swan View Senior High School",
+   "cat": "school",
+   "lat": -31.8885547,
+   "lng": 116.04363359999998
+  },
+  {
+   "name": "Collier Park",
+   "cat": "park",
+   "lat": -31.887386799999998,
+   "lng": 116.04046530000001
+  },
+  {
+   "name": "Swan View Shopping Centre",
+   "cat": "shopping",
+   "lat": -31.8885784,
+   "lng": 116.04711479999997
+  },
+  {
+   "name": "St Anthony's School Greenmount",
+   "cat": "school",
+   "lat": -31.8962541,
+   "lng": 116.0435596
+  },
+  {
+   "name": "Darling Ridge Shopping Centre",
+   "cat": "shopping",
+   "lat": -31.8853455,
+   "lng": 116.04217750000001
+  },
+  {
+   "name": "Blackboy Hill Commemorative Site",
+   "cat": "park",
+   "lat": -31.896976799999997,
+   "lng": 116.0456751
+  },
+  {
+   "name": "Swan View Park",
+   "cat": "park",
+   "lat": -31.8846244,
+   "lng": 116.03849749999998
+  },
+  {
+   "name": "Fairfax Park",
+   "cat": "park",
+   "lat": -31.885289099999998,
+   "lng": 116.04739190000001
+  },
+  {
+   "name": "Brown Park",
+   "cat": "park",
+   "lat": -31.890218599999997,
+   "lng": 116.05247130000001
+  },
+  {
+   "name": "Stuart Park",
+   "cat": "park",
+   "lat": -31.9007129,
+   "lng": 116.04009590000001
+  },
+  {
+   "name": "Midvale Central",
+   "cat": "shopping",
+   "lat": -31.8851348,
+   "lng": 116.0309063
+  },
+  {
+   "name": "Myles Road Park",
+   "cat": "park",
+   "lat": -31.878392100000003,
+   "lng": 116.04122199999998
+  },
+  {
+   "name": "Welbourne Park",
+   "cat": "park",
+   "lat": -31.902823299999998,
+   "lng": 116.0485925
+  },
+  {
+   "name": "Greenmount National Park",
+   "cat": "park",
+   "lat": -31.902077000000002,
+   "lng": 116.05222099999999
+  },
+  {
+   "name": "Natham Square Park",
+   "cat": "park",
+   "lat": -31.877214899999995,
+   "lng": 116.0469257
+  },
+  {
+   "name": "Midvale Skate Park",
+   "cat": "park",
+   "lat": -31.885111199999997,
+   "lng": 116.02482459999999
+  },
+  {
+   "name": "Pitfield Park",
+   "cat": "park",
+   "lat": -31.876713499999997,
+   "lng": 116.03341940000001
+  },
+  {
+   "name": "Swan Active Midland",
+   "cat": "aquatic",
+   "lat": -31.8834608,
+   "lng": 116.0247096
+  },
+  {
+   "name": "Eaglemont Park",
+   "cat": "park",
+   "lat": -31.877756899999994,
+   "lng": 116.05387030000001
+  },
+  {
+   "name": "Swan View Railway Heritage Trail Hub",
+   "cat": "landmark",
+   "lat": -31.8857593,
+   "lng": 116.0607689
+  },
+  {
+   "name": "Talbot Road Bushland Conservation Area",
+   "cat": "park",
+   "lat": -31.87117,
+   "lng": 116.04572340000001
+  },
+  {
+   "name": "Greenmount Lookout",
+   "cat": "landmark",
+   "lat": -31.906904700000002,
+   "lng": 116.0589571
+  },
+  {
+   "name": "North Metropolitan TAFE Midland",
+   "cat": "landmark",
+   "lat": -31.8788673,
+   "lng": 116.01835049999998
+  },
+  {
+   "name": "Swan View Tunnel - Western End",
+   "cat": "landmark",
+   "lat": -31.884082699999993,
+   "lng": 116.06809030000001
+  },
+  {
+   "name": "Midland Gate",
+   "cat": "shopping",
+   "lat": -31.8899894,
+   "lng": 116.01112959999999
+  },
+  {
+   "name": "Boya Library",
+   "cat": "library",
+   "lat": -31.9181781,
+   "lng": 116.0482078
+  },
+  {
+   "name": "Midland Junction Arts Centre",
+   "cat": "landmark",
+   "lat": -31.8902004,
+   "lng": 116.0068785
+  },
+  {
+   "name": "Curtin University Midland Campus",
+   "cat": "landmark",
+   "lat": -31.8957557,
+   "lng": 116.0062637
+  },
+  {
+   "name": "Midland Public Library",
+   "cat": "library",
+   "lat": -31.889418000000003,
+   "lng": 116.00264290000001
+  },
+  {
+   "name": "Midland Station",
+   "cat": "train",
+   "lat": -31.891398199999998,
+   "lng": 116.0017733
+  },
+  {
+   "name": "Woodbridge Riverside Park",
+   "cat": "park",
+   "lat": -31.888161800000002,
+   "lng": 115.99160459999997
+  },
+  {
+   "name": "John Forrest National Park",
+   "cat": "park",
+   "lat": -31.883354699999998,
+   "lng": 116.0922544
+  },
+  {
+   "name": "Hillview Public Golf Course",
+   "cat": "golf",
+   "lat": -31.9393928,
+   "lng": 116.0188106
+  }
+ ]
+}

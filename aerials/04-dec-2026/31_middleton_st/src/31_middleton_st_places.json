@@ -1,0 +1,151 @@
+{
+ "address": "31 Middleton St, Cloverdale WA 6105",
+ "lat": -31.957210000584,
+ "lng": 115.952160049208,
+ "pins": [
+  {
+   "name": "Middleton Park",
+   "cat": "park",
+   "lat": -31.9548303,
+   "lng": 115.9517793
+  },
+  {
+   "name": "Monier Park",
+   "cat": "park",
+   "lat": -31.95153,
+   "lng": 115.95166
+  },
+  {
+   "name": "Redcliffe Park",
+   "cat": "park",
+   "lat": -31.9467835,
+   "lng": 115.9474916
+  },
+  {
+   "name": "DFO Perth",
+   "cat": "shopping",
+   "lat": -31.9384,
+   "lng": 115.9486
+  },
+  {
+   "name": "St Maria Goretti's Catholic School",
+   "cat": "school",
+   "lat": -31.93908,
+   "lng": 115.94378
+  },
+  {
+   "name": "Redcliffe Station",
+   "cat": "train",
+   "lat": -31.9336,
+   "lng": 115.9497
+  },
+  {
+   "name": "Ashfield Station",
+   "cat": "train",
+   "lat": -31.9128,
+   "lng": 115.9358
+  },
+  {
+   "name": "Airport Central Station",
+   "cat": "train",
+   "lat": -31.9441,
+   "lng": 115.9748
+  },
+  {
+   "name": "Hoskin Park",
+   "cat": "park",
+   "lat": -31.959538,
+   "lng": 115.95135
+  },
+  {
+   "name": "Belmont Oval",
+   "cat": "park",
+   "lat": -31.972223,
+   "lng": 115.9461343
+  },
+  {
+   "name": "Hoffman Park",
+   "cat": "park",
+   "lat": -31.9607,
+   "lng": 115.9503
+  },
+  {
+   "name": "Belmont Forum",
+   "cat": "shopping",
+   "lat": -31.9645866,
+   "lng": 115.9355207
+  },
+  {
+   "name": "Belmont Village Shopping Centre",
+   "cat": "shopping",
+   "lat": -31.9664963,
+   "lng": 115.9334232
+  },
+  {
+   "name": "Tomato Lake Reserve",
+   "cat": "lake",
+   "lat": -31.97572,
+   "lng": 115.9323
+  },
+  {
+   "name": "Carlisle Station",
+   "cat": "train",
+   "lat": -31.9811,
+   "lng": 115.9114
+  },
+  {
+   "name": "Miles Park",
+   "cat": "park",
+   "lat": -31.9583667,
+   "lng": 115.9426888
+  },
+  {
+   "name": "Notre Dame Catholic Primary School",
+   "cat": "school",
+   "lat": -31.956403,
+   "lng": 115.94175
+  },
+  {
+   "name": "Signal Hill Bushland",
+   "cat": "park",
+   "lat": -31.9537313,
+   "lng": 115.9346673
+  },
+  {
+   "name": "Ruth Faulkner Library",
+   "cat": "library",
+   "lat": -31.96284,
+   "lng": 115.9342
+  },
+  {
+   "name": "Maylands Peninsula Public Golf Course",
+   "cat": "golf",
+   "lat": -31.94611,
+   "lng": 115.90056
+  },
+  {
+   "name": "Belmay Park",
+   "cat": "park",
+   "lat": -31.95095,
+   "lng": 115.94501
+  },
+  {
+   "name": "Smythe Lake Reserve",
+   "cat": "lake",
+   "lat": -31.9396664,
+   "lng": 115.94078
+  },
+  {
+   "name": "Gobba Lake",
+   "cat": "lake",
+   "lat": -31.92545,
+   "lng": 115.9276
+  },
+  {
+   "name": "Bayswater Station",
+   "cat": "train",
+   "lat": -31.918401,
+   "lng": 115.91187
+  }
+ ]
+}

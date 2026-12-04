@@ -1,0 +1,97 @@
+{
+ "address": "44 Verna Ct, Cockburn Central WA 6164",
+ "lat": -32.112748,
+ "lng": 115.84958,
+ "pins": [
+  {
+   "name": "Cockburn Central Station",
+   "cat": "train",
+   "lat": -32.125332,
+   "lng": 115.858357
+  },
+  {
+   "name": "South Lake Shopping Centre",
+   "cat": "shopping",
+   "lat": -32.111048,
+   "lng": 115.839095
+  },
+  {
+   "name": "Cockburn Gateway Shopping City",
+   "cat": "shopping",
+   "lat": -32.131276,
+   "lng": 115.857318
+  },
+  {
+   "name": "Cockburn Central Town Centre",
+   "cat": "shopping",
+   "lat": -32.127532,
+   "lng": 115.854856
+  },
+  {
+   "name": "Glen Iris Public Golf Course",
+   "cat": "golf",
+   "lat": -32.104932,
+   "lng": 115.857827
+  },
+  {
+   "name": "Emmanuel Catholic College",
+   "cat": "school",
+   "lat": -32.12833,
+   "lng": 115.84
+  },
+  {
+   "name": "Mater Christi Catholic Primary School",
+   "cat": "school",
+   "lat": -32.124028,
+   "lng": 115.827145
+  },
+  {
+   "name": "Yangebup Lake",
+   "cat": "lake",
+   "lat": -32.11823,
+   "lng": 115.8301
+  },
+  {
+   "name": "South Lake",
+   "cat": "lake",
+   "lat": -32.10378,
+   "lng": 115.8187
+  },
+  {
+   "name": "Fiona Stanley Hospital",
+   "cat": "hospital",
+   "lat": -32.070184,
+   "lng": 115.846392
+  },
+  {
+   "name": "Success Public Library",
+   "cat": "library",
+   "lat": -32.129191,
+   "lng": 115.847286
+  },
+  {
+   "name": "Lakelands Reserve",
+   "cat": "park",
+   "lat": -32.10777,
+   "lng": 115.84331
+  },
+  {
+   "name": "Sycamore Park",
+   "cat": "park",
+   "lat": -32.114736,
+   "lng": 115.842884
+  },
+  {
+   "name": "Berrigan Lake",
+   "cat": "lake",
+   "lat": -32.109615,
+   "lng": 115.840085
+  },
+  {
+   "name": "Thomsons Lake",
+   "cat": "lake",
+   "lat": -32.14962,
+   "lng": 115.8276
+  }
+ ]
+}

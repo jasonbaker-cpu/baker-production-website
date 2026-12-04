@@ -1,0 +1,109 @@
+{
+ "address": "2/31 Birchley Square, Balga WA 6061",
+ "lat": -31.85155,
+ "lng": 115.82857,
+ "pins": [
+  {
+   "name": "Birchley Reserve",
+   "cat": "park",
+   "lat": -31.85108,
+   "lng": 115.82883
+  },
+  {
+   "name": "Celebration Park",
+   "cat": "park",
+   "lat": -31.85306,
+   "lng": 115.8264
+  },
+  {
+   "name": "Louden Burford Reserve",
+   "cat": "park",
+   "lat": -31.85025,
+   "lng": 115.82628
+  },
+  {
+   "name": "Fieldgate Square Shopping Centre",
+   "cat": "shopping",
+   "lat": -31.848534,
+   "lng": 115.825265
+  },
+  {
+   "name": "Balga Plaza",
+   "cat": "shopping",
+   "lat": -31.856175,
+   "lng": 115.838127
+  },
+  {
+   "name": "Stirling Central Shopping Centre",
+   "cat": "shopping",
+   "lat": -31.863029,
+   "lng": 115.827767
+  },
+  {
+   "name": "Mirrabooka Square Shopping Centre",
+   "cat": "shopping",
+   "lat": -31.872019,
+   "lng": 115.859413
+  },
+  {
+   "name": "Warwick Grove",
+   "cat": "shopping",
+   "lat": -31.84467,
+   "lng": 115.810539
+  },
+  {
+   "name": "Warwick Station",
+   "cat": "train",
+   "lat": -31.844841,
+   "lng": 115.796423
+  },
+  {
+   "name": "Stirling Leisure Balga",
+   "cat": "aquatic",
+   "lat": -31.854353,
+   "lng": 115.838478
+  },
+  {
+   "name": "Majella Catholic Primary School",
+   "cat": "school",
+   "lat": -31.85607,
+   "lng": 115.84788
+  },
+  {
+   "name": "Our Lady of Mercy Primary School",
+   "cat": "school",
+   "lat": -31.837354,
+   "lng": 115.838998
+  },
+  {
+   "name": "Emmanuel Christian Community School",
+   "cat": "school",
+   "lat": -31.84715,
+   "lng": 115.84506
+  },
+  {
+   "name": "Marangaroo Golf Course",
+   "cat": "golf",
+   "lat": -31.827041,
+   "lng": 115.827923
+  },
+  {
+   "name": "Lake Karrinyup Country Club",
+   "cat": "golf",
+   "lat": -31.861916,
+   "lng": 115.78454
+  },
+  {
+   "name": "Hewett Park",
+   "cat": "park",
+   "lat": -31.84806,
+   "lng": 115.8303
+  },
+  {
+   "name": "Girrawheen Library",
+   "cat": "library",
+   "lat": -31.8397,
+   "lng": 115.83872
+  }
+ ]
+}
