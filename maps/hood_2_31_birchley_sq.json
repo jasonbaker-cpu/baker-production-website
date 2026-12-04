@@ -1,0 +1,115 @@
+{
+ "sat": "sat/2_31_birchley_sq",
+ "house": [
+  -31.85155,
+  115.82857
+ ],
+ "photo": "e2e/2_31_birchley_sq/DJI_20261204180357_0283_D.jpg",
+ "places": [
+  {
+   "name": "Birchley Reserve",
+   "lat": -31.85108,
+   "lng": 115.82883,
+   "icon": "park"
+  },
+  {
+   "name": "Celebration Park",
+   "lat": -31.85306,
+   "lng": 115.8264,
+   "icon": "park"
+  },
+  {
+   "name": "Louden Burford Reserve",
+   "lat": -31.85025,
+   "lng": 115.82628,
+   "icon": "park"
+  },
+  {
+   "name": "Fieldgate Square Shopping Centre",
+   "lat": -31.848534,
+   "lng": 115.825265,
+   "icon": "shopping"
+  },
+  {
+   "name": "Balga Plaza",
+   "lat": -31.856175,
+   "lng": 115.838127,
+   "icon": "shopping"
+  },
+  {
+   "name": "Stirling Central Shopping Centre",
+   "lat": -31.863029,
+   "lng": 115.827767,
+   "icon": "shopping"
+  },
+  {
+   "name": "Mirrabooka Square Shopping Centre",
+   "lat": -31.872019,
+   "lng": 115.859413,
+   "icon": "shopping"
+  },
+  {
+   "name": "Warwick Grove",
+   "lat": -31.84467,
+   "lng": 115.810539,
+   "icon": "shopping"
+  },
+  {
+   "name": "Warwick Station",
+   "lat": -31.844841,
+   "lng": 115.796423,
+   "icon": "train"
+  },
+  {
+   "name": "Stirling Leisure Balga",
+   "lat": -31.854353,
+   "lng": 115.838478,
+   "icon": "aquatic"
+  },
+  {
+   "name": "Majella Catholic Primary School",
+   "lat": -31.85607,
+   "lng": 115.84788,
+   "icon": "school"
+  },
+  {
+   "name": "Our Lady of Mercy Primary School",
+   "lat": -31.837354,
+   "lng": 115.838998,
+   "icon": "school"
+  },
+  {
+   "name": "Emmanuel Christian Community School",
+   "lat": -31.84715,
+   "lng": 115.84506,
+   "icon": "school"
+  },
+  {
+   "name": "Marangaroo Golf Course",
+   "lat": -31.827041,
+   "lng": 115.827923,
+   "icon": "golf"
+  },
+  {
+   "name": "Lake Karrinyup Country Club",
+   "lat": -31.861916,
+   "lng": 115.78454,
+   "icon": "golf"
+  },
+  {
+   "name": "Hewett Park",
+   "lat": -31.84806,
+   "lng": 115.8303,
+   "icon": "park"
+  },
+  {
+   "name": "Girrawheen Library",
+   "lat": -31.8397,
+   "lng": 115.83872,
+   "icon": "library"
+  }
+ ],
+ "W": 3000,
+ "aspect": 1.6,
+ "photoCorner": "auto"
+}

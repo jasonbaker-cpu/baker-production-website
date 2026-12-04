@@ -1,6 +1,6 @@
 # usage: dl.py <slug-dir-map-json>   downloads every download_url in the session log not yet fetched
 import json,re,sys,os,subprocess
-log='/root/.claude/projects/-home-claude-baker-production-website/f98bc8f2-dc21-50a1-994a-455e5cc2fec5.jsonl'
+log=sorted(__import__('glob').glob('/root/.claude/projects/-home-claude-baker-production-website/*.jsonl'),key=os.path.getmtime)[-1]
 dest=json.loads(sys.argv[1])  # {"substring in path": "target dir"}
 seen={}
 for line in open(log):

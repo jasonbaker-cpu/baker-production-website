@@ -1,0 +1,193 @@
+{
+ "label": "Fri 4 Dec 2026",
+ "jobs": [
+  {
+   "slug": "13_luffe_ct",
+   "addr": "13 Luffe Ct, Swan View WA 6056",
+   "who": "Namat \u00b7 Stratton Realty",
+   "agency": "stratton",
+   "photos": "batch/13_luffe_ct/jpg",
+   "map": "batch/13_luffe_ct/13_luffe_ct_places.json",
+   "poly": [
+    [
+     -31.89104130744617,
+     116.04157246536059
+    ],
+    [
+     -31.890780310868013,
+     116.041889732138
+    ],
+    [
+     -31.891176634146742,
+     116.04188953792688
+    ],
+    [
+     -31.891176562864256,
+     116.0415724239606
+    ]
+   ],
+   "notes": "Booking: Social Media Lite Package (Sales Photography, Floorplan, Aerial / Drone Photography, Social Media Walkthrough, Interior Virtual Tour). Entry Notes: -. Amenities or features to highlight: -. Strata: -. Land size: -. Title and land plan: -. Boundaries/land features to mark: -. No agent emails with places. No title or plan in Dropbox \u2014 boundary outline from the cadastre only, no side lengths or m\u00b2.",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/04-12-2026/13 Luffe Ct, Swan View WA 6056, Australia/Aerial - Drone Photography",
+   "docs": [
+    {
+     "name": "13_luffe_ct_swan_view_map.html",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/04-12-2026/13 Luffe Ct, Swan View WA 6056, Australia/Aerial - Drone Photography/13_luffe_ct_swan_view_map.html"
+    },
+    {
+     "name": "13_luffe_ct_swan_view_qa.txt",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/04-12-2026/13 Luffe Ct, Swan View WA 6056, Australia/Aerial - Drone Photography/13_luffe_ct_swan_view_qa.txt"
+    },
+    {
+     "name": "13_luffe_ct_swan_view_directions.txt",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/04-12-2026/13 Luffe Ct, Swan View WA 6056, Australia/Aerial - Drone Photography/13_luffe_ct_swan_view_directions.txt"
+    }
+   ],
+   "nadirPick": [
+    "_0267_",
+    "_0268_"
+   ],
+   "streetRot": {
+    "13_luffe_ct__nadir": 180,
+    "13_luffe_ct__nadir2": 0
+   },
+   "edgeOffs": {
+    "13_luffe_ct__nadir2": {
+     "1": -0.6
+    }
+   }
+  },
+  {
+   "slug": "31_middleton_st",
+   "addr": "31 Middleton St, Cloverdale WA 6105",
+   "who": "Devon Kelly \u00b7 Laurie Kelly",
+   "agency": "black",
+   "photos": "batch/31_middleton_st/jpg",
+   "map": "batch/31_middleton_st/31_middleton_st_places.json",
+   "poly": [
+    [
+     -31.957291115945292,
+     115.95192395034358
+    ],
+    [
+     -31.956993771583534,
+     115.95227357505907
+    ],
+    [
+     -31.957110683961744,
+     115.9524100314176
+    ],
+    [
+     -31.957407875324847,
+     115.95206060370258
+    ]
+   ],
+   "notes": "Booking: Social Media Lite Package (Sales Photography, Floorplan, Aerial / Drone Photography, Social Media Walkthrough, Interior Virtual Tour). Entry Notes: meet the agent. Amenities or features to highlight: -. Strata: -. Land size: -. Title and land plan: -. Boundaries/land features to mark: -. Client Preferences: no. Agent email (2 Dec): \"As discussed with Jason please book in the above.\" \u2014 no places requested. No title or plan in Dropbox \u2014 outline from the cadastre only, no side lengths or m\u00b2.",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/04-12-2026/31 Middleton St, Cloverdale WA 6105, Australia/Aerial - Drone Photography",
+   "docs": [
+    {
+     "name": "31_middleton_st_cloverdale_map.html",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/04-12-2026/31 Middleton St, Cloverdale WA 6105, Australia/Aerial - Drone Photography/31_middleton_st_cloverdale_map.html"
+    },
+    {
+     "name": "31_middleton_st_cloverdale_qa.txt",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/04-12-2026/31 Middleton St, Cloverdale WA 6105, Australia/Aerial - Drone Photography/31_middleton_st_cloverdale_qa.txt"
+    },
+    {
+     "name": "31_middleton_st_cloverdale_directions.txt",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/04-12-2026/31 Middleton St, Cloverdale WA 6105, Australia/Aerial - Drone Photography/31_middleton_st_cloverdale_directions.txt"
+    }
+   ],
+   "nadirPick": [
+    "_0106_",
+    "_0105_"
+   ],
+   "streetRot": {
+    "31_middleton_st__nadir": 180,
+    "31_middleton_st__nadir2": 0
+   },
+   "edgeOff": {
+    "1": -0.4,
+    "3": 0.5
+   }
+  },
+  {
+   "slug": "2_31_birchley_sq",
+   "addr": "2/31 Birchley Square, Balga WA 6061",
+   "who": "Emma Scharf \u00b7 Professionals TWT (Team Ronnie)",
+   "agency": "flags-p",
+   "photos": "batch/2_31_birchley_sq/jpg",
+   "map": "batch/2_31_birchley_sq/2_31_birchley_sq_places.json",
+   "nadirSplit": 1,
+   "pinPoly": [
+    [
+     -31.851678254119744,
+     115.82839345672949
+    ],
+    [
+     -31.8513495996034,
+     115.82857356855084
+    ],
+    [
+     -31.851418765602524,
+     115.82874682385808
+    ],
+    [
+     -31.851610739324034,
+     115.82864163053976
+    ],
+    [
+     -31.851745631125926,
+     115.8285677170229
+    ],
+    [
+     -31.851760579103885,
+     115.82855953107655
+    ],
+    [
+     -31.851705146509683,
+     115.82846083384649
+    ]
+   ],
+   "must": [
+    "Birchley Reserve"
+   ],
+   "notes": "Booking: (a la cart) Aerial / Drone Photography. Entry Notes: -. Amenities or features to highlight: \"street shots of the park across the road\". Land size: -. Title and land plan: -. Boundaries/land features to mark: -. Agent email (Emma Scharf, 4 Dec): \"As discussed, please could we get some drone photos here asap! We also want street shots of the park across the road. Plans attached!\" Dropbox: SP89227 (UNLODGED survey-strata plan V1-E1, 3-2-2025): Lot 1 414 m\u00b2 (front), Lot 2 200 m\u00b2 (rear), CP3 123 m\u00b2 (driveway) on parent Lot 106 P9204. Unit 2 \u2192 lot not confirmed by title (unit number \u2260 lot number), plan unlodged \u2014 pins only, no boundary. Park across the road pinned as Birchley Reserve (must).",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/04-12-2026/2-31 Birchley Square, Balga WA 6061, Australia/Aerial - Drone Photography",
+   "docs": [
+    {
+     "name": "SP89227 Unlodged V1-E1 3-2-2025.pdf",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/04-12-2026/2-31 Birchley Square, Balga WA 6061, Australia/Aerial - Drone Photography/SP89227 Unlodged V1-E1 3-2-2025.pdf"
+    }
+   ],
+   "nadirPick": [
+    "_0278_",
+    "_0280_"
+   ],
+   "streetRot": {
+    "2_31_birchley_sq__nadir": 0,
+    "2_31_birchley_sq__nadir2": 0
+   },
+   "storeys": 1
+  },
+  {
+   "slug": "44_verna_ct",
+   "addr": "44 Verna Ct, Cockburn Central WA 6164",
+   "who": "Suresh Sama \u00b7 First National RS Group",
+   "agency": "fn-rs",
+   "photos": "batch/44_verna_ct/jpg",
+   "map": "batch/44_verna_ct/44_verna_ct_places.json",
+   "nadirSplit": 1,
+   "notes": "Booking: (a la cart) Aerial / Drone Photography. Entry Notes: -. Amenities or features to highlight: -. Land size: -. Title and land plan: -. Boundaries/land features to mark: -. No agent emails with places. No title/plan. Verna Ct is a new estate: the drone is centred on a cleared vacant block and Landgate's cadastre still shows the old ~40 x 210 m strip lots, so no boundary (pins only). House pin = the drone's top-down position \u2014 VA please confirm it sits on the right block.",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/04-12-2026/44 Verna Ct, Cockburn Central WA 6164, Australia/Aerial - Drone Photography",
+   "docs": [],
+   "nadirPick": [
+    "_0116_",
+    "_0115_"
+   ],
+   "streetRot": {
+    "44_verna_ct__nadir": 180,
+    "44_verna_ct__nadir2": 0
+   }
+  }
+ ]
+}
