@@ -91,6 +91,13 @@ for j in D['jobs']:
     if not j.get('storeys') and not j.get('roofH') and (re.search(r'^\s*\d+\s*/', j.get('addr','')) or _rs.search(r'apartment|unit complex|storey|level \d|penthouse', (j.get('notes') or ''), _rs.I)):
         msg = f"STOREYS? {j['slug']}: unit/apartment address with no 'storeys' - count the floors in the first aerial and set storeys (1 for single-storey villas)"
         print(msg); open('e2e/STOREYS_FLAGS.txt','a').write(msg + '\n')
+    # 4 Dec (Jason): when the booking, agent email or Dropbox docs mention subdivision/zoning, deliver BOTH sets - some with the subdivision overlay and some without.
+    _sub_txt = ' '.join([j.get('notes') or '', j.get('emailNotes') or ''] + [d.get('name', '') + ' ' + d.get('path', '') for d in (j.get('docs') or [])])
+    if j.get('subdiv') or _rs.search(r'subdivi|sub-divi|zoning|zoned|mixed use|r-?code|r\d\d(?:/\d\d)?\b|survey strata|green title lots|battle-?axe|potential lots|development site|dev site|split (?:the )?block|lot \d+ ?& ?\d+|lots \d+', _sub_txt, _rs.I):
+        meta_sub = True
+        msg = f"SUBDIVISION {j['slug']}: booking/email/docs mention subdivision or zoning - deliver both versions: the plain set (outline only) AND a set with the subdivision/zoning overlay (lot lines, zone shading, plan lengths). Name the overlay set '<file> - subdivision.jpg'."
+        print(msg); open('e2e/SUBDIV_FLAGS.txt', 'a').write(msg + '\n')
+    else: meta_sub = False
     for k in ('skip', 'perPhoto', 'tune', 'storeys', 'roofH', 'roof', 'noMatch', 'pinPoly'):   # 25 Nov: storeys/roofH = house pin on the roof; noMatch = skip set-match   # 8 Nov: tune = editor TUNE overrides per job (e.g. noSolid)
         if j.get(k): base[k] = j[k]
     if base['agency'] == 'green-belle':   # 29 Oct (Jason): every Belle Property office matches their listing look
@@ -186,7 +193,7 @@ for j in D['jobs']:
                     FF[v] = {'error': str(e)}; print('fence fit failed', v, e)
     else:
         run.append(dict(base, slug=j['slug'], photos=ph, cams={f: cams[f] for f in ph if f in cams}))
-    meta[j['slug']] = {'addr': j['addr'], 'who': j.get('who', ''), 'notes': j.get('notes', ''), 'portrait': bool(j.get('portrait')), **{k: j[k] for k in ('rawPath', 'docs') if j.get(k)}}   # 29 Oct: booking notes travel to the editor
+    meta[j['slug']] = {'addr': j['addr'], 'who': j.get('who', ''), 'notes': j.get('notes', ''), 'portrait': bool(j.get('portrait')), 'subdiv': meta_sub, **{k: j[k] for k in ('rawPath', 'docs') if j.get(k)}}   # 29 Oct: booking notes travel to the editor
 os.makedirs('e2e', exist_ok=True)
 json.dump(FF, open(f'e2e/fencefit_{day}.json', 'w')); json.dump(run, open(f'e2e/run_{day}.json', 'w')); json.dump(meta, open(f'e2e/meta_{day}.json', 'w'))
 print(f'e2e/run_{day}.json', len(run), 'jobs;', sum(len(r['photos']) for r in run), 'photos')
