@@ -1,0 +1,79 @@
+{
+ "address": "137 Lakefield Dr, Brabham WA 6055",
+ "lat": -31.8225439,
+ "lng": 115.980715,
+ "pins": [
+  {
+   "name": "Maarakool Primary School",
+   "cat": "school",
+   "lat": -31.8240566,
+   "lng": 115.9788786
+  },
+  {
+   "name": "Brabham Primary School",
+   "cat": "school",
+   "lat": -31.8217279,
+   "lng": 115.9720545
+  },
+  {
+   "name": "Ellenbrook Secondary College",
+   "cat": "school",
+   "lat": -31.786598,
+   "lng": 115.9646111
+  },
+  {
+   "name": "Whiteman Edge Village",
+   "cat": "shopping",
+   "lat": -31.8307176,
+   "lng": 115.9686981
+  },
+  {
+   "name": "Ellenbrook Central",
+   "cat": "shopping",
+   "lat": -31.7826824,
+   "lng": 115.9694296
+  },
+  {
+   "name": "Midland Gate",
+   "cat": "shopping",
+   "lat": -31.8899894,
+   "lng": 116.0111296
+  },
+  {
+   "name": "Whiteman Park Station",
+   "cat": "train",
+   "lat": -31.83589,
+   "lng": 115.96384
+  },
+  {
+   "name": "Ellenbrook Station",
+   "cat": "train",
+   "lat": -31.78132,
+   "lng": 115.9633
+  },
+  {
+   "name": "Whiteman Park",
+   "cat": "park",
+   "lat": -31.8345653,
+   "lng": 115.9472754
+  },
+  {
+   "name": "Brabham Neighbourhood Park",
+   "cat": "park",
+   "lat": -31.821327,
+   "lng": 115.9734514
+  },
+  {
+   "name": "Brabham Estate Honeycomb Playground",
+   "cat": "park",
+   "lat": -31.8291647,
+   "lng": 115.9800525
+  },
+  {
+   "name": "Pannage Wetlands",
+   "cat": "reserve",
+   "lat": -31.8153886,
+   "lng": 115.979906
+  }
+ ]
+}

@@ -115,6 +115,31 @@
      "toEditor": true,
      "editorReason": "sun-facing frames 0085, 0086, 0087 blown/hazy yellow-white glare; white fog band over the hills on 0093, 0094, 0104 (seam on 0094); 0096 tilted ~1.2\u00b0 \u2014 please re-edit sky + colour on every frame (keep it natural, not crunchy); remove cars/people/washing on the property",
      "lot": "680 m\u00b2 \u2014 31.66 / 21.48 / 31.66 / 21.48 m (title: Lot 328 on Plan 14126)"
+    },
+    {
+     "slug": "137_lakefield_dr",
+     "addr": "137 Lakefield Dr, Brabham WA 6055",
+     "who": "Tandin Das \u00b7 Peard",
+     "agency": "peard",
+     "full": false,
+     "fullPhotos": [],
+     "src": "03-dec-2026/137_lakefield_dr/src/",
+     "map": "137_lakefield_dr_places.json",
+     "project": "project.json",
+     "photos": [
+      "DJI_20261203132650_0237_D.jpg",
+      "DJI_20261203132657_0238_D.jpg",
+      "DJI_20261203132718_0239_D.jpg",
+      "DJI_20261203132731_0240_D.jpg",
+      "DJI_20261203132747_0241_D.jpg",
+      "DJI_20261203132802_0242_D.jpg",
+      "DJI_20261203132815_0243_D.jpg",
+      "DJI_20261203132829_0244_D.jpg",
+      "DJI_20261203132847_0245_D.jpg"
+     ],
+     "notes": "A la carte Aerial + Social Media Reel. Booking: no places/boundaries asked. Cadastre layer 2 only has the estate parent parcel (new estate), so pins only, no boundary. Day shoot; 0237-0238 top-down, 0239-0245 obliques.",
+     "portrait": false,
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/03-12-2026/137 Lakefield Dr, Brabham WA 6055, Australia/Aerial - Drone Photography"
     }
    ]
   },
