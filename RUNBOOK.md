@@ -422,3 +422,5 @@ use the boundary figure, and DJI gimbal yaw can be ~36° off flight yaw on top-d
 - scripts_local/dl.py now reads the newest session log automatically (the hard-coded log path pointed at an old session).
 - A frame dropped for a sky defect after runjobs: remove it from e2e/run_<day>.json photos AND from e2e/<slug>/<slug>.baker.json photos before mkday (prep_day rewrites the run file, so redo it after any later prep_day).
 - Verna Ct, Cockburn Central = new estate: Landgate cadastre still shows the old 40 x 210 m strips; pins only.
+
+- 5 Dec 2026: t12.py now pulls the live editor (origin/main:pins/index.html) into aerial-editor.html on every run. Editor changes go in pins/index.html on main ONLY — never edit aerial-editor.html (it's gitignored and overwritten).

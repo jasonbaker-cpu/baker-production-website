@@ -70,6 +70,12 @@ async def main():
         b = await p.chromium.launch()
         ctx = await b.new_context(viewport={'width':1500,'height':950}, accept_downloads=True, )
         pg = await ctx.new_page(); errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
+        # 5 Dec: always render with the LIVE editor (main: pins/index.html) so editor fixes (e.g. label-below-pin ban) can never go stale here
+        try:
+            subprocess.run(['git','-C',SP,'fetch','-q','origin','main'],timeout=60,check=True)
+            live=subprocess.run(['git','-C',SP,'show','origin/main:pins/index.html'],capture_output=True,text=True,check=True).stdout
+            if len(live)>10000: open(SP+'aerial-editor.html','w').write(live)
+        except Exception as e: print('  WARN live editor fetch failed, using local aerial-editor.html:', e)
         html=open(SP+'aerial-editor.html').read()
         open(SP+'e2e/page.html','w').write('<!doctype html><html><head><meta charset=utf-8><style>'+ff+'html,body{margin:0}[hidden]{display:none!important}</style></head><body>'+html+'</body></html>')
         await pg.goto('http://127.0.0.1:8765/e2e/page.html')
