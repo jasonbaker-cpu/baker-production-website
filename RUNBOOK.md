@@ -424,3 +424,7 @@ use the boundary figure, and DJI gimbal yaw can be ~36° off flight yaw on top-d
 - Verna Ct, Cockburn Central = new estate: Landgate cadastre still shows the old 40 x 210 m strips; pins only.
 
 - 5 Dec 2026: t12.py now pulls the live editor (origin/main:pins/index.html) into aerial-editor.html on every run. Editor changes go in pins/index.html on main ONLY — never edit aerial-editor.html (it's gitignored and overwritten).
+
+## 5 Dec 2026: land size is mandatory on boundary top-downs (Jason)
+- 13 Luffe Ct went out with no m² because the night run read "no title/plan in Dropbox" as "no m²" and City of Swan isn't in council_maps.json. Wrong: no plan only means no SIDE LENGTHS.
+- mkday now STOPs on any top-down with a lot boundary and no `area` (or explicit `noArea` reason). Area source order: plan/title -> council IntraMaps Legal Area -> property.com.au land size, which must agree with the cadastre within 3% (`areaSource` says which).
