@@ -1131,7 +1131,7 @@ function pinGeom(p, pin){
   g.tipY = g.flip ? pin.ey + g.lift : pin.ey - g.lift;
   g.hx = pin.ex; g.hy = g.flip ? g.tipY + mh - R : g.tipY - mh + R;
   g.box = [g.hx-R, g.flip ? g.tipY : g.tipY-mh, mw, mh];
-  const PAD = A.labPad||33, fs = FS*s, lh = (A.labH||116)*s, side = ["left","top","bottom"].includes(pin.side) ? pin.side : "right";
+  const PAD = A.labPad||33, fs = FS*s, lh = (A.labH||116)*s, side = ["left","top"].includes(pin.side) ? pin.side : (pin.side==="bottom" && pin.ex > p.w*0.68 ? "left" : "right");   /* 5 Dec (Jason): "below" label (pin head sitting on the text) banned for good */
   if (side === "top" || side === "bottom"){ // label centred over (or under) the head, the head tucked into its edge — as in the grey finals
     const lw = PAD*s + tw + PAD*s, lx = g.hx - lw/2, ly = side === "top" ? g.hy - R + 13*s - lh : g.hy + R - 13*s;
     g.label = { x:lx, y:ly, w:lw, h:lh, fs, side, tx: lx + PAD*s };
@@ -1302,7 +1302,7 @@ function tidySides(p){
   const K = boxed ? 16 : 1, st = boxed ? (A.kind==="simple" ? 62*s : 70*s) : step;
   const place = (pin, others) => {
     let best = null;
-    for (let k=0;k<K;k++) for (const flip of (A.kind==="cream" ? [false,true] : [false])) for (const side of (boxed ? [.5,.25,.75,.08,.92] : pin.sideLocked ? [pin.side] : ["right","left","top","bottom"])){   /* 28 Oct: above/below only win when left/right overlap (2500 penalty) — lets 3 pins fit per photo */
+    for (let k=0;k<K;k++) for (const flip of (A.kind==="cream" ? [false,true] : [false])) for (const side of (boxed ? [.5,.25,.75,.08,.92] : pin.sideLocked && pin.side!=="bottom" ? [pin.side] : ["right","left","top"])){   /* 28 Oct: above/below only win when left/right overlap (2500 penalty) — lets 3 pins fit per photo */
       if (boxed){ pin.off = side; pin.side = "right"; } else pin.side = side;
       pin.flip = flip; pin.lift = (A.kind==="cream" ? (flip ? 70*s/st + k : k-3) : k)*st;   /* cream labels can also drop below their default height */
       const parts = pinParts(p,pin), r = parts[0];
@@ -2346,7 +2346,7 @@ function pinPanel(p, pin){
     const fr = el(`<div class="row"><label class="lbl">Points</label><div class="seg"><button data-v="down">Down</button><button data-v="up">Up</button></div></div>`);
     fr.querySelectorAll("button").forEach(b=>{ b.setAttribute("aria-pressed", (!!pin.flip)===(b.dataset.v==="up")); b.onclick=()=>{ commit(); pin.flip = b.dataset.v==="up"; pin.layoutLocked=true; refreshPanel(); requestDraw(); }; });
     selSec.appendChild(fr);
-    const sr = el(`<div class="row"><label class="lbl">Label side</label><div class="seg"><button data-v="left">Left</button><button data-v="top">Above</button><button data-v="bottom">Below</button><button data-v="right">Right</button></div></div>`);
+    const sr = el(`<div class="row"><label class="lbl">Label side</label><div class="seg"><button data-v="left">Left</button><button data-v="top">Above</button><button data-v="right">Right</button></div></div>`);
     const boxedK = agency().kind !== "pin";   /* 5 Nov (Jason): Label side did nothing on box labels — now Left/Right move the box, Above/Below put it over or under the place */
     sr.querySelectorAll("button").forEach(b=>{ const v=b.dataset.v; b.setAttribute("aria-pressed", boxedK ? (v==="left" ? (pin.off||.5)>.8 : v==="right" ? (pin.off||.5)<=.8 : v==="bottom" ? !!pin.flip : !pin.flip) : pin.side===v);
       b.onclick=()=>{ commit(); if (boxedK){ if (v==="left") pin.off=.92; else if (v==="right") pin.off=.08; else if (v==="top"){ pin.flip=false; pin.lift=Math.max(pin.lift||0, 0); } else { pin.flip=true; pin.lift=Math.max(0, Math.min(pin.lift||0, 200)); } pin.layoutLocked=true; } else { pin.side=v; pin.sideLocked=true; } refreshPanel(); requestDraw(); }; });
