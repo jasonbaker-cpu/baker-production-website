@@ -288,8 +288,9 @@ function renderTabs(){
   const n = k => p.filter(d => bucket(d)===k).length;
   const T = [['due','Due today'],['new','New'],['waiting','Waiting'],['done','Done']];
   $('tabs').innerHTML = T.map(([k,l]) => `<button class="tab" aria-pressed="${k===tab}" data-tab="${k}">${l} · ${n(k)}</button>`).join('');
-  const subs = ['All', ...new Set(DATA.map(d => d.suburb))];
-  $('filters').innerHTML = subs.map(s => `<button class="chip" aria-pressed="${s===filter}" data-s="${esc(s)}">${esc(s)}</button>`).join('');
+  const cnt = {}; DATA.forEach(d => cnt[d.suburb] = (cnt[d.suburb]||0) + 1);
+  const subs = ['All', ...Object.keys(cnt).sort((a,b) => cnt[b]-cnt[a] || a.localeCompare(b))];
+  $('filters').innerHTML = subs.map(s => `<button class="chip" aria-pressed="${s===filter}" data-s="${esc(s)}">${esc(s)} · ${s==='All' ? DATA.length : cnt[s]}</button>`).join('');
 }
 function render(){
   const now = new Date(), mStart = +new Date(now.getFullYear(), now.getMonth(), 1), wStart = Date.now()-7*DAY;
