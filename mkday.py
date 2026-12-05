@@ -82,13 +82,18 @@ for slug, m in META.items():
         if not os.path.exists(fp) or not json.load(open(fp)).get('pass'):
             sys.exit(f"STOP: {nv['slug']} has no passing fence check ({fp}). Run edgeruler + independent fence check + fencefix.py first.")
     # 5 Dec (Jason, 13 Luffe went out with no land size): a lot boundary on a top-down ALWAYS carries its land size.
-    # Source order: plan/title -> council IntraMaps Legal Area -> property.com.au land size checked against the cadastre (within 3%).
+    # Source order (Jason 5 Dec): 1) land size/plan/title the agent gave (booking, email, Dropbox)  2) council IntraMaps. NEVER property.com.au / portals.
     # Only skip with an explicit "noArea": "<reason>" on the job (e.g. strata unit, agent asked for none).
     for nv in nads:
         if os.environ.get('SKIP_AREA'): break
         if not nv.get('poly') and not nv.get('pxpoly'): continue
         if not any(x and (x.get('area') or x.get('noArea')) for x in (nv, m, oj)):
-            sys.exit(f"STOP: {nv['slug']} has a lot boundary but no land size. Set \"area\" + \"areaSource\" (plan/title, IntraMaps, or property.com.au vs cadastre) or \"noArea\": \"<reason>\".")
+            pass
+        src = ' '.join(str((x or {}).get('areaSource','')) for x in (nv, m, oj)).lower()
+        if any(k in src for k in ('property.com','realestate.com','domain.com','reiwa','onthehouse')):
+            sys.exit(f"STOP: {nv['slug']} land size came from a listing portal ({src.strip()}). Use the agent's plan/title/land size, else the council IntraMaps.")
+        if not any(x and (x.get('area') or x.get('noArea')) for x in (nv, m, oj)):
+            sys.exit(f"STOP: {nv['slug']} has a lot boundary but no land size. Set \"area\" + \"areaSource\" (from the booking/email/Dropbox plan or title, else the council IntraMaps — never property.com.au) or \"noArea\": \"<reason>\".")
     os.makedirs(f'{OUT}{slug}', exist_ok=True)
     src_dir = f'{OUT}{slug}/src/'; shutil.rmtree(src_dir, ignore_errors=True); shutil.rmtree(f'{OUT}{slug}/src-top/', ignore_errors=True); os.makedirs(src_dir)
     proj, names, full_names = None, [], []
