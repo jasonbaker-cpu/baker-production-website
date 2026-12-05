@@ -24,6 +24,7 @@ Disallow: /shooters/
 Disallow: /shooting-standard-m3x8/
 Disallow: /calls/
 Disallow: /sajid/
+Disallow: /harry/
 
 # --- AI answer engines: explicitly welcome (private paths still blocked —
 # a named group replaces the * group, so the disallows must be repeated here)
@@ -65,5 +66,6 @@ Disallow: /shooters/
 Disallow: /shooting-standard-m3x8/
 Disallow: /calls/
 Disallow: /sajid/
+Disallow: /harry/
 
 Sitemap: https://www.bakerproduction.com/sitemap.xml
