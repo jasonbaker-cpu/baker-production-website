@@ -428,3 +428,5 @@ use the boundary figure, and DJI gimbal yaw can be ~36° off flight yaw on top-d
 ## 5 Dec 2026: land size is mandatory on boundary top-downs (Jason)
 - 13 Luffe Ct went out with no m² because the night run read "no title/plan in Dropbox" as "no m²" and City of Swan isn't in council_maps.json. Wrong: no plan only means no SIDE LENGTHS.
 - mkday now STOPs on any top-down with a lot boundary and no `area` (or explicit `noArea` reason). Area source order: plan/title -> council IntraMaps Legal Area -> property.com.au land size, which must agree with the cadastre within 3% (`areaSource` says which).
+- 5 Dec backfill: 771 Forrest Rd 8098 (Armadale IntraMaps), 11 Henrietta Ave 1994 (Armadale IntraMaps), 6 Hilton Cres 684 and 31 Middleton St 854 (property.com.au, within 0.5% of cadastre), 13 Luffe Ct 884 (property.com.au vs cadastre 887). All replaced in Finals and Tonomo re-synced.
+- Exporting big _sq top-downs: run exp.js ONE job at a time (parallel runs crash Chromium) and if a 2-photo PICK crashes after the first export, export the second on its own.
