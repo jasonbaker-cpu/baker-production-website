@@ -72,7 +72,7 @@ async def main():
         pg = await ctx.new_page(); errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
         # 5 Dec: always render with the LIVE editor (main: pins/index.html) so editor fixes (e.g. label-below-pin ban) can never go stale here
         try:
-            subprocess.run(['git','-C',SP,'fetch','-q','origin','main'],timeout=60,check=True)
+            subprocess.run(['git','-C',SP,'fetch','-q','origin','+main:refs/remotes/origin/main'],timeout=60,check=True)
             live=subprocess.run(['git','-C',SP,'show','origin/main:pins/index.html'],capture_output=True,text=True,check=True).stdout
             if len(live)>10000: open(SP+'aerial-editor.html','w').write(live)
         except Exception as e: print('  WARN live editor fetch failed, using local aerial-editor.html:', e)
