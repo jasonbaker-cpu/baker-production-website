@@ -42,15 +42,21 @@ def icon(name, size):
         d.polygon([(56, 18), (98, 56), (86, 56), (86, 94), (26, 94), (26, 56), (14, 56)], fill=(255, 255)); d.rectangle([48, 66, 64, 94], fill=(0, 0))
     else: im = Image.open(p).convert('LA')
     a = im.split()[-1].resize((size, size), Image.LANCZOS); w = Image.new('RGBA', (size, size), (255, 255, 255, 0)); w.putalpha(a); return w
-def pin(x, y, ic):
+PC = tuple(int(C.get('pinColor','#101010')[i:i+2],16) for i in (1,3,5))+(255,)
+HC = tuple(int(C.get('houseColor',C.get('pinColor','#101010'))[i:i+2],16) for i in (1,3,5))+(255,)   # 5 Dec: agency colours (TWT = red pins, charcoal P house pin)
+def pin(x, y, ic, col=None, mark=None):
     """teardrop with its tip at (x,y); returns head centre"""
     cx, cy = x, y-TIP
     sh = Image.new('RGBA', img.size, (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
     sd.ellipse([cx-R+4, cy-R+8, cx+R+4, cy+R+8], fill=(0, 0, 0, 110)); sd.polygon([(cx-R*0.72+4, cy+R*0.62+8), (cx+R*0.72+4, cy+R*0.62+8), (x+4, y+6)], fill=(0, 0, 0, 110))
     img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(7*U)))
     d = ImageDraw.Draw(img)
-    d.polygon([(cx-R*0.74, cy+R*0.62), (cx+R*0.74, cy+R*0.62), (x, y)], fill=(16, 16, 16, 255)); d.ellipse([cx-R, cy-R, cx+R, cy+R], fill=(16, 16, 16, 255))
-    s = int(R*1.12); img.alpha_composite(icon(ic, s), (int(cx-s/2), int(cy-s/2)))
+    col = col or PC
+    d.polygon([(cx-R*0.74, cy+R*0.62), (cx+R*0.74, cy+R*0.62), (x, y)], fill=col); d.ellipse([cx-R, cy-R, cx+R, cy+R], fill=col)
+    if mark:
+        mk = Image.open(os.path.join(HERE, 'icons', mark)).convert('RGBA'); s = int(R*1.15); mk = mk.resize((int(s*mk.width/mk.height), s), Image.LANCZOS); img.alpha_composite(mk, (int(cx-mk.width/2), int(cy-mk.height/2)))
+    else:
+        s = int(R*1.12); img.alpha_composite(icon(ic, s), (int(cx-s/2), int(cy-s/2)))
     return cx, cy
 img = img.convert('RGBA')
 # photo inset (white frame), in the corner with fewest places, away from the house
@@ -111,6 +117,6 @@ if C.get('photo'):   # 11 Nov (Jason): white line from the house photo to the ho
     img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(3*U)))
     ImageDraw.Draw(img).line([(lx, ly), (hx, hy-TIP)], fill=(255, 255, 255, 255), width=int(4*U))
 for (x, y, ic) in pins_: pin(x, y, ic)
-pin(hx, hy, 'house')
+pin(hx, hy, 'house', HC, C.get('houseMark'))
 img.convert('RGB').save(OUT, quality=93)
 print('labels', [l[1] for l in labels])
