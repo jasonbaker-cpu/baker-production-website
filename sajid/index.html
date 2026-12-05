@@ -110,10 +110,26 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 .must{background:var(--good-soft);border:2px solid var(--good);border-radius:14px;padding:14px 16px;font-size:14px;display:grid;gap:6px}
 .must b.h{font:600 15px var(--display);color:var(--good);letter-spacing:.02em}
 
+
+/* --- layout: phone (default) / tablet / desktop --- */
+.side,.main{display:flex;flex-direction:column;gap:16px;min-width:0}
+@media (min-width:700px){
+  .wrap{max-width:920px;padding-left:24px;padding-right:24px}
+  .list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .filters{flex-wrap:wrap;overflow:visible}
+}
+@media (min-width:1100px){
+  .wrap{max-width:1400px;display:grid;grid-template-columns:400px minmax(0,1fr);gap:28px;align-items:start;padding:32px 32px 56px}
+  .side{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow-y:auto;padding-right:4px;scrollbar-width:thin}
+  .main .tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 8px;margin-top:-12px}
+  .list{grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px}
+}
+@media (max-width:420px){.tab{font-size:12px;white-space:nowrap;padding:8px 2px}}
 </style>
 </head>
 <body>
 <div class="wrap">
+<aside class="side">
   <div>
     <h1>Seller calls – Maddington, Gosnells, Kenwick &amp; Beckenham</h1>
     <div class="sub">Sellers whose listing has sat 45+ days · longest first · Baker Production clients' listings excluded</div>
@@ -338,10 +354,13 @@ Ray White BPG
     </div>
     <div class="sub" id="gPace"></div>
   </div>
+  </aside>
+<main class="main">
   <div class="tabs" id="tabs"></div>
   <div class="filters" id="filters"></div>
   <div id="stage"></div>
   <div class="sub">Days on market are estimated from REIWA listing order. Numbers, notes and progress save on this phone only. Check numbers against the Do Not Call Register before calling.</div>
+</main>
 </div>
 <div class="toast" id="toast"><span id="toastMsg"></span><button id="undoBtn">Undo</button></div>
 <script>
