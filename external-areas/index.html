@@ -103,8 +103,9 @@
   <div id="offline" class="offline" style="display:none">No signal — you can still fill it in and press Send. It saves on this phone and sends by itself next time the page is open with signal.</div>
   <header>
     <h1>External Areas</h1>
-    <span class="to">Baker Production · v5</span>
+    <span class="to">Baker Production · v6</span>
   </header>
+  <div id="dbxNag" class="card" style="display:none;border-color:#e0b100;background:#fffbea;margin-bottom:14px"></div>
 
   <div class="section">
     <label class="lbl" for="addr">Property address</label>
@@ -298,9 +299,10 @@
   // Dropbox mode: videos are recorded/picked here, kept on the phone, then handed to the Dropbox app
   // through the share sheet (Dropbox keeps uploading in the background; a web page can't).
   function asFiles(list){ return list.map(v => v instanceof File ? v : new File([v.blob], v.name, { type: v.blob.type || "video/mp4" })); }
-  function showDropbox(addr, list){
+  let dbxRec = null;
+  function showDropbox(addr, list, rec){
     const n = list.length;
-    dbxFiles = list;
+    dbxFiles = list; dbxRec = rec || null;
     $("#dbxTitle").textContent = "Now save the " + (n === 1 ? "video" : n + " videos") + " to Dropbox";
     $("#dbxAddr").textContent = addr.replace(/,\s*(Australia|AU)$/, "");
     $("#dbxMsg").textContent = ""; $("#dbxMsg").className = "status";
@@ -313,10 +315,10 @@
       msg.textContent = "This phone can't hand videos to Dropbox from here. Tap Open the Dropbox folder, then + → Upload and pick them from Photos.";
       return;
     }
-    try { await navigator.share({ files }); msg.className = "status ok"; msg.textContent = "Handed to the share sheet ✓ If you picked Dropbox, it's uploading."; }
+    try { await navigator.share({ files }); if (dbxRec) { dbxRec.dbxSharedAt = Date.now(); save(dbxRec); } msg.className = "status ok"; msg.textContent = "Handed to the share sheet ✓ If you picked Dropbox, it's uploading."; }
     catch (e) { if (e && e.name === "AbortError") return; msg.className = "status bad"; msg.textContent = "Couldn't open the share sheet: " + ((e && e.message) || e); }
   };
-  $("#dbxDone").onclick = () => { $("#dbx").style.display = "none"; };
+  $("#dbxDone").onclick = () => { $("#dbx").style.display = "none"; setTimeout(loadJobs, 1500); };
   function renderVideoMode(){
     $("#vidHint").textContent = dbxOn
       ? "Record here or pick from your camera roll. After Send, one tap saves them to Dropbox, which keeps uploading even after you leave the app."
@@ -396,6 +398,13 @@
   $("#addr").oninput = () => { curShooter = ""; update(); if (jobs) renderJobs(); };
 
   // ---------- recent jobs ----------
+  // a practice job, shown on the listed Perth dates only — "TEST" addresses only email admin@
+  const TEST_DAYS = ["2026-12-07"];
+  function testJobs(){
+    const today = new Date().toLocaleDateString("en-CA", { timeZone: "Australia/Perth" });
+    if (!TEST_DAYS.includes(today)) return [];
+    return [{ title: "Media Shoot - TEST 1 Example St, Perth WA", location: "TEST 1 Example St, Perth WA", description: "Listing Agent: Practice job (emails the office only)\nPhotographers\nJason Baker\nFloor plan", start: new Date().toISOString() }];
+  }
   function parseJobs(evs){
     const seen = new Set(), out = [];
     for (const e of evs || []) {
@@ -454,10 +463,10 @@
         if (r.error === "bad_key") { ls.set("ea_key", ""); location.reload(); return; }
         throw new Error(r.error);
       }
-      jobs = parseJobs(r.jobs); sentList = r.sent || []; jobsStale = false;
+      jobs = parseJobs(r.jobs.concat(testJobs())); sentList = r.sent || []; jobsStale = false;
       dbxOn = !!r.dropbox; ls.set("ea_dbx", dbxOn ? "1" : "0"); renderVideoMode();
       ls.set("ea_jobs", JSON.stringify({ at: Date.now(), jobs: r.jobs, sent: sentList }));
-      renderJobs(); renderCloud();
+      renderJobs(); renderCloud(); tidyDbx();
     } catch {
       try {
         const c = JSON.parse(ls.get("ea_jobs") || "null");
@@ -467,6 +476,28 @@
       $("#cloudList").textContent = "Couldn't reach Google Drive right now.";
       renderJobs();
     }
+  }
+  // Videos kept on the phone for Dropbox: once the server says they've all arrived, free the space;
+  // while they haven't, show a banner so they don't get forgotten.
+  function serverVids(x){
+    if (!x.folderId) return null;
+    const d = sentList.find(s => s.url && s.url.indexOf(x.folderId) >= 0);
+    return d ? d.videos : null;
+  }
+  async function tidyDbx(){
+    let items = []; try { items = await idbAll(); } catch {}
+    const nag = [];
+    for (const x of items) {
+      if (!x.dbxFiles || !x.dbxFiles.length) continue;
+      const v = serverVids(x);
+      if (v && v.got >= v.expected) { x.dbxFiles = []; x.dbxDone = true; try { await idbPut(x); } catch {} continue; }
+      if (Date.now() - x.at < 3 * 86400000) nag.push(x);
+    }
+    const box = $("#dbxNag");
+    if (!nag.length) { box.style.display = "none"; loadPhone(); return; }
+    box.innerHTML = nag.map((x, i) => `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;${i ? "margin-top:10px" : ""}"><div style="font-size:15px"><b>${esc(x.addr.replace(/,\s*(Australia|AU)$/, ""))}</b><br><small style="color:var(--muted)">${x.dbxSharedAt && Date.now() - x.dbxSharedAt < 30 * 60000 ? "Sent to Dropbox — waiting for it to finish uploading" : x.dbxFiles.length + " video" + (x.dbxFiles.length === 1 ? "" : "s") + " not in Dropbox yet"}</small></div><button class="btn${x.dbxSharedAt && Date.now() - x.dbxSharedAt < 30 * 60000 ? "" : " pri"}" type="button" data-i="${i}">${x.dbxSharedAt && Date.now() - x.dbxSharedAt < 30 * 60000 ? "Share again" : "Save to Dropbox"}</button></div>`).join("");
+    box.querySelectorAll("button").forEach(b => b.onclick = () => showDropbox(nag[+b.dataset.i].addr, nag[+b.dataset.i].dbxFiles, nag[+b.dataset.i]));
+    box.style.display = "block"; loadPhone();
   }
   function renderCloud(){
     const box = $("#cloudList");
@@ -518,7 +549,7 @@
     const dv = x.dbxFiles || [];
     $("#vMedia").innerHTML = x.photos.map(p => `<p>${esc(p.label)}</p><img src="${mkUrl(p.blob)}" alt="">`).join("") + vids(x).concat(dv).map((v, i) => `<p>Video ${i + 1}</p><video src="${mkUrl(v.blob)}" controls playsinline></video>`).join("") +
       (dv.length ? `<button class="btn pri" type="button" id="vDbx" style="width:100%;margin-top:12px">Save ${dv.length === 1 ? "video" : "videos"} to Dropbox again</button>` : "");
-    if (dv.length) $("#vDbx").onclick = () => showDropbox(x.addr, dv);
+    if (dv.length) $("#vDbx").onclick = () => showDropbox(x.addr, dv, x);
     $("#vSend").style.display = pending(x) ? "" : "none"; $("#vSend").disabled = false; $("#vMsg").textContent = "";
     $("#viewer").style.display = "block";
   }
@@ -547,7 +578,7 @@
     if (!x.sent) return "waiting for signal — will send automatically";
     const left = vids(x).filter(v => !v.sent).length;
     if (left) return "measurements sent · " + left + " video" + (left === 1 ? "" : "s") + " still to upload";
-    return x.dbxVideos ? "sent · " + x.dbxVideos + " video" + (x.dbxVideos === 1 ? "" : "s") + " via Dropbox" : "sent";
+    return x.dbxVideos ? "sent · " + x.dbxVideos + " video" + (x.dbxVideos === 1 ? "" : "s") + (x.dbxDone ? " in Dropbox ✓" : " via Dropbox") : "sent";
   }
   const busy = new Set();
   async function deliver(x, say){
@@ -634,7 +665,7 @@
   }
   window.addEventListener("online", () => retryPending());
   setInterval(retryPending, 60000);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) retryPending(); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { retryPending(); loadJobs(); } });
 
   $("#send").onclick = async () => {
     const text = messageText(); if (!text || sending) return;
@@ -677,7 +708,7 @@
       areas = [newArea("Alfresco")]; videos = []; renderVideos(); curShooter = "";
       $("#addr").value = ""; $("#vid").value = "";
       renderAreas(); jobsOpen = true; renderJobs(); loadPhone();
-      if (dlist.length) showDropbox(addr, dlist);   // the videos don't depend on signal here — Dropbox handles them
+      if (dlist.length) showDropbox(addr, dlist, rec);   // the videos don't depend on signal here — Dropbox handles them
 
       setProg(0.95);
       await deliver(rec, m => setStatus(m));
