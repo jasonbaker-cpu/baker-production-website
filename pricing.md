@@ -62,7 +62,7 @@ Floor plans are billed on the internal living area measured on site. If the meas
 |---|---|---|
 | Premium Day | Lights off throughout, extra time on site and an editorial edit. Adds to sales photography or any package. | $50 |
 | Exterior Virtual Tour | Adds the yard, alfresco and street to a floor plan's interior tour. | $50 |
-| Twilight Add-On | Dusk exterior shots with the lights on, added to a photography booking. | $75 |
+| Twilight Add-On | Dusk exterior and interior shots with the lights on, added to a photography booking. | $75 |
 | Aerial Boundary Overlay | Top-down satellite image with boundary lines and dimensions overlaid. Ideal for land and lifestyle blocks. 24-hour turnaround. | $25 |
 
 ## Virtual staging and editing — added to a shoot booking
