@@ -675,7 +675,7 @@
     } catch (e) {
       if (!rec) { setStatus("Something went wrong before anything was saved: " + ((e && e.message) || "unknown"), "bad"); }
       else if (phoneOk) {
-        setStatus((rec.sent ? "Measurements sent ✓ but not every video finished." : "No signal right now — saved on this phone.") + " It sends by itself next time this page is open with signal.", "warn");
+        setStatus((rec.sent ? "Measurements sent ✓ but not every video finished." : (navigator.onLine ? "Couldn't send yet — saved on this phone." : "No signal right now — saved on this phone.")) + " It keeps trying every minute while this page is open, and next time you open it.", "warn");
       } else setStatus("Not sent yet, and this phone wouldn't save a copy — keep this page open, it keeps trying every minute.", "bad");
     } finally {
       sending = false; setTimeout(() => setProg(null), 1500); update(); loadPhone();
