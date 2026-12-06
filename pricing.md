@@ -41,6 +41,7 @@ Package prices cover homes up to 140m² of internal living area. Add $40 for 140
 | Social Media Reel | Short-form vertical reel optimised for Instagram and Facebook. | $300 |
 | Listing Video | 45–90 second property video. Professional edit with music, two-day delivery. | $450 |
 | Day to Night Listing Video | Combined day and night video, 45–90 seconds, showcasing the property at its best. | $650 |
+| Golden Hour Film | Agent-led film shot in the last 90 minutes before sunset. Drone orbit, lifestyle shots, cut to the beat. Delivered as a 9:16 reel and a 16:9 film. $599 with a photography package. | $649 |
 
 ## Floor plans
 
