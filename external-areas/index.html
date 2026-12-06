@@ -403,7 +403,7 @@
   function testJobs(){
     const today = new Date().toLocaleDateString("en-CA", { timeZone: "Australia/Perth" });
     if (!TEST_DAYS.includes(today)) return [];
-    return [{ title: "Media Shoot - TEST 1 Example St, Perth WA", location: "TEST 1 Example St, Perth WA", description: "Listing Agent: Practice job (emails the office only)\nPhotographers\nJason Baker\nFloor plan", start: new Date().toISOString() }];
+    return [{ title: "Media Shoot - TEST 1 Example St, Perth WA", location: "TEST 1 Example St, Perth WA", description: "Listing Agent: Practice job (emails the office only)\nPhotographers\nJason Baker\nFloor plan", start: today + "T15:59:00Z" }];   // 11:59 pm Perth, so it sits at the top of Today
   }
   function parseJobs(evs){
     const seen = new Set(), out = [];
