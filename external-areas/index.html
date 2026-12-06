@@ -72,6 +72,16 @@
   .vsheet{background:#fff;max-width:560px;margin:30px auto;border-radius:16px;padding:16px}
   .vrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
   .vrow small{color:var(--muted);display:block}
+  .stepper{display:flex;align-items:center;gap:12px}
+  .stepper button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#faf9f6;font-size:24px;line-height:1;cursor:pointer}
+  .stepper #vCount{font-size:24px;font-weight:700;min-width:22px;text-align:center}
+  .steplbl{font-size:15px}
+  .dbx{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:none;overflow:auto}
+  .dbx .in{background:#fff;max-width:520px;margin:40px auto;border-radius:16px;padding:22px}
+  .dbx h2{margin:0 0 6px;font-size:21px}
+  .dbx ol{padding-left:22px;font-size:17px;line-height:1.55}
+  .dbx .big{display:block;width:100%;text-align:center;background:#0061fe;color:#fff;border:0;border-radius:12px;padding:15px;font-size:17px;font-weight:700;text-decoration:none;margin:14px 0 8px}
+  .dbx .done{display:block;width:100%;background:#faf9f6;border:1px solid var(--line);border-radius:12px;padding:13px;font-size:16px;cursor:pointer}
   #vMedia img,#vMedia video{width:100%;border-radius:8px;margin-top:10px;display:block}
   #vMedia p{margin:12px 0 0;font-weight:600}
   #stage{position:fixed;left:-9999px;top:0;width:2px;height:2px;opacity:0}
@@ -109,10 +119,16 @@
   </div>
 
   <div class="section">
-    <label class="lbl">Video of external areas</label>
+    <label class="lbl">Videos of external areas</label>
+    <div id="vidDbx" style="display:none">
+    <div class="stepper"><button type="button" id="vMinus" aria-label="Fewer">−</button><span id="vCount">1</span><button type="button" id="vPlus" aria-label="More">+</button><span class="steplbl" id="vCountLbl">video to send with Dropbox</span></div>
+    <div class="hint">Videos go through the Dropbox app, so they keep uploading even if you close everything. After you press Send, this page shows you how. If they haven't arrived 20 minutes later, the office gets an email.</div>
+    </div>
+    <div id="vidOld">
     <div id="vidList"></div>
     <label class="filebtn">🎥 <span id="vidLabel">Record or choose videos</span><input type="file" id="vid" accept="video/*" multiple></label>
     <div class="hint">You can pick several at once, or add more one by one.</div>
+    </div>
   </div>
 
   <div class="section">
@@ -144,6 +160,19 @@
   <button class="send" id="send" type="button" disabled>Send</button>
 </div></div>
 
+<div class="dbx" id="dbx"><div class="in">
+  <h2 id="dbxTitle">Now send the video with Dropbox</h2>
+  <p class="hint" id="dbxAddr" style="font-size:15px;margin-top:0"></p>
+  <ol>
+    <li>Open <b>Photos</b> and select the <span id="dbxN">video</span>.</li>
+    <li>Tap <b>Share</b> → <b>Dropbox</b>.</li>
+    <li>Save to the <b>External Areas Inbox</b> folder (in Baker Production team folder). Dropbox remembers it after the first time.</li>
+  </ol>
+  <p class="hint" style="font-size:14px">That's it. You can close everything: Dropbox finishes the upload on its own, and the videos go to the floor plan team automatically.</p>
+  <a class="big" href="photos-redirect://" id="dbxOpen">Open Photos</a>
+  <button class="done" type="button" id="dbxDone">Done</button>
+</div></div>
+
 <div id="stage"></div>
 
 <script>
@@ -162,7 +191,9 @@
   };
 
   let KEY = "";
-  let areas = [], videos = [], sending = false, uid = 0;
+  let areas = [], videos = [], sending = false, uid = 0, dbxCount = 1, curShooter = "";
+  // Dropbox videos switch on only once the server says Dropbox is connected; until then the page works as before
+  let dbxOn = ls.get("ea_dbx") === "1";
   let jobs = null, jobsErr = "", showAll = false, jobsOpen = true, sentList = [], jobsStale = false;
 
   // ---------- helpers ----------
@@ -216,7 +247,7 @@
   function showApp(){
     $("#app").style.display = "block"; $("#bar").style.display = "block";
     areas = [newArea("Alfresco")];
-    renderAreas(); update(); loadPhone(); renderJobs(); loadJobs(); setTimeout(retryPending, 3000);
+    renderAreas(); renderCount(); renderVideoMode(); update(); loadPhone(); renderJobs(); loadJobs(); setTimeout(retryPending, 3000);
   }
 
   // ---------- areas ----------
@@ -267,6 +298,25 @@
     }
     renderVideos(); update();
   };
+  // videos now go through the Dropbox app — the page only needs to know how many
+  function renderCount(){
+    $("#vCount").textContent = dbxCount;
+    $("#vCountLbl").textContent = (dbxCount === 1 ? "video" : "videos") + " to send with Dropbox";
+    $("#vMinus").disabled = dbxCount <= 0;
+  }
+  $("#vMinus").onclick = () => { if (dbxCount > 0) dbxCount--; renderCount(); };
+  $("#vPlus").onclick = () => { if (dbxCount < 20) dbxCount++; renderCount(); };
+  function showDropbox(addr, n){
+    $("#dbxTitle").textContent = "Now send the " + (n === 1 ? "video" : n + " videos") + " with Dropbox";
+    $("#dbxN").textContent = n === 1 ? "video" : n + " videos";
+    $("#dbxAddr").textContent = addr.replace(/,\s*(Australia|AU)$/, "");
+    $("#dbx").style.display = "block";
+  }
+  $("#dbxDone").onclick = () => { $("#dbx").style.display = "none"; };
+  function renderVideoMode(){
+    $("#vidDbx").style.display = dbxOn ? "" : "none";
+    $("#vidOld").style.display = dbxOn ? "none" : "";
+  }
   function renderVideos(){
     $("#vidLabel").textContent = videos.length ? "Add more videos" : "Record or choose videos";
     $("#vidList").innerHTML = videos.map((v, i) => {
@@ -337,7 +387,7 @@
     $("#preview").textContent = t || "Add an address and at least one area.";
     $("#send").disabled = sending || !t;
   }
-  $("#addr").oninput = () => { update(); if (jobs) renderJobs(); };
+  $("#addr").oninput = () => { curShooter = ""; update(); if (jobs) renderJobs(); };
 
   // ---------- recent jobs ----------
   function parseJobs(evs){
@@ -369,7 +419,8 @@
     }
     // ticked = uploaded (Google Drive list, plus anything this phone has finished sending)
     const sent = new Set(sentList.map(d => normAddr(d.addr)));
-    const waiting = new Set();
+    const waiting = new Set(), vidsLeft = {};
+    sentList.forEach(d => { if (d.videos && d.videos.got < d.videos.expected) vidsLeft[normAddr(d.addr)] = d.videos; });
     (phoneItems || []).forEach(x => { if (pending(x)) waiting.add(normAddr(x.addr)); else sent.add(normAddr(x.addr)); });
     const list = showAll ? jobs : jobs.filter(j => j.fp);
     const cur = normAddr($("#addr").value);
@@ -377,15 +428,16 @@
     list.forEach(j => {
       const lab = dayLabel(j.start);
       if (lab !== last) { html += `<div class="day">${esc(lab)}</div>`; last = lab; }
-      const done = sent.has(normAddr(j.addr));
-      const wait = !done && waiting.has(normAddr(j.addr));
-      html += `<button type="button" class="job${done ? " sent" : wait ? " wait" : ""}${normAddr(j.addr)===cur?" on":""}" data-addr="${esc(j.addr)}"><span class="addr">${esc(j.addr.replace(/,\s*(Australia|AU)$/,""))}</span><small>${[j.agent, j.shooter ? "shot by " + j.shooter : "", j.fp ? "floor plan" : ""].filter(Boolean).map(esc).join(" · ")}</small>${done ? '<span class="badge">✓ Sent</span>' : wait ? '<span class="badge">Waiting</span>' : ""}</button>`;
+      const vl = vidsLeft[normAddr(j.addr)];
+      const done = sent.has(normAddr(j.addr)) && !vl;
+      const wait = !done && (waiting.has(normAddr(j.addr)) || !!vl);
+      html += `<button type="button" class="job${done ? " sent" : wait ? " wait" : ""}${normAddr(j.addr)===cur?" on":""}" data-addr="${esc(j.addr)}" data-shooter="${esc(j.shooter || "")}"><span class="addr">${esc(j.addr.replace(/,\s*(Australia|AU)$/,""))}</span><small>${[j.agent, j.shooter ? "shot by " + j.shooter : "", j.fp ? "floor plan" : ""].filter(Boolean).map(esc).join(" · ")}</small>${done ? '<span class="badge">✓ Sent</span>' : vl ? `<span class="badge">Videos ${vl.got}/${vl.expected}</span>` : wait ? '<span class="badge">Waiting</span>' : ""}</button>`;
     });
     if (!list.length) html += `<div class="hint">${showAll ? "No shoots in the last few days." : "No floor plan jobs in the last few days."}</div>`;
     html += `<button type="button" class="linkbtn" id="jobsToggle">${showAll ? "Show floor plan jobs only" : "Show all jobs"}</button>` + ($("#addr").value.trim() ? ` &nbsp; <button type="button" class="linkbtn" id="jobsHide">Hide list ▴</button>` : "");
     if (jobsStale) html = `<div class="hint">Saved list from ${esc(when(jobsStale))} — no signal to refresh it.</div>` + html;
     box.innerHTML = html;
-    box.querySelectorAll(".job").forEach(b => b.onclick = () => { $("#addr").value = b.dataset.addr; jobsOpen = false; update(); renderJobs(); });
+    box.querySelectorAll(".job").forEach(b => b.onclick = () => { $("#addr").value = b.dataset.addr; curShooter = b.dataset.shooter || ""; jobsOpen = false; update(); renderJobs(); });
     $("#jobsToggle").onclick = () => { showAll = !showAll; renderJobs(); };
     if ($("#jobsHide")) $("#jobsHide").onclick = () => { jobsOpen = false; renderJobs(); };
   }
@@ -397,6 +449,7 @@
         throw new Error(r.error);
       }
       jobs = parseJobs(r.jobs); sentList = r.sent || []; jobsStale = false;
+      dbxOn = !!r.dropbox; ls.set("ea_dbx", dbxOn ? "1" : "0"); renderVideoMode();
       ls.set("ea_jobs", JSON.stringify({ at: Date.now(), jobs: r.jobs, sent: sentList }));
       renderJobs(); renderCloud();
     } catch {
@@ -412,7 +465,7 @@
   function renderCloud(){
     const box = $("#cloudList");
     if (!sentList.length) { box.textContent = "Nothing yet."; return; }
-    box.innerHTML = sentList.slice(0, 15).map(x => `<a class="entry" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="ph">📁</span><div>${esc(x.addr || x.name)}<small>${when(x.at)} · open in Drive</small></div></a>`).join("");
+    box.innerHTML = sentList.slice(0, 15).map(x => `<a class="entry" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="ph">📁</span><div>${esc(x.addr || x.name)}<small>${when(x.at)}${x.videos ? " · videos " + x.videos.got + " of " + x.videos.expected + " in Dropbox" : ""} · open in Drive</small></div></a>`).join("");
   }
 
   // ---------- phone storage (3 days) ----------
@@ -485,7 +538,7 @@
     if (!x.sent) return "waiting for signal — will send automatically";
     const left = vids(x).filter(v => !v.sent).length;
     if (left) return "measurements sent · " + left + " video" + (left === 1 ? "" : "s") + " still to upload";
-    return "sent";
+    return x.dbxVideos ? "sent · " + x.dbxVideos + " video" + (x.dbxVideos === 1 ? "" : "s") + " via Dropbox" : "sent";
   }
   const busy = new Set();
   async function deliver(x, say){
@@ -497,7 +550,7 @@
     say = say || (() => {});
     if (!x.sent) {
       say("Sending measurements and photos…");
-      const body = { k: KEY, id: x.id, videoCount: vids(x).length, addr: x.addr, text: x.text, lines: x.lines || x.text.split("\n").slice(1),
+      const body = { k: KEY, id: x.id, videoCount: vids(x).length, dbxVideos: x.dbxVideos || 0, shooter: x.shooter || "", addr: x.addr, text: x.text, lines: x.lines || x.text.split("\n").slice(1),
         photos: await Promise.all(x.photos.map(async p => ({ label: p.label, name: p.name, b64: await blobToB64(p.blob) }))) };
       const r = await apiPost(body, sec => say("Sending measurements and photos… " + Math.round(sec) + "s"));
       if (!r.ok) throw new Error(r.error === "bad_key" ? "The team code is wrong — reopen the page." : (r.error || "Server error"));
@@ -604,13 +657,15 @@
         vlist.push({ name, blob, sent: false });
       }
       rec = { id: Date.now() + "-" + Math.random().toString(36).slice(2, 6), addr, text, lines: listed.map(areaLine), at: Date.now(),
-        photos, videos: vlist, sent: false, folderId: null };
+        photos, videos: vlist, dbxVideos: dbxOn ? dbxCount : 0, shooter: curShooter, sent: false, folderId: null };
       try { await idbPut(rec); phoneOk = true; } catch { memJobs.set(rec.id, rec); vidNote += " This phone wouldn't save a copy (storage full?) — keep this page open until it says Sent."; }
 
       // the form is safe on the phone now — clear it for the next job
-      areas = [newArea("Alfresco")]; videos = []; renderVideos();
+      const nDbx = dbxOn ? dbxCount : 0;
+      areas = [newArea("Alfresco")]; videos = []; renderVideos(); dbxCount = 1; curShooter = ""; renderCount();
       $("#addr").value = ""; $("#vid").value = "";
       renderAreas(); jobsOpen = true; renderJobs(); loadPhone();
+      if (nDbx) showDropbox(addr, nDbx);   // the videos don't depend on signal here — Dropbox handles them
 
       setProg(0.95);
       await deliver(rec, m => setStatus(m));
