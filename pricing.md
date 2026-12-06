@@ -2,7 +2,7 @@
 
 Prices last checked: 17 November 2026, against the live booking system.
 All prices are in Australian dollars and **include GST**.
-Travel within 50 km of the Perth CBD is included — that covers the whole metro area (Alkimos to Rockingham, coast to the Perth Hills). Further out is quoted at booking.
+Travel within 50 km of the Perth CBD is included — that covers the whole metro area (Alkimos to Rockingham, coast to the Perth Hills). Further out is a flat $50 travel fee.
 Every floor plan includes a free 360° interior virtual tour.
 Photography, drone and floor plans are delivered **next day**. Video is delivered in two days.
 
@@ -61,8 +61,8 @@ Floor plans are billed on the internal living area measured on site. If the meas
 | Service | Detail | Price (inc. GST) |
 |---|---|---|
 | Premium Day | Lights off throughout, extra time on site and an editorial edit. Adds to sales photography or any package. | $50 |
-| Exterior Virtual Tour | Adds the yard, alfresco and street to a floor plan's interior tour. | $69 |
-| Twilight Add-On | Golden-hour exterior shots, added to a photography booking. | $75 |
+| Exterior Virtual Tour | Adds the yard, alfresco and street to a floor plan's interior tour. | $50 |
+| Twilight Add-On | Dusk exterior shots with the lights on, added to a photography booking. | $75 |
 | Aerial Boundary Overlay | Top-down satellite image with boundary lines and dimensions overlaid. Ideal for land and lifestyle blocks. 24-hour turnaround. | $25 |
 
 ## Virtual staging and editing — added to a shoot booking
@@ -73,6 +73,7 @@ We run the render, selection and quality check for you.
 |---|---|
 | Virtual staging | $25 per image |
 | Decluttering / object removal | $5 per image |
+| Whole set declutter (every photo) | $39 |
 | Day to dusk | $5 per image |
 
 ## Included at no extra cost
