@@ -1,6 +1,6 @@
 // External Areas — lets the page open with no signal.
 // The page itself: try the network first (so updates arrive), fall back to the saved copy.
-const CACHE = "external-areas-v4";
+const CACHE = "external-areas-v5";
 const PAGE = "/external-areas/";
 const ASSETS = [PAGE, "/favicon.png", "/apple-touch-icon.png"];
 
@@ -17,7 +17,7 @@ self.addEventListener("fetch", e => {
   if (url.origin !== location.origin) return;             // Google script calls are handled by the page
   if (req.mode === "navigate" || url.pathname === PAGE || url.pathname === PAGE + "index.html") {
     e.respondWith(
-      fetch(req).then(res => {
+      fetch(req, { cache: "no-cache" }).then(res => {   // skip the phone's HTTP cache so updates show straight away
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(PAGE, copy));
         return res;

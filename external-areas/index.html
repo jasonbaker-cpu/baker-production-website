@@ -103,7 +103,7 @@
   <div id="offline" class="offline" style="display:none">No signal — you can still fill it in and press Send. It saves on this phone and sends by itself next time the page is open with signal.</div>
   <header>
     <h1>External Areas</h1>
-    <span class="to">Baker Production</span>
+    <span class="to">Baker Production · v5</span>
   </header>
 
   <div class="section">
@@ -120,14 +120,10 @@
 
   <div class="section">
     <label class="lbl">Videos of external areas</label>
-    <div id="vidDbx" style="display:none">
-    <div class="stepper"><button type="button" id="vMinus" aria-label="Fewer">−</button><span id="vCount">1</span><button type="button" id="vPlus" aria-label="More">+</button><span class="steplbl" id="vCountLbl">video to send with Dropbox</span></div>
-    <div class="hint">Videos go through the Dropbox app, so they keep uploading after you lock the phone or leave the app. After you press Send, this page shows you how. If they haven't arrived 20 minutes later, the office gets an email.</div>
-    </div>
     <div id="vidOld">
     <div id="vidList"></div>
     <label class="filebtn">🎥 <span id="vidLabel">Record or choose videos</span><input type="file" id="vid" accept="video/*" multiple></label>
-    <div class="hint">You can pick several at once, or add more one by one.</div>
+    <div class="hint" id="vidHint">You can pick several at once, or add more one by one.</div>
     </div>
   </div>
 
@@ -164,12 +160,13 @@
   <h2 id="dbxTitle">Now send the video with Dropbox</h2>
   <p class="hint" id="dbxAddr" style="font-size:15px;margin-top:0"></p>
   <ol>
-    <li>Tap <b>Open Dropbox</b> below. It opens straight into the <b>External Areas Inbox</b> folder.</li>
-    <li>Tap <b>+</b> → <b>Upload photos</b>, pick the <span id="dbxN">video</span>, tap <b>Upload</b>.</li>
+    <li>Tap <b>Save to Dropbox</b>.</li>
+    <li>Pick <b>Dropbox</b>, choose the <b>External Areas Inbox</b> folder (in Baker Production team folder), tap <b>Save</b>. Dropbox remembers the folder after the first time.</li>
   </ol>
-  <p class="hint" style="font-size:14px">That's it. Lock the phone or open another app and Dropbox finishes the upload on its own. Just don't swipe Dropbox closed until it's done. The videos go to the floor plan team automatically.</p>
-  <a class="big" href="https://www.dropbox.com/scl/fo/m1mcm9qxf39q7oiycu0lw/ADehg_bg8QpIlYUC2R4O5YQ?rlkey=rsznhjzjcmybgaqii0yizptx8&amp;dl=0" target="_blank" rel="noopener" id="dbxOpen">Open Dropbox</a>
-  <p class="hint" style="font-size:13px;text-align:center;margin:10px 0 14px">Or from <a href="photos-redirect://">Photos</a>: select the videos → Share → Dropbox → External Areas Inbox.</p>
+  <p class="hint" style="font-size:14px">That's it. Lock the phone or open another app and Dropbox finishes the upload on its own. Just don't swipe Dropbox closed until it's done. Want a copy in your camera roll too? Tap Save to Dropbox again and pick <b>Save Video</b>.</p>
+  <button class="big" type="button" id="dbxShare">Save to Dropbox</button>
+  <p class="status" id="dbxMsg" style="text-align:center;margin:0 0 8px"></p>
+  <a class="linkbtn" style="display:block;text-align:center;margin:0 0 14px" href="https://www.dropbox.com/scl/fo/m1mcm9qxf39q7oiycu0lw/ADehg_bg8QpIlYUC2R4O5YQ?rlkey=rsznhjzjcmybgaqii0yizptx8&amp;dl=0" target="_blank" rel="noopener">Open the Dropbox folder</a>
   <button class="done" type="button" id="dbxDone">Done</button>
 </div></div>
 
@@ -191,7 +188,7 @@
   };
 
   let KEY = "";
-  let areas = [], videos = [], sending = false, uid = 0, dbxCount = 1, curShooter = "";
+  let areas = [], videos = [], sending = false, uid = 0, curShooter = "", dbxFiles = [];
   // Dropbox videos switch on only once the server says Dropbox is connected; until then the page works as before
   let dbxOn = ls.get("ea_dbx") === "1";
   let jobs = null, jobsErr = "", showAll = false, jobsOpen = true, sentList = [], jobsStale = false;
@@ -247,7 +244,7 @@
   function showApp(){
     $("#app").style.display = "block"; $("#bar").style.display = "block";
     areas = [newArea("Alfresco")];
-    renderAreas(); renderCount(); renderVideoMode(); update(); loadPhone(); renderJobs(); loadJobs(); setTimeout(retryPending, 3000);
+    renderAreas(); renderVideoMode(); update(); loadPhone(); renderJobs(); loadJobs(); setTimeout(retryPending, 3000);
   }
 
   // ---------- areas ----------
@@ -298,30 +295,39 @@
     }
     renderVideos(); update();
   };
-  // videos now go through the Dropbox app — the page only needs to know how many
-  function renderCount(){
-    $("#vCount").textContent = dbxCount;
-    $("#vCountLbl").textContent = (dbxCount === 1 ? "video" : "videos") + " to send with Dropbox";
-    $("#vMinus").disabled = dbxCount <= 0;
-  }
-  $("#vMinus").onclick = () => { if (dbxCount > 0) dbxCount--; renderCount(); };
-  $("#vPlus").onclick = () => { if (dbxCount < 20) dbxCount++; renderCount(); };
-  function showDropbox(addr, n){
-    $("#dbxTitle").textContent = "Now send the " + (n === 1 ? "video" : n + " videos") + " with Dropbox";
-    $("#dbxN").textContent = n === 1 ? "video" : n + " videos";
+  // Dropbox mode: videos are recorded/picked here, kept on the phone, then handed to the Dropbox app
+  // through the share sheet (Dropbox keeps uploading in the background; a web page can't).
+  function asFiles(list){ return list.map(v => v instanceof File ? v : new File([v.blob], v.name, { type: v.blob.type || "video/mp4" })); }
+  function showDropbox(addr, list){
+    const n = list.length;
+    dbxFiles = list;
+    $("#dbxTitle").textContent = "Now save the " + (n === 1 ? "video" : n + " videos") + " to Dropbox";
     $("#dbxAddr").textContent = addr.replace(/,\s*(Australia|AU)$/, "");
+    $("#dbxMsg").textContent = ""; $("#dbxMsg").className = "status";
     $("#dbx").style.display = "block";
   }
+  $("#dbxShare").onclick = async () => {
+    const files = asFiles(dbxFiles), msg = $("#dbxMsg");
+    if (!navigator.canShare || !navigator.canShare({ files })) {
+      msg.className = "status bad";
+      msg.textContent = "This phone can't hand videos to Dropbox from here. Tap Open the Dropbox folder, then + → Upload and pick them from Photos.";
+      return;
+    }
+    try { await navigator.share({ files }); msg.className = "status ok"; msg.textContent = "Handed to the share sheet ✓ If you picked Dropbox, it's uploading."; }
+    catch (e) { if (e && e.name === "AbortError") return; msg.className = "status bad"; msg.textContent = "Couldn't open the share sheet: " + ((e && e.message) || e); }
+  };
   $("#dbxDone").onclick = () => { $("#dbx").style.display = "none"; };
   function renderVideoMode(){
-    $("#vidDbx").style.display = dbxOn ? "" : "none";
-    $("#vidOld").style.display = dbxOn ? "none" : "";
+    $("#vidHint").textContent = dbxOn
+      ? "Record here or pick from your camera roll. After Send, one tap saves them to Dropbox, which keeps uploading even after you leave the app."
+      : "You can pick several at once, or add more one by one.";
+    renderVideos();
   }
   function renderVideos(){
     $("#vidLabel").textContent = videos.length ? "Add more videos" : "Record or choose videos";
     $("#vidList").innerHTML = videos.map((v, i) => {
       let note = mb(v.file.size) + (v.dur != null ? " · " + fmtDur(v.dur) : "");
-      if (v.file.size > COMPRESS_OVER) note += " · big — will be shrunk first (keep screen open)";
+      if (!dbxOn && v.file.size > COMPRESS_OVER) note += " · big — will be shrunk first (keep screen open)";
       return `<div class="vrow"><div>Video ${i + 1}<small>${esc(note)}</small></div><button class="x" type="button" data-i="${i}">Remove</button></div>`;
     }).join("");
     $("#vidList").querySelectorAll("button").forEach(b => b.onclick = () => { videos.splice(+b.dataset.i, 1); renderVideos(); update(); });
@@ -500,7 +506,7 @@
       const e = document.createElement("div"); e.className = "entry";
       const thumb = x.photos[0] ? `<img src="${mkUrl(x.photos[0].blob)}" alt="">` : '<span class="ph">🎥</span>';
       const left = Math.max(0, Math.ceil((x.at + KEEP_MS - Date.now()) / 86400000));
-      e.innerHTML = `${thumb}<div>${esc(x.addr)}<small>${when(x.at)} · ${x.photos.length} photo${x.photos.length===1?"":"s"}${vids(x).length ? " + " + vids(x).length + " video" + (vids(x).length===1?"":"s") : ""} · ${left} day${left===1?"":"s"} left · ${stateText(x)}</small></div>`;
+      e.innerHTML = `${thumb}<div>${esc(x.addr)}<small>${when(x.at)} · ${x.photos.length} photo${x.photos.length===1?"":"s"}${(vids(x).length + (x.dbxFiles||[]).length) ? " + " + (vids(x).length + (x.dbxFiles||[]).length) + " video" + ((vids(x).length + (x.dbxFiles||[]).length)===1?"":"s") : ""} · ${left} day${left===1?"":"s"} left · ${stateText(x)}</small></div>`;
       e.onclick = () => openViewer(x);
       box.appendChild(e);
     });
@@ -509,7 +515,10 @@
   function openViewer(x){
     vItem = x; vArmed = false; $("#vDel").textContent = "Delete from phone";
     $("#vTitle").textContent = x.addr; $("#vText").textContent = x.text;
-    $("#vMedia").innerHTML = x.photos.map(p => `<p>${esc(p.label)}</p><img src="${mkUrl(p.blob)}" alt="">`).join("") + vids(x).map((v, i) => `<p>Video ${i + 1}</p><video src="${mkUrl(v.blob)}" controls playsinline></video>`).join("");
+    const dv = x.dbxFiles || [];
+    $("#vMedia").innerHTML = x.photos.map(p => `<p>${esc(p.label)}</p><img src="${mkUrl(p.blob)}" alt="">`).join("") + vids(x).concat(dv).map((v, i) => `<p>Video ${i + 1}</p><video src="${mkUrl(v.blob)}" controls playsinline></video>`).join("") +
+      (dv.length ? `<button class="btn pri" type="button" id="vDbx" style="width:100%;margin-top:12px">Save ${dv.length === 1 ? "video" : "videos"} to Dropbox again</button>` : "");
+    if (dv.length) $("#vDbx").onclick = () => showDropbox(x.addr, dv);
     $("#vSend").style.display = pending(x) ? "" : "none"; $("#vSend").disabled = false; $("#vMsg").textContent = "";
     $("#viewer").style.display = "block";
   }
@@ -643,8 +652,12 @@
         photos.push({ label: areaName(a), name: slug(addr) + "-" + areaName(a).replace(/[^A-Za-z0-9]+/g, "-") + ".jpg", blob });
       }
 
-      const vlist = [];
-      for (let i = 0; i < videos.length; i++) {
+      const vlist = [], dlist = [];
+      if (dbxOn) videos.forEach((v, i) => {
+        const n = videos.length > 1 ? "-" + (i + 1) : "";
+        dlist.push({ name: slug(addr) + "-external-areas" + n + "." + ((v.file.name.split(".").pop() || "mov").toLowerCase()), blob: v.file });
+      });
+      for (let i = 0; i < (dbxOn ? 0 : videos.length); i++) {
         const src = videos[i].file, n = videos.length > 1 ? "-" + (i + 1) : "";
         let blob = src, name = slug(addr) + "-external-areas" + n + "." + ((src.name.split(".").pop() || "mov").toLowerCase());
         if (src.size > COMPRESS_OVER) {
@@ -657,15 +670,14 @@
         vlist.push({ name, blob, sent: false });
       }
       rec = { id: Date.now() + "-" + Math.random().toString(36).slice(2, 6), addr, text, lines: listed.map(areaLine), at: Date.now(),
-        photos, videos: vlist, dbxVideos: dbxOn ? dbxCount : 0, shooter: curShooter, sent: false, folderId: null };
+        photos, videos: vlist, dbxFiles: dlist, dbxVideos: dlist.length, shooter: curShooter, sent: false, folderId: null };
       try { await idbPut(rec); phoneOk = true; } catch { memJobs.set(rec.id, rec); vidNote += " This phone wouldn't save a copy (storage full?) — keep this page open until it says Sent."; }
 
       // the form is safe on the phone now — clear it for the next job
-      const nDbx = dbxOn ? dbxCount : 0;
-      areas = [newArea("Alfresco")]; videos = []; renderVideos(); dbxCount = 1; curShooter = ""; renderCount();
+      areas = [newArea("Alfresco")]; videos = []; renderVideos(); curShooter = "";
       $("#addr").value = ""; $("#vid").value = "";
       renderAreas(); jobsOpen = true; renderJobs(); loadPhone();
-      if (nDbx) showDropbox(addr, nDbx);   // the videos don't depend on signal here — Dropbox handles them
+      if (dlist.length) showDropbox(addr, dlist);   // the videos don't depend on signal here — Dropbox handles them
 
       setProg(0.95);
       await deliver(rec, m => setStatus(m));
