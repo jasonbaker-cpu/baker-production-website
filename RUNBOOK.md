@@ -436,3 +436,8 @@ use the boundary figure, and DJI gimbal yaw can be ~36° off flight yaw on top-d
 ## 7 Dec 2026 — Stratton Realty: plain house pin ALWAYS (Jason, from Ryan)
 - realestate.com.au compliance: no agency logo on the property pin. Stratton preset keeps navy place pins but the house pin is the plain house mark (no "S" logo). Never put the Stratton S back on the house pin.
 - Re-exports of an editor-edited job MUST load the editor's photos (Firestore aerial_edits/<day>__<slug>): exp.js blocks Firestore, so use stratton/gexp.js with EDDIR=<folder of the editor JPGs> (fetch them in Chrome from Firestore, drop into Dropbox, download_link). 5 Dec Hilton 0226/0227 went out on raw src by mistake — fixed 7 Dec.
+
+## Laurie Kelly top-downs (7 Dec 2026, Jason/Devon)
+- Every Laurie Kelly job (lauriekelly.com.au → `black`, or `lk` board): RED lot outline (#E2181C), no blur outside, bold white m² and, under it, the zoning code (e.g. R20). Matches Devon's 31 Middleton finals.
+- Zoning: set `"zone": "R20"` on the job in days/<day>.json, from the council IntraMaps zoning layer (same council source as land size). No confirmed zoning → leave `zone` out (m² only). Never guess an R-code.
+- Side lengths only from a plan/title as always (`lens`).

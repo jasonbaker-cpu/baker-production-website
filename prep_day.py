@@ -111,7 +111,7 @@ for j in D['jobs']:
     if j.get('plain') or base['agency'] == 'plain':   # 30 Oct (Jason): agents who add their own graphics get clean photos — no pins, no boundary, no text
         base['plain'] = 1; base['agency'] = 'grey'; j['poly'] = None
     if j.get('portrait'): base['portrait'] = 1   # booking note asked for vertical drone photos
-    for k in ('area', 'areaSource', 'lens'):   # from the title / strata plan / agent's sketch in Dropbox
+    for k in ('area', 'areaSource', 'lens', 'zone'):   # from the title / strata plan / agent's sketch in Dropbox
         if j.get(k): base[k] = j[k]
     if nad and (j.get('poly') or j.get('nadirSplit')):   # 2 Nov: nadirSplit = top-down gets its own job (street-at-bottom turn) even with no boundary (subdivided/strata lot)
         obl = [f for f in ph if f not in nad]

@@ -151,7 +151,7 @@ async def main():
                     else: area=0; open('PLAN_FLAGS.txt','a').write(f"{job.get('slug')}: no plan land size - top-down shows NO m2. Add 'area' + 'areaSource' from the plan/title.\n"); print('  PLAN? no plan land size for', job.get('slug'))
                     wt=700   # Jason (25 Oct): bold Open Sans lot size with a real ² (like his 195m² example)
                     rg = job.get('reg',{}).get(ph,[0,0])
-                    ok = await pg.evaluate("([ll,a,b,l,ar,w,px])=>window.__bae.addLot(ll,a,b,l,ar,w,px)", [ll, rg[0], rg[1], lens, area, wt, job.get('pxpoly')]); print('  lot', ph, ok, area, lens, 'squared', await pg.evaluate("[window.__yawFix, window.__squared]"))
+                    ok = await pg.evaluate("([ll,a,b,l,ar,w,px,z])=>window.__bae.addLot(ll,a,b,l,ar,w,px,z)", [ll, rg[0], rg[1], lens, area, wt, job.get('pxpoly'), job.get('zone') or '']); print('  lot', ph, ok, area, lens, 'squared', await pg.evaluate("[window.__yawFix, window.__squared]"))
                     await pg.wait_for_timeout(500)
                     await apply_job_look(pg, job, ph)   # 25 Nov: top-down gets the same ground look as the job's aerials
                     report[ph]=await pg.evaluate("window.__bae.photo()")
