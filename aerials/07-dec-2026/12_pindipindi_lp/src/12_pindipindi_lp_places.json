@@ -1,0 +1,103 @@
+{
+ "address": "12 Pindipindi Lp, Byford WA 6122",
+ "lat": -32.207496311612,
+ "lng": 115.979437611988,
+ "pins": [
+  {
+   "name": "The Springs Club",
+   "cat": "golf",
+   "lat": -32.158407,
+   "lng": 115.959237
+  },
+  {
+   "name": "Byford Station",
+   "cat": "train",
+   "lat": -32.21646,
+   "lng": 116.007381
+  },
+  {
+   "name": "Ballawara Reserve",
+   "cat": "reserve",
+   "lat": -32.2098,
+   "lng": 115.9824
+  },
+  {
+   "name": "Lakeside Plaza Byford",
+   "cat": "shopping",
+   "lat": -32.224794,
+   "lng": 115.988086
+  },
+  {
+   "name": "Salvado Catholic College",
+   "cat": "school",
+   "lat": -32.22358,
+   "lng": 115.99697
+  },
+  {
+   "name": "Byford Market Place",
+   "cat": "shopping",
+   "lat": -32.221054,
+   "lng": 116.004722
+  },
+  {
+   "name": "Serpentine Jarrahdale Library",
+   "cat": "park",
+   "lat": -32.2207,
+   "lng": 116.0094
+  },
+  {
+   "name": "Fawcett Reserve",
+   "cat": "reserve",
+   "lat": -32.2121,
+   "lng": 115.9796
+  },
+  {
+   "name": "West Byford Primary School",
+   "cat": "school",
+   "lat": -32.215562719952,
+   "lng": 115.9791196864
+  },
+  {
+   "name": "Kalimna Oval",
+   "cat": "park",
+   "lat": -32.2168,
+   "lng": 115.9791
+  },
+  {
+   "name": "Archer Street Park",
+   "cat": "park",
+   "lat": -32.2165619,
+   "lng": 115.9759754
+  },
+  {
+   "name": "Beenyup Brook Reserve",
+   "cat": "reserve",
+   "lat": -32.2180546,
+   "lng": 115.9826542
+  },
+  {
+   "name": "Peridot Park",
+   "cat": "park",
+   "lat": -32.222311,
+   "lng": 115.97869
+  },
+  {
+   "name": "Forrestdale Lake",
+   "cat": "lake",
+   "lat": -32.15833,
+   "lng": 115.93778
+  },
+  {
+   "name": "Byford Secondary College",
+   "cat": "school",
+   "lat": -32.22333,
+   "lng": 116.0025
+  },
+  {
+   "name": "Armadale Station",
+   "cat": "train",
+   "lat": -32.153689,
+   "lng": 116.012962
+  }
+ ]
+}

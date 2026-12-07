@@ -1,6 +1,52 @@
 {
  "days": [
   {
+   "id": "07-dec-2026",
+   "label": "Mon 7 Dec 2026",
+   "gallery": "07-dec-2026/",
+   "jobs": [
+    {
+     "slug": "12_pindipindi_lp",
+     "addr": "12 Pindipindi Lp, Byford WA 6122",
+     "who": "Ronnie Singh · First National RS Group",
+     "agency": "fn-rs",
+     "full": false,
+     "fullPhotos": [
+      "dji_fly_20261207_143710_0324_1796637451004_photo_r180_sq.JPG",
+      "dji_fly_20261207_143724_0326_1796637448379_photo_sq.JPG",
+      "dji_fly_20261207_143718_0325_1796637449842_photo_sq.JPG"
+     ],
+     "src": "07-dec-2026/12_pindipindi_lp/src/",
+     "map": "12_pindipindi_lp_places.json",
+     "project": "project.json",
+     "photos": [
+      "dji_fly_20261207_143710_0324_1796637451004_photo_r180_sq.JPG",
+      "dji_fly_20261207_143724_0326_1796637448379_photo_sq.JPG",
+      "dji_fly_20261207_143718_0325_1796637449842_photo_sq.JPG",
+      "dji_fly_20261207_143748_0327_1796637446417_photo.JPG",
+      "dji_fly_20261207_143802_0328_1796637445178_photo.JPG",
+      "dji_fly_20261207_143824_0329_1796637443925_photo.JPG",
+      "dji_fly_20261207_144822_0330_1796637442598_photo.JPG",
+      "dji_fly_20261207_144832_0331_1796637441373_photo.JPG",
+      "dji_fly_20261207_144850_0332_1796637440128_photo.JPG",
+      "dji_fly_20261207_144904_0333_1796637438808_photo.JPG"
+     ],
+     "notes": "Entry Notes: meet ronnie at the property. Amenities or features to highlight: -. Strata: -. Land size: -. Title/land plan: -. Specific boundaries or land features to mark: -.",
+     "portrait": false,
+     "docs": [
+      {
+       "name": "12_pindipindi_lp_byford_map.html",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/07-12-2026/12 Pindipindi Lp, Byford WA 6122, Australia/Aerial - Drone Photography/12_pindipindi_lp_byford_map.html"
+      }
+     ],
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/07-12-2026/12 Pindipindi Lp, Byford WA 6122, Australia/Aerial - Drone Photography",
+     "toEditor": true,
+     "editorReason": "sky not replaced cleanly above the Darling Scarp on 0329, 0332 and 0333 (dark storm-sky band over the hills) and caravan-removal smears in the side passage on the 3 top-downs — please replace the sky and clean the side passage",
+     "lot": "Lot boundary from Landgate cadastre (~16 x 30 m); no land size or side lengths — agent gave none and SJ Shire IntraMaps was unreachable"
+    }
+   ]
+  },
+  {
    "id": "04-dec-2026",
    "label": "Fri 4 Dec 2026",
    "gallery": "04-dec-2026/",
