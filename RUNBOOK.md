@@ -432,3 +432,7 @@ use the boundary figure, and DJI gimbal yaw can be ~36° off flight yaw on top-d
 - Exporting big _sq top-downs: run exp.js ONE job at a time (parallel runs crash Chromium) and if a 2-photo PICK crashes after the first export, export the second on its own.
 
 - 5 Dec (Jason): property.com.au is NOT a land-size source. Hilton/Middleton/Luffe were re-checked against their council IntraMaps.
+
+## 7 Dec 2026 — Stratton Realty: plain house pin ALWAYS (Jason, from Ryan)
+- realestate.com.au compliance: no agency logo on the property pin. Stratton preset keeps navy place pins but the house pin is the plain house mark (no "S" logo). Never put the Stratton S back on the house pin.
+- Re-exports of an editor-edited job MUST load the editor's photos (Firestore aerial_edits/<day>__<slug>): exp.js blocks Firestore, so use stratton/gexp.js with EDDIR=<folder of the editor JPGs> (fetch them in Chrome from Firestore, drop into Dropbox, download_link). 5 Dec Hilton 0226/0227 went out on raw src by mistake — fixed 7 Dec.
