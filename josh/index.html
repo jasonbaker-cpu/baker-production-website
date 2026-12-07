@@ -44,6 +44,11 @@
   .tile small{display:block;color:var(--muted);font-size:14.5px;line-height:1.4;margin-top:2px}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .card{max-width:460px}
+  .acct{display:flex;align-items:center;gap:9px;background:var(--sunk);border-radius:12px;padding:10px 12px;font-size:14.5px;margin-top:-4px}
+  .acct b{font-weight:600;word-break:break-all}
+  .acct .dot{width:9px;height:9px;border-radius:50%;background:var(--faint);flex:none}
+  .acct.ok .dot{background:#34c759}.acct.out .dot{background:#ff9f0a}
+  .acct a{color:var(--accent);font-weight:600;text-decoration:none;margin-left:auto;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -51,6 +56,7 @@
   <span class="brand"><i>B</i>Baker Production</span>
   <h1>Heathridge Number One</h1>
   <p class="who">Josh Carroll · Professionals Carroll Property Group</p>
+  <div class="acct" id="acct" aria-live="polite"><span class="dot" id="acctDot"></span><span id="acctTxt">Checking who's signed in…</span></div>
   <div class="goal" role="note"><b>Goal: 100 sales a year.</b> 65 in 2027, 100 from 2028 – about 2 a week. Everything you need is on this page. Save it to your home screen.</div>
 
   <h2>Every day</h2>
@@ -82,5 +88,24 @@
   </ol>
   <p class="foot">Add this page to your home screen to keep it one tap away · <a href="https://www.bakerproduction.com">bakerproduction.com</a></p>
 </main>
+<script type="module">
+// Shows which Google account is signed in to Josh's Buyer Book / leads app on this device.
+const B="https://www.gstatic.com/firebasejs/10.12.2/";
+const CFG={apiKey:"AIzaSyC0ES1GZsgtl4_vC6Dpp-4aG-Iy4DtXlCE",authDomain:"baker-leads.firebaseapp.com",projectId:"baker-leads",storageBucket:"baker-leads.firebasestorage.app",messagingSenderId:"544396406010",appId:"1:544396406010:web:9e7289e545fa0a0c8a6d43"};
+const box=document.getElementById("acct"),txt=document.getElementById("acctTxt");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function show(email){
+  if(email){box.className="acct ok";txt.innerHTML='Signed in as <b>'+esc(email)+'</b>';}
+  else{box.className="acct out";txt.innerHTML='Not signed in on this device <a href="/josh-carroll/book-h6k3/">Sign in</a>';}
+}
+try{
+  const {initializeApp}=await import(B+"firebase-app.js");
+  const A=await import(B+"firebase-auth.js");
+  const names=["buyerbook","heathridge"];let seen={},left=names.length,found="";
+  names.forEach(n=>{const auth=A.getAuth(initializeApp(CFG,n));
+    A.onAuthStateChanged(auth,u=>{if(seen[n])return;seen[n]=1;if(u&&u.email&&!found)found=u.email.toLowerCase();if(--left===0||found)show(found);});});
+  setTimeout(()=>{if(box.className==="acct")show(found);},6000);
+}catch(e){txt.textContent="Couldn't check sign-in (no signal?)";}
+</script>
 </body>
 </html>

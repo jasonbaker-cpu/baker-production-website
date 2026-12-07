@@ -514,6 +514,7 @@ var tt;function toast(msg){var t=document.getElementById("toast");t.textContent=
 /* ---------- render ---------- */
 function setTab(t){state.tab=t;try{history.replaceState(null,"","#"+t);}catch(e){location.hash=t;}render();window.scrollTo(0,0);}
 function render(){
+  var bs=document.querySelector(".brand span");if(bs)bs.textContent=state.user&&state.user.email?("Signed in as "+state.user.email):"Buyer & seller book · Professionals Carroll";
   var ms=document.getElementById("meSel");if(ms){var ag=agents(),want='<option value="">Both of us</option>'+ag.map(function(a){return '<option value="'+esc(a)+'">'+esc(a)+'</option>';}).join("");if(ms.getAttribute("data-k")!==ag.join("|")){ms.innerHTML=want;ms.setAttribute("data-k",ag.join("|"));}ms.value=state.me||"";}
   document.querySelectorAll(".tab").forEach(function(b){if(b.dataset.tab===state.tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
   var act=state.buyers.filter(function(b){return (b.status||"Active")==="Active";}).length;
