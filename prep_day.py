@@ -111,7 +111,7 @@ for j in D['jobs']:
     if j.get('plain') or base['agency'] == 'plain':   # 30 Oct (Jason): agents who add their own graphics get clean photos — no pins, no boundary, no text
         base['plain'] = 1; base['agency'] = 'grey'; j['poly'] = None
     if j.get('portrait'): base['portrait'] = 1   # booking note asked for vertical drone photos
-    for k in ('area', 'areaSource', 'lens', 'zone'):   # from the title / strata plan / agent's sketch in Dropbox
+    for k in ('area', 'areaSource', 'lens', 'zone', 'noArea'):   # 8 Dec: noArea reason travels to mkday's land-size gate   # from the title / strata plan / agent's sketch in Dropbox
         if j.get(k): base[k] = j[k]
     if nad and (j.get('poly') or j.get('nadirSplit')):   # 2 Nov: nadirSplit = top-down gets its own job (street-at-bottom turn) even with no boundary (subdivided/strata lot)
         obl = [f for f in ph if f not in nad]
@@ -124,7 +124,7 @@ for j in D['jobs']:
         for f in nads[1:]:
             dy = abs((yaw(f) - yaw(pick[0]) + 180) % 360 - 180)
             if dy > 25 or abs(alt(f) - alt(pick[0])) > 8: pick.append(f); break
-        if j.get('nadirPick'): pick = [f for p in j['nadirPick'] for f in nads if p in os.path.basename(f)][:2] or pick   # 5 Nov: nadirPick order decides which frame is __nadir (road at bottom)
+        if j.get('nadirPick'): pick = [f for p in j['nadirPick'] for f in nads if p in os.path.basename(f)][:int(j.get('nadirMax', 2))] or pick   # 8 Dec: nadirMax 3 when the shooter took three top-downs (publish every one)   # 5 Nov: nadirPick order decides which frame is __nadir (road at bottom)
         # 4 Nov (Jason): EVERY job gets two top-downs — __nadir with the ROAD AT THE BOTTOM and __nadir2 with the ROAD ON THE SIDE
         # (as shot when the road already runs down a side). Only one top-down shot -> it is used for both (noDup:1 turns this off).
         if len(pick) == 1 and not j.get('noDup'): pick = [pick[0], pick[0]]

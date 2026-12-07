@@ -441,3 +441,10 @@ use the boundary figure, and DJI gimbal yaw can be ~36° off flight yaw on top-d
 - Every Laurie Kelly job (lauriekelly.com.au → `black`, or `lk` board): RED lot outline (#E2181C), no blur outside, bold white m² and, under it, the zoning code (e.g. R20). Matches Devon's 31 Middleton finals.
 - Zoning: set `"zone": "R20"` on the job in days/<day>.json, from the council IntraMaps zoning layer (same council source as land size). No confirmed zoning → leave `zone` out (m² only). Never guess an R-code.
 - Side lengths only from a plan/title as always (`lens`).
+
+## 8 Dec 2026 (morning run for Mon 7 Dec)
+- Three top-downs shot (12 Pindipindi Lp): `"nadirMax": 3` on the job lets nadirPick keep all three (__nadir, __nadir2, __nadir3); mkday/fencefix already handle __nadirN.
+- `"noArea": "<reason>"` in the day file now travels through prep_day to mkday's land-size gate.
+- Serpentine Jarrahdale IntraMaps (ser.spatial.t1cloud.com, TechnologyOne) returns 403 "automated AI crawler agents blocked" to the Browser pane — no council land size for SJ Shire from the mini; Chrome had two connected browsers and none selected (unattended run can't choose).
+- WA schools online (det.wa.edu.au) intake polygons are `LineString` rings, not Polygon — treat the coordinates as the ring. 12 Pindipindi Lp is in zone for West Byford PS and Byford Secondary College.
+- Parity FAIL on 3 auto-levelled obliques (0329/0331/0333: pins/sky differ between batch and portal render) — same result after a clean re-run; job went to editor, flagged.

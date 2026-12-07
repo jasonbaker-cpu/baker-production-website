@@ -1,0 +1,98 @@
+{
+ "label": "Mon 7 Dec 2026",
+ "jobs": [
+  {
+   "slug": "12_pindipindi_lp",
+   "addr": "12 Pindipindi Lp, Byford WA 6122",
+   "who": "Ronnie Singh \u00b7 First National RS Group",
+   "agency": "fn-rs",
+   "photos": "batch/12_pindipindi_lp/raw",
+   "map": "batch/12_pindipindi_lp/12_pindipindi_lp_places.json",
+   "poly": [
+    [
+     -32.20736059930469,
+     115.97952144451722
+    ],
+    [
+     -32.20763113862359,
+     115.97952344192561
+    ],
+    [
+     -32.207632046338446,
+     115.9793537367519
+    ],
+    [
+     -32.20749677667119,
+     115.97935274505238
+    ],
+    [
+     -32.20736150700377,
+     115.9793517393529
+    ]
+   ],
+   "notes": "Entry Notes: meet ronnie at the property. Amenities or features to highlight: -. Strata: -. Land size: -. Title/land plan: -. Specific boundaries or land features to mark: -.",
+   "nadirMax": 3,
+   "nadirPick": [
+    "_0324_",
+    "_0326_",
+    "_0325_"
+   ],
+   "streetRot": {
+    "12_pindipindi_lp__nadir": 180,
+    "12_pindipindi_lp__nadir2": 0,
+    "12_pindipindi_lp__nadir3": 0
+   },
+   "noArea": "No land size from the agent (booking '-', no title/plan in Dropbox, no email); Serpentine Jarrahdale IntraMaps (TechnologyOne) refuses the automated browser (403)",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/07-12-2026/12 Pindipindi Lp, Byford WA 6122, Australia/Aerial - Drone Photography",
+   "docs": [
+    {
+     "name": "12_pindipindi_lp_byford_map.html",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/07-12-2026/12 Pindipindi Lp, Byford WA 6122, Australia/Aerial - Drone Photography/12_pindipindi_lp_byford_map.html"
+    }
+   ],
+   "remove": {
+    "dji_fly_20261207_143710_0324_1796637451004_photo.JPG": [
+     {
+      "sheet": [
+       968,
+       428,
+       1102,
+       798
+      ]
+     }
+    ],
+    "dji_fly_20261207_143718_0325_1796637449842_photo.JPG": [
+     {
+      "sheet": [
+       808,
+       798,
+       1092,
+       907
+      ]
+     }
+    ],
+    "dji_fly_20261207_143724_0326_1796637448379_photo.JPG": [
+     {
+      "sheet": [
+       783,
+       768,
+       1037,
+       866
+      ]
+     }
+    ]
+   },
+   "edgeOff": {
+    "2": -0.4,
+    "3": -0.5,
+    "4": 0.5
+   },
+   "edgeOffs": {
+    "12_pindipindi_lp__nadir3": {
+     "0": 0.4,
+     "3": -0.45
+    }
+   }
+  }
+ ]
+}
