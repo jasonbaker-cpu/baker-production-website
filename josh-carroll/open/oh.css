@@ -83,7 +83,9 @@ legend{font-size:14px;font-weight:700;margin-bottom:8px;padding:0}
 .chip{position:relative}
 .chip input{position:absolute;opacity:0;width:1px;height:1px}
 .chip span{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;cursor:pointer;background:var(--bg);font-weight:500}
-.chip input:checked+span{background:var(--gum);color:var(--gum-ink);border-color:var(--gum)}
+.chips{padding:6px 0 0 6px;gap:12px}
+.chip input:checked+span{position:relative;background:var(--gum);color:#fff;border-color:var(--gum);font-weight:700;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--gum)}
+.chip input:checked+span::before{content:"\2713";position:absolute;top:-9px;left:-9px;width:22px;height:22px;border-radius:50%;background:var(--sun);color:#141414;font-size:13px;font-weight:800;line-height:22px;text-align:center;box-shadow:0 0 0 2px #fff}
 .chip input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .fine{font-size:12.5px;color:var(--muted)}
