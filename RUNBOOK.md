@@ -448,3 +448,9 @@ use the boundary figure, and DJI gimbal yaw can be ~36° off flight yaw on top-d
 - Serpentine Jarrahdale IntraMaps (ser.spatial.t1cloud.com, TechnologyOne) returns 403 "automated AI crawler agents blocked" to the Browser pane — no council land size for SJ Shire from the mini; Chrome had two connected browsers and none selected (unattended run can't choose).
 - WA schools online (det.wa.edu.au) intake polygons are `LineString` rings, not Polygon — treat the coordinates as the ring. 12 Pindipindi Lp is in zone for West Byford PS and Byford Secondary College.
 - Parity FAIL on 3 auto-levelled obliques (0329/0331/0333: pins/sky differ between batch and portal render) — same result after a clean re-run; job went to editor, flagged.
+
+## LAND SIZE — STANDING RULE (Jason, 8 Dec 2026: "super important")
+1. Land plan / title / strata plan in Dropbox or from the agent — ALWAYS first.
+2. Otherwise the RIGHT council's IntraMaps (council_maps.json; Swan/Belmont need Jason's OK on the disclaimer). Name the council in areaSource.
+3. NEVER property.com.au or any portal, never cadastre maths. No source → noArea with the reason, flag it, publish without m².
+mkday.py refuses any area whose areaSource doesn't name a plan/title or council IntraMaps.

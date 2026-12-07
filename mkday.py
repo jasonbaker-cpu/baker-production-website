@@ -87,13 +87,16 @@ for slug, m in META.items():
     for nv in nads:
         if os.environ.get('SKIP_AREA'): break
         if not nv.get('poly') and not nv.get('pxpoly'): continue
-        if not any(x and (x.get('area') or x.get('noArea')) for x in (nv, m, oj)):
-            pass
         src = ' '.join(str((x or {}).get('areaSource','')) for x in (nv, m, oj)).lower()
         if any(k in src for k in ('property.com','realestate.com','domain.com','reiwa','onthehouse')):
             sys.exit(f"STOP: {nv['slug']} land size came from a listing portal ({src.strip()}). Use the agent's plan/title/land size, else the council IntraMaps.")
         if not any(x and (x.get('area') or x.get('noArea')) for x in (nv, m, oj)):
             sys.exit(f"STOP: {nv['slug']} has a lot boundary but no land size. Set \"area\" + \"areaSource\" (from the booking/email/Dropbox plan or title, else the council IntraMaps — never property.com.au) or \"noArea\": \"<reason>\".")
+        # 8 Dec (Jason): "never grab the number from property.com.au, always the right council IntraMap, or the land plan if it's there (more important)".
+        # An area must name an allowed source: a plan/title (first choice) or the council IntraMaps. Cadastre maths, Landgate estimates or portals never count.
+        has_area = any(x and x.get('area') for x in (nv, m, oj))
+        if has_area and not any(k in src for k in ('title','ct ','plan','dp ','ssp','sp ','diagram','deposited','strata','survey','sketch','intramaps','council','agent','booking')):
+            sys.exit(f"STOP: {nv['slug']} land size has no accepted source ({src.strip() or 'none'}). areaSource must be the land plan/title, or the council IntraMaps (name the council). Never property.com.au or cadastre maths.")
     os.makedirs(f'{OUT}{slug}', exist_ok=True)
     src_dir = f'{OUT}{slug}/src/'; shutil.rmtree(src_dir, ignore_errors=True); shutil.rmtree(f'{OUT}{slug}/src-top/', ignore_errors=True); os.makedirs(src_dir)
     proj, names, full_names = None, [], []
