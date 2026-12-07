@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-AU">
+<html lang="en-AU" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -26,16 +26,7 @@
   --display:"Young Serif",Georgia,serif;
   --body:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#101612; --surface:#18211c; --sunk:#141c17; --ink:#e6ece5; --muted:#a2afa5; --line:#2b3830;
-  --gum:#0b1510; --gum-ink:#e6ece5; --sun:#efbd4c; --sun-soft:#3a2f14; --sun-ink:#231b05;
-  --hot:#ee7d66; --hot-soft:#3d211b; --warm:#e0a94e; --warm-soft:#382a14; --cold:#8fb0c9; --cold-soft:#1c2a35;
-  --good:#6cc690; --good-soft:#18301f; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#101612; --surface:#18211c; --sunk:#141c17; --ink:#e6ece5; --muted:#a2afa5; --line:#2b3830;
-  --gum:#0b1510; --gum-ink:#e6ece5; --sun:#efbd4c; --sun-soft:#3a2f14; --sun-ink:#231b05;
-  --hot:#ee7d66; --hot-soft:#3d211b; --warm:#e0a94e; --warm-soft:#382a14; --cold:#8fb0c9; --cold-soft:#1c2a35;
-  --good:#6cc690; --good-soft:#18301f; color-scheme:dark}
+
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--gum)}
