@@ -33,6 +33,17 @@
   ol{margin:0;padding-left:20px;color:var(--muted);font-size:14px;display:flex;flex-direction:column;gap:4px}
   .foot{font-size:12px;color:var(--faint);text-align:center}
   .foot a{color:var(--faint)}
+  h2{margin:8px 0 -6px;font-family:var(--display);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .goal{background:#e8f1f3;color:#16343c;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.45}
+  @media (prefers-color-scheme:dark){.goal{background:#16343c;color:#e8f1f3}}
+  .tile{display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:var(--ink);background:var(--sunk);border-radius:16px;padding:16px;min-height:64px}
+  .tile:hover{filter:brightness(.98)}
+  .tile:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  .tile .ic{font-size:26px;line-height:1}
+  .tile b{display:block;font-size:17.5px;font-family:var(--display)}
+  .tile small{display:block;color:var(--muted);font-size:14.5px;line-height:1.4;margin-top:2px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .card{max-width:460px}
 </style>
 </head>
 <body>
@@ -40,19 +51,30 @@
   <span class="brand"><i>B</i>Baker Production</span>
   <h1>Heathridge Number One</h1>
   <p class="who">Josh Carroll · Professionals Carroll Property Group</p>
-  <p>Your videos, what's posted, your followers and appraisals from Instagram, all in one place. Leads and content in one app on this website.</p>
-  <a class="btn" href="/josh-carroll/app-t4h9/#content">Open my content tracker</a>
-  <a class="btn" href="/josh-carroll/app-t4h9/#today" style="background:#0f1315">Open Heathridge: my leads</a>
-  <a class="btn" href="/josh-carroll/book-h6k3/" style="background:#24505c">Open my Buyer Book</a>
-  <a class="btn" href="/josh/calls/" style="background:#24505c">Seller calls + road to 100</a>
-  <a class="btn ghost" href="/josh/guide/">The full guide</a>
-  <a class="btn ghost" href="https://www.instagram.com/joshcarrollrealestate/" target="_blank" rel="noopener">My Instagram</a>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+  <div class="goal" role="note"><b>Goal: 100 sales a year.</b> 65 in 2027, 100 from 2028 – about 2 a week. Everything you need is on this page. Save it to your home screen.</div>
+
+  <h2>Every day</h2>
+  <a class="tile" href="/josh/calls/"><span class="ic" aria-hidden="true">📞</span><span><b>Seller calls</b><small>Homes sitting 45+ days with other agents, refreshed every Monday. Start on "Due today". The plan to 100 is in here too.</small></span></a>
+  <a class="tile" href="/josh-carroll/book-h6k3/"><span class="ic" aria-hidden="true">📒</span><span><b>Buyer Book</b><small>Every buyer, matched to every home. Today's buyer calls are at the top.</small></span></a>
+  <a class="tile" href="/josh-carroll/open/"><span class="ic" aria-hidden="true">🏡</span><span><b>Open home sign-in</b><small>Hand buyers your phone or an iPad at the door. They go straight into your Buyer Book.</small></span></a>
+
+  <h2>Content &amp; leads</h2>
+  <a class="btn" href="/josh-carroll/app-t4h9/#content">My content tracker</a>
+  <a class="btn" href="/josh-carroll/app-t4h9/#today" style="background:#0f1315">My leads (valuation &amp; Instagram)</a>
+  <div class="two">
     <a class="btn ghost" href="/josh-carroll/">My valuation page</a>
-    <a class="btn ghost" href="/josh-carroll/register.html">My buyer register</a>
+    <a class="btn ghost" href="https://www.instagram.com/joshcarrollrealestate/" target="_blank" rel="noopener">My Instagram</a>
+    <a class="btn ghost" href="/josh/guide/">Content guide</a>
+    <a class="btn ghost" href="/josh-carroll/register.html">Buyer sign-up page</a>
   </div>
+
+  <h2>Your week in one line</h2>
+  <p>Calls before 11am every weekday · 4–5 appraisals a week · every open home buyer into the Buyer Book · 1 reel a week · send Jason your numbers on Monday.</p>
+
+  <h2>First time</h2>
   <ol>
-    <li>Sign in with Google the first time. Jason adds your email so it opens.</li>
+    <li>Open the Buyer Book and your leads app once and sign in with Google. Jason adds your email so they open.</li>
+    <li>On your phone: Share → Add to Home Screen on this page, the Buyer Book and Seller calls.</li>
     <li>In Content, tap each video along as it's filmed and posted, and paste the Instagram link.</li>
     <li>Hit "+ Appraisal from Instagram" whenever one comes in.</li>
     <li>Before you boost a reel, open Heathridge → Links → + Reel link, and use that link in the ad.</li>

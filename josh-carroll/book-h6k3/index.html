@@ -1580,7 +1580,7 @@ document.addEventListener("input",function(e){
 document.addEventListener("change",function(e){
   var t=e.target;
   if(t.id==="impFile"&&t.files&&t.files[0]){readFile(t.files[0]);return;}
-  if(t.id==="meSel"){state.me=t.value;state.scoreWho=null;state.scope="mine";try{localStorage.setItem("bb_me",state.me);}catch(x){}render();return;}
+  if(t.id==="meSel"){state.me=t.value;state.scoreWho=null;state.scope="mine";try{localStorage.setItem("bb_me_jc",state.me);}catch(x){}render();return;}
   if(t.dataset&&t.dataset.impCol!=null&&imp){var c=t.dataset.impCol;if(t.value){Object.keys(imp.map).forEach(function(k){if(imp.map[k]===t.value&&k!==c)delete imp.map[k];});imp.map[c]=t.value;}else delete imp.map[c];var sc=document.querySelector(".drawer .body").scrollTop;showDrawer(importHtml());document.querySelector(".drawer .body").scrollTop=sc;return;}
   if(t.id==="impSkipDup"&&imp){imp.skipDup=t.checked;showDrawer(importHtml());return;}
   if(t.id==="impKeep"&&imp){imp.keepOther=t.checked;showDrawer(importHtml());return;}
@@ -1598,7 +1598,7 @@ document.addEventListener("submit",function(e){e.preventDefault();});
 window.addEventListener("hashchange",function(){var h=location.hash.slice(1);if(["today","pools","demand","buyers","prospects","sellers","past","match","score","guide"].indexOf(h)>-1&&h!==state.tab){state.tab=h;render();}});
 
 /* ---------- boot ---------- */
-try{state.me=localStorage.getItem("bb_me")||"";}catch(x){state.me="";}
+try{state.me=localStorage.getItem("bb_me_jc")||"";}catch(x){state.me="";}
 (function(){var h=location.hash.slice(1);if(["today","pools","demand","buyers","prospects","sellers","past","match","score","guide"].indexOf(h)>-1)state.tab=h;})();
 render();
 var booted=false,subs=[];
@@ -1621,7 +1621,7 @@ window.addEventListener("bb-auth",function(ev){
   document.getElementById("gate").hidden=true;
   state.db=d.db;state.user={email:d.email,admin:d.admin};state.dbMode="db";state.canWrite=true;booted=true;
   state.ready={b:false,s:false,p:false};
-  var myName=d.name||"";if(!state.me&&myName&&agents().indexOf(myName)>-1){state.me=myName;try{localStorage.setItem("bb_me",myName);}catch(x){}}
+  var myName=d.name||"";if(!state.me&&myName&&agents().indexOf(myName)>-1){state.me=myName;try{localStorage.setItem("bb_me_jc",myName);}catch(x){}}
   render();
   function fail(e){if(e&&e.code==="permission-denied"){gate("Your access has changed.",false,"Ask Jason to check you're still on the access list.",true);}render();}
   subs.push(d.db.collection("buyers").onSnapshot(function(s){state.buyers=rows(s);state.ready.b=true;render();},fail));
