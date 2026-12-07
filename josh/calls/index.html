@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141412" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>Seller Calls – Josh Carroll – Heathridge &amp; the coast</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{
+  --bg:#f7f6f3; --card:#fff; --fg:#1d1c19; --muted:#6b675f; --line:#e4e1da;
+  --accent:#8a5a00; --accent-soft:#f3e7cc;
+  --good:#1f7a4d; --good-soft:#dff1e7; --skip:#6b675f; --skip-soft:#ecebe7; --warn:#a4541a; --warn-soft:#f7e6d8;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#141412; --card:#1e1d1a; --fg:#f1efe9; --muted:#a39e93; --line:#33312c;
+  --accent:#e0a93a; --accent-soft:#3a2f14;
+  --good:#5fc892; --good-soft:#173326; --skip:#a39e93; --skip-soft:#2a2926; --warn:#e59a5c; --warn-soft:#3a2617; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.45;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 16px max(40px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--display);font-size:22px;font-weight:600;margin:0}
+.sub{color:var(--muted);font-size:13px}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--good);width:0;transition:width .3s}
+.stats{display:flex;gap:14px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.stats b{color:var(--fg);font-weight:600}
+.filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 12px;font:500 13px var(--body);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.days{display:inline-flex;align-self:flex-start;gap:6px;align-items:baseline;background:var(--warn-soft);color:var(--warn);border-radius:999px;padding:4px 12px;font:600 13px var(--body)}
+.agent{font-family:var(--display);font-size:26px;font-weight:600;line-height:1.15;margin:0}
+.agency{color:var(--muted);margin-top:2px}
+.num{width:100%;min-height:50px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);font:500 17px var(--body);padding:0 14px}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.prop{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:4px}
+.addr{font-weight:600;font-size:16px}
+.meta{color:var(--muted);font-size:13px}
+.note{background:var(--accent-soft);color:var(--accent);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:500}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;border-radius:14px;border:0;font:600 17px var(--body);cursor:pointer;text-decoration:none}
+.btn-call{background:var(--good);color:#fff}
+.btn-skip{background:var(--skip-soft);color:var(--fg)}
+.btn:active{transform:scale(.98)}
+.links{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+.links a,.linkbtn{color:var(--accent);font-weight:500;text-decoration:none;background:none;border:0;padding:0;font:500 14px var(--body);cursor:pointer}
+.done{text-align:center;padding:36px 20px}
+.done h2{font-family:var(--display);margin:0 0 6px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.log{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.log li{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:13px;border-top:1px solid var(--line);padding-top:8px}
+.tag{font-size:11px;font-weight:600;border-radius:6px;padding:2px 7px;flex:none}
+.tag.called{background:var(--good-soft);color:var(--good)}
+.tag.skipped{background:var(--skip-soft);color:var(--skip)}
+.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--fg);color:var(--bg);border-radius:12px;padding:10px 14px;font-size:14px;display:none;gap:14px;align-items:center;z-index:5}
+.toast button{background:none;border:0;color:var(--accent);font:600 14px var(--body);cursor:pointer}
+
+.list{display:grid;gap:10px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px}
+.row.is-done{opacity:.55}
+.gone{background:#fde8e4;color:#b3261e;border-radius:8px;padding:6px 10px;font:600 13px var(--body);margin-top:6px}
+.rtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.raddr{font-weight:600;font-size:16px;line-height:1.25}
+.rdays{flex:none;background:var(--warn-soft);color:var(--warn);border-radius:999px;padding:2px 10px;font:600 12px var(--body)}
+.rbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rbtns .btn{min-height:44px;font-size:15px;border-radius:11px}
+.row .num{min-height:44px;font-size:15px}
+.sec{font:600 13px var(--body);color:var(--muted);margin:6px 2px 0;letter-spacing:.02em}
+
+.guide{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.guide summary{font:600 15px var(--body);cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary::after{content:"Open";color:var(--accent);font-size:13px}
+.guide[open] summary::after{content:"Close"}
+.guide h3{font:600 14px var(--display);margin:16px 0 6px;color:var(--accent)}
+.guide ol,.guide ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px}
+.guide .say{background:var(--bg);border-left:3px solid var(--accent);border-radius:8px;padding:10px 12px;font-size:14px;margin:8px 0;font-style:italic}
+.guide .warn{background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:13px;margin-top:14px}
+
+.letter{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:14px;white-space:pre-wrap;line-height:1.5;margin-top:8px}
+.copy{margin-top:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:8px 14px;font:600 13px var(--body);cursor:pointer}
+
+.goal{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:10px}
+.goal-top{display:flex;justify-content:space-between;align-items:baseline}
+.goal-num{font:600 28px var(--display)}
+.goal-num small{font-size:15px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.kpi b{display:block;font:600 18px var(--display)}
+.kpi span{font-size:11px;color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:8px 4px;font:600 13px var(--body);cursor:pointer}
+.tab[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.act{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;min-height:42px;font:600 13px var(--body);cursor:pointer}
+.sel{width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);font:500 14px var(--body);padding:0 10px}
+.hist{font-size:12px;color:var(--muted)}
+.due{color:var(--warn);font-weight:600}
+
+.must{background:var(--good-soft);border:2px solid var(--good);border-radius:14px;padding:14px 16px;font-size:14px;display:grid;gap:6px}
+.must b.h{font:600 15px var(--display);color:var(--good);letter-spacing:.02em}
+
+
+/* --- layout: phone (default) / tablet / desktop --- */
+.side,.main{display:flex;flex-direction:column;gap:16px;min-width:0}
+@media (min-width:700px){
+  .wrap{max-width:920px;padding-left:24px;padding-right:24px}
+  .list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .filters{flex-wrap:wrap;overflow:visible}
+}
+@media (min-width:1100px){
+  .wrap{max-width:1400px;display:grid;grid-template-columns:400px minmax(0,1fr);gap:28px;align-items:start;padding:32px 32px 56px}
+  .side{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow-y:auto;padding-right:4px;scrollbar-width:thin}
+  .main .tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 8px;margin-top:-12px}
+  .list{grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px}
+}
+@media (max-width:420px){.tab{font-size:12px;white-space:nowrap;padding:8px 2px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside class="side">
+  <div>
+    <h1>Seller calls – Heathridge &amp; the coast</h1>
+    <div class="sub">Sellers whose listing has sat 45+ days · longest first · Professionals Carroll listings excluded</div>
+  </div>
+  <div class="must"><b class="h">⭐ The goal – 100 sales a year</b><div>65 sales in 2027, 100 a year from 2028. That's 2 sales a week. Open <b>Road to 100</b> below for the plan, and run every buyer through your <a href="/josh-carroll/book-h6k3/" style="color:inherit;text-decoration:underline">Buyer Book</a>.</div></div>
+  <details class="guide" id="plan">
+    <summary>Road to 100 – the plan</summary>
+    <h3>Where you are now</h3>
+    <ul>
+      <li>About 43 sales in the last 12 months on Domain, most of them joint with Wayne. Average days on market around 26 – faster than most of the agents on this list.</li>
+      <li>100 a year is roughly 2.3× today. Doing it in one jump means burning out. So: <b>65 in 2027, 100 in 2028.</b></li>
+    </ul>
+    <h3>The maths (at 100 a year)</h3>
+    <ul>
+      <li>100 sales ≈ <b>110 listings</b> (about 9 in 10 of your listings sell).</li>
+      <li>110 listings at 1 in 3 appraisals won ≈ <b>330 appraisals a year – about 7 a week.</b></li>
+      <li>7 appraisals a week takes roughly <b>150 calls a week</b> plus doors, open homes and content.</li>
+      <li>2027 (65 sales): about 72 listings, <b>4–5 appraisals and 100 calls a week.</b></li>
+    </ul>
+    <h3>Where the 110 listings come from</h3>
+    <ul>
+      <li><b>Past clients &amp; database – 25.</b> Every past seller and buyer from you and Wayne gets a call twice a year and a market update every quarter. Repeat and referral business is the cheapest listing there is.</li>
+      <li><b>Buyer Book – 25.</b> Every open home buyer goes in the book. Ask everyone: "Do you need to sell before you buy?" Those are sellers.</li>
+      <li><b>Heathridge, Beldon, Edgewater farm – 20.</b> Doorknock 20 homes around every listing and sale, a just-listed/just-sold card each month, and the monthly "what sold in Heathridge" video.</li>
+      <li><b>Instagram &amp; valuation page – 15.</b> 1 reel a week, every reel ends with "DM me 'value' for a price on your home". Leads land in your app.</li>
+      <li><b>This seller list – 12.</b> About 1 listing a month from homes that sat or expired with other agents.</li>
+      <li><b>Office rent roll – 8.</b> Landlords from Professionals Carroll's PM book with leases ending: "Hold or sell?"</li>
+      <li><b>Referral partners – 5.</b> Brokers, settlement agents, builders. Thank every referral properly.</li>
+    </ul>
+    <h3>What has to change to get there</h3>
+    <ul>
+      <li><b>Hire a sales assistant once you're on pace for 60.</b> At 100 sales you can't also do the admin. They run campaigns, vendor reports, open home sign-ins and the Buyer Book; you prospect, appraise and negotiate.</li>
+      <li><b>Every listing looks like the best on the street.</b> Full Baker shoot – photos, video, drone, floor plan. It wins the next listing on that street.</li>
+      <li><b>Track it weekly.</b> Calls, appraisals, listings and sales every Monday. If appraisals are short, calls go up that week.</li>
+    </ul>
+    <h3>Milestones</h3>
+    <ul>
+      <li>End of March 2027: on pace for 65 (about 16 sales in the quarter, 5 appraisals a week).</li>
+      <li>Mid-2027: assistant hired.</li>
+      <li>End of 2027: 65 sold, 400+ buyers in the Buyer Book.</li>
+      <li>2028: 100 sold – 25 a quarter.</li>
+    </ul>
+  </details>
+  <details class="guide" id="guide">
+    <summary>Josh's guide – how to win these</summary>
+    <h3>1. Timing is everything</h3>
+    <ul>
+      <li>These sellers are still signed with another agent. Don't pitch to list while that agreement is running.</li>
+      <li>Every Monday the list is refreshed. Any home that has dropped off REIWA (withdrawn or expired) moves to the top – that seller is <b>hot</b>. Contact them that week.</li>
+      <li>Until then, build the relationship: a letter, a nearby sold result, a market update. Be the name they remember.</li>
+    </ul>
+    <h3>2. Before you call or knock</h3>
+    <ul>
+      <li>Check the number against the Do Not Call Register.</li>
+      <li>Look at the REIWA listing: price history, photos, how long it's sat, what's weak.</li>
+      <li>Find 3–4 nearby homes that sold in under 30 days – ideally your own. Know what they did differently.</li>
+    </ul>
+    <h3>3. Open with a question, not a pitch</h3>
+    <div class="say">"Hi, it's Josh Carroll from Professionals Carroll in Heathridge. I noticed your home on Montebello Avenue has been on the market a while – I'm not calling to criticise anyone, I'm just curious: what feedback have you been getting from buyers?"</div>
+    <ul>
+      <li>Then listen. Find the real reason: price, presentation, the agent going quiet, or the wrong buyers.</li>
+      <li>Never bag their current agent – they chose them.</li>
+      <li>Check your Buyer Book before the call: "I've got 3 buyers looking for exactly this" is the strongest opener there is.</li>
+    </ul>
+    <h3>4. Show the plan</h3>
+    <ul>
+      <li><b>Relaunch it as new:</b> buyers have scrolled past the current photos for months. Fresh photos, twilight, video and a floor plan (Baker Production) make it a new listing again.</li>
+      <li>Show a before/after on your phone: their current photos vs what you'd shoot.</li>
+      <li><b>Price with a review date:</b> "We launch at X. If enquiry isn't there by day 14, we adjust together."</li>
+      <li>Bring your own fast sales nearby as proof.</li>
+    </ul>
+    <h3>5. Close and follow up</h3>
+    <ul>
+      <li>Ask for the appraisal visit on the first call: "Can I pop past Thursday at 4 and show you the plan in person?"</li>
+      <li>Written proposal within 24 hours of the visit. Text the next day.</li>
+      <li>Most sellers take 3–5 touches. Mark each one here and keep going.</li>
+    </ul>
+    <h3>6. Letterbox drop template</h3>
+    <ul>
+      <li>Use this while the seller is still signed – it's an introduction, not a pitch to list.</li>
+      <li>Fill in the [brackets], print on letterhead, and handwrite the first name if you know it. Add a sticky note: "Happy to chat – Josh".</li>
+      <li>Follow up 7 days later with a second card (a nearby sold result), then again when the listing drops off REIWA.</li>
+    </ul>
+    <div class="letter" id="letterText">Dear Homeowner,
+
+I noticed your home at [ADDRESS] has been on the market for a little while, and I wanted to reach out with something useful rather than a sales pitch.
+
+In the past few months, homes nearby like [NEARBY SALE 1] and [NEARBY SALE 2] sold in under [X] days. In my experience, when a home sits longer than that, it's rarely the home itself. It's usually one of three things: the price, how it's presented online, or how it was launched to buyers.
+
+Buyers have now seen your current photos many times, and they scroll past them. A fresh relaunch – new professional photos, a twilight shot, video and a floor plan, with an updated price strategy – can make your home feel brand new to the market again. I also keep a list of local buyers who are ready to move, and some of them may suit your home.
+
+When the time is right for you, I'd be happy to share a free, no-obligation plan showing exactly what I would do differently. No pressure – just a second opinion.
+
+Feel free to call or text me anytime on 0409 234 500.
+
+Kind regards,
+
+Josh Carroll
+Professionals Carroll Property Group, Heathridge
+0409 234 500</div>
+    <button class="copy" id="copyLetter">Copy letter</button>
+    <h3>7. The follow-up system (on this page)</h3>
+    <ul>
+      <li>Every time you do something, tap it: <b>Letter</b>, <b>Knock</b>, <b>Text</b> or <b>Called</b>. The page sets the next follow-up for you (letter 7 days, knock 5 days, call or text 3 days).</li>
+      <li>Start each day on <b>Due today</b> and clear it. Then work through <b>New</b>.</li>
+      <li>Move each seller along with the dropdown: Contacted → Talking → Appraisal booked → Listed with Josh. "Not interested" takes them off the list.</li>
+      <li>Use the notes box for anything you learn (when their agreement ends, the price they want, who decides).</li>
+      <li>Cadence for each seller: letter → knock a week later → card with a nearby sale → knock again when the listing drops off REIWA.</li>
+    </ul>
+    <div class="warn">Talking to a seller who's still signed with another agent can breach the REIWA Code. Confirm with REIWA what's allowed, and focus your pitch on listings that have ended.</div>
+  </details>
+  <details class="guide" id="road">
+    <summary>Your patch – who you're up against</summary>
+    <h3>The patch</h3>
+    <ul>
+      <li>Heathridge, Beldon and Edgewater, plus Ocean Reef, Connolly, Craigie, Kallaroo and Mullaloo. About 165 homes on REIWA right now, and <b>43 of them have sat 45+ days</b> with other agencies – that's this list.</li>
+      <li>Ocean Reef (12) and Mullaloo (9) have the most stale stock – mostly $1.2m+ homes, so each one is a big commission. Edgewater 5, Heathridge 4, Kallaroo 4.</li>
+    </ul>
+    <h3>Who's sitting on stale stock</h3>
+    <ul>
+      <li><b>Realmark Urban</b> has the most – 10, all Nathan Whennen's, nearly all in Ocean Reef and on since June–September.</li>
+      <li>Haiven Property 9 (Hughes Group 3 in Mullaloo), The Agency 8 (including 2 Grevillea Way and 10 Traine Court in Heathridge), Julie Ormston &amp; Partners 3.</li>
+      <li>Never bag them – sellers chose them. Just be the agent with the better plan, the better presentation and the faster replies.</li>
+    </ul>
+    <h3>Your edge</h3>
+    <ul>
+      <li>You're the local: the office is on Caridean Street and you've got 5 live listings in the patch right now (Marybrook Road, Oakover Way, Caridean Street, Rudder Court and Kebroyd Way in Kallaroo). Use them: "I've got a home on your street's doorstep selling right now."</li>
+      <li>Your Buyer Book. A seller whose home has sat wants to hear one thing: "I've got buyers." Keep it full.</li>
+      <li>Your video and Instagram. Most agents on this list don't show up on camera. You do.</li>
+    </ul>
+    <h3>The weekly maths for this list</h3>
+    <ul>
+      <li>This list alone should give you about 1 listing a month – about 30 touches a week (6 a day).</li>
+      <li>The rest of the 100 comes from your database, open homes, the Buyer Book and your farm – see Road to 100.</li>
+    </ul>
+    <div class="warn">Always check numbers against the Do Not Call Register, and don't pitch sellers who are still signed with another agent – confirm with REIWA what's allowed.</div>
+  </details>
+  <details class="guide" id="week">
+    <summary>Josh's week – the routine</summary>
+    <h3>Every day</h3>
+    <ul>
+      <li><b>20 calls before 11am, every weekday</b> (30 a day once you're chasing 100). Calls before email, before the office, before anything.</li>
+      <li>Log every touch on this page (Letter / Knock / Text / Called). If it's not logged, it didn't happen.</li>
+      <li>Every new buyer goes in the Buyer Book the same day.</li>
+      <li>Clear <b>Due today</b> before you finish.</li>
+    </ul>
+    <h3>Monday – plan and follow up</h3>
+    <ul>
+      <li>Fill in last week's numbers. Short on appraisals? Add calls this week.</li>
+      <li>Check this list's hot sellers (dropped off REIWA) – call or knock this week.</li>
+      <li>Call every weekend open home buyer from the Buyer Book first.</li>
+      <li>Book this week's appraisals into the diary first, then plan everything around them.</li>
+    </ul>
+    <h3>Tuesday – prospect hard</h3>
+    <ul>
+      <li>9–11am: calls (this list, past clients, open home leads).</li>
+      <li>Afternoon: appraisals.</li>
+      <li>4–6pm: doorknock ~20 homes around your latest listing or sale. "I've just listed/sold on your street."</li>
+    </ul>
+    <h3>Wednesday – farm and content</h3>
+    <ul>
+      <li>9–11am: calls.</li>
+      <li>Letterbox drop to Heathridge/Beldon/Edgewater (first week of the month: just listed/just sold card; other weeks: letters to sellers on this list).</li>
+      <li>Film your weekly reel – a sold result, a local spot or a walk-through.</li>
+    </ul>
+    <h3>Thursday – landlords and appraisals</h3>
+    <ul>
+      <li>9–11am: calls – include landlords from the office rent roll with leases ending.</li>
+      <li>Afternoon: appraisals. Proposal sent within 24 hours of every one.</li>
+      <li>Post your reel.</li>
+    </ul>
+    <h3>Friday – close the week</h3>
+    <ul>
+      <li>9–11am: calls. Then update every seller on their campaign (calls, inspections, feedback). Happy sellers refer.</li>
+      <li>Ask every settled seller this week for a review.</li>
+      <li>Follow up every appraisal still undecided.</li>
+    </ul>
+    <h3>Saturday – open homes</h3>
+    <ul>
+      <li>An open home for every live listing. Every buyer signs in on the Buyer Book QR – every buyer is a possible seller.</li>
+      <li>Ask every group: "Do you need to sell before you buy?"</li>
+      <li>Knock 10 doors near each open home between sessions.</li>
+    </ul>
+    <h3>Sunday</h3>
+    <ul>
+      <li>Off.</li>
+    </ul>
+    <h3>What a good week looks like</h3>
+    <ul>
+      <li><b>2027:</b> 100 calls · 40 doors · 5 appraisals · 1–2 new listings · 1 reel · 10 new buyers in the book.</li>
+      <li><b>2028:</b> 150 calls · 60 doors · 7 appraisals · 2 new listings · 2 sales.</li>
+    </ul>
+  </details>
+  <div class="goal">
+    <div class="goal-top"><div class="goal-num"><span id="gList">0</span> <small>/ 1 listing this month</small></div><span class="sub" id="gMonth"></span></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="kpis">
+      <div class="kpi"><b id="kDue">0</b><span>due today</span></div>
+      <div class="kpi"><b id="kTouch">0</b><span>touches this week</span></div>
+      <div class="kpi"><b id="kTalk">0</b><span>talking</span></div>
+      <div class="kpi"><b id="kAppr">0</b><span>appraisals this month</span></div>
+    </div>
+    <div class="sub" id="gPace"></div>
+  </div>
+  </aside>
+<main class="main">
+  <div class="tabs" id="tabs"></div>
+  <div class="filters" id="filters"></div>
+  <div id="stage"></div>
+  <div class="sub">Days on market are estimated from REIWA listing order. Numbers, notes and progress save on this phone only. Check numbers against the Do Not Call Register before calling.</div>
+</main>
+</div>
+<div class="toast" id="toast"><span id="toastMsg"></span><button id="undoBtn">Undo</button></div>
+<script>
+const DATA = [{"id": 5015116, "agent": "Hughes Group", "agency": "Haiven Property", "address": "41 Tellen Street", "suburb": "Mullaloo", "days": 222, "price": "Mid to high $2ms", "note": "", "listed": "29 Apr 2026", "url": "https://reiwa.com.au/41-tellen-street-mullaloo-5015116/", "phone": "", "office": ""}, {"id": 5015756, "agent": "Matt Brace", "agency": "The Agency", "address": "3 Johnson Crescent", "suburb": "Mullaloo", "days": 220, "price": "Offers invited", "note": "", "listed": "1 May 2026", "url": "https://reiwa.com.au/3-johnson-crescent-mullaloo-5015756/", "phone": "", "office": ""}, {"id": 5017849, "agent": "Gaylene Bicheno", "agency": "The Agency", "address": "2 Grevillea Way (land)", "suburb": "Heathridge", "days": 214, "price": "Offers from $459,000", "note": "", "listed": "7 May 2026", "url": "https://reiwa.com.au/2-grevillea-way-heathridge-5017849/", "phone": "", "office": ""}, {"id": 5022529, "agent": "Jarrod O'Neil", "agency": "The Agency", "address": "24 Clareville Crescent", "suburb": "Kallaroo", "days": 200, "price": "Offers from $2m", "note": "", "listed": "21 May 2026", "url": "https://reiwa.com.au/24-clareville-crescent-kallaroo-5022529/", "phone": "", "office": ""}, {"id": 5029464, "agent": "Riqiu Li", "agency": "Honsun Realty", "address": "39 St Clair Circle", "suburb": "Edgewater", "days": 178, "price": "From $1,190,000", "note": "", "listed": "12 Jun 2026", "url": "https://reiwa.com.au/39-st-clair-circle-edgewater-5029464/", "phone": "", "office": ""}, {"id": 5039200, "agent": "Nathan Whennen", "agency": "Realmark Urban", "address": "4A Puritan Close", "suburb": "Ocean Reef", "days": 149, "price": "Offers from $1.25 million", "note": "", "listed": "11 Jul 2026", "url": "https://reiwa.com.au/4a-puritan-close-ocean-reef-5039200/", "phone": "", "office": ""}, {"id": 5040499, "agent": "Michael Edwards", "agency": "EMG X", "address": "75 Southern Cross Circle", "suburb": "Ocean Reef", "days": 145, "price": "All offers around $1.39m", "note": "", "listed": "15 Jul 2026", "url": "https://reiwa.com.au/75-southern-cross-circle-ocean-reef-5040499/", "phone": "", "office": ""}, {"id": 5041454, "agent": "Nathan Whennen", "agency": "Realmark Urban", "address": "75A Southern Cross Circle", "suburb": "Ocean Reef", "days": 142, "price": "From $1,290,000", "note": "", "listed": "18 Jul 2026", "url": "https://reiwa.com.au/75a-southern-cross-circle-ocean-reef-5041454/", "phone": "", "office": ""}, {"id": 5041786, "agent": "Jamie & Julie Cross", "agency": "Haiven Property", "address": "29 Pine Valley Pass", "suburb": "Connolly", "days": 141, "price": "Suit buyers from $3m", "note": "", "listed": "19 Jul 2026", "url": "https://reiwa.com.au/29-pine-valley-pass-connolly-5041786/", "phone": "", "office": ""}, {"id": 5043440, "agent": "Doreen Sharma", "agency": "The Agency", "address": "10 Traine Court (land)", "suburb": "Heathridge", "days": 136, "price": "Offers from $529,000", "note": "", "listed": "24 Jul 2026", "url": "https://reiwa.com.au/10-traine-court-heathridge-5043440/", "phone": "", "office": ""}, {"id": 5045146, "agent": "Nathan Whennen", "agency": "Realmark Urban", "address": "11 Yardarm Court", "suburb": "Ocean Reef", "days": 130, "price": "From $1,950,000", "note": "", "listed": "30 Jul 2026", "url": "https://reiwa.com.au/11-yardarm-court-ocean-reef-5045146/", "phone": "", "office": ""}, {"id": 5046323, "agent": "Annie Robinson", "agency": "Shyft Realty", "address": "297C Camberwarra Drive", "suburb": "Craigie", "days": 127, "price": "Contact agent", "note": "", "listed": "2 Aug 2026", "url": "https://reiwa.com.au/297c-camberwarra--drive-craigie-5046323/", "phone": "", "office": ""}, {"id": 5051269, "agent": "Nathan Whennen", "agency": "Realmark Urban", "address": "8 Fireball Way", "suburb": "Ocean Reef", "days": 112, "price": "Offers", "note": "", "listed": "17 Aug 2026", "url": "https://reiwa.com.au/8-fireball-way-ocean-reef-5051269/", "phone": "", "office": ""}, {"id": 5053325, "agent": "Nathan Whennen", "agency": "Realmark Urban", "address": "24 Cantara Rise", "suburb": "Ocean Reef", "days": 105, "price": "Set date sale (passed 8 Sep)", "note": "", "listed": "24 Aug 2026", "url": "https://reiwa.com.au/24-cantara-rise-ocean-reef-5053325/", "phone": "", "office": ""}, {"id": 5055413, "agent": "Nathan Whennen", "agency": "Realmark Urban", "address": "20 Cringle Street", "suburb": "Ocean Reef", "days": 98, "price": "$1,999,000", "note": "", "listed": "31 Aug 2026", "url": "https://reiwa.com.au/20-cringle-street-ocean-reef-5055413/", "phone": "", "office": ""}, {"id": 5057304, "agent": "Nathan Whennen", "agency": "Realmark Urban", "address": "12 Reacher Place", "suburb": "Ocean Reef", "days": 92, "price": "Offers", "note": "", "listed": "6 Sep 2026", "url": "https://reiwa.com.au/12-reacher-place-ocean-reef-5057304/", "phone": "", "office": ""}, {"id": 5058074, "agent": "Sangita Forrest", "agency": "Ray White North Quays", "address": "8 Bantry Court", "suburb": "Kallaroo", "days": 90, "price": "Contact agent", "note": "", "listed": "8 Sep 2026", "url": "https://reiwa.com.au/8-bantry-court-kallaroo-5058074/", "phone": "", "office": ""}, {"id": 5058269, "agent": "Hughes Group", "agency": "Haiven Property", "address": "3 Cuttle Court", "suburb": "Mullaloo", "days": 89, "price": "From $1.99m", "note": "", "listed": "9 Sep 2026", "url": "https://reiwa.com.au/3-cuttle-court-mullaloo-5058269/", "phone": "", "office": ""}, {"id": 5058343, "agent": "Luke Martin", "agency": "Julie Ormston & Partners", "address": "29 Lakehill Gardens", "suburb": "Edgewater", "days": 89, "price": "All offers presented", "note": "", "listed": "9 Sep 2026", "url": "https://reiwa.com.au/29-lakehill-gardens-edgewater-5058343/", "phone": "", "office": ""}, {"id": 5058860, "agent": "Gaylene Bicheno", "agency": "The Agency", "address": "41 Montebello Avenue", "suburb": "Heathridge", "days": 87, "price": "Offers invited", "note": "", "listed": "11 Sep 2026", "url": "https://reiwa.com.au/41-montebello-avenue-heathridge-5058860/", "phone": "", "office": ""}, {"id": 5062677, "agent": "Nathan Whennen", "agency": "Realmark Urban", "address": "34B Gnobar Way", "suburb": "Mullaloo", "days": 75, "price": "From $1,290,000", "note": "", "listed": "23 Sep 2026", "url": "https://reiwa.com.au/34b-gnobar-way-mullaloo-5062677/", "phone": "", "office": ""}, {"id": 5063199, "agent": "Lucia Assinder", "agency": "Modern RE", "address": "2A Oleander Way", "suburb": "Kallaroo", "days": 73, "price": "From $1,275,000", "note": "", "listed": "25 Sep 2026", "url": "https://reiwa.com.au/2a-oleander-way-kallaroo-5063199/", "phone": "", "office": ""}, {"id": 5063228, "agent": "Will Cleggett", "agency": "Modern RE", "address": "4 Link Way", "suburb": "Mullaloo", "days": 73, "price": "From $1,045,000", "note": "", "listed": "25 Sep 2026", "url": "https://reiwa.com.au/4-link-way-mullaloo-5063228/", "phone": "", "office": ""}, {"id": 5063260, "agent": "Luke Martin", "agency": "Julie Ormston & Partners", "address": "Lot 2, 6A Shingle Grove (land)", "suburb": "Edgewater", "days": 73, "price": "Contact agent", "note": "", "listed": "25 Sep 2026", "url": "https://reiwa.com.au/lot-2-6a-shingle--grove-edgewater-5063260/", "phone": "", "office": ""}, {"id": 5063308, "agent": "Hughes Group", "agency": "Haiven Property", "address": "7A Livonia Place", "suburb": "Mullaloo", "days": 73, "price": "From $1.8m", "note": "", "listed": "25 Sep 2026", "url": "https://reiwa.com.au/7a-livonia-place-mullaloo-5063308/", "phone": "", "office": ""}, {"id": 5064193, "agent": "Donna McSharry", "agency": "Haiven Property", "address": "129 Camberwarra Drive", "suburb": "Craigie", "days": 70, "price": "From $879,000", "note": "", "listed": "28 Sep 2026", "url": "https://reiwa.com.au/129-camberwarra-drive-craigie-5064193/", "phone": "", "office": ""}, {"id": 5064833, "agent": "Carl Freeman", "agency": "The Agency", "address": "6A Lytham Mews", "suburb": "Connolly", "days": 68, "price": "$2,149,000", "note": "", "listed": "30 Sep 2026", "url": "https://reiwa.com.au/6a-lytham-mews-connolly-5064833/", "phone": "", "office": ""}, {"id": 5065382, "agent": "Nathan Whennen", "agency": "Realmark Urban", "address": "73C Bacchante Circle", "suburb": "Ocean Reef", "days": 66, "price": "Offers from $1,270,000", "note": "", "listed": "2 Oct 2026", "url": "https://reiwa.com.au/73c-bacchante-circle-ocean-reef-5065382/", "phone": "", "office": ""}, {"id": 5065930, "agent": "Chris & Jai Lovell", "agency": "Haiven Property", "address": "13 Gambia Way", "suburb": "Beldon", "days": 64, "price": "Suit buyers high $400s", "note": "", "listed": "4 Oct 2026", "url": "https://reiwa.com.au/13-gambia-way-beldon-5065930/", "phone": "", "office": ""}, {"id": 5067540, "agent": "Chris & Jai Lovell", "agency": "Haiven Property", "address": "35 Coyle Road", "suburb": "Beldon", "days": 59, "price": "From $999,000", "note": "", "listed": "9 Oct 2026", "url": "https://reiwa.com.au/35-coyle-road-beldon-5067540/", "phone": "", "office": ""}, {"id": 5067795, "agent": "Jarrad O'Rourke", "agency": "O'Rourke Realty Investments", "address": "15 Steamer Court", "suburb": "Heathridge", "days": 58, "price": "From a million", "note": "", "listed": "10 Oct 2026", "url": "https://reiwa.com.au/15-steamer-court-heathridge-5067795/", "phone": "", "office": ""}, {"id": 5068496, "agent": "Brad & Josh Hardingham", "agency": "Haiven Property", "address": "7 Node Court", "suburb": "Mullaloo", "days": 56, "price": "Offers invited", "note": "", "listed": "12 Oct 2026", "url": "https://reiwa.com.au/7-node-court-mullaloo-5068496/", "phone": "", "office": ""}, {"id": 5068642, "agent": "Farhad Mogul", "agency": "Mark Hay Realty Group", "address": "31 Wisteria Parade", "suburb": "Edgewater", "days": 55, "price": "Offers from $949,000", "note": "", "listed": "13 Oct 2026", "url": "https://reiwa.com.au/31-wisteria-parade-edgewater-5068642/", "phone": "", "office": ""}, {"id": 5069095, "agent": "Carlo Coelho", "agency": "Haiven Property", "address": "3A Puritan Close", "suburb": "Ocean Reef", "days": 54, "price": "From $1.1M", "note": "", "listed": "14 Oct 2026", "url": "https://reiwa.com.au/3a-puritan-close-ocean-reef-5069095/", "phone": "", "office": ""}, {"id": 5069230, "agent": "Annie Robinson", "agency": "Shyft Realty", "address": "44B Eddystone Avenue", "suburb": "Craigie", "days": 54, "price": "Offers above $725,000", "note": "", "listed": "14 Oct 2026", "url": "https://reiwa.com.au/44b-eddystone--avenue-craigie-5069230/", "phone": "", "office": ""}, {"id": 5070225, "agent": "Lisa Barham", "agency": "The Agency", "address": "6 Pebble Beach Edge", "suburb": "Connolly", "days": 50, "price": "Second chance – within the $1.4s", "note": "", "listed": "18 Oct 2026", "url": "https://reiwa.com.au/6-pebble-beach-edge-connolly-5070225/", "phone": "", "office": ""}, {"id": 5070320, "agent": "Michael Zabel", "agency": "PropertyBay", "address": "9 Gardinia Place", "suburb": "Mullaloo", "days": 50, "price": "Mid to high $1 million", "note": "", "listed": "18 Oct 2026", "url": "https://reiwa.com.au/9-gardinia-place-mullaloo-5070320/", "phone": "", "office": ""}, {"id": 5070765, "agent": "Doreen Sharma", "agency": "The Agency", "address": "10 Bramble Place", "suburb": "Edgewater", "days": 48, "price": "Contact agent", "note": "", "listed": "20 Oct 2026", "url": "https://reiwa.com.au/10-bramble-place-edgewater-5070765/", "phone": "", "office": ""}, {"id": 5070794, "agent": "Ryan Smith", "agency": "WHITEFOX Subiaco Pty Ltd", "address": "37 Naval Parade (land)", "suburb": "Ocean Reef", "days": 48, "price": "Private negotiation", "note": "", "listed": "20 Oct 2026", "url": "https://reiwa.com.au/37-naval-parade-ocean-reef-5070794/", "phone": "", "office": ""}, {"id": 5070861, "agent": "Chris Kots", "agency": "Thought Leaders Real Estate", "address": "2 Gunida Street", "suburb": "Mullaloo", "days": 48, "price": "From $1,550,000", "note": "", "listed": "20 Oct 2026", "url": "https://reiwa.com.au/2-gunida--street-mullaloo-5070861/", "phone": "", "office": ""}, {"id": 5071230, "agent": "Sangita Forrest", "agency": "Ray White North Quays", "address": "1 Forestville Court", "suburb": "Kallaroo", "days": 47, "price": "Contact agent", "note": "", "listed": "21 Oct 2026", "url": "https://reiwa.com.au/1-forestville-court-kallaroo-5071230/", "phone": "", "office": ""}, {"id": 5071450, "agent": "Nathan Whennen", "agency": "Realmark Urban", "address": "20 Grantala Close", "suburb": "Ocean Reef", "days": 46, "price": "From $1,290,000", "note": "", "listed": "22 Oct 2026", "url": "https://reiwa.com.au/20-grantala-close-ocean-reef-5071450/", "phone": "", "office": ""}, {"id": 5071611, "agent": "Julie Ormston", "agency": "Julie Ormston & Partners", "address": "4 Gipsy Court", "suburb": "Beldon", "days": 46, "price": "Offers over $1.05m", "note": "", "listed": "22 Oct 2026", "url": "https://reiwa.com.au/4-gipsy-court-beldon-5071611/", "phone": "", "office": ""}];
+const KEY = 'baker-calls-josh-v1';
+const DAY = 864e5;
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { state = {}; }
+// migrate old called/skipped records
+for (const d of DATA) { const s = state[d.id]; if (s && s.s && !s.status) state[d.id] = {status: s.s==='skipped'?'not':'contacted', touches: s.s==='called'?[{k:'call',t:s.t}]:[], next: s.s==='called'? s.t+3*DAY : null}; }
+let filter = 'All', tab = 'due', undoSnap = null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const STAGES = {new:'New', contacted:'Contacted', talking:'Talking', appraisal:'Appraisal booked', listed:'Listed with Josh', not:'Not interested'};
+const GAP = {letter:7, knock:5, call:3, text:3};   // days until next follow-up
+const LABEL = {letter:'Letter', knock:'Door-knock', call:'Call', text:'Text'};
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+function rec(id){ return state[id] || {status:'new', touches:[], next:null}; }
+function startOfDay(){ const d=new Date(); d.setHours(0,0,0,0); return +d; }
+function fmt(t){ return new Date(t).toLocaleDateString('en-AU',{day:'numeric',month:'short'}); }
+function isOpen(r){ return r.status!=='listed' && r.status!=='not'; }
+function isDue(r){ return isOpen(r) && r.next && r.next < startOfDay()+DAY; }
+function goneHot(d,r){ if(!d.gone) return false; const g=Date.parse(d.gone); return isOpen(r) && !r.touches.some(x=>x.t>=g); }
+function bucket(d){ const r=rec(d.id); if(!isOpen(r)) return 'done'; if(isDue(r)||goneHot(d,r)) return 'due'; if(!r.touches.length && r.status==='new') return 'new'; return 'waiting'; }
+
+function snapshot(id){ undoSnap = {id, prev: state[id] ? JSON.parse(JSON.stringify(state[id])) : null}; }
+function log(id, k){
+  snapshot(id); const r = rec(id); const now = Date.now();
+  r.touches.push({k, t: now}); r.next = now + GAP[k]*DAY;
+  if (r.status==='new') r.status='contacted';
+  state[id]=r; save(); render(); toast(LABEL[k]+' logged · next follow-up '+fmt(r.next));
+}
+function setStatus(id, s){
+  snapshot(id); const r = rec(id); r.status = s; if (s==='listed') r.listedAt = Date.now(); if (s==='appraisal') r.apprAt = Date.now();
+  if (!isOpen(r)) r.next = null; else if (!r.next) r.next = Date.now()+3*DAY;
+  state[id]=r; save(); render(); toast('Marked: '+STAGES[s]);
+}
+function rowHtml(d){
+  const r = rec(d.id), num = (state['n'+d.id]||'').trim(), tel = num.replace(/[^0-9+]/g,''), note = state['m'+d.id]||'';
+  const last = r.touches[r.touches.length-1];
+  const hist = r.touches.length ? `${r.touches.length} touch${r.touches.length>1?'es':''} · last ${LABEL[last.k].toLowerCase()} ${fmt(last.t)}` : 'Not contacted yet';
+  const nxt = r.next ? (isDue(r) ? `<span class="due"> · follow up today</span>` : ` · next ${fmt(r.next)}`) : '';
+  return `<div class="row${isOpen(r)?'':' is-done'}" data-id="${d.id}">
+    <div class="rtop"><div class="raddr">${esc(d.address)}, ${esc(d.suburb)}</div><span class="rdays">${esc(d.days)} days</span></div>${d.gone?`<div class="gone">🔥 Off REIWA since ${esc(fmt(Date.parse(d.gone)))} – likely expired or withdrawn. Contact this week.</div>`:''}
+    <div class="meta"><b style="color:var(--fg);font-weight:600">${esc(d.agent)}</b> · ${esc(d.agency)}</div>
+    <div class="meta">${esc(d.price)} · listed ${esc(d.listed)}${d.note?' · '+esc(d.note):''}</div>
+    <div class="hist">${hist}${nxt}</div>
+    <select class="sel" data-status="${d.id}">${Object.entries(STAGES).map(([k,v])=>`<option value="${k}"${k===r.status?' selected':''}>${v}</option>`).join('')}</select>
+    ${isOpen(r) ? `
+    <input class="num" type="tel" inputmode="tel" placeholder="Seller's number" value="${esc(num)}" data-num="${d.id}" autocomplete="off">
+    <div class="rbtns">
+      <a class="btn btn-call" data-call="${d.id}" href="${tel?'tel:'+tel:'#'}" aria-disabled="${!tel}">📞 Call</a>
+      <button class="btn btn-skip" data-skip="${d.id}">Don't call</button>
+    </div>
+    <div class="acts">
+      <button class="act" data-log="letter" data-lid="${d.id}">✉️ Letter</button>
+      <button class="act" data-log="knock" data-lid="${d.id}">🚪 Knock</button>
+      <button class="act" data-log="text" data-lid="${d.id}">💬 Text</button>
+      <button class="act" data-log="call" data-lid="${d.id}">☎️ Called</button>
+    </div>
+    <input class="num" placeholder="Notes (e.g. agreement ends Jan, wants $750k)" value="${esc(note)}" data-note="${d.id}" autocomplete="off">
+    <a class="meta" style="color:var(--accent)" href="${esc(d.url)}" target="_blank" rel="noopener">View listing on REIWA</a>` : ''}
+  </div>`;
+}
+function renderTabs(){
+  const p = DATA.filter(d => filter==='All'||d.suburb===filter);
+  const n = k => p.filter(d => bucket(d)===k).length;
+  const T = [['due','Due today'],['new','New'],['waiting','Waiting'],['done','Done']];
+  $('tabs').innerHTML = T.map(([k,l]) => `<button class="tab" aria-pressed="${k===tab}" data-tab="${k}">${l} · ${n(k)}</button>`).join('');
+  const cnt = {}; DATA.forEach(d => cnt[d.suburb] = (cnt[d.suburb]||0) + 1);
+  const subs = ['All', ...Object.keys(cnt).sort((a,b) => cnt[b]-cnt[a] || a.localeCompare(b))];
+  $('filters').innerHTML = subs.map(s => `<button class="chip" aria-pressed="${s===filter}" data-s="${esc(s)}">${esc(s)} · ${s==='All' ? DATA.length : cnt[s]}</button>`).join('');
+}
+function render(){
+  const now = new Date(), mStart = +new Date(now.getFullYear(), now.getMonth(), 1), wStart = Date.now()-7*DAY;
+  const recs = DATA.map(d => rec(d.id));
+  const listed = recs.filter(r => r.listedAt && r.listedAt>=mStart).length;
+  const appr = recs.filter(r => r.apprAt && r.apprAt>=mStart).length;
+  const touches = recs.reduce((a,r) => a + r.touches.filter(x => x.t>=wStart).length, 0);
+  $('gList').textContent = listed; $('gMonth').textContent = now.toLocaleDateString('en-AU',{month:'long'});
+  $('bar').style.width = Math.min(100, listed/1*100)+'%';
+  $('kDue').textContent = recs.filter(isDue).length; $('kTouch').textContent = touches;
+  $('kTalk').textContent = recs.filter(r => r.status==='talking').length; $('kAppr').textContent = appr;
+  $('gPace').textContent = touches >= 30 ? 'On pace – keep it up.' : `Pace for 1 a month: about 30 touches a week (6 a day). ${Math.max(0,30-touches)} to go this week.`;
+  renderTabs();
+  let list = DATA.filter(d => (filter==='All'||d.suburb===filter) && bucket(d)===tab);
+  if (tab==='waiting') list.sort((a,b) => rec(a.id).next - rec(b.id).next);
+  list.sort((a,b) => (b.gone?1:0) - (a.gone?1:0));
+  const empty = {due:'Nothing due today. Start on the New tab.', new:'Everyone here has been contacted.', waiting:'No one waiting on a follow-up yet.', done:'Nothing finished yet.'}[tab];
+  $('stage').innerHTML = `<div class="list">${list.length ? list.map(rowHtml).join('') : `<div class="card done"><div class="sub">${empty}</div></div>`}</div>`;
+}
+let tt;
+function toast(msg){ $('toastMsg').textContent = msg; $('toast').style.display='flex'; clearTimeout(tt); tt = setTimeout(() => $('toast').style.display='none', 4000); }
+$('undoBtn').addEventListener('click', () => { if (undoSnap){ if (undoSnap.prev) state[undoSnap.id]=undoSnap.prev; else delete state[undoSnap.id]; save(); undoSnap=null; render(); } $('toast').style.display='none'; });
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b){ tab=b.dataset.tab; render(); } });
+$('filters').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b){ filter=b.dataset.s; render(); } });
+$('stage').addEventListener('input', e => {
+  const i = e.target.closest('[data-num]'), n = e.target.closest('[data-note]');
+  if (i){ const id=i.dataset.num, v=i.value.trim(); if (v) state['n'+id]=v; else delete state['n'+id]; save(); const c=document.querySelector(`[data-call="${id}"]`), tel=v.replace(/[^0-9+]/g,''); c.href = tel?'tel:'+tel:'#'; c.setAttribute('aria-disabled', String(!tel)); }
+  if (n){ const id=n.dataset.note, v=n.value; if (v.trim()) state['m'+id]=v; else delete state['m'+id]; save(); }
+});
+$('stage').addEventListener('change', e => { const s = e.target.closest('[data-status]'); if (s) setStatus(+s.dataset.status, s.value); });
+$('stage').addEventListener('click', e => {
+  const c = e.target.closest('[data-call]'), k = e.target.closest('[data-skip]'), l = e.target.closest('[data-log]');
+  if (c) setTimeout(() => log(+c.dataset.call, 'call'), 150);
+  if (k) setStatus(+k.dataset.skip, 'not');
+  if (l) log(+l.dataset.lid, l.dataset.log);
+});
+$('copyLetter').addEventListener('click', async () => { const txt=$('letterText').innerText; try { await navigator.clipboard.writeText(txt); toast('Letter copied'); } catch(e) { const r=document.createRange(); r.selectNodeContents($('letterText')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast('Selected – tap Copy'); } });
+// first open: land on New if nothing is due
+if (!DATA.some(d => bucket(d)==='due')) tab = 'new';
+render();
+</script>
+</body>
+</html>
