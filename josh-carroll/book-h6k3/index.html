@@ -312,14 +312,14 @@ input,select,textarea{font-size:16px}
     <button class="gbtn" id="gateBtn" type="button" hidden><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Sign in with Google</button>
     <div class="gerr" id="gateErr" hidden></div>
     <button class="gbtn" id="gateOut" type="button" hidden style="background:transparent;color:var(--gum-ink);border:1px solid rgba(238,243,236,.4)">Use a different account</button>
-    <small>Private to Josh, Wayne and Baker Production. Your data is stored securely and only people on the access list can open it.</small>
+    <small>Private to Josh Carroll and Baker Production. Your data is stored securely and only people on the access list can open it.</small>
   </div>
 </div>
 
 <header class="bar">
   <div class="wrap">
     <div class="brand"><b id="teamName">Josh Carroll</b><span>Buyer &amp; seller book · Professionals Carroll</span></div>
-    <label class="me"><span>Viewing as</span><select id="meSel" aria-label="Viewing as"></select></label>
+    
     <div class="addbtns">
       <button class="btn onbar primary" data-act="new-buyer" id="addBuyerBtn">+ Buyer</button>
       <button class="btn onbar" data-act="new-prospect" id="addProspectBtn">+ Potential seller</button>
@@ -407,7 +407,7 @@ function weekStart(d){d=d?new Date(d+"T00:00:00"):new Date();d.setHours(0,0,0,0)
 function shiftDays(s,n){var d=new Date(s+"T00:00:00");d.setDate(d.getDate()+n);return ymd(d);}
 function inWeek(s,ws){return !!s&&s>=ws&&s<=shiftDays(ws,6);}
 function isoDay(iso){if(!iso)return "";var t=Date.parse(iso);return isFinite(t)?ymd(new Date(t)):String(iso).slice(0,10);}
-function agents(){var a=state.settings.agents;return (a&&a.length===2&&a[0]&&a[1])?a:["Josh","Wayne"];}
+function agents(){return ["Josh"];}
 function mine(r){return !state.me||!r.agent||r.agent===state.me;}
 function agentTag(r){return r&&r.agent?' <span class="agt">'+esc(r.agent)+'</span>':'';}
 function myTargets(who){var t=state.settings.targets||{touches:60,buyers:10,appraisals:3,listings:1};if(!who)return t;var o={};Object.keys(t).forEach(function(k){o[k]=Math.ceil((t[k]||0)/2);});return o;}
@@ -782,7 +782,6 @@ function vScore(){
   var day=((new Date().getDay()+6)%7)+1;
   function kpi(lab,k,unit){var v=cur[k],t=tg[k]||0,pc=t?Math.min(100,v/t*100):0;return '<div class="card kpi"><span class="lab">'+lab+'</span><span class="val num">'+v+' <small>/ '+t+'</small></span><div class="meter" aria-hidden="true"><i class="'+(v>=t&&t?"done":"")+'" style="width:'+pc+'%"></i></div><span class="why">'+(t?(v>=t?"Target hit":(t-v)+" to go"):"no target")+'</span></div>';}
   var h='<div class="head"><div><h2>Scorecard</h2><p>This week, Monday to Sunday. Day '+day+' of 7.</p></div><span class="pill '+(streak?"p-ok":"p-stage")+'">'+streak+' week streak</span></div>';
-  h+='<div class="seg" role="group" aria-label="Whose numbers" style="justify-self:start"><button data-act="score-who" data-v="" aria-pressed="'+(!who)+'">Team</button>'+agents().map(function(a){return '<button data-act="score-who" data-v="'+esc(a)+'" aria-pressed="'+(who===a)+'">'+esc(a)+'</button>';}).join("")+'</div>';
   if(who)h+='<p class="why">'+esc(who)+'\'s numbers against half the team target. Follow-ups count when '+esc(who)+' logged them while "Viewing as" '+esc(who)+', or on records assigned to them.</p>';
   h+='<div class="kpis">'+kpi("Follow-ups made","touches")+kpi("New buyers added","buyers")+kpi("Appraisals booked","appraisals")+kpi("New listings","listings")+'</div>';
   // chart: touches per week vs target
@@ -796,7 +795,7 @@ function vScore(){
   h+='<section class="card"><div class="sec-title"><h3>Follow-ups per week</h3><span>calls, texts, door knocks and more, logged in the book</span></div><div class="pad chartwrap">'+svg+'</div></section>';
   var tot=weeks.reduce(function(a,w){a.b+=w.st.buyers;a.a+=w.st.appraisals;a.l+=w.st.listings;a.s+=w.st.sold;a.t+=w.st.touches;return a;},{b:0,a:0,l:0,s:0,t:0});
   h+='<section class="card pad gsec"><h3>Last 8 weeks</h3><p class="num">'+tot.t+' follow-ups · '+tot.b+' new buyers · '+tot.a+' appraisals · '+tot.l+' new listings · '+tot.s+' sold</p><p class="why">'+(tot.a>=2&&tot.t>=10?"Roughly 1 appraisal for every "+Math.max(1,Math.round(tot.t/tot.a))+" follow-ups. ":"")+(tot.a>=3&&tot.l?"About "+Math.round(tot.l/tot.a*100)+"% of appraisals turned into listings.":"Keep logging every follow-up and these conversion rates will fill in.")+'</p></section>';
-  h+='<section class="card pad" style="display:grid;gap:12px"><h3 style="font-size:19px">Weekly team targets</h3><div class="targets"><label class="f"><span>Follow-ups</span><input id="tg_touches" inputmode="numeric" value="'+esc(tg.touches)+'" '+(state.canWrite?"":"disabled")+'></label><label class="f"><span>New buyers</span><input id="tg_buyers" inputmode="numeric" value="'+esc(tg.buyers)+'" '+(state.canWrite?"":"disabled")+'></label><label class="f"><span>Appraisals</span><input id="tg_appraisals" inputmode="numeric" value="'+esc(tg.appraisals)+'" '+(state.canWrite?"":"disabled")+'></label><label class="f"><span>Listings</span><input id="tg_listings" inputmode="numeric" value="'+esc(tg.listings)+'" '+(state.canWrite?"":"disabled")+'></label></div>'+(state.canWrite?'<div><button class="btn small" data-act="save-targets">Save targets</button></div>':'')+'<p class="why">Shared by everyone you add (Josh, Wayne, your assistant): the book counts the team together.</p></section>';
+  h+='<section class="card pad" style="display:grid;gap:12px"><h3 style="font-size:19px">Weekly targets</h3><div class="targets"><label class="f"><span>Follow-ups</span><input id="tg_touches" inputmode="numeric" value="'+esc(tg.touches)+'" '+(state.canWrite?"":"disabled")+'></label><label class="f"><span>New buyers</span><input id="tg_buyers" inputmode="numeric" value="'+esc(tg.buyers)+'" '+(state.canWrite?"":"disabled")+'></label><label class="f"><span>Appraisals</span><input id="tg_appraisals" inputmode="numeric" value="'+esc(tg.appraisals)+'" '+(state.canWrite?"":"disabled")+'></label><label class="f"><span>Listings</span><input id="tg_listings" inputmode="numeric" value="'+esc(tg.listings)+'" '+(state.canWrite?"":"disabled")+'></label></div>'+(state.canWrite?'<div><button class="btn small" data-act="save-targets">Save targets</button></div>':'')+'<p class="why">Your weekly numbers. Set targets you can hit every week.</p></section>';
   return h;
 }
 
@@ -1003,7 +1002,7 @@ function runImport(){
 }
 
 /* ---------- agent field ---------- */
-function agentField(d){var cur=d.agent!=null&&d.agent!==""?d.agent:(draft&&!draft.id?state.me:"");return '<div class="f"><span>Whose is this?</span>'+chipGroup("agent",agents(),cur,true)+'<small>Leave both off if you share it.</small></div>';}
+function agentField(d){return '';}
 
 /* ---------- search everything ---------- */
 function searchResults(q){
@@ -1365,7 +1364,6 @@ function vGuide(){
   '</ol></section>'+
   '<section class="card pad gsec"><h3>Past clients</h3><p>When a seller moves to <span class="k">Sold</span>, or a buyer is marked <span class="k">Bought</span>, they land in Past clients with their sale date. Today reminds you 14 days before each anniversary, and sold owners get a check-in every 3 months. Copy the anniversary text, send it, log it. Most repeat listings and referrals come from here.</p></section>'+
   '<section class="card pad gsec"><h3>Scorecard</h3><p>Counts what you both do each week: follow-ups logged (calls, texts, door knocks, open home chats), new buyers, appraisals booked, and new listings. Set the weekly targets together. Hit the follow-up target to build your streak. The 8-week view shows how many follow-ups it takes to win an appraisal, so you know the number to hit.</p></section>'+
-  '<section class="card pad gsec"><h3>Josh, Wayne, or both</h3><p>Pick your name in <span class="k">Viewing as</span> at the top. Today then shows your calls plus anything shared, and your progress against half the team target. Every record can belong to one of you (the <span class="k">Whose is this?</span> chips) or be left shared. Lists show yours plus shared, with an <span class="k">Everyone</span> switch. Buyer pools, Match and Suburbs always use the whole book, because every buyer is a buyer for both of you.</p></section>'+
   '<section class="card pad gsec"><h3>Messages</h3><p>Open anyone and tap <span class="k">Messages</span>. You get ready-to-send texts written for that person: their name, their address, the buyers that fit their home, and the right message for their stage. Tips show if they prefer calls or are busy in the mornings. <span class="k">Copy + log as sent</span> copies it and logs the follow-up in one tap.</p></section>'+
   '<section class="card pad gsec"><h3>Buyer demand report</h3><p>The listing winner. Open a potential seller or seller and tap <span class="k">Demand report</span>, or use Match at an appraisal. It writes a summary for the owner: how many buyers fit their home, how many are ready now, how many want their suburb, and short anonymised descriptions of them. Read it out at the kitchen table, or send it after.</p></section>'+
   '<section class="card pad gsec"><h3>Suburbs</h3><p>Shows where your active buyers want to live, how many are hot, their typical budget, and how many homes you have there. <span class="k">Prospect here</span> means buyers are waiting and you have nothing to show them: door-knock and letterbox those streets first.</p></section>'+
@@ -1377,14 +1375,14 @@ function vGuide(){
    '<li>Do one sheet at a time (buyers first). After that, stop using the spreadsheet. Two lists means neither is right.</li>'+
   '</ol></section>'+
   '<section class="card pad gsec"><h3>Duplicates</h3><p>Type a mobile number and the book checks it against every buyer, potential seller and seller. If they\'re already there you\'ll see who, before you save a second copy.</p></section>'+
-  '<section class="card pad gsec"><h3>Settings and backup</h3><div class="g2" style="max-width:420px"><label class="f"><span>Agent 1</span><input id="ag0" value="'+esc(agents()[0])+'" '+(state.canWrite?"":"disabled")+'></label><label class="f"><span>Agent 2</span><input id="ag1" value="'+esc(agents()[1])+'" '+(state.canWrite?"":"disabled")+'></label></div><div class="tools">'+(state.canWrite?'<button class="btn small" data-act="save-agents">Save names</button>':'')+'<button class="btn small primary" data-act="backup">Download full backup (Excel)</button></div><p class="why">The backup has every buyer, potential seller and seller on separate sheets. Download one each month and keep it somewhere safe.</p></section>'+
+  '<section class="card pad gsec"><h3>Settings and backup</h3><div class="tools"><button class="btn small primary" data-act="backup">Download full backup (Excel)</button></div><p class="why">The backup has every buyer, potential seller and seller on separate sheets. Download one each month and keep it somewhere safe.</p></section>'+
   membersCard()+
   '<section class="card pad gsec"><h3>Use it on your phone</h3><p>Open this page in Safari (iPhone) or Chrome (Android), tap <span class="k">Share</span> then <span class="k">Add to Home Screen</span>. It opens full screen like an app, and anything you add with bad signal saves as soon as you\'re back online.</p></section>'+
   '<section class="card pad gsec"><h3>Rules that keep it useful</h3><ul>'+
    '<li>Everyone goes in. A buyer you didn\'t record is a buyer you can\'t call when the right home lists.</li>'+
    '<li>One person per record. Couples share one buyer.</li>'+
    '<li>Never leave a potential seller without a next follow-up date.</li>'+
-   '<li>Josh and Wayne both work from the same book. Changes show for both straight away.</li>'+
+   '<li>Open it on your phone and computer – changes show on both straight away.</li>'+
    '<li>Export buyers to a spreadsheet any time from the Buyers tab.</li>'+
   '</ul></section>';
 }
@@ -1598,7 +1596,7 @@ document.addEventListener("submit",function(e){e.preventDefault();});
 window.addEventListener("hashchange",function(){var h=location.hash.slice(1);if(["today","pools","demand","buyers","prospects","sellers","past","match","score","guide"].indexOf(h)>-1&&h!==state.tab){state.tab=h;render();}});
 
 /* ---------- boot ---------- */
-try{state.me=localStorage.getItem("bb_me_jc")||"";}catch(x){state.me="";}
+state.me="";
 (function(){var h=location.hash.slice(1);if(["today","pools","demand","buyers","prospects","sellers","past","match","score","guide"].indexOf(h)>-1)state.tab=h;})();
 render();
 var booted=false,subs=[];
@@ -1621,7 +1619,7 @@ window.addEventListener("bb-auth",function(ev){
   document.getElementById("gate").hidden=true;
   state.db=d.db;state.user={email:d.email,admin:d.admin};state.dbMode="db";state.canWrite=true;booted=true;
   state.ready={b:false,s:false,p:false};
-  var myName=d.name||"";if(!state.me&&myName&&agents().indexOf(myName)>-1){state.me=myName;try{localStorage.setItem("bb_me_jc",myName);}catch(x){}}
+  
   render();
   function fail(e){if(e&&e.code==="permission-denied"){gate("Your access has changed.",false,"Ask Jason to check you're still on the access list.",true);}render();}
   subs.push(d.db.collection("buyers").onSnapshot(function(s){state.buyers=rows(s);state.ready.b=true;render();},fail));
