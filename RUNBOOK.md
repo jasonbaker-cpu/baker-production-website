@@ -431,7 +431,7 @@ use the boundary figure, and DJI gimbal yaw can be ~36° off flight yaw on top-d
 - 5 Dec backfill: 771 Forrest Rd 8098 (Armadale IntraMaps), 11 Henrietta Ave 1994 (Armadale IntraMaps), 6 Hilton Cres 684 and 31 Middleton St 854 (property.com.au, within 0.5% of cadastre), 13 Luffe Ct 884 (property.com.au vs cadastre 887). All replaced in Finals and Tonomo re-synced.
 - Exporting big _sq top-downs: run exp.js ONE job at a time (parallel runs crash Chromium) and if a 2-photo PICK crashes after the first export, export the second on its own.
 
-- 5 Dec (Jason): property.com.au is NOT a land-size source. Hilton/Middleton/Luffe were re-checked against their council IntraMaps.
+- 5 Dec (Jason): property.com.au is NOT a land-size source. Correction 8 Dec: only Hilton was re-checked (Gosnells IntraMaps). Middleton 854 was property.com.au, wrong; Devon (agent) says 855, now used. Luffe 884 still unverified (Swan IntraMaps needs Jason OK).
 
 ## 7 Dec 2026 — Stratton Realty: plain house pin ALWAYS (Jason, from Ryan)
 - realestate.com.au compliance: no agency logo on the property pin. Stratton preset keeps navy place pins but the house pin is the plain house mark (no "S" logo). Never put the Stratton S back on the house pin.
