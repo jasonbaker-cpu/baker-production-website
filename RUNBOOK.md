@@ -469,3 +469,14 @@ mkday.py refuses any area whose areaSource doesn't name a plan/title or council 
 - Ghost columns from hazy Darling Scarp hills: `tune.noSolid` did NOT fix them. A hand sky line `steps.<photo>.hz` set just above the hill tops (about 0.14 of height) did.
 - In the Browser pane satellite capture, set `overflow:hidden` on html/body first. Otherwise a scrollbar steals 15 px and satquad's 768 px assert fails.
 - parity.py hung for more than 10 min (cdnjs/fonts blocked by the proxy). It was skipped on these toEditor jobs.
+
+## COMMERCIAL JOBS: pin what businesses care about (Jason, 9 Dec 2026)
+"Commercial properties care more about the roads around: the important connecting roads, train stations, bus stops, other industrial buildings, shopping centres, city distance, and nearby suburbs. Make sure every commercial job has this."
+- Every commercial, industrial, office or retail job (booking or listing says lease/commercial/industrial/office/warehouse, or the agency is commercial: JLL, Vast Group, CBRE, Knight Frank, Colliers, Burgess Rawson and similar) gets these places in its places file and in `must`, with real coordinates:
+  - the main connecting roads and highways within ~6 km, e.g. Leach Hwy, Roe Hwy, Tonkin Hwy, Albany Hwy, Orrong Rd. Use TomTom fuzzy-search with `idxSet: Str` near the property; the street result is a point on the road. TomTom worked again on 9 Dec.
+  - the nearest train stations, and a bus interchange if there is a notable one
+  - Perth CBD and Perth Airport, whatever the distance. Their distance labels are what commercial tenants read.
+  - neighbouring suburbs or industrial precincts (e.g. Kewdale, Welshpool, Canning Vale) as place names, using TomTom `entityTypeSet: MunicipalitySubdivision`
+  - shopping centres, and big neighbouring industrial landmarks or freight terminals where relevant
+- Schools, small parks and reserves are low priority on commercial jobs.
+- JLL (jll.com, jll.com.au) = agency `jll`: JLL red #DE0614 pins and a JLL logo board as the house pin. The preset was added to pins/index.html on 9 Dec. It wasn't pushed to main, so publish it before relying on the live editor.

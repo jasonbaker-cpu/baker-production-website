@@ -1,0 +1,38 @@
+{
+ "label": "Tue 8 Dec 2026",
+ "jobs": [
+  {
+   "slug": "94_welshpool_rd",
+   "addr": "94-96 Welshpool Rd, Welshpool WA 6106",
+   "who": "Melissa Disisto \u00b7 JLL",
+   "agency": "jll",
+   "photos": "batch/94_welshpool_rd/jpg",
+   "map": "batch/94_welshpool_rd/94_welshpool_rd_places.json",
+   "must": [
+    "Perth CBD",
+    "Perth Airport",
+    "Leach Highway",
+    "Orrong Road",
+    "Albany Highway",
+    "Roe Highway",
+    "Tonkin Highway",
+    "Kewdale"
+   ],
+   "storeys": 1,
+   "nadirSplit": 1,
+   "notes": "Courtesy shoot for JLL (Melissa Disisto, exclusive leasing agent): flown 8 Dec in error on the Vast Group booking. JLL listing: 94-96 Welshpool Road - Office For Lease, ground floor approx 380 sqm, 15 car bays; close to Orrong Rd, Leach Hwy and Albany Hwy, about 8 km from Perth CBD and 7 km from Perth Airport.",
+   "noArea": "Office tenancy on a large industrial site - no plan/title, no land size; pins only",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/08-12-2026/94 Welshpool Rd Drone",
+   "docs": [],
+   "nadirPick": [
+    "_0127_",
+    "_0128_"
+   ],
+   "streetRot": {
+    "94_welshpool_rd__nadir": 0,
+    "94_welshpool_rd__nadir2": 0
+   },
+   "noClean": true
+  }
+ ]
+}

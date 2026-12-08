@@ -5,12 +5,18 @@
    "slug": "1_49_welshpool_rd",
    "addr": "1/49 Welshpool Rd, Welshpool WA 6106",
    "who": "Eddie Iustini \u00b7 Vast Property Group",
-   "agency": "grey",
+   "agency": "vast",
    "photos": "batch/1_49_welshpool_rd/jpg",
    "map": "batch/1_49_welshpool_rd/1_49_welshpool_rd_places.json",
    "must": [
+    "Perth CBD",
     "Perth Airport",
-    "Perth CBD"
+    "Leach Highway",
+    "Orrong Road",
+    "Albany Highway",
+    "Roe Highway",
+    "Tonkin Highway",
+    "Kewdale"
    ],
    "storeys": 1,
    "nadirSplit": 1,
