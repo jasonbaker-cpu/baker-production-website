@@ -43,6 +43,47 @@
      "toEditor": true,
      "editorReason": "sky not replaced cleanly above the Darling Scarp on 0329, 0332 and 0333 (dark storm-sky band over the hills) and caravan-removal smears in the side passage on the 3 top-downs — please replace the sky and clean the side passage",
      "lot": "Lot boundary from Landgate cadastre (~16 x 30 m); no land size or side lengths — agent gave none and SJ Shire IntraMaps was unreachable"
+    },
+    {
+     "slug": "21_lateral_lp",
+     "addr": "21 Lateral Loop, Beldon WA 6027",
+     "who": "Mikenzie Hutchison · Professionals CPG (Team Carroll)",
+     "agency": "flags-p",
+     "full": false,
+     "fullPhotos": [
+      "DJI_20261207195900_0316_D_sq.jpg",
+      "DJI_20261207195850_0315_D_sq.jpg"
+     ],
+     "src": "07-dec-2026/21_lateral_lp/src/",
+     "map": "21_lateral_lp_beldon_map.html",
+     "project": "project.json",
+     "photos": [
+      "DJI_20261207195900_0316_D_sq.jpg",
+      "DJI_20261207195850_0315_D_sq.jpg",
+      "DJI_20261207195938_0317_D.jpg",
+      "DJI_20261207195954_0318_D.jpg",
+      "DJI_20261207200030_0319_D.jpg",
+      "DJI_20261207200042_0320_D.jpg",
+      "DJI_20261207200057_0321_D.jpg",
+      "DJI_20261207200113_0322_D.jpg",
+      "DJI_20261207200128_0323_D.jpg",
+      "DJI_20261207200151_0324_D.jpg",
+      "DJI_20261207200205_0325_D.jpg",
+      "DJI_20261207200225_0326_D.jpg"
+     ],
+     "notes": "Premium Package. Entry Notes: -. Amenities or features to highlight: -. Strata: -. Land size: - (council IntraMaps 18 x 38 = 684 m2). Title/land plan: -. Specific boundaries or land features to mark: -.",
+     "portrait": false,
+     "docs": [
+      {
+       "name": "Screenshot 2026-12-04 101129.png (council lot boundaries)",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/07-12-2026/21 Lateral Loop, Beldon WA 6027, Australia/Aerial - Drone Photography/Screenshot 2026-12-04 101129.png"
+      },
+      {
+       "name": "21_lateral_lp_beldon_map.html",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/07-12-2026/21 Lateral Loop, Beldon WA 6027, Australia/Aerial - Drone Photography/21_lateral_lp_beldon_map.html"
+      }
+     ],
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/07-12-2026/21 Lateral Loop, Beldon WA 6027, Australia/Aerial - Drone Photography"
     }
    ]
   },
