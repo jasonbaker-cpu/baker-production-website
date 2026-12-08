@@ -1,0 +1,85 @@
+{
+ "address": "1/49 Welshpool Rd, Welshpool WA 6106",
+ "lat": -31.99441,
+ "lng": 115.91998,
+ "pins": [
+  {
+   "name": "Oats Street Station",
+   "cat": "train",
+   "lat": -31.986999,
+   "lng": 115.915863
+  },
+  {
+   "name": "Cannington Station",
+   "cat": "train",
+   "lat": -32.013611,
+   "lng": 115.945278
+  },
+  {
+   "name": "Bentley Plaza Shopping Centre",
+   "cat": "shopping",
+   "lat": -32.001716523432,
+   "lng": 115.920676950328
+  },
+  {
+   "name": "Westfield Carousel",
+   "cat": "shopping",
+   "lat": -32.0194958,
+   "lng": 115.937879
+  },
+  {
+   "name": "Belmont Forum",
+   "cat": "shopping",
+   "lat": -31.9645866,
+   "lng": 115.9355207
+  },
+  {
+   "name": "Perth Airport",
+   "cat": "landmark",
+   "lat": -31.94028,
+   "lng": 115.96694
+  },
+  {
+   "name": "Perth CBD",
+   "cat": "landmark",
+   "lat": -31.9545,
+   "lng": 115.858
+  },
+  {
+   "name": "Curtin University",
+   "cat": "landmark",
+   "lat": -32.005479,
+   "lng": 115.89205
+  },
+  {
+   "name": "Bentley Hospital",
+   "cat": "landmark",
+   "lat": -32.005536659623,
+   "lng": 115.927564611625
+  },
+  {
+   "name": "Canning River Regional Park",
+   "cat": "park",
+   "lat": -32.0240379,
+   "lng": 115.9189434
+  },
+  {
+   "name": "St Norbert College",
+   "cat": "school",
+   "lat": -32.0044631,
+   "lng": 115.9402423
+  },
+  {
+   "name": "Australian Islamic College Kewdale",
+   "cat": "school",
+   "lat": -31.9806,
+   "lng": 115.9327
+  },
+  {
+   "name": "St Clare's School",
+   "cat": "school",
+   "lat": -31.971255,
+   "lng": 115.908805
+  }
+ ]
+}

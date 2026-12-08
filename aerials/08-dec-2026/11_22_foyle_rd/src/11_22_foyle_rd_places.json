@@ -1,0 +1,103 @@
+{
+ "address": "11/22 Foyle Rd, Bayswater WA 6053",
+ "lat": -31.912517,
+ "lng": 115.911106,
+ "pins": [
+  {
+   "name": "Galleria Shopping Centre",
+   "cat": "shopping",
+   "lat": -31.8971626,
+   "lng": 115.8992309
+  },
+  {
+   "name": "Morley Station",
+   "cat": "train",
+   "lat": -31.89598,
+   "lng": 115.91994
+  },
+  {
+   "name": "Bayswater Station",
+   "cat": "train",
+   "lat": -31.9180956,
+   "lng": 115.9125424
+  },
+  {
+   "name": "Meltham Station",
+   "cat": "train",
+   "lat": -31.9224617,
+   "lng": 115.9002949
+  },
+  {
+   "name": "Ashfield Station",
+   "cat": "train",
+   "lat": -31.9127765,
+   "lng": 115.9361122
+  },
+  {
+   "name": "Hillcrest Primary School",
+   "cat": "school",
+   "lat": -31.9097127,
+   "lng": 115.9027439
+  },
+  {
+   "name": "John Forrest Secondary College",
+   "cat": "school",
+   "lat": -31.9044544,
+   "lng": 115.9007335
+  },
+  {
+   "name": "Chisholm Catholic College",
+   "cat": "school",
+   "lat": -31.9108589,
+   "lng": 115.9001558
+  },
+  {
+   "name": "St Columba's School",
+   "cat": "school",
+   "lat": -31.9228819,
+   "lng": 115.9106511
+  },
+  {
+   "name": "Maylands Peninsula Public Golf Course",
+   "cat": "golf",
+   "lat": -31.9419503,
+   "lng": 115.9024031
+  },
+  {
+   "name": "Eric Singleton Bird Sanctuary",
+   "cat": "reserve",
+   "lat": -31.9272528,
+   "lng": 115.9228833
+  },
+  {
+   "name": "Riverside Gardens",
+   "cat": "park",
+   "lat": -31.9300858,
+   "lng": 115.9230949
+  },
+  {
+   "name": "Baigup Wetlands",
+   "cat": "reserve",
+   "lat": -31.9331714,
+   "lng": 115.9098982
+  },
+  {
+   "name": "Halliday Park",
+   "cat": "park",
+   "lat": -31.9166667,
+   "lng": 115.9111111
+  },
+  {
+   "name": "Perth CBD",
+   "cat": "landmark",
+   "lat": -31.9545,
+   "lng": 115.858
+  },
+  {
+   "name": "Optus Stadium",
+   "cat": "landmark",
+   "lat": -31.951201,
+   "lng": 115.889195
+  }
+ ]
+}
