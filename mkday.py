@@ -167,3 +167,7 @@ import subprocess as _sp, os as _os   # 2 Nov: "Lots" button on every gallery jo
 _sp.run(['python3', _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'lotslinks.py'), SITE.rstrip('/')])
 # 2 Nov (Jason: "every property that has space in the backyard do this potential thing"): potential-lots image for qualifying jobs
 _sp.run(['python3', _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'potlots.py'), day], cwd=_os.path.dirname(_os.path.abspath(__file__)))
+# 9 Dec (Jason: "go through aerial quality make sure its perfect always"): quality gate on the day just written.
+_r = _sp.run(['python3', _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'aerial_audit.py'), day], env=dict(_os.environ, SITE=SITE))
+if _r.returncode:
+    print('AERIAL AUDIT FAILED - fix every FAIL above before committing/pushing this day'); sys.exit(3)

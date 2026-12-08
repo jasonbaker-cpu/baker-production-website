@@ -104,6 +104,12 @@ Push-notify him.
 - Strata lots: if the cadastre only returns the shared parent lot (several identical features), leave the boundary off unless a strata plan is in Dropbox (e.g. 8a Coogan Cl).
 
 ## Quality gates (26 Oct — every day, before committing)
+0. **Aerial audit (9 Dec, Jason: "make sure its perfect always").** `mkday.py` now runs `aerial_audit.py <day>` itself and exits 3 on any FAIL:
+   do NOT commit/push until it prints `AUDIT PASS`. It checks: every photo published + thumbnail; Laurie Kelly red outline + R-code line;
+   m² only with a plan/title/IntraMaps/agent `areaSource` in the day file and equal to the day file's `area`; side lengths only with day-file
+   `lens`; noBlur only on Birchley; style = day-file agency; house pin on every oblique; Stratton plain pin; duplicate frames; white/grey sky strip.
+   Also run `python3 aerial_audit.py --since 7` once per run and report any FAIL on an older day (editor/VA edits after publishing land there).
+   Day file jobs that are deliberately pins-only (strata, new estate, no cadastre) get `"noArea": true` and a note saying why.
 1. **Agency branding.** The booking email domain picks the style from `agency_map.json`. A domain that isn't in the map is NEVER guessed:
    open the agency's website, read the logo (franchise brand = franchise style, e.g. armadalerealestate.com.au is Professionals → `flags-p`),
    add it to the map, and note it in the report. If the agency has no clear brand colour (or the site can't be read), use `grey` — the default (Jason 28 Oct), never red. Century 21 = Obsessed Grey pins + Relentless Gold house pin (`c21`).
