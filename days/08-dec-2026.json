@@ -1,0 +1,88 @@
+{
+ "label": "Tue 8 Dec 2026",
+ "jobs": [
+  {
+   "slug": "1_49_welshpool_rd",
+   "addr": "1/49 Welshpool Rd, Welshpool WA 6106",
+   "who": "Eddie Iustini \u00b7 Vast Property Group",
+   "agency": "grey",
+   "photos": "batch/1_49_welshpool_rd/jpg",
+   "map": "batch/1_49_welshpool_rd/1_49_welshpool_rd_places.json",
+   "must": [
+    "Perth Airport",
+    "Perth CBD"
+   ],
+   "storeys": 1,
+   "nadirSplit": 1,
+   "nadirMax": 4,
+   "nadirPick": [
+    "_0144_",
+    "_0148_",
+    "_0145_",
+    "_0159_"
+   ],
+   "streetRot": {
+    "1_49_welshpool_rd__nadir": 270,
+    "1_49_welshpool_rd__nadir2": 180,
+    "1_49_welshpool_rd__nadir3": 270,
+    "1_49_welshpool_rd__nadir4": 90
+   },
+   "notes": "Booked as 94 Welshpool Rd, Welshpool (Premium Package). Entry Notes: -. Amenities or features to highlight: Please Note- This has a two-street frontage \u2013 I need the Drone shot with an overlay indicating access points to this tenancy . Also, a drone shot highlighting major infer structure and points of interest. I require clean and clear photos of the internal. And years and parking area. Welshpool road East and West imagers . Strata: -. Land size: -. Title/land plan: -. Specific boundaries or land features to mark: -. (Agent email 7 Dec, same wording; Jason replied we'd cover the access-point overlay off both street frontages, a key-infrastructure/points-of-interest drone shot, and Welshpool Rd looking east and west.) Title in Dropbox: Unit 1, 49 Welshpool Rd = Lot 1 on Strata Plan 14341 (Hi-Tech Auto Electrics).",
+   "noArea": "Strata unit (Lot 1 on SP 14341) - no survey-strata lot and no land size from the agent; pins only",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/08-12-2026/94 Welshpool Rd, Welshpool WA 6106, Australia/Aerial - Drone Photography",
+   "docs": [
+    {
+     "name": "94_welshpool_rd_welshpool_map.html",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/08-12-2026/49 Welshpool Rd, Welshpool WA 6106, Australia/Aerial - Drone Photography/94_welshpool_rd_welshpool_map.html"
+    },
+    {
+     "name": "94_welshpool_rd_welshpool_qa.txt",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/08-12-2026/49 Welshpool Rd, Welshpool WA 6106, Australia/Aerial - Drone Photography/94_welshpool_rd_welshpool_qa.txt"
+    },
+    {
+     "name": "94_welshpool_rd_welshpool_directions.txt",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/08-12-2026/49 Welshpool Rd, Welshpool WA 6106, Australia/Aerial - Drone Photography/94_welshpool_rd_welshpool_directions.txt"
+    },
+    {
+     "name": "94_welshpool_rd_e_lesmurdie_map.html",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/08-12-2026/49 Welshpool Rd, Welshpool WA 6106, Australia/Aerial - Drone Photography/94_welshpool_rd_e_lesmurdie_map.html"
+    },
+    {
+     "name": "Unit_1_49_Welshpool_Road_WELSHPOOL_(2025_2582-20251007125007).pdf",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/08-12-2026/49 Welshpool Rd, Welshpool WA 6106, Australia/Aerial - Drone Photography/Unit_1_49_Welshpool_Road_WELSHPOOL_(2025_2582-20251007125007).pdf"
+    }
+   ]
+  },
+  {
+   "slug": "11_22_foyle_rd",
+   "addr": "11/22 Foyle Rd, Bayswater WA 6053",
+   "who": "Nic Pulvirenti \u00b7 Professionals TWT",
+   "agency": "flags-p",
+   "photos": "batch/11_22_foyle_rd/jpg",
+   "map": "batch/11_22_foyle_rd/11_22_foyle_rd_places.json",
+   "storeys": 1,
+   "nadirSplit": 1,
+   "nadirPick": [
+    "_0344_",
+    "_0343_"
+   ],
+   "notes": "Foyle Villas. Entry Notes: meet nic and home owner thanks. Amenities or features to highlight: -. Strata: -. Land size: -. Title/land plan: -. Specific boundaries or land features to mark: -.",
+   "noArea": "Strata villa (Foyle Villas, 21-lot scheme on one parent lot) - no survey-strata plan, no land size from the agent; pins only",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Yanhua chai/08-12-2026/Foyle Villas, 11-22 Foyle Rd, Bayswater WA 6053, Australia/Aerial - Drone Photography",
+   "docs": [
+    {
+     "name": "11_22_foyle_rd_bayswater_map.html",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Yanhua chai/08-12-2026/Foyle Villas, 11-22 Foyle Rd, Bayswater WA 6053, Australia/Aerial - Drone Photography/11_22_foyle_rd_bayswater_map.html"
+    },
+    {
+     "name": "11_22_foyle_rd_bayswater_qa.txt",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Yanhua chai/08-12-2026/Foyle Villas, 11-22 Foyle Rd, Bayswater WA 6053, Australia/Aerial - Drone Photography/11_22_foyle_rd_bayswater_qa.txt"
+    },
+    {
+     "name": "11_22_foyle_rd_bayswater_directions.txt",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Yanhua chai/08-12-2026/Foyle Villas, 11-22 Foyle Rd, Bayswater WA 6053, Australia/Aerial - Drone Photography/11_22_foyle_rd_bayswater_directions.txt"
+    }
+   ]
+  }
+ ]
+}

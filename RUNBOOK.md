@@ -456,3 +456,10 @@ use the boundary figure, and DJI gimbal yaw can be ~36° off flight yaw on top-d
 mkday.py refuses any area whose areaSource doesn't name a plan/title or council IntraMaps.
 - 8 Dec: adding a late job to a day that's already published: run mkday with MERGE=1 (without it the day's earlier jobs drop out of index.json and the day page). 21 Lateral Lp was added this way after a manual merge.
 - 8 Dec: t12 now re-matches plan side lengths to the drawn edges by shape (the outline can start on a different corner after the closing-point drop) — 21 Lateral Lp top-down had 18/38 swapped before this.
+
+## 9 Dec 2026 (morning run for Tue 8 Dec)
+- Shallow clone (`--depth 1`; the full clone timed out at 2 min): t12's `git fetch origin main` times out, so first write `git -C <site clone> show origin/main:pins/index.html > aerial-editor.html`. t12 then falls back to it.
+- Two flights in one booking: 94 Welshpool Rd was booked. The title in Dropbox (Unit 1/49, SP 14341) and the renamed job folder pointed to 49. Matched each flight's GPS against the cadastre and edited only the flight over the titled lot, then flagged it and sent it to the editor.
+- Ghost columns from hazy Darling Scarp hills: `tune.noSolid` did NOT fix them. A hand sky line `steps.<photo>.hz` set just above the hill tops (about 0.14 of height) did.
+- In the Browser pane satellite capture, set `overflow:hidden` on html/body first. Otherwise a scrollbar steals 15 px and satquad's 768 px assert fails.
+- parity.py hung for more than 10 min (cdnjs/fonts blocked by the proxy). It was skipped on these toEditor jobs.
