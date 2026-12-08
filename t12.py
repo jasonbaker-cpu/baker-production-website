@@ -1,3 +1,4 @@
+import re
 import asyncio, json, base64, subprocess, sys, os, time
 from playwright.async_api import async_playwright
 SP = os.environ.get('AERIAL_SP') or os.path.dirname(os.path.abspath(__file__)) + '/'   # run from any clone (was a fixed session scratchpad)
@@ -152,6 +153,28 @@ async def main():
                     wt=700   # Jason (25 Oct): bold Open Sans lot size with a real ² (like his 195m² example)
                     rg = job.get('reg',{}).get(ph,[0,0])
                     ok = await pg.evaluate("([ll,a,b,l,ar,w,px,z])=>window.__bae.addLot(ll,a,b,l,ar,w,px,z)", [ll, rg[0], rg[1], lens, area, wt, job.get('pxpoly'), job.get('zone') or '']); print('  lot', ph, ok, area, lens, 'squared', await pg.evaluate("[window.__yawFix, window.__squared]"))
+                    # 8 Dec (21 Lateral Lp: 18 m and 38 m labels landed on the wrong sides): plan lengths are given in the cadastre's edge order, but
+                    # the drawn outline can start on a different corner (closing-point drop, fence-traced pxpoly). Match the numbers to the drawn
+                    # edges by shape: try every start corner and both directions, keep the one whose lengths fit the drawn edge lengths best.
+                    if ok and job.get('lens') and any(lens):
+                        try:
+                            pr=await pg.evaluate("(()=>{let j=window.__bae.project(); if (typeof j==='string') j=JSON.parse(j); if (j instanceof Promise) return null; const ph=(j.photos||[]).find(x=>x.shapes&&x.shapes.length)||{}; const s=(ph.shapes||[]).find(x=>x.type==='poly'); return s?s.pts:null})()")
+                            if pr and len(pr)==len(lens):
+                                n_=len(pr); D=[math.dist(pr[i],pr[(i+1)%n_]) for i in range(n_)]
+                                num=lambda v: sum(float(x) for x in re.findall(r'[\d.]+', v)) if v else None
+                                best=None
+                                for rev in (False,True):
+                                    L=list(reversed(lens)) if rev else list(lens)
+                                    if rev: L=L[-1:]+L[:-1]   # reversed ring keeps edge i between the same two corners
+                                    for k in range(n_):
+                                        C=L[k:]+L[:k]; V=[num(c) for c in C]; pairs=[(v,d) for v,d in zip(V,D) if v]
+                                        if len(pairs)<2: continue
+                                        sc=sum(v for v,_ in pairs)/sum(d for _,d in pairs)
+                                        err=sum(abs(v-d*sc)/v for v,d in pairs)
+                                        if best is None or err<best[0]: best=(err,C)
+                                if best and best[1]!=lens:
+                                    await pg.evaluate("(l)=>window.__bae.setLotLens(l)", best[1]); print('  lens re-ordered to drawn edges', lens, '->', best[1]); lens=best[1]
+                        except Exception as e: print('  lens order check failed', e)
                     await pg.wait_for_timeout(500)
                     await apply_job_look(pg, job, ph)   # 25 Nov: top-down gets the same ground look as the job's aerials
                     report[ph]=await pg.evaluate("window.__bae.photo()")

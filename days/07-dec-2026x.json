@@ -1,0 +1,60 @@
+{
+ "label": "Mon 7 Dec 2026",
+ "jobs": [
+  {
+   "slug": "21_lateral_lp",
+   "addr": "21 Lateral Loop, Beldon WA 6027",
+   "who": "Mikenzie Hutchison \u00b7 Professionals CPG (Team Carroll)",
+   "agency": "flags-p",
+   "photos": "batch/21_lateral_lp/jpg",
+   "map": "batch/21_lateral_lp/21_lateral_lp_beldon_map.html",
+   "poly": [
+    [
+     -31.771901802573,
+     115.76176410124084
+    ],
+    [
+     -31.77166001378523,
+     115.76204840158994
+    ],
+    [
+     -31.7717750695422,
+     115.76218246989548
+    ],
+    [
+     -31.772016858330062,
+     115.7618981835462
+    ],
+    [
+     -31.771901802573,
+     115.76176410124084
+    ]
+   ],
+   "area": 684,
+   "areaSource": "City of Joondalup IntraMaps lot boundaries: 18 x 38 m (screenshot in the job's Dropbox folder)",
+   "lens": [
+    "38.00m",
+    "18.00m",
+    "38.00m",
+    "18.00m"
+   ],
+   "notes": "Premium Package. Entry Notes: -. Amenities or features to highlight: -. Strata: -. Land size: - (council IntraMaps 18 x 38 = 684 m2). Title/land plan: -. Specific boundaries or land features to mark: -.",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/07-12-2026/21 Lateral Loop, Beldon WA 6027, Australia/Aerial - Drone Photography",
+   "docs": [
+    {
+     "name": "Screenshot 2026-12-04 101129.png (council lot boundaries)",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/07-12-2026/21 Lateral Loop, Beldon WA 6027, Australia/Aerial - Drone Photography/Screenshot 2026-12-04 101129.png"
+    },
+    {
+     "name": "21_lateral_lp_beldon_map.html",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/07-12-2026/21 Lateral Loop, Beldon WA 6027, Australia/Aerial - Drone Photography/21_lateral_lp_beldon_map.html"
+    }
+   ],
+   "edgeOffs": {
+    "21_lateral_lp__nadir2": {
+     "2": 0.8
+    }
+   }
+  }
+ ]
+}

@@ -454,3 +454,5 @@ use the boundary figure, and DJI gimbal yaw can be ~36° off flight yaw on top-d
 2. Otherwise the RIGHT council's IntraMaps (council_maps.json; Swan/Belmont need Jason's OK on the disclaimer). Name the council in areaSource.
 3. NEVER property.com.au or any portal, never cadastre maths. No source → noArea with the reason, flag it, publish without m².
 mkday.py refuses any area whose areaSource doesn't name a plan/title or council IntraMaps.
+- 8 Dec: adding a late job to a day that's already published: run mkday with MERGE=1 (without it the day's earlier jobs drop out of index.json and the day page). 21 Lateral Lp was added this way after a manual merge.
+- 8 Dec: t12 now re-matches plan side lengths to the drawn edges by shape (the outline can start on a different corner after the closing-point drop) — 21 Lateral Lp top-down had 18/38 swapped before this.

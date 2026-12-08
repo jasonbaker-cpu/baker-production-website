@@ -1,0 +1,1 @@
+{"pass": true, "max_off": 0.15, "checks": [{"edge": 0, "offset_m": 0.0, "confidence": "low"}, {"edge": 1, "offset_m": 0.6, "confidence": "low"}, {"edge": 2, "offset_m": 0.05, "confidence": "high"}, {"edge": 3, "offset_m": -0.15, "confidence": "med"}]}
