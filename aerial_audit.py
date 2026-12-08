@@ -109,6 +109,9 @@ def audit_job(day, jd, dj, amap):
         if j:
             if not src or not AREA_OK.search(src) or AREA_BAD.search(src):
                 P('FAIL', tag, f'area {t.get("text")!r} shown but source not plan/title/IntraMaps: {src!r}')
+            lga = (j.get('lga') or '').split(',')[0].strip().lower()
+            if lga and 'intramaps' in src.lower() and lga not in src.lower():
+                P('FAIL', tag, f'areaSource {src!r} is not the council the lot is in ({j["lga"]})')
             if j.get('area') and shown and abs(shown - float(j['area'])) > 0.5:
                 P('FAIL', tag, f'area on photo {shown} != day file {j["area"]}')
         else:

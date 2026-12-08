@@ -1,5 +1,5 @@
 {
- "_how": "Land size order (Jason 5 Dec 2026): 1) the land size / plan / title the agent gave in the booking, email or Dropbox link; 2) if not provided, the council's IntraMaps (every WA council has one) \u2014 'Legal Area'/'Lot Area'. NEVER property.com.au or other portals. Land size comes from the council's IntraMaps 'Legal Area' (Jason 25 Nov 2026). Open the url in the Browser pane, accept the disclaimer, Address Search tab -> House Number + Street (pick from the list) -> Search -> read 'Legal Area' (and PIPARCEL / Lot / Description) in the PROPERTY BOUNDARY panel. Put it in the day file as \"area\": <number>, \"areaSource\": \"IntraMaps <council> Legal Area\". Side lengths still come only from the land plan. When you use a council not marked verified, find its IntraMaps link from 'maps' below, test it, and update this file (url, verified).",
+ "_how": "Land size order (Jason 5 Dec 2026): 1) the land size / plan / title the agent gave in the booking, email or Dropbox link; 2) if not provided, the council's IntraMaps (every WA council has one) — 'Legal Area'/'Lot Area'. NEVER property.com.au or other portals. Land size comes from the council's IntraMaps 'Legal Area' (Jason 25 Nov 2026). Open the url in the Browser pane, accept the disclaimer, Address Search tab -> House Number + Street (pick from the list) -> Search -> read 'Legal Area' (and PIPARCEL / Lot / Description) in the PROPERTY BOUNDARY panel. Put it in the day file as \"area\": <number>, \"areaSource\": \"IntraMaps <council> Legal Area\". Side lengths still come only from the land plan. When you use a council not marked verified, find its IntraMaps link from 'maps' below, test it, and update this file (url, verified).",
  "melville": {
   "url": "https://melville.spatial.t1cloud.com/spatial/intramaps/?configId=3f105b05-d2ee-419c-8265-1ab592559a33&project=78ad3422-3dd6-4540-b318-782d4d1313a0",
   "verified": "25 Nov 2026 - 28 Cameron Way Kardinya: Legal Area 568m2 (= DP 67559 Lot 14)",
@@ -66,12 +66,22 @@
   "maps": "https://www.swan.wa.gov.au (City of Swan online maps)",
   "verified": false,
   "url": "https://swan.spatial.t1cloud.com/spatial/intramaps/?configId=4c6eefa0-c035-40d1-b553-be6e06446b38&project=41a8ffbd-0da0-47c9-9957-b0dcb8a1bfc3",
-  "note": "Has an 'I Accept' disclaimer \u2014 needs Jason's OK to accept (5 Dec)."
+  "note": "Has an 'I Accept' disclaimer — needs Jason's OK to accept (5 Dec)."
  },
  "belmont": {
   "maps": "https://www.belmont.wa.gov.au (City of Belmont online maps)",
   "verified": false,
   "url": "https://belmont.spatial.t1cloud.com/spatial/intramaps/?configId=9ca156ce-5788-43f9-81ee-c16fb2716243&project=City%20of%20Belmont",
-  "note": "Has an 'I Accept' disclaimer \u2014 needs Jason's OK to accept (5 Dec)."
+  "note": "Has an 'I Accept' disclaimer — needs Jason's OK to accept (5 Dec)."
+ },
+ "_lga_rule": "9 Dec 2026: NEVER pick the council from the suburb name (suburbs straddle councils: 13 Luffe Ct, Swan View is Shire of MUNDARING, not City of Swan). Query SLIP Boundaries layer 14 (LGATE-233) at the house point in the mini Chrome: https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Boundaries/MapServer/14/query?f=json&geometry=<lng>,<lat>&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=name&returnGeometry=false -> e.g. 'MUNDARING, SHIRE OF'. Write it to the day-file job as \"lga\" and use THAT council's IntraMaps.",
+ "mundaring": {
+  "maps": "https://www.mundaring.wa.gov.au/plan-build/online-maps-and-zoning.aspx (IntraMaps / GeoHub Maps)",
+  "verified": false,
+  "note": "URL of the public map not confirmed yet; 13 Luffe Ct Swan View is here."
+ },
+ "joondalup": {
+  "verified": true,
+  "note": "Used 7 Dec 2026 for 21 Lateral Loop, Beldon (lot boundaries 18 x 38 m). Add the exact map URL next time it is opened."
  }
 }
