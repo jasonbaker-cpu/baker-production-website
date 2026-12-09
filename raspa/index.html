@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Raspa Property Group · Team page</title>
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap">
+<style>
+  /* Raspa team front door. Same white look as Baker HQ's /team/ door. */
+  :root{--bg:#F5F5F7;--panel:#FFFFFF;--sunk:#F2F2F7;--line:#E5E5EA;--ink:#1D1D1F;--muted:#6E6E73;--faint:#86868B;--accent:#0071E3;
+    --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);
+    --display:"Inter Tight","Inter",-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif}
+  
+  *{box-sizing:border-box}
+  html,body{min-height:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-left,0px))}
+  .card{width:100%;max-width:400px;background:var(--panel);border-radius:20px;box-shadow:var(--shadow);padding:28px 26px 24px;display:flex;flex-direction:column;gap:16px}
+  .brand{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:9px;color:var(--muted)}
+  .brand i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:700}
+  h1{margin:0;font-family:var(--display);font-weight:700;font-size:30px;letter-spacing:-.03em;line-height:1.05}
+  .who{color:var(--muted);font-size:14.5px;margin:-8px 0 0}
+  p{margin:0;color:var(--muted);font-size:14.5px}
+  .btn{display:block;text-align:center;text-decoration:none;font-weight:600;font-size:16px;padding:13px 16px;border-radius:999px;background:var(--accent);color:#fff}
+  .btn:hover{filter:brightness(1.07)}
+  .btn.ghost{background:var(--sunk);color:var(--ink);font-size:14.5px;padding:11px 16px}
+  .btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  ol{margin:0;padding-left:20px;color:var(--muted);font-size:14px;display:flex;flex-direction:column;gap:4px}
+  .foot{font-size:12px;color:var(--faint);text-align:center}
+  .foot a{color:var(--faint)}
+  h2{margin:8px 0 -6px;font-family:var(--display);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .goal{background:#e8f1f3;color:#16343c;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.45}
+  
+  .tile{display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:var(--ink);background:var(--sunk);border-radius:16px;padding:16px;min-height:64px}
+  .tile:hover{filter:brightness(.98)}
+  .tile:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  .tile .ic{font-size:26px;line-height:1}
+  .tile b{display:block;font-size:17.5px;font-family:var(--display)}
+  .tile small{display:block;color:var(--muted);font-size:14.5px;line-height:1.4;margin-top:2px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .card{max-width:460px}
+  .acct{display:flex;align-items:center;gap:9px;background:var(--sunk);border-radius:12px;padding:10px 12px;font-size:14.5px;margin-top:-4px}
+  .acct b{font-weight:600;word-break:break-all}
+  .acct .dot{width:9px;height:9px;border-radius:50%;background:var(--faint);flex:none}
+  .acct.ok .dot{background:#34c759}.acct.out .dot{background:#ff9f0a}
+  .acct a{color:var(--accent);font-weight:600;text-decoration:none;margin-left:auto;white-space:nowrap}
+</style>
+</head>
+<body>
+<main class="card">
+  <span class="brand"><i>B</i>Baker Production</span>
+  <h1>Raspa – Cockburn Number One</h1>
+  <p class="who">Raspa Property Group · Simon, John, Jordan &amp; Oli</p>
+  <div class="acct" id="acct" aria-live="polite"><span class="dot" id="acctDot"></span><span id="acctTxt">Checking who's signed in…</span></div>
+  <div class="goal" role="note"><b>Team goal: own the Cockburn coast.</b> One extra listing a month from stale homes, every open home buyer in the Buyer Book, and numbers to Jason every Monday. Save this page to your home screen.</div>
+
+  <h2>Every day</h2>
+  <a class="tile" href="/raspa/calls/"><span class="ic" aria-hidden="true">📞</span><span><b>Seller calls</b><small>109 homes sitting 45+ days with other agencies, Coogee to Bibra Lake. Claim yours, log every touch – the whole team sees it. Refreshed every Monday.</small></span></a>
+  <a class="tile" href="/raspa-pg/book-r5w8/"><span class="ic" aria-hidden="true">📒</span><span><b>Buyer Book</b><small>One shared book for the team. Every buyer, matched to every home. Pick your name for your own call list.</small></span></a>
+  <a class="tile" href="/raspa-pg/open/"><span class="ic" aria-hidden="true">🏡</span><span><b>Open home sign-in</b><small>Hand buyers your phone or an iPad at the door. They go straight into the Buyer Book.</small></span></a>
+
+  <h2>Your week in one line</h2>
+  <p>Calls before 11am every weekday · about 10 seller-list touches each a week · every open home buyer into the Buyer Book the same day · reply to Jason's Monday email with the team's calls, appraisals, listings and sales.</p>
+
+  <h2>First time</h2>
+  <ol>
+    <li>Open the Buyer Book and sign in with Google. Send Jason the Google email you used and he'll add you.</li>
+    <li>On Seller calls, pick your name at the top once.</li>
+    <li>On your phone: Share → Add to Home Screen on this page, the Buyer Book and Seller calls.</li>
+    <li>Print the open home QR from the Buyer Book (Open homes tab) for every listing.</li>
+  </ol>
+  <p class="foot">Add this page to your home screen to keep it one tap away · <a href="https://www.bakerproduction.com">bakerproduction.com</a></p>
+</main>
+<script type="module">
+// Shows which Google account is signed in to the Raspa Buyer Book on this device.
+const B="https://www.gstatic.com/firebasejs/10.12.2/";
+const CFG={apiKey:"AIzaSyC0ES1GZsgtl4_vC6Dpp-4aG-Iy4DtXlCE",authDomain:"baker-leads.firebaseapp.com",projectId:"baker-leads",storageBucket:"baker-leads.firebasestorage.app",messagingSenderId:"544396406010",appId:"1:544396406010:web:9e7289e545fa0a0c8a6d43"};
+const box=document.getElementById("acct"),txt=document.getElementById("acctTxt");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function show(email){
+  if(email){box.className="acct ok";txt.innerHTML='Signed in as <b>'+esc(email)+'</b>';}
+  else{box.className="acct out";txt.innerHTML='Not signed in on this device <a href="/raspa-pg/book-r5w8/">Sign in</a>';}
+}
+try{
+  const {initializeApp}=await import(B+"firebase-app.js");
+  const A=await import(B+"firebase-auth.js");
+  const names=["buyerbook"];let seen={},left=names.length,found="";
+  names.forEach(n=>{const auth=A.getAuth(initializeApp(CFG,n));
+    A.onAuthStateChanged(auth,u=>{if(seen[n])return;seen[n]=1;if(u&&u.email&&!found)found=u.email.toLowerCase();if(--left===0||found)show(found);});});
+  setTimeout(()=>{if(box.className==="acct")show(found);},6000);
+}catch(e){txt.textContent="Couldn't check sign-in (no signal?)";}
+</script>
+</body>
+</html>

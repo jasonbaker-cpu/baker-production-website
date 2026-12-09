@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f7f6f3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>Seller Calls – Raspa Property Group</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{
+  --bg:#f7f6f3; --card:#fff; --fg:#1d1c19; --muted:#6b675f; --line:#e4e1da;
+  --accent:#8a5a00; --accent-soft:#f3e7cc;
+  --good:#1f7a4d; --good-soft:#dff1e7; --skip:#6b675f; --skip-soft:#ecebe7; --warn:#a4541a; --warn-soft:#f7e6d8;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,sans-serif;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.45;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 16px max(40px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--display);font-size:22px;font-weight:600;margin:0}
+.sub{color:var(--muted);font-size:13px}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--good);width:0;transition:width .3s}
+.stats{display:flex;gap:14px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.stats b{color:var(--fg);font-weight:600}
+.filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 12px;font:500 13px var(--body);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.days{display:inline-flex;align-self:flex-start;gap:6px;align-items:baseline;background:var(--warn-soft);color:var(--warn);border-radius:999px;padding:4px 12px;font:600 13px var(--body)}
+.agent{font-family:var(--display);font-size:26px;font-weight:600;line-height:1.15;margin:0}
+.agency{color:var(--muted);margin-top:2px}
+.num{width:100%;min-height:50px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);font:500 17px var(--body);padding:0 14px}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.prop{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:4px}
+.addr{font-weight:600;font-size:16px}
+.meta{color:var(--muted);font-size:13px}
+.note{background:var(--accent-soft);color:var(--accent);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:500}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;border-radius:14px;border:0;font:600 17px var(--body);cursor:pointer;text-decoration:none}
+.btn-call{background:var(--good);color:#fff}
+.btn-skip{background:var(--skip-soft);color:var(--fg)}
+.btn:active{transform:scale(.98)}
+.links{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+.links a,.linkbtn{color:var(--accent);font-weight:500;text-decoration:none;background:none;border:0;padding:0;font:500 14px var(--body);cursor:pointer}
+.done{text-align:center;padding:36px 20px}
+.done h2{font-family:var(--display);margin:0 0 6px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.log{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.log li{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:13px;border-top:1px solid var(--line);padding-top:8px}
+.tag{font-size:11px;font-weight:600;border-radius:6px;padding:2px 7px;flex:none}
+.tag.called{background:var(--good-soft);color:var(--good)}
+.tag.skipped{background:var(--skip-soft);color:var(--skip)}
+.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--fg);color:var(--bg);border-radius:12px;padding:10px 14px;font-size:14px;display:none;gap:14px;align-items:center;z-index:5}
+.toast button{background:none;border:0;color:var(--accent);font:600 14px var(--body);cursor:pointer}
+
+.list{display:grid;gap:10px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px}
+.row.is-done{opacity:.55}
+.gone{background:#fde8e4;color:#b3261e;border-radius:8px;padding:6px 10px;font:600 13px var(--body);margin-top:6px}
+.rtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.raddr{font-weight:600;font-size:16px;line-height:1.25}
+.rdays{flex:none;background:var(--warn-soft);color:var(--warn);border-radius:999px;padding:2px 10px;font:600 12px var(--body)}
+.rbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rbtns .btn{min-height:44px;font-size:15px;border-radius:11px}
+.row .num{min-height:44px;font-size:15px}
+.sec{font:600 13px var(--body);color:var(--muted);margin:6px 2px 0;letter-spacing:.02em}
+
+.guide{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.guide summary{font:600 15px var(--body);cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary::after{content:"Open";color:var(--accent);font-size:13px}
+.guide[open] summary::after{content:"Close"}
+.guide h3{font:600 14px var(--display);margin:16px 0 6px;color:var(--accent)}
+.guide ol,.guide ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px}
+.guide .say{background:var(--bg);border-left:3px solid var(--accent);border-radius:8px;padding:10px 12px;font-size:14px;margin:8px 0;font-style:italic}
+.guide .warn{background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:13px;margin-top:14px}
+
+.letter{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:14px;white-space:pre-wrap;line-height:1.5;margin-top:8px}
+.copy{margin-top:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:8px 14px;font:600 13px var(--body);cursor:pointer}
+
+.goal{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:10px}
+.goal-top{display:flex;justify-content:space-between;align-items:baseline}
+.goal-num{font:600 28px var(--display)}
+.goal-num small{font-size:15px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.kpi b{display:block;font:600 18px var(--display)}
+.kpi span{font-size:11px;color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:8px 4px;font:600 13px var(--body);cursor:pointer}
+.tab[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.act{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;min-height:42px;font:600 13px var(--body);cursor:pointer}
+.sel{width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);font:500 14px var(--body);padding:0 10px}
+.hist{font-size:12px;color:var(--muted)}
+.due{color:var(--warn);font-weight:600}
+
+.must{background:var(--good-soft);border:2px solid var(--good);border-radius:14px;padding:14px 16px;font-size:14px;display:grid;gap:6px}
+.must b.h{font:600 15px var(--display);color:var(--good);letter-spacing:.02em}
+
+
+/* --- layout: phone (default) / tablet / desktop --- */
+.side,.main{display:flex;flex-direction:column;gap:16px;min-width:0}
+@media (min-width:700px){
+  .wrap{max-width:920px;padding-left:24px;padding-right:24px}
+  .list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .filters{flex-wrap:wrap;overflow:visible}
+}
+@media (min-width:1100px){
+  .wrap{max-width:1400px;display:grid;grid-template-columns:400px minmax(0,1fr);gap:28px;align-items:start;padding:32px 32px 56px}
+  .side{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow-y:auto;padding-right:4px;scrollbar-width:thin}
+  .main .tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 8px;margin-top:-12px}
+  .list{grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px}
+}
+@media (max-width:420px){.tab{font-size:12px;white-space:nowrap;padding:8px 2px}}
+
+.gate{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:10px;text-align:left}
+.gate b{font:600 17px var(--display)}
+.gbtn{background:#1d1d1f;color:#fff;border:0;border-radius:999px;padding:12px 18px;font:600 15px var(--body);cursor:pointer;justify-self:start}
+.whoami{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.whoami select,.own{font:500 14px var(--body);padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.own{width:100%}
+.by{color:var(--muted);font-size:12.5px}
+.sync{font-size:12.5px;color:var(--muted)}
+.sync.bad{color:var(--warn)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside class="side">
+  <div>
+    <a href="/raspa/" style="display:inline-block;font-size:14px;color:inherit;margin-bottom:6px">← Raspa team page</a>
+    <h1>Seller calls – Cockburn coast</h1>
+    <div class="sub">Homes sitting 45+ days with other agencies · Coogee to Bibra Lake · refreshed every Monday · Raspa listings excluded</div>
+  </div>
+  <div class="gate" id="gate" hidden></div>
+  <div class="whoami" id="whoBox" hidden><span>I'm</span><select id="meSel"><option value="">Pick your name</option><option>Simon</option><option>John</option><option>Jordan</option><option>Oli</option><option>Pyper</option></select><span class="sync" id="sync">Syncing…</span></div>
+  <div class="must"><b class="h">⭐ The team goal</b><div>One listing a month from this list – about 12 extra listings a year for Raspa. Claim a seller before you call so nobody doubles up, and log every touch so the whole team sees it. Buyers go in the <a href="/raspa-pg/book-r5w8/" style="color:inherit;text-decoration:underline">Buyer Book</a>.</div></div>
+  <details class="guide" id="split">
+    <summary>Who calls what – the patch split</summary>
+    <ul>
+      <li><b>John:</b> Coogee, North Coogee, Lake Coogee, Munster – the coastal and luxury end.</li>
+      <li><b>Jordan:</b> Spearwood (the biggest pile – 26 homes).</li>
+      <li><b>Oli:</b> Hamilton Hill and Coolbellup.</li>
+      <li><b>Simon:</b> Beeliar, Yangebup, Bibra Lake, plus any $1.5m+ seller the team wants a director on.</li>
+      <li>This is a starting split – change it in a team meeting. Use the <b>Claimed by</b> box on each home either way, and the <b>Mine</b> filter shows just yours.</li>
+    </ul>
+  </details>
+  <details class="guide" id="guide">
+    <summary>How to win these sellers</summary>
+    <h3>1. Timing is everything</h3>
+    <ul>
+      <li>These sellers are still signed with another agent. Don't pitch to list while that agreement is running.</li>
+      <li>Every Monday the list is refreshed. Any home that drops off REIWA (withdrawn or expired) moves to the top with a 🔥 – that seller is <b>hot</b>. Contact them that week.</li>
+      <li>Until then, build the relationship: a letter, a nearby Raspa sold result, a market update. Be the name they remember.</li>
+    </ul>
+    <h3>2. Before you call or knock</h3>
+    <ul>
+      <li>Check the number against the Do Not Call Register.</li>
+      <li>Look at the REIWA listing: price history, photos, how long it's sat, what's weak.</li>
+      <li>Find 3–4 nearby homes that sold in under 30 days – ideally Raspa's. Know what they did differently.</li>
+      <li>Open the Buyer Book: "I've got 3 buyers after exactly this" is the strongest opener there is.</li>
+    </ul>
+    <h3>3. Open with a question, not a pitch</h3>
+    <div class="say">"Hi, it's [name] from Raspa Property Group on Mell Road in Spearwood. I noticed your home on [street] has been on the market a little while – I'm not calling to criticise anyone, I'm just curious: what feedback have you been getting from buyers?"</div>
+    <ul>
+      <li>Then listen. Find the real reason: price, presentation, the agent going quiet, or the wrong buyers.</li>
+      <li>Never bag their current agent – they chose them.</li>
+    </ul>
+    <h3>4. Show the plan</h3>
+    <ul>
+      <li><b>Relaunch it as new:</b> buyers have scrolled past the current photos for months. Fresh photos, twilight, video, drone and a floor plan make it a new listing again.</li>
+      <li>Show a before/after on your phone: their current photos vs a recent Raspa campaign.</li>
+      <li><b>Price with a review date:</b> "We launch at X. If enquiry isn't there by day 14, we adjust together."</li>
+    </ul>
+    <h3>5. Close and follow up</h3>
+    <ul>
+      <li>Ask for the appraisal visit on the first call: "Can I pop past Thursday at 4 and show you the plan in person?"</li>
+      <li>Written proposal within 24 hours. Text the next day.</li>
+      <li>Most sellers take 3–5 touches. Log each one here and keep going.</li>
+    </ul>
+    <h3>6. Letterbox drop template</h3>
+    <ul><li>An introduction while they're still signed – not a pitch to list. Print on Raspa letterhead, handwrite the first name if you know it, and sign it yourself.</li></ul>
+    <div class="letter" id="letterText">Dear Homeowner,
+
+I noticed your home at [ADDRESS] has been on the market for a little while, and I wanted to reach out with something useful rather than a sales pitch.
+
+In the past few months, homes nearby like [NEARBY SALE 1] and [NEARBY SALE 2] sold in under [X] days. When a home sits longer than that, it's rarely the home itself. It's usually one of three things: the price, how it's presented online, or how it was launched to buyers.
+
+Buyers have now seen your current photos many times, and they scroll past them. A fresh relaunch – new professional photos, a twilight shot, video and a floor plan, with an updated price strategy – can make your home feel brand new to the market again. We also keep a register of local buyers who are ready to move, and some of them may suit your home.
+
+When the time is right for you, I'd be happy to share a free, no-obligation plan showing exactly what we would do differently. No pressure – just a second opinion.
+
+Kind regards,
+
+[YOUR NAME]
+Raspa Property Group
+8/83 Mell Road, Spearwood
+[YOUR MOBILE]</div>
+    <button class="copy" id="copyLetter">Copy letter</button>
+    <h3>7. Using this page</h3>
+    <ul>
+      <li>Pick your name at the top once. Then tap <b>Letter</b>, <b>Knock</b>, <b>Text</b> or <b>Called</b> each time – the page sets the next follow-up (letter 7 days, knock 5, call or text 3).</li>
+      <li>Set <b>Claimed by</b> before your first touch. Anything claimed by someone else is theirs – leave it.</li>
+      <li>Start each day on <b>Due today</b>, then work through <b>New</b>. Move sellers along: Contacted → Talking → Appraisal booked → Listed with Raspa.</li>
+      <li>Everything saves to the team – numbers, notes and touches show for everyone straight away.</li>
+    </ul>
+    <div class="warn">Talking to a seller who's still signed with another agent can breach the REIWA Code. Confirm with REIWA what's allowed, and focus your pitch on listings that have ended.</div>
+  </details>
+  <details class="guide" id="road">
+    <summary>The patch – who's sitting on stale stock</summary>
+    <ul>
+      <li>About 280 homes for sale across the 10 suburbs right now, and <b>109 have sat 45+ days</b> with other agencies – that's this list.</li>
+      <li>Spearwood 26, Hamilton Hill 22, Coogee 15, Beeliar 13, North Coogee 11. Coogee and North Coogee are where the big commissions are – several are $1.5m+.</li>
+      <li><b>Empire Residential</b> has the most stale stock (17, all Linton Allen), then Acton | Belle Coogee (10), The Agency and Next Vision (8 each), Carlin Team (6).</li>
+      <li>Raspa is the local office on Mell Road. Use it: "We're five minutes away and we've got buyers for this street right now."</li>
+    </ul>
+    <div class="warn">Always check numbers against the Do Not Call Register before calling.</div>
+  </details>
+  <div class="goal">
+    <div class="goal-top"><div class="goal-num"><span id="gList">0</span> <small>/ 1 listing this month</small></div><span class="sub" id="gMonth"></span></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="kpis">
+      <div class="kpi"><b id="kDue">0</b><span>due today</span></div>
+      <div class="kpi"><b id="kTouch">0</b><span>team touches this week</span></div>
+      <div class="kpi"><b id="kTalk">0</b><span>talking</span></div>
+      <div class="kpi"><b id="kAppr">0</b><span>appraisals this month</span></div>
+    </div>
+    <div class="sub" id="gPace"></div>
+  </div>
+  </aside>
+<main class="main">
+  <div class="tabs" id="tabs"></div>
+  <div class="filters" id="owners"></div>
+  <div class="filters" id="filters"></div>
+  <div id="stage"></div>
+  <div class="sub">Days on market are estimated from REIWA listing order. Progress is shared with the whole Raspa team. Check numbers against the Do Not Call Register before calling.</div>
+</main>
+</div>
+<div class="toast" id="toast"><span id="toastMsg"></span><button id="undoBtn">Undo</button></div>
+<script>
+const DATA = [{"id": 5004722, "agent": "Jim Mentesana", "agency": "Next Vision Real Estate", "address": "17 Ferris Way", "suburb": "Spearwood", "days": 256, "price": "Contact agent", "note": "", "listed": "28 Mar 2026", "url": "https://reiwa.com.au/17-ferris-way-spearwood-5004722/", "phone": "", "office": ""}, {"id": 5013836, "agent": "Damyn Strang", "agency": "Abel Property Sales", "address": "Lot 117, Driftwood Lane", "suburb": "North Coogee", "days": 228, "price": "$644,000", "note": "", "listed": "25 Apr 2026", "url": "https://reiwa.com.au/lot-117--driftwood-lane-north-coogee-5013836/", "phone": "", "office": ""}, {"id": 5019179, "agent": "Sebastian Seclier", "agency": "The Agency", "address": "37 Deller Drive", "suburb": "Bibra Lake", "days": 212, "price": "New price from $1.03M", "note": "", "listed": "11 May 2026", "url": "https://reiwa.com.au/37-deller-drive-bibra-lake-5019179/", "phone": "", "office": ""}, {"id": 5025360, "agent": "Joe Gianoli", "agency": "Southside Realty", "address": "14/4 Southend Road", "suburb": "Hamilton Hill", "days": 193, "price": "Offers", "note": "", "listed": "30 May 2026", "url": "https://reiwa.com.au/14-4-southend-road-hamilton-hill-5025360/", "phone": "", "office": ""}, {"id": 5026132, "agent": "John Alberti", "agency": "Alberti Realty", "address": "82 Newton Street", "suburb": "Spearwood", "days": 191, "price": "Price reduced", "note": "", "listed": "1 Jun 2026", "url": "https://reiwa.com.au/82-newton-street-spearwood-5026132/", "phone": "", "office": ""}, {"id": 5030937, "agent": "Tom Walters", "agency": "Acton | Belle Property Coogee", "address": "39A March Street", "suburb": "Spearwood", "days": 176, "price": "$699,000-$719,000", "note": "", "listed": "16 Jun 2026", "url": "https://reiwa.com.au/39a-march-street-spearwood-5030937/", "phone": "", "office": ""}, {"id": 5031627, "agent": "Greg Chapman", "agency": "Acton | Belle Property Coogee", "address": "7 Eliza Court", "suburb": "Hamilton Hill", "days": 174, "price": "Current bid $520 k", "note": "", "listed": "18 Jun 2026", "url": "https://reiwa.com.au/7-eliza-court-hamilton-hill-5031627/", "phone": "", "office": ""}, {"id": 5032952, "agent": "Kim Turner", "agency": "Turner Estate Agents", "address": "84A Winfield Street", "suburb": "Hamilton Hill", "days": 170, "price": "Suit Buyers Over $900,000", "note": "", "listed": "22 Jun 2026", "url": "https://reiwa.com.au/84a-winfield-street-hamilton-hill-5032952/", "phone": "", "office": ""}, {"id": 5035391, "agent": "Tom Carlin Team", "agency": "Carlin Team", "address": "4 Cockatiel Way", "suburb": "Beeliar", "days": 162, "price": "From $1.35m", "note": "", "listed": "30 Jun 2026", "url": "https://reiwa.com.au/4-cockatiel-way-beeliar-5035391/", "phone": "", "office": ""}, {"id": 5035770, "agent": "Justin Miorada", "agency": "EMG X", "address": "8/3 Garston Way", "suburb": "North Coogee", "days": 161, "price": "Call for price guide", "note": "", "listed": "1 Jul 2026", "url": "https://reiwa.com.au/8-3-garston-way-north-coogee-5035770/", "phone": "", "office": ""}, {"id": 5036532, "agent": "Jim Mentesana", "agency": "Next Vision Real Estate", "address": "187 Spearwood Avenue", "suburb": "Spearwood", "days": 159, "price": "Contact agent", "note": "", "listed": "3 Jul 2026", "url": "https://reiwa.com.au/187-spearwood-avenue-spearwood-5036532/", "phone": "", "office": ""}, {"id": 5037752, "agent": "Fleur Griffiths Team", "agency": "Acton | Belle Property Coogee", "address": "4/6 Parney Close", "suburb": "North Coogee", "days": 155, "price": "Buyers Guide from $1.1m", "note": "", "listed": "7 Jul 2026", "url": "https://reiwa.com.au/4-6-parney-close-north-coogee-5037752/", "phone": "", "office": ""}, {"id": 5038171, "agent": "Cherie Bellini", "agency": "Next Vision Real Estate", "address": "22/30 Heirisson Way", "suburb": "North Coogee", "days": 154, "price": "From $949,000", "note": "", "listed": "8 Jul 2026", "url": "https://reiwa.com.au/22-30-heirisson-way-north-coogee-5038171/", "phone": "", "office": ""}, {"id": 5042889, "agent": "Tom Carlin Team", "agency": "Carlin Team", "address": "33 Nobilis Street", "suburb": "Beeliar", "days": 139, "price": "From $999,000", "note": "", "listed": "23 Jul 2026", "url": "https://reiwa.com.au/33-nobilis-street-beeliar-5042889/", "phone": "", "office": ""}, {"id": 5046894, "agent": "Tom Carlin Team", "agency": "Carlin Team", "address": "7 Delphinium Way", "suburb": "Beeliar", "days": 127, "price": "From $1,100,000", "note": "", "listed": "4 Aug 2026", "url": "https://reiwa.com.au/7-delphinium-way-beeliar-5046894/", "phone": "", "office": ""}, {"id": 5047168, "agent": "Lisa Correia", "agency": "GLC Residential", "address": "Site 228/132 Cockburn Road", "suburb": "Coogee", "days": 126, "price": "$450,000", "note": "", "listed": "5 Aug 2026", "url": "https://reiwa.com.au/site-228-132-cockburn-road-coogee-5047168/", "phone": "", "office": ""}, {"id": 5048076, "agent": "Sam Fazio", "agency": "NAI Harcourts Metro", "address": "41 Fairbairn Road", "suburb": "Coogee", "days": 123, "price": "Price on application", "note": "", "listed": "8 Aug 2026", "url": "https://reiwa.com.au/41-fairbairn-road-coogee-5048076/", "phone": "", "office": ""}, {"id": 5048193, "agent": "Namat Mahrami", "agency": "Stratton Realty", "address": "30 Jervois Street", "suburb": "Beeliar", "days": 123, "price": "$2,200,000", "note": "", "listed": "8 Aug 2026", "url": "https://reiwa.com.au/30-jervois-street-beeliar-5048193/", "phone": "", "office": ""}, {"id": 5048491, "agent": "Samuel Cortes", "agency": "Cortes Management Group", "address": "29 King Street", "suburb": "Coogee", "days": 122, "price": "All offers presented", "note": "", "listed": "9 Aug 2026", "url": "https://reiwa.com.au/29-king-street-coogee-5048491/", "phone": "", "office": ""}, {"id": 5048669, "agent": "Linton Allen", "agency": "Empire Residential Property", "address": "7 Carinthia Lane", "suburb": "Coogee", "days": 122, "price": "Best offer from $999k+", "note": "", "listed": "9 Aug 2026", "url": "https://reiwa.com.au/7-carinthia-lane-coogee-5048669/", "phone": "", "office": ""}, {"id": 5048792, "agent": "Michel Borrer", "agency": "Contessi Properties", "address": "Address withheld", "suburb": "Hamilton Hill", "days": 121, "price": "Speak to Michel", "note": "", "listed": "10 Aug 2026", "url": "https://reiwa.com.au/hamilton-hill-5048792/", "phone": "", "office": ""}, {"id": 5050583, "agent": "Tom Walters", "agency": "Acton | Belle Property Coogee", "address": "20 Doolette Street", "suburb": "Spearwood", "days": 116, "price": "All Offers Presented", "note": "", "listed": "15 Aug 2026", "url": "https://reiwa.com.au/20-doolette-street-spearwood-5050583/", "phone": "", "office": ""}, {"id": 5050698, "agent": "Caleb Dalziell", "agency": "The Agency", "address": "30 Ukich Crescent", "suburb": "Spearwood", "days": 115, "price": "From $999,000", "note": "", "listed": "16 Aug 2026", "url": "https://reiwa.com.au/30-ukich-crescent-spearwood-5050698/", "phone": "", "office": ""}, {"id": 5050722, "agent": "Antony Doolin", "agency": "Executive Property Sales & Management", "address": "13 Pagneil Court", "suburb": "Hamilton Hill", "days": 115, "price": "From $995,000", "note": "", "listed": "16 Aug 2026", "url": "https://reiwa.com.au/13-pagneil-court-hamilton-hill-5050722/", "phone": "", "office": ""}, {"id": 5051364, "agent": "Justin Miorada", "agency": "EMG X", "address": "7A Clara Road", "suburb": "Hamilton Hill", "days": 113, "price": "Suits buyers around $1.2m", "note": "", "listed": "18 Aug 2026", "url": "https://reiwa.com.au/7a-clara-road-hamilton-hill-5051364/", "phone": "", "office": ""}, {"id": 5052622, "agent": "Lisa Correia", "agency": "GLC Residential", "address": "Site 28/132 Cockburn Road", "suburb": "Coogee", "days": 109, "price": "$445,000", "note": "", "listed": "22 Aug 2026", "url": "https://reiwa.com.au/site-28-132-cockburn-road-coogee-5052622/", "phone": "", "office": ""}, {"id": 5052981, "agent": "David Bombara", "agency": "Omeo Property Group", "address": "482 Rockingham Road", "suburb": "Lake Coogee", "days": 108, "price": "From $999,000", "note": "", "listed": "23 Aug 2026", "url": "https://reiwa.com.au/482-rockingham-road-lake-coogee-5052981/", "phone": "", "office": ""}, {"id": 5053671, "agent": "Anthony Vergona", "agency": "SCOOP Property", "address": "8/37 Paulik Way", "suburb": "Hamilton Hill", "days": 106, "price": "Call for details", "note": "", "listed": "25 Aug 2026", "url": "https://reiwa.com.au/8-37-paulik-way-hamilton-hill-5053671/", "phone": "", "office": ""}, {"id": 5054675, "agent": "Linton Allen", "agency": "Empire Residential Property", "address": "5 Stanyford Place", "suburb": "Hamilton Hill", "days": 103, "price": "Call for Details", "note": "", "listed": "28 Aug 2026", "url": "https://reiwa.com.au/5-stanyford-place-hamilton-hill-5054675/", "phone": "", "office": ""}, {"id": 5055860, "agent": "Lisa Correia", "agency": "GLC Residential", "address": "Site 235/132 Cockburn Road", "suburb": "Coogee", "days": 99, "price": "$475,000", "note": "", "listed": "1 Sep 2026", "url": "https://reiwa.com.au/site-235-132-cockburn-road-coogee-5055860/", "phone": "", "office": ""}, {"id": 5056273, "agent": "Alyssa Bay", "agency": "PRD Real Estate Perth", "address": "34/7 Durnin Avenue", "suburb": "Beeliar", "days": 97, "price": "From $615,000", "note": "", "listed": "3 Sep 2026", "url": "https://reiwa.com.au/34-7-durnin-avenue-beeliar-5056273/", "phone": "", "office": ""}, {"id": 5056301, "agent": "Linton Allen", "agency": "Empire Residential Property", "address": "19 Castellon Crescent", "suburb": "Coogee", "days": 97, "price": "Offers from $1.85m+", "note": "", "listed": "3 Sep 2026", "url": "https://reiwa.com.au/19-castellon-crescent-coogee-5056301/", "phone": "", "office": ""}, {"id": 5056330, "agent": "Geoff Beard", "agency": "Harcourts Property Specialists", "address": "16B Bushy Rd", "suburb": "Spearwood", "days": 97, "price": "Offers over $750,000", "note": "", "listed": "3 Sep 2026", "url": "https://reiwa.com.au/16b-bushy-rd-spearwood-5056330/", "phone": "", "office": ""}, {"id": 5056665, "agent": "Vicktor Sutrisno", "agency": "Stratton Realty", "address": "336A Rockingham Road", "suburb": "Spearwood", "days": 96, "price": "From $849,000", "note": "", "listed": "4 Sep 2026", "url": "https://reiwa.com.au/336a-rockingham-road-spearwood-5056665/", "phone": "", "office": ""}, {"id": 5057069, "agent": "Tom Walters", "agency": "Acton | Belle Property Coogee", "address": "103A Phoenix Road", "suburb": "Spearwood", "days": 95, "price": "Price guide: $900,000 - $1,000,000", "note": "", "listed": "5 Sep 2026", "url": "https://reiwa.com.au/103a-phoenix-road-spearwood-5057069/", "phone": "", "office": ""}, {"id": 5057152, "agent": "Linton Allen", "agency": "Empire Residential Property", "address": "26 Carine Parade", "suburb": "Lake Coogee", "days": 95, "price": "From Mid - High $900k's+", "note": "", "listed": "5 Sep 2026", "url": "https://reiwa.com.au/26-carine-parade-lake-coogee-5057152/", "phone": "", "office": ""}, {"id": 5057403, "agent": "Tom Carlin Team", "agency": "Carlin Team", "address": "35A Coppito Circle", "suburb": "Beeliar", "days": 94, "price": "From $779,000", "note": "", "listed": "6 Sep 2026", "url": "https://reiwa.com.au/35a-coppito-circle-beeliar-5057403/", "phone": "", "office": ""}, {"id": 5058369, "agent": "Leysen Yang", "agency": "Linkone Real Estate", "address": "100 Meller Road", "suburb": "Bibra Lake", "days": 91, "price": "Second chance – finance fell through, $950,000", "note": "", "listed": "9 Sep 2026", "url": "https://reiwa.com.au/100-meller-road-bibra-lake-5058369/", "phone": "", "office": ""}, {"id": 5058415, "agent": "Linton Allen", "agency": "Empire Residential Property", "address": "6 Keats Place", "suburb": "Spearwood", "days": 91, "price": "Best Offers from $1.1m's+", "note": "", "listed": "9 Sep 2026", "url": "https://reiwa.com.au/6-keats-place-spearwood-5058415/", "phone": "", "office": ""}, {"id": 5058593, "agent": "Jim Mentesana", "agency": "Next Vision Real Estate", "address": "4 Carbine Way", "suburb": "Lake Coogee", "days": 90, "price": "Offers from $1,450,000", "note": "", "listed": "10 Sep 2026", "url": "https://reiwa.com.au/4-carbine-way-lake-coogee-5058593/", "phone": "", "office": ""}, {"id": 5058728, "agent": "Nick Chua", "agency": "CC Property Advisory Australia", "address": "42/59 Breaksea Drive", "suburb": "North Coogee", "days": 90, "price": "Mid $600,000's", "note": "", "listed": "10 Sep 2026", "url": "https://reiwa.com.au/42-59-breaksea-drive-north-coogee-5058728/", "phone": "", "office": ""}, {"id": 5059021, "agent": "Blake Govers", "agency": "EMG X", "address": "138 Phoenix Road", "suburb": "Hamilton Hill", "days": 89, "price": "From Mid $800k's", "note": "", "listed": "11 Sep 2026", "url": "https://reiwa.com.au/138-phoenix-road-hamilton-hill-5059021/", "phone": "", "office": ""}, {"id": 5059361, "agent": "David Bombara", "agency": "Omeo Property Group", "address": "21 Storey Place", "suburb": "Yangebup", "days": 87, "price": "Call For Details", "note": "", "listed": "13 Sep 2026", "url": "https://reiwa.com.au/21-storey-place-yangebup-5059361/", "phone": "", "office": ""}, {"id": 5059393, "agent": "Dirk Nienaber", "agency": "Chesswork Property", "address": "10/33 Paddington Court", "suburb": "Bibra Lake", "days": 87, "price": "Offers from $689,000", "note": "", "listed": "13 Sep 2026", "url": "https://reiwa.com.au/10-33-paddington-court-bibra-lake-5059393/", "phone": "", "office": ""}, {"id": 5060146, "agent": "David Bombara", "agency": "Omeo Property Group", "address": "284A Spearwood Avenue", "suburb": "Spearwood", "days": 85, "price": "All Offers Presented", "note": "", "listed": "15 Sep 2026", "url": "https://reiwa.com.au/284a-spearwood-avenue-spearwood-5060146/", "phone": "", "office": ""}, {"id": 5060202, "agent": "Nathan Hewitt", "agency": "Yard Property", "address": "29A Zlinya Circle", "suburb": "Spearwood", "days": 85, "price": "Offers From $999,000", "note": "", "listed": "15 Sep 2026", "url": "https://reiwa.com.au/29a-zlinya-circle-spearwood-5060202/", "phone": "", "office": ""}, {"id": 5060307, "agent": "Nick Chua", "agency": "CC Property Advisory Australia", "address": "34/34 Shoalwater Street", "suburb": "North Coogee", "days": 84, "price": "Contact Agents For Price Guide", "note": "", "listed": "16 Sep 2026", "url": "https://reiwa.com.au/34-34-shoalwater-street-north-coogee-5060307/", "phone": "", "office": ""}, {"id": 5060310, "agent": "Nick Chua", "agency": "CC Property Advisory Australia", "address": "23/25 O'Connor Close", "suburb": "North Coogee", "days": 84, "price": "Contact Agents For Price Guide", "note": "", "listed": "16 Sep 2026", "url": "https://reiwa.com.au/23-25-o'connor-close-north-coogee-5060310/", "phone": "", "office": ""}, {"id": 5060757, "agent": "Jenny Gauci", "agency": "First National Heron Johns", "address": "7A Bulrush Drive", "suburb": "Bibra Lake", "days": 83, "price": "From $799,000", "note": "", "listed": "17 Sep 2026", "url": "https://reiwa.com.au/7a-bulrush-drive-bibra-lake-5060757/", "phone": "", "office": ""}, {"id": 5061636, "agent": "Linton Allen", "agency": "Empire Residential Property", "address": "305 Hamilton Road", "suburb": "Coogee", "days": 80, "price": "Call for details", "note": "", "listed": "20 Sep 2026", "url": "https://reiwa.com.au/305-hamilton-road-coogee-5061636/", "phone": "", "office": ""}, {"id": 5061765, "agent": "Joe Gianoli", "agency": "Southside Realty", "address": "6 Dalmatia Court", "suburb": "Coogee", "days": 80, "price": "Land – offers from $950,000", "note": "", "listed": "20 Sep 2026", "url": "https://reiwa.com.au/6-dalmatia-court-coogee-5061765/", "phone": "", "office": ""}, {"id": 5061863, "agent": "Jarrad Brookes", "agency": "Next Vision Real Estate", "address": "170A Rockingham Rd", "suburb": "Hamilton Hill", "days": 79, "price": "From $999,000", "note": "", "listed": "21 Sep 2026", "url": "https://reiwa.com.au/170a-rockingham-rd-hamilton-hill-5061863/", "phone": "", "office": ""}, {"id": 5062288, "agent": "Simon Oeij", "agency": "Oeij Property", "address": "16 Sunshine Place", "suburb": "Bibra Lake", "days": 78, "price": "Mid $900k's", "note": "", "listed": "22 Sep 2026", "url": "https://reiwa.com.au/16-sunshine-place-bibra-lake-5062288/", "phone": "", "office": ""}, {"id": 5062783, "agent": "Eddie Hally", "agency": "The Agency", "address": "265 Yangebup Road", "suburb": "Yangebup", "days": 76, "price": "$849,000-$899,000", "note": "", "listed": "24 Sep 2026", "url": "https://reiwa.com.au/265-yangebup-road-yangebup-5062783/", "phone": "", "office": ""}, {"id": 5062866, "agent": "Andrew Hill", "agency": "Luke Nass Real Estate", "address": "7/7 Bellion Drive", "suburb": "Hamilton Hill", "days": 76, "price": "Mid-high $900,000s", "note": "", "listed": "24 Sep 2026", "url": "https://reiwa.com.au/7-7-bellion-drive-hamilton-hill-5062866/", "phone": "", "office": ""}, {"id": 5063050, "agent": "Linton Allen", "agency": "Empire Residential Property", "address": "55 Orsino Boulevard", "suburb": "North Coogee", "days": 76, "price": "Call for Details", "note": "", "listed": "24 Sep 2026", "url": "https://reiwa.com.au/55-orsino-boulevard-north-coogee-5063050/", "phone": "", "office": ""}, {"id": 5063312, "agent": "Linton Allen", "agency": "Empire Residential Property", "address": "1A Nadilo Drive", "suburb": "Spearwood", "days": 75, "price": "From High $900k's+", "note": "", "listed": "25 Sep 2026", "url": "https://reiwa.com.au/1a-nadilo-drive-spearwood-5063312/", "phone": "", "office": ""}, {"id": 5063639, "agent": "Derek & Demi Sher", "agency": "Honsun Realty", "address": "18 Palga Crescent", "suburb": "Beeliar", "days": 74, "price": "$968,000", "note": "", "listed": "26 Sep 2026", "url": "https://reiwa.com.au/18-palga-crescent-beeliar-5063639/", "phone": "", "office": ""}, {"id": 5064351, "agent": "Brendon Habak", "agency": "Inhabit Property", "address": "16 Ronsard Place", "suburb": "Yangebup", "days": 71, "price": "$985,000", "note": "", "listed": "29 Sep 2026", "url": "https://reiwa.com.au/16-ronsard-place-yangebup-5064351/", "phone": "", "office": ""}, {"id": 5064706, "agent": "David Vitale", "agency": "Soco Realty", "address": "3/8 Carrello Cct", "suburb": "Coogee", "days": 70, "price": "$799,000+", "note": "", "listed": "30 Sep 2026", "url": "https://reiwa.com.au/3-8-carrello-cct-coogee-5064706/", "phone": "", "office": ""}, {"id": 5065153, "agent": "Riley Walker", "agency": "Perth Property Partners", "address": "23 Ives Street", "suburb": "Hamilton Hill", "days": 69, "price": "OFFERS | Open By Appointment", "note": "", "listed": "1 Oct 2026", "url": "https://reiwa.com.au/23-ives-street-hamilton-hill-5065153/", "phone": "", "office": ""}, {"id": 5065387, "agent": "Raz Alberti", "agency": "Alberti Realty", "address": "16 Starling Street", "suburb": "Hamilton Hill", "days": 68, "price": "$1,050,000 to $1,150,000", "note": "", "listed": "2 Oct 2026", "url": "https://reiwa.com.au/16-starling-street-hamilton-hill-5065387/", "phone": "", "office": ""}, {"id": 5065454, "agent": "Lisa Correia", "agency": "GLC Residential", "address": "3/27 Riverina Parade", "suburb": "Lake Coogee", "days": 68, "price": "From $769,000", "note": "", "listed": "2 Oct 2026", "url": "https://reiwa.com.au/3-27-riverina-parade-lake-coogee-5065454/", "phone": "", "office": ""}, {"id": 5065599, "agent": "Tom Carlin Team", "agency": "Carlin Team", "address": "11 Redheart Way", "suburb": "Beeliar", "days": 67, "price": "From $1,250,000", "note": "", "listed": "3 Oct 2026", "url": "https://reiwa.com.au/11-redheart-way-beeliar-5065599/", "phone": "", "office": ""}, {"id": 5065718, "agent": "Jim Mentesana", "agency": "Next Vision Real Estate", "address": "36 Goldsmith Rd", "suburb": "Spearwood", "days": 67, "price": "From $1,249,000", "note": "", "listed": "3 Oct 2026", "url": "https://reiwa.com.au/36-goldsmith-rd-spearwood-5065718/", "phone": "", "office": ""}, {"id": 5066057, "agent": "Anthony Vergona", "agency": "SCOOP Property", "address": "20/3 Burgundy Crescent", "suburb": "Spearwood", "days": 66, "price": "Call for more details", "note": "", "listed": "4 Oct 2026", "url": "https://reiwa.com.au/20-3-burgundy-crescent-spearwood-5066057/", "phone": "", "office": ""}, {"id": 5066165, "agent": "Tom Carlin Team", "agency": "Carlin Team", "address": "85 Catspaw Avenue", "suburb": "Beeliar", "days": 65, "price": "Offers in the $900,000's", "note": "", "listed": "5 Oct 2026", "url": "https://reiwa.com.au/85-catspaw-avenue-beeliar-5066165/", "phone": "", "office": ""}, {"id": 5066502, "agent": "Tom Walters", "agency": "Acton | Belle Property Coogee", "address": "4/22 Edeline Street", "suburb": "Spearwood", "days": 64, "price": "Closing Date Sale", "note": "", "listed": "6 Oct 2026", "url": "https://reiwa.com.au/4-22-edeline-street-spearwood-5066502/", "phone": "", "office": ""}, {"id": 5066729, "agent": "Russell Collett", "agency": "Collett Realty", "address": "2/21 Montague Rise", "suburb": "Coolbellup", "days": 64, "price": "$549,000", "note": "", "listed": "6 Oct 2026", "url": "https://reiwa.com.au/2-21-montague-rise-coolbellup-5066729/", "phone": "", "office": ""}, {"id": 5067011, "agent": "Linton Allen", "agency": "Empire Residential Property", "address": "12 Limelight Street", "suburb": "Beeliar", "days": 63, "price": "Offers from $999k", "note": "", "listed": "7 Oct 2026", "url": "https://reiwa.com.au/12-limelight-street-beeliar-5067011/", "phone": "", "office": ""}, {"id": 5067019, "agent": "Lisa Correia", "agency": "GLC Residential", "address": "1 Radonich Way", "suburb": "Lake Coogee", "days": 63, "price": "From $1,375,000", "note": "", "listed": "7 Oct 2026", "url": "https://reiwa.com.au/1-radonich-way-lake-coogee-5067019/", "phone": "", "office": ""}, {"id": 5067096, "agent": "Travis Lindstrom", "agency": "Enable Real Estate", "address": "2 Rowland Place", "suburb": "Hamilton Hill", "days": 62, "price": "Offers above $1,380,000", "note": "", "listed": "8 Oct 2026", "url": "https://reiwa.com.au/2-rowland-place-hamilton-hill-5067096/", "phone": "", "office": ""}, {"id": 5067104, "agent": "Matt Hughes", "agency": "Neon Property Group", "address": "1 Redheart Way", "suburb": "Beeliar", "days": 62, "price": "Expressions Of Interest", "note": "", "listed": "8 Oct 2026", "url": "https://reiwa.com.au/1-redheart-way-beeliar-5067104/", "phone": "", "office": ""}, {"id": 5067159, "agent": "Gemma Bowen", "agency": "Next Vision Real Estate", "address": "3 Jutland Road", "suburb": "Beeliar", "days": 62, "price": "Contact Agent", "note": "", "listed": "8 Oct 2026", "url": "https://reiwa.com.au/3-jutland-road-beeliar-5067159/", "phone": "", "office": ""}, {"id": 5067377, "agent": "James Thompson", "agency": "Haiven Property South", "address": "293 Hamilton Road", "suburb": "Coogee", "days": 62, "price": "From $1.3M", "note": "", "listed": "8 Oct 2026", "url": "https://reiwa.com.au/293-hamilton-road-coogee-5067377/", "phone": "", "office": ""}, {"id": 5067614, "agent": "Michel Borrer", "agency": "Contessi Properties", "address": "168 Forrest Road", "suburb": "Hamilton Hill", "days": 61, "price": "Contact agent", "note": "", "listed": "9 Oct 2026", "url": "https://reiwa.com.au/168-forrest-road-hamilton-hill-5067614/", "phone": "", "office": ""}, {"id": 5068153, "agent": "Fleur Griffiths Team", "agency": "Acton | Belle Property Coogee", "address": "15/25 O'Connor Close", "suburb": "North Coogee", "days": 59, "price": "From $590,000", "note": "", "listed": "11 Oct 2026", "url": "https://reiwa.com.au/15-25-o'connor-close-north-coogee-5068153/", "phone": "", "office": ""}, {"id": 5068198, "agent": "Jason Liddle", "agency": "Empire Residential Property", "address": "48 Mell Road", "suburb": "Spearwood", "days": 59, "price": "Contact For Price Guide", "note": "", "listed": "11 Oct 2026", "url": "https://reiwa.com.au/48-mell-road-spearwood-5068198/", "phone": "", "office": ""}, {"id": 5068289, "agent": "Linton Allen", "agency": "Empire Residential Property", "address": "15 Capstone Rise", "suburb": "Coogee", "days": 59, "price": "Call for details", "note": "", "listed": "11 Oct 2026", "url": "https://reiwa.com.au/15-capstone-rise-coogee-5068289/", "phone": "", "office": ""}, {"id": 5068403, "agent": "Emma Orchard", "agency": "C & Co Real Estate", "address": "3 Dearle Street", "suburb": "Hamilton Hill", "days": 58, "price": "Offers in the $900,000's", "note": "", "listed": "12 Oct 2026", "url": "https://reiwa.com.au/3-dearle-street-hamilton-hill-5068403/", "phone": "", "office": ""}, {"id": 5068943, "agent": "Jenny Gauci", "agency": "First National Heron Johns", "address": "18 Quickly Crescent", "suburb": "Hamilton Hill", "days": 57, "price": "From $950,000", "note": "", "listed": "13 Oct 2026", "url": "https://reiwa.com.au/18-quickly-crescent-hamilton-hill-5068943/", "phone": "", "office": ""}, {"id": 5068968, "agent": "Michael Mort", "agency": "Caporn Young Estate Agents Pty Ltd", "address": "8/74 Frederick Road", "suburb": "Hamilton Hill", "days": 56, "price": "Offers from $749,000", "note": "", "listed": "14 Oct 2026", "url": "https://reiwa.com.au/8-74-frederick-road-hamilton-hill-5068968/", "phone": "", "office": ""}, {"id": 5069223, "agent": "Richard Young", "agency": "Caporn Young Estate Agents Pty Ltd", "address": "40 Pantheon Avenue", "suburb": "North Coogee", "days": 56, "price": "From $1,999,000", "note": "", "listed": "14 Oct 2026", "url": "https://reiwa.com.au/40-pantheon-avenue-north-coogee-5069223/", "phone": "", "office": ""}, {"id": 5069275, "agent": "Linton Allen", "agency": "Empire Residential Property", "address": "2 & 4/5 Gerald Street", "suburb": "Spearwood", "days": 55, "price": "Call for Details", "note": "", "listed": "15 Oct 2026", "url": "https://reiwa.com.au/2---4-5-gerald-street-spearwood-5069275/", "phone": "", "office": ""}, {"id": 5069293, "agent": "Rebekah Vos-Jamieson", "agency": "Fremantle Co", "address": "10 Stook Court", "suburb": "Spearwood", "days": 55, "price": "Offers in the early millions", "note": "", "listed": "15 Oct 2026", "url": "https://reiwa.com.au/10-stook-court-spearwood-5069293/", "phone": "", "office": ""}, {"id": 5069408, "agent": "Linton Allen", "agency": "Empire Residential Property", "address": "1-4/5 Rowland Place", "suburb": "Hamilton Hill", "days": 55, "price": "Call for Details", "note": "", "listed": "15 Oct 2026", "url": "https://reiwa.com.au/1-4-5-rowland-place-hamilton-hill-5069408/", "phone": "", "office": ""}, {"id": 5069493, "agent": "Eddie Hally", "agency": "The Agency", "address": "9 Grebe Gardens", "suburb": "Yangebup", "days": 55, "price": "Call For Details", "note": "", "listed": "15 Oct 2026", "url": "https://reiwa.com.au/9-grebe-gardens-yangebup-5069493/", "phone": "", "office": ""}, {"id": 5069668, "agent": "Frank Sander", "agency": "Smart Choice Realty Pty Ltd", "address": "19 Fallow Crescent", "suburb": "Spearwood", "days": 54, "price": "Set Date Sale 7/1/27", "note": "", "listed": "16 Oct 2026", "url": "https://reiwa.com.au/19-fallow-crescent-spearwood-5069668/", "phone": "", "office": ""}, {"id": 5069692, "agent": "David Bombara", "agency": "Omeo Property Group", "address": "41 Beach Road", "suburb": "Coogee", "days": 54, "price": "Call for details", "note": "", "listed": "16 Oct 2026", "url": "https://reiwa.com.au/41-beach-road-coogee-5069692/", "phone": "", "office": ""}, {"id": 5069707, "agent": "Linton Allen", "agency": "Empire Residential Property", "address": "410B Hamilton Road", "suburb": "Lake Coogee", "days": 54, "price": "From $979,000", "note": "", "listed": "16 Oct 2026", "url": "https://reiwa.com.au/410b-hamilton-road-lake-coogee-5069707/", "phone": "", "office": ""}, {"id": 5069750, "agent": "Team Trolio", "agency": "The Agency", "address": "6/15 Emilia Street", "suburb": "Coolbellup", "days": 54, "price": "Best offer over $599,000", "note": "", "listed": "16 Oct 2026", "url": "https://reiwa.com.au/6-15-emilia-street-coolbellup-5069750/", "phone": "", "office": ""}, {"id": 5069765, "agent": "Kim Turner", "agency": "Turner Estate Agents", "address": "86A Davilak Avenue", "suburb": "Hamilton Hill", "days": 54, "price": "$579,000", "note": "", "listed": "16 Oct 2026", "url": "https://reiwa.com.au/86a-davilak-avenue-hamilton-hill-5069765/", "phone": "", "office": ""}, {"id": 5069798, "agent": "Fleur Griffiths Team", "agency": "Acton | Belle Property Coogee", "address": "20 Tarifa Lane", "suburb": "Coogee", "days": 54, "price": "Early $1 millions", "note": "", "listed": "16 Oct 2026", "url": "https://reiwa.com.au/20-tarifa-lane-coogee-5069798/", "phone": "", "office": ""}, {"id": 5069890, "agent": "Jason Liddle", "agency": "Empire Residential Property", "address": "3b Curlew Way", "suburb": "Yangebup", "days": 53, "price": "From $799,000", "note": "", "listed": "17 Oct 2026", "url": "https://reiwa.com.au/3b-curlew-way-yangebup-5069890/", "phone": "", "office": ""}, {"id": 5069947, "agent": "David Bombara", "agency": "Omeo Property Group", "address": "72B Gerald Street", "suburb": "Spearwood", "days": 53, "price": "Offers From $800,000", "note": "", "listed": "17 Oct 2026", "url": "https://reiwa.com.au/72b-gerald-street-spearwood-5069947/", "phone": "", "office": ""}, {"id": 5070132, "agent": "Charlie Clarke", "agency": "The Agency", "address": "12/1 Parney Close", "suburb": "North Coogee", "days": 53, "price": "Contact Agent", "note": "", "listed": "17 Oct 2026", "url": "https://reiwa.com.au/12-1-parney-close-north-coogee-5070132/", "phone": "", "office": ""}, {"id": 5070169, "agent": "Linton Allen", "agency": "Empire Residential Property", "address": "1 Bilcich Gardens", "suburb": "Spearwood", "days": 52, "price": "From Mid - High $900k's", "note": "", "listed": "18 Oct 2026", "url": "https://reiwa.com.au/1-bilcich-gardens-spearwood-5070169/", "phone": "", "office": ""}, {"id": 5070229, "agent": "Linton Allen", "agency": "Empire Residential Property", "address": "3/17 Edeline Street", "suburb": "Spearwood", "days": 52, "price": "Call for Details", "note": "", "listed": "18 Oct 2026", "url": "https://reiwa.com.au/3-17-edeline-street-spearwood-5070229/", "phone": "", "office": ""}, {"id": 5070250, "agent": "Jarrad Brookes", "agency": "Next Vision Real Estate", "address": "296 Yangebup Rd", "suburb": "Yangebup", "days": 52, "price": "From $879,000", "note": "", "listed": "18 Oct 2026", "url": "https://reiwa.com.au/296-yangebup-rd-yangebup-5070250/", "phone": "", "office": ""}, {"id": 5070400, "agent": "Greg Chapman", "agency": "Acton | Belle Property Coogee", "address": "30 Barrington Street", "suburb": "Spearwood", "days": 52, "price": "Offers", "note": "", "listed": "18 Oct 2026", "url": "https://reiwa.com.au/30-barrington-street-spearwood-5070400/", "phone": "", "office": ""}, {"id": 5071035, "agent": "Daniel Ialacci", "agency": "Ray White - The Ialacci Group", "address": "14 Cincotta Loop", "suburb": "Beeliar", "days": 50, "price": "Offers Over $889,000", "note": "", "listed": "20 Oct 2026", "url": "https://reiwa.com.au/14-cincotta-loop-beeliar-5071035/", "phone": "", "office": ""}, {"id": 5071213, "agent": "Rowade Hilwa", "agency": "Harcourts Rockingham", "address": "18/6 Edeline Street", "suburb": "Spearwood", "days": 49, "price": "All offers presented", "note": "", "listed": "21 Oct 2026", "url": "https://reiwa.com.au/18-6-edeline-street-spearwood-5071213/", "phone": "", "office": ""}, {"id": 5071247, "agent": "Jon Brady", "agency": "Acton | Belle Property Coogee", "address": "5A Beach Road", "suburb": "Coogee", "days": 49, "price": "From $2,225,000", "note": "", "listed": "21 Oct 2026", "url": "https://reiwa.com.au/5a-beach-road-coogee-5071247/", "phone": "", "office": ""}, {"id": 5071641, "agent": "Rebekah Vos-Jamieson", "agency": "Fremantle Co", "address": "4 Theseus Way", "suburb": "Coolbellup", "days": 48, "price": "Offers in the high $900,000's", "note": "", "listed": "22 Oct 2026", "url": "https://reiwa.com.au/4-theseus-way-coolbellup-5071641/", "phone": "", "office": ""}, {"id": 5071812, "agent": "Team Trolio", "agency": "The Agency", "address": "3 Carmody Street", "suburb": "Hamilton Hill", "days": 47, "price": "Best Offer OVER $799,000", "note": "", "listed": "23 Oct 2026", "url": "https://reiwa.com.au/3-carmody-street-hamilton-hill-5071812/", "phone": "", "office": ""}, {"id": 5072023, "agent": "Justin Miorada", "agency": "EMG X", "address": "4/53 Davilak Ave", "suburb": "Hamilton Hill", "days": 46, "price": "Price guide $999,000 - $1,075,000", "note": "", "listed": "24 Oct 2026", "url": "https://reiwa.com.au/4-53-davilak-ave-hamilton-hill-5072023/", "phone": "", "office": ""}, {"id": 5072036, "agent": "Frank Sander", "agency": "Smart Choice Realty Pty Ltd", "address": "4 Rapania Rise", "suburb": "Yangebup", "days": 46, "price": "Mid to high $800k ono", "note": "", "listed": "24 Oct 2026", "url": "https://reiwa.com.au/4-rapania-rise-yangebup-5072036/", "phone": "", "office": ""}, {"id": 5072293, "agent": "Joe Gianoli", "agency": "Southside Realty", "address": "43 Etherington Avenue", "suburb": "Spearwood", "days": 45, "price": "Offers", "note": "", "listed": "25 Oct 2026", "url": "https://reiwa.com.au/43-etherington-avenue-spearwood-5072293/", "phone": "", "office": ""}, {"id": 5072436, "agent": "Caleb Dalziell", "agency": "The Agency", "address": "122 Holmes Road", "suburb": "Munster", "days": 45, "price": "Offers from the high $2 millions", "note": "", "listed": "25 Oct 2026", "url": "https://reiwa.com.au/122-holmes-road-munster-5072436/", "phone": "", "office": ""}];
+const AGENTS = ['Simon','John','Jordan','Oli'];
+const CACHE = 'baker-calls-raspa-cache-v1';
+const DAY = 864e5;
+let state = {};   // id -> {r:{status,touches,next,listedAt,apprAt}, n:number, m:note, o:owner}
+try { state = JSON.parse(localStorage.getItem(CACHE) || '{}'); } catch (e) { state = {}; }
+let me = ''; try { me = localStorage.getItem('raspa_calls_me') || ''; } catch (e) {}
+let filter = 'All', ownerF = 'All', tab = 'due', undoSnap = null, DB = null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const STAGES = {new:'New', contacted:'Contacted', talking:'Talking', appraisal:'Appraisal booked', listed:'Listed with Raspa', not:'Not interested'};
+const GAP = {letter:7, knock:5, call:3, text:3};
+const LABEL = {letter:'Letter', knock:'Door-knock', call:'Call', text:'Text'};
+function ent(id){ return state[id] || (state[id] = {}); }
+function rec(id){ const e = state[id]; return (e && e.r) || {status:'new', touches:[], next:null}; }
+function cache(){ try { localStorage.setItem(CACHE, JSON.stringify(state)); } catch (e) {} }
+const pending = {};
+function save(id){
+  cache();
+  if (!DB) { setSync('Not signed in – changes stay on this phone', true); return; }
+  clearTimeout(pending[id]);
+  pending[id] = setTimeout(() => { DB.put(String(id), state[id] || {}).then(() => setSync('Saved for the team')).catch(e => setSync('Couldn\'t save – '+(e.code||'check signal'), true)); }, 400);
+}
+function setSync(t, bad){ const s = $('sync'); if (s){ s.textContent = t; s.className = 'sync'+(bad?' bad':''); } }
+function startOfDay(){ const d=new Date(); d.setHours(0,0,0,0); return +d; }
+function fmt(t){ return new Date(t).toLocaleDateString('en-AU',{day:'numeric',month:'short'}); }
+function isOpen(r){ return r.status!=='listed' && r.status!=='not'; }
+function isDue(r){ return isOpen(r) && r.next && r.next < startOfDay()+DAY; }
+function goneHot(d,r){ if(!d.gone) return false; const g=Date.parse(d.gone); return isOpen(r) && !r.touches.some(x=>x.t>=g); }
+function bucket(d){ const r=rec(d.id); if(!isOpen(r)) return 'done'; if(isDue(r)||goneHot(d,r)) return 'due'; if(!r.touches.length && r.status==='new') return 'new'; return 'waiting'; }
+function owner(id){ return (state[id] && state[id].o) || ''; }
+function ownerOk(d){ const o = owner(d.id); if (ownerF==='All') return true; if (ownerF==='Mine') return !!me && o===me; if (ownerF==='Unclaimed') return !o; return o===ownerF; }
+function snapshot(id){ undoSnap = {id, prev: state[id] ? JSON.parse(JSON.stringify(state[id])) : null}; }
+function needMe(){ if (me) return false; toast('Pick your name at the top first'); const s=$('meSel'); if(s) s.focus(); return true; }
+function log(id, k){
+  if (needMe()) return;
+  snapshot(id); const r = rec(id); const now = Date.now();
+  r.touches.push({k, t: now, by: me}); r.next = now + GAP[k]*DAY;
+  if (r.status==='new') r.status='contacted';
+  const e = ent(id); e.r = r; if (!e.o) e.o = me;
+  save(id); render(); toast(LABEL[k]+' logged · next follow-up '+fmt(r.next));
+}
+function setStatus(id, s){
+  snapshot(id); const r = rec(id); r.status = s; if (s==='listed') r.listedAt = Date.now(); if (s==='appraisal') r.apprAt = Date.now();
+  if (!isOpen(r)) r.next = null; else if (!r.next) r.next = Date.now()+3*DAY;
+  ent(id).r = r; save(id); render(); toast('Marked: '+STAGES[s]);
+}
+function rowHtml(d){
+  const e = state[d.id] || {}, r = rec(d.id), num = (e.n||'').trim(), tel = num.replace(/[^0-9+]/g,''), note = e.m||'', o = e.o||'';
+  const last = r.touches[r.touches.length-1];
+  const hist = r.touches.length ? `${r.touches.length} touch${r.touches.length>1?'es':''} · last ${LABEL[last.k].toLowerCase()} ${fmt(last.t)}${last.by?' by '+esc(last.by):''}` : 'Not contacted yet';
+  const nxt = r.next ? (isDue(r) ? `<span class="due"> · follow up today</span>` : ` · next ${fmt(r.next)}`) : '';
+  const taken = o && me && o!==me;
+  return `<div class="row${isOpen(r)?'':' is-done'}" data-id="${d.id}">
+    <div class="rtop"><div class="raddr">${esc(d.address)}, ${esc(d.suburb)}</div><span class="rdays">${esc(d.days)} days</span></div>${d.gone?`<div class="gone">🔥 Off REIWA since ${esc(fmt(Date.parse(d.gone)))} – likely expired or withdrawn. Contact this week.</div>`:''}
+    <div class="meta"><b style="color:var(--fg);font-weight:600">${esc(d.agent)}</b> · ${esc(d.agency)}</div>
+    <div class="meta">${esc(d.price)} · listed ${esc(d.listed)}</div>
+    <div class="hist">${hist}${nxt}</div>
+    <select class="own" data-own="${d.id}" aria-label="Claimed by"><option value="">Claimed by: nobody yet</option>${AGENTS.map(a=>`<option value="${a}"${a===o?' selected':''}>Claimed by: ${a}</option>`).join('')}</select>
+    ${taken?`<div class="by">${esc(o)}'s seller – check with ${esc(o)} before contacting.</div>`:''}
+    <select class="sel" data-status="${d.id}">${Object.entries(STAGES).map(([k,v])=>`<option value="${k}"${k===r.status?' selected':''}>${v}</option>`).join('')}</select>
+    ${isOpen(r) ? `
+    <input class="num" type="tel" inputmode="tel" placeholder="Seller's number" value="${esc(num)}" data-num="${d.id}" autocomplete="off">
+    <div class="rbtns">
+      <a class="btn btn-call" data-call="${d.id}" href="${tel?'tel:'+tel:'#'}" aria-disabled="${!tel}">📞 Call</a>
+      <button class="btn btn-skip" data-skip="${d.id}">Don't call</button>
+    </div>
+    <div class="acts">
+      <button class="act" data-log="letter" data-lid="${d.id}">✉️ Letter</button>
+      <button class="act" data-log="knock" data-lid="${d.id}">🚪 Knock</button>
+      <button class="act" data-log="text" data-lid="${d.id}">💬 Text</button>
+      <button class="act" data-log="call" data-lid="${d.id}">☎️ Called</button>
+    </div>
+    <input class="num" placeholder="Notes (e.g. agreement ends Jan, wants $1.2m)" value="${esc(note)}" data-note="${d.id}" autocomplete="off">
+    <a class="meta" style="color:var(--accent)" href="${esc(d.url)}" target="_blank" rel="noopener">View listing on REIWA</a>` : ''}
+  </div>`;
+}
+function renderTabs(){
+  const p = DATA.filter(d => (filter==='All'||d.suburb===filter) && ownerOk(d));
+  const n = k => p.filter(d => bucket(d)===k).length;
+  const T = [['due','Due today'],['new','New'],['waiting','Waiting'],['done','Done']];
+  $('tabs').innerHTML = T.map(([k,l]) => `<button class="tab" aria-pressed="${k===tab}" data-tab="${k}">${l} · ${n(k)}</button>`).join('');
+  const O = ['All','Mine','Unclaimed',...AGENTS];
+  $('owners').innerHTML = O.map(o => `<button class="chip" aria-pressed="${o===ownerF}" data-o="${o}">${o==='Mine'?(me?me+"'s":'Mine'):o}</button>`).join('');
+  const cnt = {}; DATA.forEach(d => cnt[d.suburb] = (cnt[d.suburb]||0) + 1);
+  const subs = ['All', ...Object.keys(cnt).sort((a,b) => cnt[b]-cnt[a] || a.localeCompare(b))];
+  $('filters').innerHTML = subs.map(s => `<button class="chip" aria-pressed="${s===filter}" data-s="${esc(s)}">${esc(s)} · ${s==='All' ? DATA.length : cnt[s]}</button>`).join('');
+}
+function render(){
+  const now = new Date(), mStart = +new Date(now.getFullYear(), now.getMonth(), 1), wStart = Date.now()-7*DAY;
+  const recs = DATA.map(d => rec(d.id));
+  const listed = recs.filter(r => r.listedAt && r.listedAt>=mStart).length;
+  const appr = recs.filter(r => r.apprAt && r.apprAt>=mStart).length;
+  const touches = recs.reduce((a,r) => a + r.touches.filter(x => x.t>=wStart).length, 0);
+  $('gList').textContent = listed; $('gMonth').textContent = now.toLocaleDateString('en-AU',{month:'long'});
+  $('bar').style.width = Math.min(100, listed*100)+'%';
+  $('kDue').textContent = recs.filter(isDue).length; $('kTouch').textContent = touches;
+  $('kTalk').textContent = recs.filter(r => r.status==='talking').length; $('kAppr').textContent = appr;
+  $('gPace').textContent = touches >= 40 ? 'On pace – keep it up.' : `Pace for 1 a month: about 40 team touches a week (10 each). ${Math.max(0,40-touches)} to go this week.`;
+  renderTabs();
+  let list = DATA.filter(d => (filter==='All'||d.suburb===filter) && ownerOk(d) && bucket(d)===tab);
+  if (tab==='waiting') list.sort((a,b) => rec(a.id).next - rec(b.id).next);
+  list.sort((a,b) => (b.gone?1:0) - (a.gone?1:0));
+  const empty = {due:'Nothing due today. Start on the New tab.', new:'Everyone here has been contacted.', waiting:'No one waiting on a follow-up yet.', done:'Nothing finished yet.'}[tab];
+  $('stage').innerHTML = `<div class="list">${list.length ? list.map(rowHtml).join('') : `<div class="card done"><div class="sub">${empty}</div></div>`}</div>`;
+}
+let tt;
+function toast(msg){ $('toastMsg').textContent = msg; $('toast').style.display='flex'; clearTimeout(tt); tt = setTimeout(() => $('toast').style.display='none', 4000); }
+$('undoBtn').addEventListener('click', () => { if (undoSnap){ if (undoSnap.prev) state[undoSnap.id]=undoSnap.prev; else state[undoSnap.id]={}; save(undoSnap.id); undoSnap=null; render(); } $('toast').style.display='none'; });
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b){ tab=b.dataset.tab; render(); } });
+$('filters').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b){ filter=b.dataset.s; render(); } });
+$('owners').addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (b){ if (b.dataset.o==='Mine' && needMe()) return; ownerF=b.dataset.o; render(); } });
+$('meSel').value = me;
+$('meSel').addEventListener('change', e => { me = e.target.value; try { localStorage.setItem('raspa_calls_me', me); } catch (x) {} render(); });
+$('stage').addEventListener('input', e => {
+  const i = e.target.closest('[data-num]'), n = e.target.closest('[data-note]');
+  if (i){ const id=i.dataset.num, v=i.value.trim(); ent(id).n = v; save(id); const c=document.querySelector(`[data-call="${id}"]`), tel=v.replace(/[^0-9+]/g,''); c.href = tel?'tel:'+tel:'#'; c.setAttribute('aria-disabled', String(!tel)); }
+  if (n){ const id=n.dataset.note; ent(id).m = n.value; save(id); }
+});
+$('stage').addEventListener('change', e => {
+  const s = e.target.closest('[data-status]'), o = e.target.closest('[data-own]');
+  if (s) setStatus(+s.dataset.status, s.value);
+  if (o){ snapshot(+o.dataset.own); ent(+o.dataset.own).o = o.value; save(+o.dataset.own); render(); toast(o.value ? 'Claimed by '+o.value : 'Unclaimed'); }
+});
+$('stage').addEventListener('click', e => {
+  const c = e.target.closest('[data-call]'), k = e.target.closest('[data-skip]'), l = e.target.closest('[data-log]');
+  if (c) setTimeout(() => log(+c.dataset.call, 'call'), 150);
+  if (k) setStatus(+k.dataset.skip, 'not');
+  if (l) log(+l.dataset.lid, l.dataset.log);
+});
+$('copyLetter').addEventListener('click', async () => { const txt=$('letterText').innerText; try { await navigator.clipboard.writeText(txt); toast('Letter copied'); } catch(e) { const r=document.createRange(); r.selectNodeContents($('letterText')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast('Selected – tap Copy'); } });
+// a tap while typing shouldn't re-render the field you're in
+let focusLock = false; document.addEventListener('focusin', e => { focusLock = !!e.target.closest('input.num'); }); document.addEventListener('focusout', () => { focusLock = false; });
+window.addEventListener('calls-auth', ev => {
+  const d = ev.detail, g = $('gate');
+  if (d.state==='ok'){
+    DB = d.db; g.hidden = true; $('whoBox').hidden = false; setSync('Signed in as '+d.email);
+    if (!me && d.name){ me = d.name; $('meSel').value = me; }
+    d.db.watch(docs => {
+      const fresh = {}; docs.forEach(x => fresh[x.id] = x.data);
+      Object.keys(pending).forEach(id => { if (state[id]) fresh[id] = state[id]; });
+      state = fresh; cache(); if (!focusLock) render(); else renderTabs();
+    }, e => setSync('Sync error – '+(e.code||''), true));
+    return;
+  }
+  g.hidden = false; $('whoBox').hidden = true;
+  if (d.state==='out') g.innerHTML = '<b>Sign in to start calling</b><div class="sub">Use the Google account Jason added to the Raspa Buyer Book. Progress is shared with the whole team.</div><button class="gbtn" id="signIn">Sign in with Google</button>';
+  else if (d.state==='denied') g.innerHTML = '<b>'+esc(d.email)+' isn\'t on the team list yet</b><div class="sub">Ask Jason to add this email, or sign in with a different Google account.</div><button class="gbtn" id="signOut">Use a different account</button>';
+  else g.innerHTML = '<b>Couldn\'t connect</b><div class="sub">Check your signal and reload. ('+esc(d.code||'')+')</div>';
+  const si = $('signIn'), so = $('signOut');
+  if (si) si.onclick = () => window.CALLS.signIn().catch(e => toast('Sign-in didn\'t finish – try again'));
+  if (so) so.onclick = () => window.CALLS.signOut();
+});
+if (!DATA.some(d => bucket(d)==='due')) tab = 'new';
+render();
+</script>
+<script type="module">
+const V="10.12.2", BASE="https://www.gstatic.com/firebasejs/"+V+"/";
+const CFG={apiKey:"AIzaSyC0ES1GZsgtl4_vC6Dpp-4aG-Iy4DtXlCE",authDomain:"baker-leads.firebaseapp.com",projectId:"baker-leads",storageBucket:"baker-leads.firebasestorage.app",messagingSenderId:"544396406010",appId:"1:544396406010:web:9e7289e545fa0a0c8a6d43"};
+const BOOK="raspa-bb", ADMINS=["admin@bakerproduction.com","jasonbaker@bakerproduction.com"];
+const send=(detail)=>window.dispatchEvent(new CustomEvent("calls-auth",{detail}));
+try{
+  const {initializeApp}=await import(BASE+"firebase-app.js");
+  const A=await import(BASE+"firebase-auth.js");
+  const F=await import(BASE+"firebase-firestore.js");
+  const app=initializeApp(CFG,"buyerbook");
+  const auth=A.getAuth(app);
+  const fdb=F.getFirestore(app);
+  const bookRef=F.doc(fdb,"bb/"+BOOK);
+  const col=F.collection(fdb,"bb/"+BOOK+"/sellercalls");
+  window.CALLS={
+    signIn:async()=>{const p=new A.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});
+      try{ await A.signInWithPopup(auth,p); }catch(e){ if(e&&/popup|operation-not-supported|web-storage/.test(e.code||"")) await A.signInWithRedirect(auth,p); else throw e; }},
+    signOut:()=>A.signOut(auth)
+  };
+  A.getRedirectResult(auth).catch(()=>{});
+  A.onAuthStateChanged(auth, async (u)=>{
+    if(!u){ send({state:"out"}); return; }
+    const email=(u.email||"").toLowerCase(), admin=ADMINS.includes(email);
+    try{
+      const s=await F.getDoc(bookRef);
+      const data=s.exists()?(s.data()||{}):{};
+      if(!admin&&!(data.members||[]).includes(email)){ send({state:"denied",email}); return; }
+      const nm=(data.names||{})[email]||"";
+      const db={
+        put:(id,obj)=>F.setDoc(F.doc(col,id),JSON.parse(JSON.stringify(obj))),
+        watch:(cb,ecb)=>F.onSnapshot(col,(q)=>cb(q.docs.map(d=>({id:d.id,data:d.data()}))),ecb)
+      };
+      send({state:"ok",db,email,name:["Simon","John","Jordan","Oli","Pyper"].includes(nm)?nm:""});
+    }catch(e){
+      if(e&&e.code==="permission-denied") send({state:"denied",email}); else send({state:"error",code:e&&e.code||String(e)});
+    }
+  });
+}catch(e){ send({state:"error",code:"load-failed"}); }
+</script>
+</body>
+</html>
