@@ -1,0 +1,229 @@
+{
+ "address": "9 Nunn Cl, Bateman WA 6150",
+ "lat": -32.06253661,
+ "lng": 115.84560072,
+ "pins": [
+  {
+   "name": "Hogarth Way Reserve",
+   "cat": "park",
+   "lat": -32.058636799999995,
+   "lng": 115.8457992
+  },
+  {
+   "name": "Harry Buckley Park",
+   "cat": "park",
+   "lat": -32.0543455,
+   "lng": 115.8477821
+  },
+  {
+   "name": "Bateman Primary School",
+   "cat": "school",
+   "lat": -32.0510802,
+   "lng": 115.845154
+  },
+  {
+   "name": "Booragoon Lake",
+   "cat": "lake",
+   "lat": -32.044444399999996,
+   "lng": 115.8413889
+  },
+  {
+   "name": "Westfield Booragoon",
+   "cat": "shopping",
+   "lat": -32.0339503,
+   "lng": 115.836029
+  },
+  {
+   "name": "George Welby Reserve",
+   "cat": "park",
+   "lat": -32.059391999999995,
+   "lng": 115.84914329999998
+  },
+  {
+   "name": "Tom Firth Park",
+   "cat": "park",
+   "lat": -32.0558091,
+   "lng": 115.85042039999999
+  },
+  {
+   "name": "Bob Gordon Reserve",
+   "cat": "park",
+   "lat": -32.0578038,
+   "lng": 115.85593759999999
+  },
+  {
+   "name": "Centennial Park",
+   "cat": "park",
+   "lat": -32.057384000000006,
+   "lng": 115.85936810000001
+  },
+  {
+   "name": "Bull Creek Station",
+   "cat": "train",
+   "lat": -32.0470374,
+   "lng": 115.8541449
+  },
+  {
+   "name": "Bateman Park",
+   "cat": "park",
+   "lat": -32.046032800000006,
+   "lng": 115.8595122
+  },
+  {
+   "name": "All Saints' College",
+   "cat": "school",
+   "lat": -32.0512991,
+   "lng": 115.86678549999999
+  },
+  {
+   "name": "Allan Eddy Reserve",
+   "cat": "park",
+   "lat": -32.061777299999996,
+   "lng": 115.85553670000002
+  },
+  {
+   "name": "Bull Creek Library",
+   "cat": "park",
+   "lat": -32.063727,
+   "lng": 115.85558200000001
+  },
+  {
+   "name": "Bull Creek Central",
+   "cat": "shopping",
+   "lat": -32.0644549,
+   "lng": 115.8570491
+  },
+  {
+   "name": "HomeCo. Southlands Boulevarde",
+   "cat": "shopping",
+   "lat": -32.0577016,
+   "lng": 115.87992059999999
+  },
+  {
+   "name": "Murdoch Station",
+   "cat": "train",
+   "lat": -32.06612,
+   "lng": 115.85049
+  },
+  {
+   "name": "Cedric Smith Park",
+   "cat": "park",
+   "lat": -32.0668309,
+   "lng": 115.85463539999999
+  },
+  {
+   "name": "Leeming Senior High School",
+   "cat": "school",
+   "lat": -32.0744018,
+   "lng": 115.8562701
+  },
+  {
+   "name": "Leeming Forum",
+   "cat": "shopping",
+   "lat": -32.0785923,
+   "lng": 115.8571822
+  },
+  {
+   "name": "Melville Glades Golf Club",
+   "cat": "golf",
+   "lat": -32.0743408,
+   "lng": 115.8752059
+  },
+  {
+   "name": "William Murray Park",
+   "cat": "park",
+   "lat": -32.064143099999995,
+   "lng": 115.84635379999999
+  },
+  {
+   "name": "St John of God Murdoch Hospital",
+   "cat": "park",
+   "lat": -32.0677461,
+   "lng": 115.84476490000002
+  },
+  {
+   "name": "Fiona Stanley Hospital",
+   "cat": "park",
+   "lat": -32.0703883,
+   "lng": 115.84626689999999
+  },
+  {
+   "name": "South Metropolitan TAFE Murdoch campus",
+   "cat": "park",
+   "lat": -32.0735019,
+   "lng": 115.84613490000001
+  },
+  {
+   "name": "Alan Madden Park",
+   "cat": "park",
+   "lat": -32.0650511,
+   "lng": 115.84263139999999
+  },
+  {
+   "name": "Murdoch University",
+   "cat": "park",
+   "lat": -32.0679659,
+   "lng": 115.8352366
+  },
+  {
+   "name": "Kennedy Baptist College",
+   "cat": "school",
+   "lat": -32.074694199999996,
+   "lng": 115.82978279999998
+  },
+  {
+   "name": "Bibra Lake Reserve",
+   "cat": "lake",
+   "lat": -32.0929962,
+   "lng": 115.82159739999999
+  },
+  {
+   "name": "Bert Jeffery Park",
+   "cat": "park",
+   "lat": -32.061719599999996,
+   "lng": 115.8414315
+  },
+  {
+   "name": "Frawley Park",
+   "cat": "park",
+   "lat": -32.061344399999996,
+   "lng": 115.82840679999998
+  },
+  {
+   "name": "Morris Buzacott Reserve",
+   "cat": "park",
+   "lat": -32.0643958,
+   "lng": 115.8247711
+  },
+  {
+   "name": "Kardinya Park Shopping Centre",
+   "cat": "shopping",
+   "lat": -32.0678439,
+   "lng": 115.8159676
+  },
+  {
+   "name": "Corpus Christi College",
+   "cat": "school",
+   "lat": -32.0572035,
+   "lng": 115.84299939999998
+  },
+  {
+   "name": "Piney Lakes Reserve",
+   "cat": "lake",
+   "lat": -32.0496183,
+   "lng": 115.83868849999999
+  },
+  {
+   "name": "LeisureFit Booragoon",
+   "cat": "park",
+   "lat": -32.039467,
+   "lng": 115.83065999999998
+  },
+  {
+   "name": "Wireless Hill Park",
+   "cat": "park",
+   "lat": -32.0309252,
+   "lng": 115.8277361
+  }
+ ]
+}

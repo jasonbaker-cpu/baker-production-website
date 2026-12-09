@@ -1,0 +1,205 @@
+{
+ "address": "11 Oats St, Kewdale WA 6105",
+ "lat": -31.97747309,
+ "lng": 115.92770085,
+ "pins": [
+  {
+   "name": "Abby Campbell Park",
+   "cat": "park",
+   "lat": -31.974155799999995,
+   "lng": 115.92793789999998
+  },
+  {
+   "name": "Peet Park",
+   "cat": "park",
+   "lat": -31.969436299999998,
+   "lng": 115.924995
+  },
+  {
+   "name": "Wicca Reserve",
+   "cat": "park",
+   "lat": -31.9680977,
+   "lng": 115.9314629
+  },
+  {
+   "name": "Ruth Faulkner Library",
+   "cat": "park",
+   "lat": -31.9628782,
+   "lng": 115.9341921
+  },
+  {
+   "name": "Faulkner Park",
+   "cat": "park",
+   "lat": -31.961585,
+   "lng": 115.93338530000001
+  },
+  {
+   "name": "Belmont Oasis Leisure Centre",
+   "cat": "park",
+   "lat": -31.960246199999997,
+   "lng": 115.9313455
+  },
+  {
+   "name": "Belmont Skate Park",
+   "cat": "park",
+   "lat": -31.959019599999998,
+   "lng": 115.93141500000002
+  },
+  {
+   "name": "Belmont City College",
+   "cat": "school",
+   "lat": -31.958040199999996,
+   "lng": 115.93414299999999
+  },
+  {
+   "name": "Adachi Park",
+   "cat": "lake",
+   "lat": -31.9489584,
+   "lng": 115.91809180000001
+  },
+  {
+   "name": "Belmont Forum",
+   "cat": "shopping",
+   "lat": -31.964962,
+   "lng": 115.93491360000002
+  },
+  {
+   "name": "Forster Park",
+   "cat": "park",
+   "lat": -31.9683195,
+   "lng": 115.94528210000001
+  },
+  {
+   "name": "Redcliffe Station",
+   "cat": "train",
+   "lat": -31.93357,
+   "lng": 115.95007000000001
+  },
+  {
+   "name": "Tomato Lake",
+   "cat": "lake",
+   "lat": -31.976892600000003,
+   "lng": 115.9335065
+  },
+  {
+   "name": "Peachey Park",
+   "cat": "park",
+   "lat": -31.9768565,
+   "lng": 115.9407181
+  },
+  {
+   "name": "Kewdale Primary School",
+   "cat": "school",
+   "lat": -31.975306300000003,
+   "lng": 115.94425079999998
+  },
+  {
+   "name": "Australian Islamic College Kewdale",
+   "cat": "school",
+   "lat": -31.9806276,
+   "lng": 115.93269980000001
+  },
+  {
+   "name": "Nance Park",
+   "cat": "park",
+   "lat": -31.982471,
+   "lng": 115.9371664
+  },
+  {
+   "name": "Queens Park Reserve",
+   "cat": "lake",
+   "lat": -32.0017372,
+   "lng": 115.9430943
+  },
+  {
+   "name": "Carlisle Reserve",
+   "cat": "park",
+   "lat": -31.981211300000002,
+   "lng": 115.9286909
+  },
+  {
+   "name": "Bentley Plaza",
+   "cat": "shopping",
+   "lat": -32.0015145,
+   "lng": 115.9208274
+  },
+  {
+   "name": "Parnham Park",
+   "cat": "park",
+   "lat": -31.981668399999997,
+   "lng": 115.92153309999999
+  },
+  {
+   "name": "Oats Street Station",
+   "cat": "train",
+   "lat": -31.987013899999997,
+   "lng": 115.91605749999998
+  },
+  {
+   "name": "Curtin University",
+   "cat": "park",
+   "lat": -32.0054649,
+   "lng": 115.8919818
+  },
+  {
+   "name": "Fletcher Park",
+   "cat": "park",
+   "lat": -31.975368199999995,
+   "lng": 115.91916810000001
+  },
+  {
+   "name": "Carlisle Station",
+   "cat": "train",
+   "lat": -31.980934599999998,
+   "lng": 115.91125760000001
+  },
+  {
+   "name": "Koolbardi Park",
+   "cat": "park",
+   "lat": -31.974672499999997,
+   "lng": 115.9095592
+  },
+  {
+   "name": "St Clare's School",
+   "cat": "school",
+   "lat": -31.971218300000004,
+   "lng": 115.90871109999998
+  },
+  {
+   "name": "Mineral Resources Park",
+   "cat": "park",
+   "lat": -31.972723799999994,
+   "lng": 115.90800420000001
+  },
+  {
+   "name": "Ursula Frayne Catholic College",
+   "cat": "school",
+   "lat": -31.9730389,
+   "lng": 115.8996268
+  },
+  {
+   "name": "Wilson Park",
+   "cat": "park",
+   "lat": -31.9636699,
+   "lng": 115.91559459999999
+  },
+  {
+   "name": "Maylands Peninsula Public Golf Course",
+   "cat": "golf",
+   "lat": -31.9419503,
+   "lng": 115.9024031
+  },
+  {
+   "name": "Optus Stadium",
+   "cat": "park",
+   "lat": -31.950749199999997,
+   "lng": 115.88879879999998
+  },
+  {
+   "name": "Carlisle Primary School",
+   "cat": "school",
+   "lat": -31.972736,
+   "lng": 115.922666
+  }
+ ]
+}
