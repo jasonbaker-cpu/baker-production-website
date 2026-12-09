@@ -69,7 +69,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 .rtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .raddr{font-weight:600;font-size:16px;line-height:1.25}
 .rdays{flex:none;background:var(--warn-soft);color:var(--warn);border-radius:999px;padding:2px 10px;font:600 12px var(--body)}
-.rbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rbtns{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}
 .rbtns .btn{min-height:44px;font-size:15px;border-radius:11px}
 .row .num{min-height:44px;font-size:15px}
 .sec{font:600 13px var(--body);color:var(--muted);margin:6px 2px 0;letter-spacing:.02em}
@@ -258,8 +258,8 @@ let filter = 'All', ownerF = 'All', tab = 'due', undoSnap = null, DB = null;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const STAGES = {new:'New', contacted:'Contacted', talking:'Talking', appraisal:'Appraisal booked', listed:'Listed with Raspa', not:'Not interested'};
-const GAP = {letter:7, knock:5, call:3, text:3};
-const LABEL = {letter:'Letter', knock:'Door-knock', call:'Call', text:'Text'};
+const GAP = {letter:7, knock:5, call:3, text:3, email:3};
+const LABEL = {letter:'Letter', knock:'Door-knock', call:'Call', text:'Text', email:'Email'};
 function ent(id){ return state[id] || (state[id] = {}); }
 function rec(id){ const e = state[id]; return (e && e.r) || {status:'new', touches:[], next:null}; }
 function cache(){ try { localStorage.setItem(CACHE, JSON.stringify(state)); } catch (e) {} }
@@ -295,7 +295,7 @@ function setStatus(id, s){
   ent(id).r = r; save(id); render(); toast('Marked: '+STAGES[s]);
 }
 function rowHtml(d){
-  const e = state[d.id] || {}, r = rec(d.id), num = (e.n||'').trim(), tel = num.replace(/[^0-9+]/g,''), note = e.m||'', o = e.o||'';
+  const e = state[d.id] || {}, r = rec(d.id), num = (e.n||'').trim(), tel = num.replace(/[^0-9+]/g,''), note = e.m||'', o = e.o||'', who = e.w||'', em = (e.em||'').trim(), okEm = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em);
   const last = r.touches[r.touches.length-1];
   const hist = r.touches.length ? `${r.touches.length} touch${r.touches.length>1?'es':''} · last ${LABEL[last.k].toLowerCase()} ${fmt(last.t)}${last.by?' by '+esc(last.by):''}` : 'Not contacted yet';
   const nxt = r.next ? (isDue(r) ? `<span class="due"> · follow up today</span>` : ` · next ${fmt(r.next)}`) : '';
@@ -309,9 +309,12 @@ function rowHtml(d){
     ${taken?`<div class="by">${esc(o)}'s seller – check with ${esc(o)} before contacting.</div>`:''}
     <select class="sel" data-status="${d.id}">${Object.entries(STAGES).map(([k,v])=>`<option value="${k}"${k===r.status?' selected':''}>${v}</option>`).join('')}</select>
     ${isOpen(r) ? `
+    <input class="num" placeholder="Seller's name" value="${esc(who)}" data-who="${d.id}" autocomplete="off">
     <input class="num" type="tel" inputmode="tel" placeholder="Seller's number" value="${esc(num)}" data-num="${d.id}" autocomplete="off">
+    <input class="num" type="email" inputmode="email" placeholder="Seller's email" value="${esc(em)}" data-em="${d.id}" autocomplete="off">
     <div class="rbtns">
       <a class="btn btn-call" data-call="${d.id}" href="${tel?'tel:'+tel:'#'}" aria-disabled="${!tel}">📞 Call</a>
+      <a class="btn btn-skip" data-mail="${d.id}" href="${okEm?'mailto:'+encodeURI(em):'#'}" aria-disabled="${!okEm}">✉️ Email</a>
       <button class="btn btn-skip" data-skip="${d.id}">Don't call</button>
     </div>
     <div class="acts">
@@ -362,7 +365,9 @@ $('owners').addEventListener('click', e => { const b = e.target.closest('[data-o
 $('meSel').value = me;
 $('meSel').addEventListener('change', e => { me = e.target.value; try { localStorage.setItem('raspa_calls_me', me); } catch (x) {} render(); });
 $('stage').addEventListener('input', e => {
-  const i = e.target.closest('[data-num]'), n = e.target.closest('[data-note]');
+  const i = e.target.closest('[data-num]'), n = e.target.closest('[data-note]'), w = e.target.closest('[data-who]'), m = e.target.closest('[data-em]');
+  if (w){ const id=w.dataset.who; ent(id).w = w.value; save(id); }
+  if (m){ const id=m.dataset.em, v=m.value.trim(), ok=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v); ent(id).em = v; save(id); const a=document.querySelector(`[data-mail="${id}"]`); if (a){ a.href = ok?'mailto:'+encodeURI(v):'#'; a.setAttribute('aria-disabled', String(!ok)); } }
   if (i){ const id=i.dataset.num, v=i.value.trim(); ent(id).n = v; save(id); const c=document.querySelector(`[data-call="${id}"]`), tel=v.replace(/[^0-9+]/g,''); c.href = tel?'tel:'+tel:'#'; c.setAttribute('aria-disabled', String(!tel)); }
   if (n){ const id=n.dataset.note; ent(id).m = n.value; save(id); }
 });
@@ -372,7 +377,8 @@ $('stage').addEventListener('change', e => {
   if (o){ snapshot(+o.dataset.own); ent(+o.dataset.own).o = o.value; save(+o.dataset.own); render(); toast(o.value ? 'Claimed by '+o.value : 'Unclaimed'); }
 });
 $('stage').addEventListener('click', e => {
-  const c = e.target.closest('[data-call]'), k = e.target.closest('[data-skip]'), l = e.target.closest('[data-log]');
+  const c = e.target.closest('[data-call]'), k = e.target.closest('[data-skip]'), l = e.target.closest('[data-log]'), ml = e.target.closest('[data-mail]');
+  if (ml){ if (ml.getAttribute('aria-disabled')==='true'){ e.preventDefault(); toast('Add the seller\'s email first'); } else setTimeout(() => log(+ml.dataset.mail, 'email'), 150); }
   if (c) setTimeout(() => log(+c.dataset.call, 'call'), 150);
   if (k) setStatus(+k.dataset.skip, 'not');
   if (l) log(+l.dataset.lid, l.dataset.log);

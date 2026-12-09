@@ -620,7 +620,7 @@ function vBuyers(){
 }
 
 function vSellers(){
-  var h='<div class="head"><div><h2>Sellers</h2><p>Owners and properties, by stage. Tap one to see its buyers.</p></div>'+exBadge()+(state.canWrite?'<button class="btn small" data-act="import" data-v="sellers">Import from Excel</button>':'')+'</div>';
+  var h='<div class="head"><div><h2>Sellers</h2><p>Owners and properties, by stage. Tap one to see its buyers.</p></div>'+exBadge()+(state.sellers.length?'<button class="btn small" data-act="export" data-v="sellers">Export CSV</button>':'')+(state.canWrite?'<button class="btn small" data-act="import" data-v="sellers">Import from Excel</button>':'')+'</div>';
   if(state.me&&state.sellers.length)h+='<div class="tools">'+scopeSeg()+'</div>';
   if(!state.sellers.length)return h+(state.buyers.length?'<div class="card pad empty">No sellers yet. Add an owner after an appraisal to see which buyers fit their home.</div>':emptyBook());
   STAGES.forEach(function(st){
@@ -711,6 +711,7 @@ function sellerForm(d){
   '<label class="f"><span>Property address</span><input id="fAddr" value="'+esc(d.address)+'" autocomplete="off" required></label>'+
   '<div class="g2"><label class="f"><span>Suburb</span><select id="fSub"><option value="">Choose…</option>'+SUBURBS.map(function(s){return '<option'+(d.suburb===s?" selected":"")+'>'+s+'</option>';}).join("")+'<option'+(d.suburb==="Other"?" selected":"")+'>Other</option></select></label><label class="f"><span>Price or estimate</span><input id="fPrice" inputmode="decimal" placeholder="e.g. 749k" value="'+esc(d.price?Math.round(d.price/1000)+"k":"")+'"></label></div>'+
   '<div class="g2"><label class="f"><span>Owner name</span><input id="fOwner" value="'+esc(d.owner)+'"></label><label class="f"><span>Owner mobile</span><input id="fOPhone" type="tel" inputmode="tel" value="'+esc(d.phone)+'"></label></div><div id="dupWarn" class="dup" hidden></div>'+
+  '<label class="f"><span>Owner email</span><input id="fOEmail" type="email" autocomplete="off" value="'+esc(d.email)+'"></label>'+
   '<div class="g3"><label class="f"><span>Beds</span><select id="fBeds"><option value="">–</option>'+[1,2,3,4,5,6].map(function(n){return '<option'+(d.beds===n?" selected":"")+'>'+n+'</option>';}).join("")+'</select></label><label class="f"><span>Baths</span><select id="fBaths"><option value="">–</option>'+[1,2,3,4].map(function(n){return '<option'+(d.baths===n?" selected":"")+'>'+n+'</option>';}).join("")+'</select></label><label class="f"><span>Land m²</span><input id="fLand" inputmode="numeric" value="'+esc(d.land||"")+'"></label></div>'+
   '<div class="f"><span>Type</span>'+chipGroup("type",TYPES,d.type,true)+'</div>'+
   '<div class="f"><span>Stage</span>'+chipGroup("stage",STAGES,d.stage,true)+'</div>'+
@@ -745,7 +746,7 @@ function saveDraft(){
     if(!d.name&&!d.address){err.textContent="Add a name or an address.";err.hidden=false;return;}
     if(!draft.id){d.createdAt=nowIso();d.log=d.log||[];}
   } else {
-    d.address=val("fAddr");d.suburb=val("fSub");d.price=parseMoney(val("fPrice"));d.owner=val("fOwner");d.phone=val("fOPhone");
+    d.address=val("fAddr");d.suburb=val("fSub");d.price=parseMoney(val("fPrice"));d.owner=val("fOwner");d.phone=val("fOPhone");d.email=val("fOEmail");
     d.beds=numOrNull(val("fBeds"));d.baths=numOrNull(val("fBaths"));d.land=numOrNull(val("fLand"));
     var prevStage=draft.id?(state.sellers.filter(function(x){return x.id===draft.id;})[0]||{}).stage:null;
     d.type=chipsVal("type")||"House";d.stage=chipsVal("stage")||"Appraisal";d.features=chipsVal("features");d.notes=val("fNotes");d.traits=chipsVal("traits");d.personal=val("fPersonal");d.nextFollowUp=val("fNext");
@@ -870,7 +871,7 @@ function openVendorReport(sid){
 var IMP_FIELDS={
   buyers:[["name","Name",/^(full ?)?name$|^buyer|^client|contact name|^purchaser/i],["first","First name",/^first|given/i],["last","Last name",/^last ?name|surname|family name/i],["phone","Mobile",/mob|phone|cell|^ph$|number/i],["email","Email",/e-?mail/i],["budget","Budget (range or single)",/budget|price range|price|max|spend|range|up to/i],["budgetMin","Budget from",/min|from|lower/i],["beds","Bedrooms",/bed|br$|^rooms/i],["suburbs","Suburbs",/suburb|area|location|where/i],["types","Property type",/type|style|dwelling/i],["finance","Finance",/financ|pre.?app|loan|cash|broker/i],["timeframe","Timeframe",/tim(e|ing)|when|urgency|buying in/i],["mustHaves","Must haves",/must|need|wants|feature|require/i],["source","Where met",/source|met|open home|property|inspected|address|listing/i],["lastContact","Last contact",/last (contact|call|spoke|touch)|contact(ed)? date|date called|^date$/i],["notes","Notes",/note|comment|remark|detail/i]],
   prospects:[["name","Name",/^(full ?)?name$|owner|vendor|client|contact name/i],["first","First name",/^first|given/i],["last","Last name",/^last ?name|surname|family name/i],["phone","Mobile",/mob|phone|cell|^ph$|number/i],["email","Email",/e-?mail/i],["address","Property address",/address|street|property/i],["suburb","Suburb",/suburb|area|location/i],["estValue","Estimated value",/value|price|estimate|apprais|worth/i],["beds","Bedrooms",/bed/i],["timeframe","When selling",/tim(e|ing)|when|sell|urgency/i],["motivation","Why selling",/why|reason|motiv/i],["source","Came from",/source|lead|how/i],["nextFollowUp","Next follow-up",/next|follow|call ?back|reminder|due/i],["personal","About them",/personal|about|family|kids|hobb/i],["notes","Notes",/note|comment|remark|detail/i]],
-  sellers:[["address","Property address",/address|street|property/i],["suburb","Suburb",/suburb|area|location/i],["price","Price",/price|value|list|asking|estimate/i],["owner","Owner",/owner|vendor|seller|client|name/i],["phone","Owner mobile",/mob|phone|cell|^ph$|number/i],["beds","Bedrooms",/bed/i],["baths","Bathrooms",/bath/i],["type","Property type",/type|style|dwelling/i],["stage","Stage",/stage|status/i],["notes","Notes",/note|comment|remark|detail/i]]
+  sellers:[["address","Property address",/address|street|property/i],["suburb","Suburb",/suburb|area|location/i],["price","Price",/price|value|list|asking|estimate/i],["owner","Owner name",/owner|vendor|seller|client|name/i],["first","Owner first name",/^first|given/i],["last","Owner last name",/^last ?name|surname|family name/i],["phone","Owner mobile",/mob|phone|cell|^ph$|number/i],["email","Owner email",/e-?mail/i],["beds","Bedrooms",/bed/i],["baths","Bathrooms",/bath/i],["land","Land size (m²)",/land|block|lot size|sqm|m2|m²/i],["type","Property type",/type|style|dwelling/i],["stage","Stage",/stage|status/i],["nextFollowUp","Next follow-up",/next|follow|call ?back|reminder|due/i],["personal","About the owner",/personal|about|family|kids|hobb/i],["notes","Notes",/note|comment|remark|detail/i]]
 };
 var imp=null;
 function loadXlsx(){
@@ -898,7 +899,7 @@ function importHtml(){
   var dups=recs.filter(function(r){return r.__dup;}).length;
   h+='<label class="check"><input type="checkbox" id="impSkipDup"'+(imp.skipDup?" checked":"")+'><span>Skip people already in the book (same mobile) — <b class="num">'+dups+'</b> found</span></label>';
   h+='<label class="check"><input type="checkbox" id="impKeep"'+(imp.keepOther?" checked":"")+'><span>Copy skipped columns into notes, so nothing is lost</span></label>';
-  var cols=imp.target==="buyers"?[["name","Name"],["phone","Mobile"],["_budget","Budget"],["beds","Beds"],["suburbs","Suburbs"],["finance","Finance"],["timeframe","Timing"]]:imp.target==="prospects"?[["name","Name"],["phone","Mobile"],["address","Address"],["suburb","Suburb"],["_val","Value"],["timeframe","When"]]:[["address","Address"],["suburb","Suburb"],["_price","Price"],["owner","Owner"],["stage","Stage"]];
+  var cols=imp.target==="buyers"?[["name","Name"],["phone","Mobile"],["_budget","Budget"],["beds","Beds"],["suburbs","Suburbs"],["finance","Finance"],["timeframe","Timing"]]:imp.target==="prospects"?[["name","Name"],["phone","Mobile"],["email","Email"],["address","Address"],["suburb","Suburb"],["_val","Value"],["timeframe","When"]]:[["address","Address"],["suburb","Suburb"],["_price","Price"],["owner","Owner"],["phone","Mobile"],["email","Email"],["stage","Stage"]];
   var show=recs.slice(0,6);
   h+='<div class="f"><span>Preview</span><small>'+recs.length+' rows ready'+(imp.skipDup&&dups?', '+dups+' will be skipped':'')+'. First '+show.length+' shown, as they\'ll be saved.</small></div><div class="prev"><table><thead><tr>'+cols.map(function(c){return '<th>'+c[1]+'</th>';}).join("")+'</tr></thead><tbody>'+show.map(function(r){return '<tr>'+cols.map(function(c){var v=c[0]==="_budget"?range(r):c[0]==="_val"?(r.estValue?money(r.estValue):""):c[0]==="_price"?(r.price?money(r.price):""):r[c[0]];if(Array.isArray(v))v=v.join(", ");return '<td>'+esc(v==null?"":v)+'</td>';}).join("")+'</tr>';}).join("")+'</tbody></table></div><p class="err" id="impErr" hidden></p>';
   h+='</div><footer><button class="btn" data-act="imp-reset">Choose another file</button><button class="btn primary" data-act="imp-go" id="impGo">Import '+(recs.length-(imp.skipDup?dups:0))+' '+(imp.target==="buyers"?"buyers":imp.target==="prospects"?"potential sellers":"sellers")+'</button></footer>';
@@ -906,7 +907,7 @@ function importHtml(){
 }
 function guessMap(){
   var fields=IMP_FIELDS[imp.target],used={};imp.map={};
-  var pri=["email","phone","lastContact","nextFollowUp","budgetMin","estValue","price","baths","beds","first","last"];
+  var pri=["email","phone","lastContact","nextFollowUp","budgetMin","estValue","price","baths","beds","land","first","last"];
   var order=fields.slice().sort(function(a,b){var x=pri.indexOf(a[0]),y=pri.indexOf(b[0]);return (x<0?99:x)-(y<0?99:y);});
   imp.head.forEach(function(col,i){var c=String(col||"").trim();if(!c)return;
     for(var k=0;k<order.length;k++){var f=order[k];if(used[f[0]])continue;
@@ -964,7 +965,8 @@ function normDate(s){s=String(s||"").trim();if(!s)return "";var m=s.match(/^(\d{
 function mapRow(r){
   var o={},extra=[],t=imp.target;
   imp.head.forEach(function(col,i){var f=imp.map[i],v=r[i];if(v===""||v==null)return;if(!f){if(col)extra.push(col+": "+v);return;}o[f]=o[f]?o[f]+", "+v:v;});
-  if(!o.name&&(o.first||o.last))o.name=[o.first,o.last].filter(Boolean).join(" ");
+  if(t==="sellers"){if(!o.owner&&(o.first||o.last))o.owner=[o.first,o.last].filter(Boolean).join(" ");}
+  else if(!o.name&&(o.first||o.last))o.name=[o.first,o.last].filter(Boolean).join(" ");
   delete o.first;delete o.last;
   var rec={};
   if(t==="buyers"){
@@ -981,7 +983,7 @@ function mapRow(r){
   } else {
     if(!o.address&&!o.owner)return null;
     var pr=parseRange(o.price),st=normStage(o.stage);
-    rec={address:o.address||o.owner||"",suburb:o.suburb?normList(o.suburb,SUBURBS)[0]:"",price:pr.max||pr.min||null,owner:o.owner||"",phone:o.phone||"",beds:firstInt(o.beds),baths:firstInt(o.baths),type:(normType(o.type)[0])||"House",stage:st,stageDates:{},features:[],traits:[],notes:o.notes||"",log:[],nextFollowUp:addDays(2)};
+    rec={address:o.address||o.owner||"",suburb:o.suburb?normList(o.suburb,SUBURBS)[0]:"",price:pr.max||pr.min||null,owner:o.owner||"",phone:o.phone||"",email:o.email||"",beds:firstInt(o.beds),baths:firstInt(o.baths),land:firstInt(String(o.land||"").replace(/,/g,"")),type:(normType(o.type)[0])||"House",stage:st,stageDates:{},features:[],traits:[],personal:o.personal||"",notes:o.notes||"",log:[],nextFollowUp:normDate(o.nextFollowUp)||addDays(2)};
     rec.stageDates[st]=todayStr();
   }
   if(imp.keepOther&&extra.length)rec.notes=[rec.notes,extra.join("\n")].filter(Boolean).join("\n");
@@ -1011,7 +1013,7 @@ function searchResults(q){
   function hit(fields,phone){if(dq.length>=3&&digits(phone).indexOf(dq)>-1)return true;return fields.join(" ").toLowerCase().indexOf(ql)>-1;}
   var b=state.buyers.filter(function(x){return hit([x.name,x.email,x.notes,x.personal,x.source,(x.suburbs||[]).join(" ")],x.phone);});
   var p=state.prospects.filter(function(x){return hit([x.name,x.email,x.address,x.suburb,x.notes,x.personal],x.phone);});
-  var s=state.sellers.filter(function(x){return hit([x.address,x.owner,x.suburb,x.notes,x.personal],x.phone);});
+  var s=state.sellers.filter(function(x){return hit([x.address,x.owner,x.email,x.suburb,x.notes,x.personal],x.phone);});
   if(!b.length&&!p.length&&!s.length)return '<div class="card pad empty">Nobody matches "'+esc(q)+'". Check the spelling, or search by mobile number.</div>';
   var h="";
   if(b.length)h+='<section class="card"><div class="sec-title"><h3>Buyers</h3><span class="num">'+b.length+'</span></div><div class="list">'+b.slice(0,15).map(function(x){return buyerRow(x);}).join("")+'</div></section>';
@@ -1060,7 +1062,7 @@ function openTemplates(kind,id){
   if(!r.phone)hints.push("No mobile saved yet.");
   var name=kind==="seller"?(r.owner||r.address):r.name;
   draft=null;
-  showDrawer('<header><h2>Messages for '+esc(name||"")+'</h2><button class="btn small" data-act="close">Close</button></header><div class="body">'+(hints.length?'<div class="hint">'+hints.map(esc).join("<br>")+'</div>':'')+(r.phone?'<p class="why num">Mobile: '+esc(r.phone)+'</p>':'')+(r.personal?'<div class="remember"><h3>Remember</h3><p>'+esc(r.personal)+'</p></div>':'')+T.map(function(t,i){return '<div class="tpl"><b>'+esc(t[0])+'</b><textarea id="tpl'+i+'" aria-label="'+esc(t[0])+'">'+esc(t[1])+'</textarea><div class="tools"><button class="btn small" data-act="copy" data-src="tpl'+i+'">Copy</button>'+(state.canWrite?'<button class="btn small primary" data-act="tpl-log" data-src="tpl'+i+'" data-label="'+esc(t[0])+'" data-kind="'+kind+'" data-id="'+esc(id)+'">Copy + log as sent</button>':'')+'</div></div>';}).join("")+'<p class="why">Fill anything in [brackets] before sending. Edit freely: the box is yours.</p></div>');
+  showDrawer('<header><h2>Messages for '+esc(name||"")+'</h2><button class="btn small" data-act="close">Close</button></header><div class="body">'+(hints.length?'<div class="hint">'+hints.map(esc).join("<br>")+'</div>':'')+(r.phone?'<p class="why num">Mobile: '+esc(r.phone)+'</p>':'')+(r.email?'<p class="why">Email: <a href="mailto:'+esc(r.email)+'">'+esc(r.email)+'</a></p>':'')+(r.personal?'<div class="remember"><h3>Remember</h3><p>'+esc(r.personal)+'</p></div>':'')+T.map(function(t,i){return '<div class="tpl"><b>'+esc(t[0])+'</b><textarea id="tpl'+i+'" aria-label="'+esc(t[0])+'">'+esc(t[1])+'</textarea><div class="tools"><button class="btn small" data-act="copy" data-src="tpl'+i+'">Copy</button>'+(state.canWrite?'<button class="btn small primary" data-act="tpl-log" data-src="tpl'+i+'" data-label="'+esc(t[0])+'" data-kind="'+kind+'" data-id="'+esc(id)+'">Copy + log as sent</button>':'')+'</div></div>';}).join("")+'<p class="why">Fill anything in [brackets] before sending. Edit freely: the box is yours.</p></div>');
 }
 function logRecord(kind,id,ek,note){
   if(kind==="buyer")return logBuyer(id,ek,note);
@@ -1395,7 +1397,7 @@ function prospectRow(r){
   return '<button class="row" data-act="open-prospect" data-id="'+esc(r.id)+'"><span class="nm">'+esc(r.name||"Unnamed")+' <span class="pill p-'+ptemp(r)+'">'+esc(r.timeframe||"timing unknown")+'</span>'+agentTag(r)+((r.status&&r.status!=="Nurturing")?' <span class="pill p-stage">'+esc(r.status)+'</span>':'')+(r.example?' <span class="pill p-ex">example</span>':'')+'</span><span class="right">'+duePill(r.nextFollowUp)+'</span><span class="sub">'+esc([r.address,r.suburb,r.estValue?"~"+money(r.estValue):"",r.motivation].filter(Boolean).join(" · "))+(bf?' · <b class="num">'+bf+'</b> buyer'+(bf===1?"":"s")+' would fit':'')+'</span></button>';
 }
 function vProspects(){
-  var h='<div class="head"><div><h2>Potential sellers</h2><p>Owners who might sell. Keep in touch until they\'re ready, then convert them to a seller.</p></div>'+exBadge()+(state.canWrite?'<button class="btn small" data-act="import" data-v="prospects">Import from Excel</button>':'')+'</div>';
+  var h='<div class="head"><div><h2>Potential sellers</h2><p>Owners who might sell. Keep in touch until they\'re ready, then convert them to a seller.</p></div>'+exBadge()+(state.prospects.length?'<button class="btn small" data-act="export" data-v="prospects">Export CSV</button>':'')+(state.canWrite?'<button class="btn small" data-act="import" data-v="prospects">Import from Excel</button>':'')+'</div>';
   if(!state.prospects.length)return h+'<div class="card pad" style="display:grid;gap:10px"><p style="color:var(--muted);max-width:60ch">Add anyone who asks for an estimate, chats at a door knock, or says "maybe next year". Each one gets a follow-up date, a note of what they\'re like, and an idea for what to say next time.</p>'+(state.canWrite?'<div class="tools"><button class="btn primary" data-act="new-prospect">+ Add a potential seller</button>'+(state.buyers.length||state.sellers.length?'':'<button class="btn" data-act="load-examples">Try it with example records</button>')+'</div>':'')+'</div>';
   h+='<div class="tools"><input type="search" id="pq" placeholder="Search name, address, suburb or notes" value="'+esc(state.pq)+'" aria-label="Search potential sellers">'+scopeSeg()+'</div>';
   var q=state.pq.toLowerCase();
@@ -1417,7 +1419,7 @@ function contactDetail(kind,r){
   if(state.canWrite){
     h+='<div class="logbox"><span style="font-weight:700;font-size:14px">Log a follow-up</span>'+chipGroup("touchKind",TOUCH,"Call",true)+'<input id="touchNote" placeholder="What happened? e.g. still 6 months off, daughter starting uni" autocomplete="off"><div class="nextrow"><span class="why">Next follow-up</span><input type="date" id="touchNext" value="'+esc(addDays(cadence(r)))+'"><button class="btn small" data-act="nxt" data-d="3">+3d</button><button class="btn small" data-act="nxt" data-d="7">+1w</button><button class="btn small" data-act="nxt" data-d="30">+1m</button><button class="btn small" data-act="nxt" data-d="90">+3m</button></div><button class="btn primary" data-act="log-touch" data-kind="'+kind+'" data-id="'+esc(r.id)+'">Log it</button></div>';
   }
-  h+='<dl class="kv">'+(isP?'<dt>Phone</dt><dd class="num">'+esc(r.phone||"–")+'</dd><dt>Email</dt><dd>'+esc(r.email||"–")+'</dd><dt>Property</dt><dd>'+esc([r.address,r.suburb].filter(Boolean).join(", ")||"–")+'</dd><dt>Est. value</dt><dd class="num">'+(r.estValue?money(r.estValue):"–")+'</dd><dt>Home</dt><dd>'+esc([r.beds?r.beds+" bed":"",r.type].filter(Boolean).join(" · ")||"–")+'</dd><dt>Why selling</dt><dd>'+esc(r.motivation||"–")+'</dd><dt>Came from</dt><dd>'+esc(r.source||"–")+'</dd>':'<dt>Owner</dt><dd>'+esc(r.owner||"–")+'</dd><dt>Phone</dt><dd class="num">'+esc(r.phone||"–")+'</dd><dt>Price</dt><dd class="num">'+money(r.price)+'</dd><dt>Home</dt><dd>'+esc([r.suburb,r.beds?r.beds+" bed":"",r.type].filter(Boolean).join(" · ")||"–")+'</dd>')+'<dt>Notes</dt><dd style="white-space:pre-wrap">'+esc(r.notes||"–")+'</dd></dl>';
+  h+='<dl class="kv">'+(isP?'<dt>Phone</dt><dd class="num">'+esc(r.phone||"–")+'</dd><dt>Email</dt><dd>'+esc(r.email||"–")+'</dd><dt>Property</dt><dd>'+esc([r.address,r.suburb].filter(Boolean).join(", ")||"–")+'</dd><dt>Est. value</dt><dd class="num">'+(r.estValue?money(r.estValue):"–")+'</dd><dt>Home</dt><dd>'+esc([r.beds?r.beds+" bed":"",r.type].filter(Boolean).join(" · ")||"–")+'</dd><dt>Why selling</dt><dd>'+esc(r.motivation||"–")+'</dd><dt>Came from</dt><dd>'+esc(r.source||"–")+'</dd>':'<dt>Owner</dt><dd>'+esc(r.owner||"–")+'</dd><dt>Phone</dt><dd class="num">'+esc(r.phone||"–")+'</dd><dt>Email</dt><dd>'+esc(r.email||"–")+'</dd><dt>Price</dt><dd class="num">'+money(r.price)+'</dd><dt>Home</dt><dd>'+esc([r.suburb,r.beds?r.beds+" bed":"",r.type].filter(Boolean).join(" · ")||"–")+'</dd>')+'<dt>Notes</dt><dd style="white-space:pre-wrap">'+esc(r.notes||"–")+'</dd></dl>';
   if(!isP&&r.stage&&r.stage!=="Appraisal"){
     var ins=(r.inspections||[]).slice().reverse();
     h+='<div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px"><h3 style="font-size:18px">Open homes</h3><div style="display:flex;gap:6px">'+(state.canWrite?'<button class="btn small primary" data-act="oh-entry" data-id="'+esc(r.id)+'">Add visitors</button><button class="btn small" data-act="oh-signin" data-id="'+esc(r.id)+'">Sign-in sheet</button><button class="btn small" data-act="new-inspection" data-id="'+esc(r.id)+'">+ Log open home</button>':'')+'<button class="btn small" data-act="vendor-report" data-id="'+esc(r.id)+'">Vendor report</button></div></div>'+(ins.length?'<div class="hist">'+ins.map(function(x){var p=x.people||[];var c={g:0,a:0,t:0};p.forEach(function(q){if(q.price==="Good value")c.g++;else if(q.price==="About right")c.a++;else if(q.price==="Too high")c.t++;});return '<div><span class="d">'+esc(niceDate(x.date))+'</span><span><b class="num">'+(x.groups||0)+' groups</b> · '+p.length+(x.source==="sign-in"?' signed in':' spoken to')+(c.g+c.a+c.t?' · price: '+c.g+' value, '+c.a+' right, '+c.t+' high':'')+'</span></div>';}).join("")+'</div>':'<p class="why">No open homes logged yet.</p>')+'</div>';
@@ -1463,7 +1465,7 @@ function logTouch(kind,id){
 }
 function convertProspect(id){
   var r=state.prospects.filter(function(x){return x.id===id;})[0];if(!r)return;
-  var s={address:r.address||r.name||"",suburb:r.suburb||"",price:r.estValue||null,owner:r.name||"",phone:r.phone||"",beds:r.beds||null,type:r.type||"House",stage:"Appraisal",stageDates:{Appraisal:todayStr()},features:r.features||[],traits:r.traits||[],personal:r.personal||"",notes:r.notes||"",log:r.log||[],nextFollowUp:addDays(2),createdAt:nowIso(),fromProspect:id};
+  var s={address:r.address||r.name||"",suburb:r.suburb||"",price:r.estValue||null,owner:r.name||"",phone:r.phone||"",email:r.email||"",beds:r.beds||null,type:r.type||"House",stage:"Appraisal",stageDates:{Appraisal:todayStr()},features:r.features||[],traits:r.traits||[],personal:r.personal||"",notes:r.notes||"",log:r.log||[],nextFollowUp:addDays(2),createdAt:nowIso(),fromProspect:id};
   if(r.example)s.example=true;
   save("sellers",null,s).then(function(){return patch("prospects",id,{status:"Appraisal booked"});}).then(function(){toast("Moved to Sellers as an appraisal");closeDrawer();setTab("sellers");}).catch(writeErr);
 }
@@ -1496,10 +1498,14 @@ function clearExamples(){
 }
 
 /* ---------- CSV ---------- */
-function exportCsv(){
-  var cols=["name","phone","email","budgetMin","budgetMax","finance","timeframe","beds","baths","types","suburbs","mustHaves","status","source","lastContact","notes"];
-  var rows=[cols.join(",")].concat(state.buyers.map(function(b){return cols.map(function(c){var v=b[c];if(Array.isArray(v))v=v.join("; ");v=v==null?"":String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(",");}));
-  claude.use("downloads").then(function(dl){if(!dl){toast("Export isn't available in this view.");return;}return dl.save({filename:"buyers-"+new Date().toISOString().slice(0,10)+".csv",data:rows.join("\n")});}).catch(function(e){if(e&&e.code!=="declined")toast("Export didn't work here.");});
+function exportCsv(kind){
+  kind=kind||"buyers";
+  var C={buyers:["name","phone","email","budgetMin","budgetMax","finance","timeframe","beds","baths","types","suburbs","mustHaves","status","source","lastContact","notes"],
+    prospects:["name","phone","email","address","suburb","estValue","beds","type","timeframe","motivation","source","status","nextFollowUp","personal","notes"],
+    sellers:["address","suburb","price","owner","phone","email","beds","baths","land","type","stage","features","nextFollowUp","personal","notes"]};
+  var cols=C[kind]||C.buyers,list=state[kind]||[];
+  var rows=[cols.join(",")].concat(list.filter(function(r){return !r.example;}).map(function(b){return cols.map(function(c){var v=b[c];if(Array.isArray(v))v=v.join("; ");v=v==null?"":String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(",");}));
+  claude.use("downloads").then(function(dl){if(!dl){toast("Export isn't available in this view.");return;}return dl.save({filename:kind+"-"+new Date().toISOString().slice(0,10)+".csv",data:rows.join("\n")});}).catch(function(e){if(e&&e.code!=="declined")toast("Export didn't work here.");});
 }
 
 /* ---------- events ---------- */
@@ -1567,7 +1573,7 @@ document.addEventListener("click",function(e){
   else if(a==="copy"){var src=document.getElementById(t.dataset.src);if(!src)return;var txt=src.value;var done=function(){toast("Copied");};try{navigator.clipboard.writeText(txt).then(done,function(){src.select();toast("Selected. Press copy on your keyboard.");});}catch(x){src.select();toast("Selected. Press copy on your keyboard.");}}
   else if(a==="load-examples"){loadExamples();}
   else if(a==="clear-examples"){clearExamples();}
-  else if(a==="export"){exportCsv();}
+  else if(a==="export"){exportCsv(t.dataset.v||"buyers");}
 });
 document.addEventListener("input",function(e){
   var t=e.target;
