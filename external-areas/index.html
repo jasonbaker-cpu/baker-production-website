@@ -87,6 +87,9 @@
   #stage{position:fixed;left:-9999px;top:0;width:2px;height:2px;opacity:0}
   .offline{background:#fff4d6;border:1px solid #e8d49a;color:#6b4e00;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:12px}
   #lock{max-width:420px;margin:80px auto;padding:0 14px}
+  textarea{width:100%;font:inherit;font-size:17px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:84px;resize:vertical}
+  textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
+  .req{border-left:4px solid #e0a100}
 </style>
 </head>
 <body>
@@ -103,7 +106,7 @@
   <div id="offline" class="offline" style="display:none">No signal — you can still fill it in and press Send. It saves on this phone and sends by itself next time the page is open with signal.</div>
   <header>
     <h1>External Areas</h1>
-    <span class="to">Baker Production · v6</span>
+    <span class="to">Baker Production · v7</span>
   </header>
   <div id="dbxNag" class="card" style="display:none;border-color:#e0b100;background:#fffbea;margin-bottom:14px"></div>
 
@@ -120,6 +123,13 @@
   </div>
 
   <div class="section">
+    <label class="lbl">Agent / owner requests</label>
+    <div id="reqs"></div>
+    <button class="add" id="addReq" type="button">+ Add a request</button>
+    <div class="hint">Anything the agent or owner asked for — room names, things to show or leave off the plan. Add a photo so the team knows exactly what they mean.</div>
+  </div>
+
+  <div class="section">
     <label class="lbl">Videos of external areas</label>
     <div id="vidOld">
     <div id="vidList"></div>
@@ -130,7 +140,7 @@
 
   <div class="section">
     <label class="lbl">Message that gets sent</label>
-    <pre class="preview" id="preview">Add an address and at least one area.</pre>
+    <pre class="preview" id="preview">Add an address and at least one area or request.</pre>
   </div>
 
   <div class="section">
@@ -189,7 +199,7 @@
   };
 
   let KEY = "";
-  let areas = [], videos = [], sending = false, uid = 0, curShooter = "", dbxFiles = [];
+  let areas = [], reqs = [], videos = [], sending = false, uid = 0, curShooter = "", dbxFiles = [];
   // Dropbox videos switch on only once the server says Dropbox is connected; until then the page works as before
   let dbxOn = ls.get("ea_dbx") === "1";
   let jobs = null, jobsErr = "", showAll = false, jobsOpen = true, sentList = [], jobsStale = false;
@@ -245,7 +255,7 @@
   function showApp(){
     $("#app").style.display = "block"; $("#bar").style.display = "block";
     areas = [newArea("Alfresco")];
-    renderAreas(); renderVideoMode(); update(); loadPhone(); renderJobs(); loadJobs(); setTimeout(retryPending, 3000);
+    renderAreas(); renderReqs(); renderVideoMode(); update(); loadPhone(); renderJobs(); loadJobs(); setTimeout(retryPending, 3000);
   }
 
   // ---------- areas ----------
@@ -284,6 +294,40 @@
     const last = areas[areas.length - 1];
     areas.push(newArea(last ? last.type : "Alfresco")); renderAreas(); update();
     const cards = document.querySelectorAll("#areas .card"); cards[cards.length-1].scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+
+  // ---------- agent / owner requests ----------
+  function newReq(){ return { id: ++uid, who: "Agent", note: "", photo: null, photoUrl: null }; }
+  function reqLive(){ return reqs.filter(r => r.note.trim() || r.photo); }
+  function reqLine(r, i){ return (i + 1) + ". (" + r.who.toLowerCase() + ") " + (r.note.trim().replace(/\s*\n\s*/g, " / ") || "see photo"); }
+  function reqLabel(r, i){ const n = r.note.trim().replace(/\s+/g, " "); return "Request " + (i + 1) + " (" + r.who.toLowerCase() + ")" + (n ? ": " + (n.length > 70 ? n.slice(0, 70) + "…" : n) : ""); }
+  function renderReqs(){
+    const box = $("#reqs"); box.innerHTML = "";
+    $("#addReq").textContent = reqs.length ? "+ Add another request" : "+ Add a request";
+    reqs.forEach((r, i) => {
+      const c = document.createElement("div"); c.className = "card req";
+      c.innerHTML = `
+        <div class="card-top"><span class="card-title">Request ${i + 1}</span><button class="x" type="button" data-act="rm">Remove</button></div>
+        <div class="chips">${["Agent","Owner"].map(t => `<button type="button" class="chip${t===r.who?" on":""}" data-who="${t}">${t} asked</button>`).join("")}</div>
+        <textarea data-f="note" placeholder="What did they ask for? e.g. Call the room off the kitchen &quot;Study&quot;, show the shed on the plan">${esc(r.note)}</textarea>
+        <div class="photo">${r.photoUrl ? `<img src="${r.photoUrl}" alt="">` : ""}
+          <label class="filebtn">📷 ${r.photo ? "Retake photo" : "Photo (optional)"}<input type="file" accept="image/*"></label>
+        </div>`;
+      c.querySelectorAll(".chip").forEach(b => b.onclick = () => { r.who = b.dataset.who; renderReqs(); update(); });
+      c.querySelector("textarea").oninput = e => { r.note = e.target.value; update(); };
+      c.querySelector("input[type=file]").onchange = e => {
+        const f = e.target.files && e.target.files[0]; if (!f) return;
+        if (r.photoUrl) URL.revokeObjectURL(r.photoUrl);
+        r.photo = f; r.photoUrl = URL.createObjectURL(f); renderReqs(); update();
+      };
+      c.querySelector('[data-act="rm"]').onclick = () => { if (r.photoUrl) URL.revokeObjectURL(r.photoUrl); reqs.splice(i, 1); renderReqs(); update(); };
+      box.appendChild(c);
+    });
+  }
+  $("#addReq").onclick = () => {
+    reqs.push(newReq()); renderReqs(); update();
+    const cards = document.querySelectorAll("#reqs .card"), last = cards[cards.length - 1];
+    last.scrollIntoView({ behavior: "smooth", block: "center" }); last.querySelector("textarea").focus();
   };
 
   // ---------- video ----------
@@ -384,15 +428,25 @@
   }
 
   // ---------- message ----------
+  function allLines(){
+    const lines = areas.map(areaLine).filter(Boolean);
+    const rq = reqLive();
+    if (rq.length) {
+      if (lines.length) lines.push("");
+      lines.push("AGENT / OWNER REQUESTS:");
+      rq.forEach((r, i) => lines.push(reqLine(r, i)));
+    }
+    return lines;
+  }
   function messageText(){
     const addr = $("#addr").value.trim();
-    const lines = areas.map(areaLine).filter(Boolean);
+    const lines = allLines();
     if (!addr || !lines.length) return null;
     return addr + ":\n" + lines.join("\n");
   }
   function update(){
     const t = messageText();
-    $("#preview").textContent = t || "Add an address and at least one area.";
+    $("#preview").textContent = t || "Add an address and at least one area or request.";
     $("#send").disabled = sending || !t;
   }
   $("#addr").oninput = () => { curShooter = ""; update(); if (jobs) renderJobs(); };
@@ -682,6 +736,13 @@
         const blob = await shrinkPhoto(await loadImage(a.photo), 1600, .78);
         photos.push({ label: areaName(a), name: slug(addr) + "-" + areaName(a).replace(/[^A-Za-z0-9]+/g, "-") + ".jpg", blob });
       }
+      const rq = reqLive();
+      for (let i = 0; i < rq.length; i++) {
+        if (!rq[i].photo) continue;
+        setStatus("Preparing photos…");
+        const blob = await shrinkPhoto(await loadImage(rq[i].photo), 1600, .78);
+        photos.push({ label: reqLabel(rq[i], i), name: slug(addr) + "-request-" + (i + 1) + ".jpg", blob });
+      }
 
       const vlist = [], dlist = [];
       if (dbxOn) videos.forEach((v, i) => {
@@ -700,12 +761,13 @@
         }
         vlist.push({ name, blob, sent: false });
       }
-      rec = { id: Date.now() + "-" + Math.random().toString(36).slice(2, 6), addr, text, lines: listed.map(areaLine), at: Date.now(),
+      rec = { id: Date.now() + "-" + Math.random().toString(36).slice(2, 6), addr, text, lines: allLines(), at: Date.now(),
         photos, videos: vlist, dbxFiles: dlist, dbxVideos: dlist.length, shooter: curShooter, sent: false, folderId: null };
       try { await idbPut(rec); phoneOk = true; } catch { memJobs.set(rec.id, rec); vidNote += " This phone wouldn't save a copy (storage full?) — keep this page open until it says Sent."; }
 
       // the form is safe on the phone now — clear it for the next job
       areas = [newArea("Alfresco")]; videos = []; renderVideos(); curShooter = "";
+      reqs.forEach(r => { if (r.photoUrl) URL.revokeObjectURL(r.photoUrl); }); reqs = []; renderReqs();
       $("#addr").value = ""; $("#vid").value = "";
       renderAreas(); jobsOpen = true; renderJobs(); loadPhone();
       if (dlist.length) showDropbox(addr, dlist, rec);   // the videos don't depend on signal here — Dropbox handles them
