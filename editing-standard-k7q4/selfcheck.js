@@ -125,7 +125,7 @@
       for (var li = 0; li < la.length; li += 4) locS += Math.abs((la[li] + la[li + 1] + la[li + 2]) - (lb[li] + lb[li + 1] + lb[li + 2])) / 3;
       var local = locS / (lw * lh);
       var base = { orange: botN ? orangeN / botN * 100 : 0, local: local, sat: satSum / n * 100, dark: darkN / n, sd: Math.sqrt(Math.max(0, sumL2 / n - Math.pow(sumL / n, 2))), glow: glowN / n * 100, crunch: crunch, keep: null, hasRaw: !!rawFile };
-      var fin = function (keep) { base.keep = keep; URL.revokeObjectURL(o.url); return Object.assign(base, { name: file.name, W: W, H: H, kind: isExt ? "EXT" : "INT", dusk: dusk, L: sumL / n, wallW: (wall[0] + wall[1] + wall[2]) / 3,
+      var fin = function (keep) { base.keep = keep; URL.revokeObjectURL(o.url); return Object.assign(base, { name: file.name, W: W, H: H, kind: (sumL / n > 232 && satSum / n * 100 < 5) ? "PLAN" : isExt ? "EXT" : "INT", dusk: dusk, L: sumL / n, wallW: (wall[0] + wall[1] + wall[2]) / 3,
                cast: wall[0] - wall[2], p5: p5, rng: p95 - p5, p95: p95, greenF: greenF, greenSat: green ? greenS / green : 0, clip: clip / n * 100, skySat: topBlue ? skyS / topBlue : 0, skyLum: topBlue ? skyL / topBlue : 0, blueFrac: blueFrac, hash: hash, ch: ch, lay: lay, thumb: thumb }); };
       return rawFile ? rawKeep(im, rawFile).then(fin) : fin(null);
     });
@@ -147,6 +147,7 @@
     "Dusk/twilight shots: natural sunset sky (soft pink, peach or golden is fine, no dark fake purple), every window and light glowing, lawn green, tight framing."];
   function flags(r) {
     var f = [];
+    if (r.kind === "PLAN") return f; /* floor plans / graphics: not checked */
     if (r.kind === "INT") {
       if (r.wallW > B.wallHi) f.push({ k: "hot", t: "Walls blown too white (" + r.wallW.toFixed(0) + "). Pull back until the wall shows its real colour, as in the raw." });
       if (r.cast < B.castLo) f.push({ k: "cold", t: "Walls grey/blue (warmth " + r.cast.toFixed(1) + "). Match the wall colour in the raw." });
@@ -204,10 +205,10 @@
       var co = corr(rs[a].lay, rs[b].lay), bothExt = rs[a].kind === "EXT" && rs[b].kind === "EXT";
       if (dd <= 6 || (hi >= 0.88 && co >= 0.7) || (hi >= 0.84 && co >= 0.85) || (bothExt && hi >= 0.8 && co >= 0.75)) dupes.push([rs[a].name, rs[b].name, dd]);
     }
-    var sizes = {}; rs.forEach(function (r) { var key = r.W + "x" + r.H; sizes[key] = (sizes[key] || 0) + 1; });
+    var ph = rs.filter(function (r) { return r.kind !== "PLAN"; }); var sizes = {}; ph.forEach(function (r) { var key = r.W + "x" + r.H; sizes[key] = (sizes[key] || 0) + 1; });
     /* Portrait and landscape are both fine: compare long side and crop ratio regardless of orientation. */
-    var ars = rs.map(function (r) { return Math.min(r.W, r.H) / Math.max(r.W, r.H); }), arSpread = rs.length ? Math.max.apply(null, ars) - Math.min.apply(null, ars) : 0;
-    var widths = {}; rs.forEach(function (r) { widths[Math.max(r.W, r.H)] = 1; });
+    var ars = ph.map(function (r) { return Math.min(r.W, r.H) / Math.max(r.W, r.H); }), arSpread = ph.length ? Math.max.apply(null, ars) - Math.min.apply(null, ars) : 0;
+    var widths = {}; ph.forEach(function (r) { widths[Math.max(r.W, r.H)] = 1; });
     var setIssues = [], setFails = [];
     if (ints.length) {
       var p5s = ints.map(function (r) { return r.p5; }).sort(function (x, y) { return x - y; }), mp5 = p5s[Math.floor(p5s.length / 2)];
@@ -234,7 +235,7 @@
     var job = (jobEl.value || "").trim() || "Untitled job";
     var when = new Date().toLocaleString("en-AU", { dateStyle: "medium", timeStyle: "short" });
 
-    var html = '<div class="scr" id="scReport"><div class="scr-head"><div><div class="job">' + esc(job) + '</div><div class="meta">Self-check ' + VER + ' · run ' + esc(when) + ' · ' + rs.length + ' photos (' + ints.length + ' interior, ' + (rs.length - ints.length) + ' exterior)</div></div><span class="score ' + cls + '">' + score + '/10 est.</span></div>' +
+    var html = '<div class="scr" id="scReport"><div class="scr-head"><div><div class="job">' + esc(job) + '</div><div class="meta">Self-check ' + VER + ' · run ' + esc(when) + ' · ' + rs.length + ' photos (' + ints.length + ' interior, ' + rs.filter(function (r) { return r.kind === "EXT"; }).length + ' exterior)</div></div><span class="score ' + cls + '">' + score + '/10 est.</span></div>' +
       '<p class="vd"><b>' + verdict + '.</b></p>' +
       '<div class="scr-stats"><div><b>' + (dk.length ? asat.toFixed(1) : "–") + '</b><span>Colour (target 8+)</span></div><div><b>' + nRaw + '</b><span>Checked against raw</span></div><div><b>' + al.toFixed(0) + '</b><span>Brightness (160-180)</span></div><div><b>' + major.length + '</b><span>Photos to fix</span></div><div><b>' + dupes.length + '</b><span>Possible duplicates</span></div></div>';
     if (!nRaw) html += '<p class="vd">No raw files added. To check colour against the real house, drop the same-named 0EV raw (e.g. DSC01234.ARW for DSC01234.jpg) for at least three rooms together with the photos. Raws stay on your computer.</p>';
