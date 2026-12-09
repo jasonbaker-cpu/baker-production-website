@@ -486,3 +486,6 @@ mkday.py refuses any area whose areaSource doesn't name a plan/title or council 
   - shopping centres, and big neighbouring industrial landmarks or freight terminals where relevant
 - Schools, small parks and reserves are low priority on commercial jobs.
 - JLL (jll.com, jll.com.au) = agency `jll`: JLL red #DE0614 pins and a JLL logo board as the house pin. The preset was added to pins/index.html on 9 Dec. It wasn't pushed to main, so publish it before relying on the live editor.
+
+- Vast Commercial Property (vastgroup.com.au, vastcommercialproperty.com.au) = agency `vast` (9 Dec 2026, Jason): red #C40F25 location pins, same red as the big Vast logo house pin. Preset live in pins/index.html.
+- 94 Welshpool Rd (8 Dec): Jason confirmed the job is 94, not Unit 1/49 - a title for another unit sitting in the job folder does NOT override the booked address; when flights disagree, edit the flight over the booked address and ask.

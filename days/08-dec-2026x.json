@@ -1,0 +1,69 @@
+{
+ "jobs": [
+  {
+   "slug": "94_welshpool_rd",
+   "addr": "94 Welshpool Rd, Welshpool WA 6106",
+   "who": "Eddie Iustini \u00b7 Vast Property Group",
+   "agency": "vast",
+   "photos": "batch/94_welshpool_rd/jpg",
+   "map": "batch/94_welshpool_rd/94_welshpool_rd_places.json",
+   "must": [
+    "Perth CBD",
+    "Perth Airport",
+    "Leach Hwy",
+    "Tonkin Hwy",
+    "Roe Hwy",
+    "Orrong Rd",
+    "Albany Hwy",
+    "Kewdale Freight Terminal",
+    "Kewdale",
+    "Oats Street Station",
+    "Westfield Carousel"
+   ],
+   "storeys": 1,
+   "nadirSplit": 1,
+   "nadirPick": [
+    "_0127_",
+    "_0128_",
+    "_0130_"
+   ],
+   "notes": "Booked as 94 Welshpool Rd, Welshpool (Premium Package). Entry Notes: -. Amenities or features to highlight: Please Note- This has a two-street frontage \u2013 I need the Drone shot with an overlay indicating access points to this tenancy . Also, a drone shot highlighting major infer structure and points of interest. I require clean and clear photos of the internal. And years and parking area. Welshpool road East and West imagers . Strata: -. Land size: -. Title/land plan: -. Specific boundaries or land features to mark: -. (Agent email 7 Dec, same wording; Jason replied we'd cover the access-point overlay off both street frontages, a key-infrastructure/points-of-interest drone shot, and Welshpool Rd looking east and west.) Jason 9 Dec: the property is 94 Welshpool Rd (flight 0127-0142, frames over this building); the Unit 1/49 title in Dropbox is not this job.",
+   "noArea": "Commercial complex, booking gives no land size and no title/plan for 94; pins only",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/08-12-2026/94 Welshpool Rd, Welshpool WA 6106, Australia/Aerial - Drone Photography",
+   "docs": [
+    {
+     "name": "94_welshpool_rd_welshpool_map.html",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/08-12-2026/49 Welshpool Rd, Welshpool WA 6106, Australia/Aerial - Drone Photography/94_welshpool_rd_welshpool_map.html"
+    },
+    {
+     "name": "94_welshpool_rd_welshpool_qa.txt",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/08-12-2026/49 Welshpool Rd, Welshpool WA 6106, Australia/Aerial - Drone Photography/94_welshpool_rd_welshpool_qa.txt"
+    },
+    {
+     "name": "94_welshpool_rd_welshpool_directions.txt",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/08-12-2026/49 Welshpool Rd, Welshpool WA 6106, Australia/Aerial - Drone Photography/94_welshpool_rd_welshpool_directions.txt"
+    },
+    {
+     "name": "94_welshpool_rd_e_lesmurdie_map.html",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/08-12-2026/49 Welshpool Rd, Welshpool WA 6106, Australia/Aerial - Drone Photography/94_welshpool_rd_e_lesmurdie_map.html"
+    },
+    {
+     "name": "Unit_1_49_Welshpool_Road_WELSHPOOL_(2025_2582-20251007125007).pdf",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/08-12-2026/49 Welshpool Rd, Welshpool WA 6106, Australia/Aerial - Drone Photography/Unit_1_49_Welshpool_Road_WELSHPOOL_(2025_2582-20251007125007).pdf"
+    }
+   ],
+   "lga": "CANNING, CITY OF",
+   "perPhoto": 4,
+   "skip": [
+    "Crown Perth"
+   ],
+   "roof": {
+    "ll": [
+     -31.993718,
+     115.926028
+    ]
+   },
+   "nadirMax": 3
+  }
+ ]
+}
