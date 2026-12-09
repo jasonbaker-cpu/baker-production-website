@@ -6,10 +6,10 @@
    Optional: drop the same-named 0EV raws (.ARW) with the photos and each one is compared with the
    camera preview inside its raw. */
 (function () {
-  var VER = "v12 · 18 Nov 2026 · true to the raw"; /* bump on every rule change */
+  var VER = "v13 · 9 Dec 2026 · Crib-calibrated"; /* bump on every rule change */
   /* STRICT 9.5 standard (6 Nov 2026): every photo must be inside the targets. One miss = not ready. */
   /* 18 Nov 2026: 31 Tokay Ln seller rejected a set (bleached floors, HDR exteriors). Targets now follow Crib Creative's measured numbers. */
-  var B = { wallLo: 207, wallHi: 226, castLo: -3, castHi: 14, hazeL: 175, hazeSd: 42, flatInt: 78, stripL: 185, stripSat: 6, glow: 7, crunch: 6000, keep: 0.48, lLo: 150, lHi: 190, clip: 0.8, skySat: 0.50, skyLum: 198, skyPale: 0.05, extDark: 118, extShadow: 34, greenSat: 0.40, extHot: 235,
+  var B = { wallLo: 207, wallHi: 226, castLo: -3, castHi: 14, hazeL: 180, hazeSd: 38, flatInt: 95, stripL: 188, stripSat: 5, glow: 7, crunch: 6000, keep: 0.48, lLo: 150, lHi: 190, clip: 1.5, skySat: 0.45, skyLum: 170, skyPale: 0.05, extDark: 100, extShadow: 34, greenSat: 0.40, extHot: 240, keepHi: 1.1, setP5: 85, orangeSet: 30,
     extCast: 10, flatP5: 75, flatRng: 150,
     setCastLo: -2, setCastHi: 11, setSat: 7, setLLo: 155, setLHi: 180, setSd: 5, setFlat: 70 };
   var $ = function (id) { return document.getElementById(id); };
@@ -131,7 +131,10 @@
     });
   }
 
-  var EYE = ["Compare at least three rooms and one exterior with the raw: floor, wall, bench, paver, brick and garden colour must match the real house. Accurate beats punchy.",
+  var EYE = ["No people anywhere: agent or owner in mirrors, windows, glass doors or reflections. No sun-glare patches on furniture.",
+    "No HDR look: furniture must not look muddy or grey, no crunchy textures (books, cushions, brick), no halos. Natural, soft contrast.",
+    "Timber floors the real colour from the raw/flash frame: never pushed orange, never bleached honey.",
+    "Compare at least three rooms and one exterior with the raw: floor, wall, bench, paver, brick and garden colour must match the real house. Accurate beats punchy.",
     "No halos or bright edges around trees, roofs or poles against the sky (sky replacement / over-sharpening).",
     "No pink/green/purple colour fringing in window views or on roofs and gutters.",
     "Window views clean and natural: no grey or glowing pulls, no ghosting.",
@@ -149,23 +152,24 @@
       if (r.cast < B.castLo) f.push({ k: "cold", t: "Walls grey/blue (warmth " + r.cast.toFixed(1) + "). Match the wall colour in the raw." });
       if (r.cast > B.castHi) f.push({ k: "cream", t: "Walls cream/yellow (warmth +" + r.cast.toFixed(1) + "). Only fix if they are warmer than the raw: match the raw, do not force white." });
       if (r.L < B.lLo && r.wallW < 214) f.push({ k: "dark", t: "Room too dark (brightness " + r.L.toFixed(0) + ", target 160-180)." }); /* dark floors/joinery with good walls are fine */
-      if (r.L > B.lHi) f.push({ k: "bright", t: "Room too bright (brightness " + r.L.toFixed(0) + ", target 160-180). Bring exposure down." });
-      if (r.L >= B.hazeL && r.sd < B.hazeSd && r.dark >= 0.03) f.push({ k: "haze", t: "Hazy: blacks and shadows lifted (contrast " + r.sd.toFixed(0) + ", target 42+). Pull blacks and shadows back down, keep the exposure." });
-      else if (r.p5 > B.flatInt && r.dark >= 0.03) f.push({ k: "flat", t: "Blacks lifted (darkest areas " + r.p5 + ", aim about 60, max 78). Only the darkest things (TV, black frames, deep shadow) should go this dark. If timber floors or furniture look too dark, lift shadows and midtones, not the blacks." });
+      if (r.L > B.lHi) f.push({ m: 1, k: "bright", t: "Room too bright (brightness " + r.L.toFixed(0) + ", target 160-180). Bring exposure down." });
+      if (r.L >= B.hazeL && r.sd < B.hazeSd && r.dark >= 0.03) f.push({ k: "haze", t: "Hazy: blacks and shadows lifted (contrast " + r.sd.toFixed(0) + ", target 38+). Pull blacks and shadows back down, keep the exposure." });
+      else if (r.p5 > B.flatInt && r.dark >= 0.03) f.push({ k: "flat", t: "Blacks lifted (darkest areas " + r.p5 + ", aim about 60, flag above 95). Only the darkest things (TV, black frames, deep shadow) should go this dark. If timber floors or furniture look too dark, lift shadows and midtones, not the blacks." });
       if (r.keep == null && r.L >= B.stripL && r.sat < B.stripSat) f.push({ k: "strip", t: "Very little colour left (" + r.sat.toFixed(1) + ", target 8+)." + (r.dark >= 0.03 ? " Floors and walls look bleached: put the real colour back from the raw." : " If this room has a timber floor or coloured walls in the raw, put that colour back. Add the raw file to check.") });
-      if (r.keep != null && r.keep < B.keep) f.push({ k: "raw", t: "Colour stripped compared with the raw: keeps only " + Math.round(r.keep * 100) + "% of the real colour (good jobs keep 55%+). Put the floor and wall colour back." });
-      if (r.crunch > B.crunch) f.push({ k: "crunch", t: "Over-sharpened / crunchy (detail " + r.crunch.toFixed(0) + ", target under " + B.crunch + "). Remove extra sharpening, clarity and texture." });
+      if (r.keep != null && r.keep < B.keep) f.push({ m: 1, k: "raw", t: "Colour stripped compared with the raw: keeps only " + Math.round(r.keep * 100) + "% of the real colour (good jobs keep 55%+). Put the floor and wall colour back." });
+      if (r.keep != null && r.keep > B.keepHi) f.push({ m: 1, k: "pushed", t: "Colour pushed beyond the raw (" + Math.round(r.keep * 100) + "% of the camera colour, max " + Math.round(B.keepHi * 100) + "%). Timber, bench and wall colour must match the raw/flash frame: no orange floors." });
+      if (r.crunch > B.crunch) f.push({ m: 1, k: "crunch", t: "Over-sharpened / crunchy (detail " + r.crunch.toFixed(0) + ", target under " + B.crunch + "). Remove extra sharpening, clarity and texture." });
     } else {
-      if (!r.dusk && r.blueFrac > 0.15 && (r.skyLum < B.skyLum || r.skySat > B.skySat)) f.push({ k: "sky", t: "Sky too deep/dark blue (sky brightness " + r.skyLum.toFixed(0) + ", target 200+). Soft pale blue, near-white at the horizon, no dark gradient at the top." });
+      if (!r.dusk && r.blueFrac > 0.15 && (r.skyLum < B.skyLum || r.skySat > B.skySat)) f.push({ m: 1, k: "sky", t: "Sky too deep/dark blue (sky brightness " + r.skyLum.toFixed(0) + ", target 170+). Soft pale blue, near-white at the horizon, no dark gradient at the top." });
       if (!r.dusk && r.blueFrac > 0.15 && r.skySat < B.skyPale) f.push({ k: "pale", t: "Sky is grey/white with no blue (" + r.skySat.toFixed(2) + ", target 0.15-0.30). Add a soft pale blue sky." });
       if (!r.dusk && r.L > 182) f.push({ k: "washed", t: "Exterior washed out (brightness " + r.L.toFixed(0) + ", target 135-180). Bring it back to the natural light in the raw." });
       if (r.L < (r.dusk ? 100 : B.extDark)) f.push({ k: "dark", t: "Exterior darker than usual (brightness " + r.L.toFixed(0) + "). Check it against the raw and match the raw's sunlit areas. Do not add HDR or lift shadows flat." });
       if (!r.dusk && r.glow > B.glow) f.push({ k: "glow", t: "Glowing orange/red (" + r.glow.toFixed(0) + "% of the photo). Pavers, brick and roof tiles must be no brighter or more orange than the raw." });
-      if (!r.dusk && r.p95 > B.extHot) f.push({ k: "hot", t: "Bright areas too hot (" + r.p95 + ", target 230 or less). Pull highlights back on ground, paths and walls." });
+      if (!r.dusk && r.p95 > B.extHot) f.push({ k: "hot", t: "Bright areas too hot (" + r.p95 + ", target 240 or less). Pull highlights back on ground, paths and walls." });
       if (r.p5 > B.flatP5 && r.rng < B.flatRng) f.push({ k: "flat", t: "Flat HDR look, no depth (blacks lifted to " + r.p5 + ", tonal range " + r.rng + "). Let the shadows be shadows: set a true black point." });
       if (!r.dusk && r.cast > B.extCast) f.push({ k: "orange", t: "Yellow/orange cast on the exterior (warmth +" + r.cast.toFixed(1) + "). Match the white balance of the raw." });
     }
-    if (r.clip > B.clip) f.push({ k: "clip", t: "Blown highlights (" + r.clip.toFixed(1) + "% clipped). Recover windows/whites." });
+    if (r.clip > B.clip) f.push({ m: 1, k: "clip", t: "Blown highlights (" + r.clip.toFixed(1) + "% clipped). Recover windows/whites." });
     return f;
   }
 
@@ -204,48 +208,56 @@
     /* Portrait and landscape are both fine: compare long side and crop ratio regardless of orientation. */
     var ars = rs.map(function (r) { return Math.min(r.W, r.H) / Math.max(r.W, r.H); }), arSpread = rs.length ? Math.max.apply(null, ars) - Math.min.apply(null, ars) : 0;
     var widths = {}; rs.forEach(function (r) { widths[Math.max(r.W, r.H)] = 1; });
-    var setIssues = [];
+    var setIssues = [], setFails = [];
     if (ints.length) {
-      if (ac < B.setCastLo) setIssues.push("Whole set cold/grey: average warmth " + ac.toFixed(1) + ". Match the wall colour in the raws.");
-      if (ac > B.setCastHi) setIssues.push("Whole set warm/cream: average warmth +" + ac.toFixed(1) + ". Check against the raws: only fix if warmer than the real walls.");
-      if (dk.length >= 3 && asat < B.setSat) setIssues.push("Colour flat across the set (" + asat.toFixed(1) + ", target 8+). The rooms have lost their real floor and wall colour.");
-      if (al < B.setLLo && aw < 213) setIssues.push("Whole set too dark: average brightness " + al.toFixed(0) + " (target 160-180).");
-      if (al > B.setLHi) setIssues.push("Whole set too bright: average brightness " + al.toFixed(0) + " (target 160-180).");
-      if (sd > B.setSd) setIssues.push("Photos don't match each other (wall brightness varies ±" + sd.toFixed(0) + "). Even out the set.");
+      var p5s = ints.map(function (r) { return r.p5; }).sort(function (x, y) { return x - y; }), mp5 = p5s[Math.floor(p5s.length / 2)];
+      var aor = avg(ints, "orange");
+      if (al > B.setLHi) setFails.push("Whole set too bright: average brightness " + al.toFixed(0) + " (target 160-180). Bring every interior down.");
+      if (mp5 > B.setP5) setFails.push("Whole set washed out: blacks lifted across the set (" + mp5 + ", aim about 60, max " + B.setP5 + "). Set a true black point on every photo.");
+      if (ac < B.setCastLo) setIssues.push("Set cold/grey (warmth " + ac.toFixed(1) + "). Match the wall colour in the raws.");
+      if (ac > B.setCastHi) setIssues.push("Set warm/cream (warmth +" + ac.toFixed(1) + "). Only fix if warmer than the real walls.");
+      if (dk.length >= 3 && asat < B.setSat) setIssues.push("Colour flat across the set (" + asat.toFixed(1) + ", target 8+). Put the real floor and wall colour back.");
+      if (al < B.setLLo && aw < 213) setIssues.push("Set on the dark side (" + al.toFixed(0) + "). Fine for Premium/moody jobs, otherwise lift to 160-180.");
+      if (aor > B.orangeSet) setIssues.push("Floors strongly orange (" + aor.toFixed(0) + "% of the floor area). Check the timber against the raw/flash frame: real jarrah is fine, pushed orange is not.");
+      if (sd > B.setSd) setIssues.push("Photos don't match each other (wall brightness varies ±" + sd.toFixed(0) + ").");
     }
     if (Object.keys(widths).length > 1 || arSpread > 0.0015) setIssues.push((Object.keys(widths).length > 1 ? "Mixed resolutions (long side " + Object.keys(widths).join(" / ") + "px): " : "Inconsistent crops: ") + Object.keys(sizes).join(", ") + ". Export every photo full size at the same 3:2 crop.");
     var flagged = rs.filter(function (r) { return r.f.length; });
-    /* Strict: 9.5+ only with zero issues. Any flagged photo, duplicate or set issue caps the score at 9. */
-    var nIssues = setIssues.length + flagged.length + dupes.length;
-    var score = 10 - setIssues.length * 0.4 - Math.min(2.5, flagged.length * 0.15) - Math.min(1.5, dupes.length * 0.4);
-    if (nIssues) score = Math.min(9, score);
+    var major = rs.filter(function (r) { return r.f.some(function (x) { return x.m; }); });
+    var nMinor = rs.reduce(function (s, r) { return s + r.f.filter(function (x) { return !x.m; }).length; }, 0);
+    /* Calibrated 9 Dec 2026: Crib Creative sets score 9-10, Beldon 8 (5 hot rooms), Foyle/Waterloo/Gracechurch fail. */
+    var score = 10 - setFails.length * 1.5 - Math.min(3, major.length * 0.3) - Math.min(0.5, nMinor * 0.05) - Math.min(1, dupes.length * 0.3);
+    if (setFails.length || major.length || nMinor || dupes.length || setIssues.length) score = Math.min(9.5, score);
     score = Math.max(4, Math.floor(score * 2) / 2);
-    var verdict = !nIssues ? "Numbers pass. Do the eye checks below before delivering" : score >= 8.5 ? "NOT READY: fix every item below, then re-check" : score >= 7 ? "NOT READY: needs real work before delivery" : "Redo the set";
-    var cls = score >= 9.5 ? "s-hi" : score >= 8.5 ? "s-mid" : "s-lo";
+    var verdict = setFails.length ? "REDO THE SET: send back to the editor" : major.length > 3 ? "FIX " + major.length + " PHOTOS, then deliver" : major.length ? "READY after " + major.length + " quick fix" + (major.length > 1 ? "es" : "") + ". Do the eye checks" : "READY. Do the eye checks, then deliver";
+    var cls = setFails.length ? "s-lo" : major.length > 3 ? "s-mid" : "s-hi";
     var job = (jobEl.value || "").trim() || "Untitled job";
     var when = new Date().toLocaleString("en-AU", { dateStyle: "medium", timeStyle: "short" });
 
     var html = '<div class="scr" id="scReport"><div class="scr-head"><div><div class="job">' + esc(job) + '</div><div class="meta">Self-check ' + VER + ' · run ' + esc(when) + ' · ' + rs.length + ' photos (' + ints.length + ' interior, ' + (rs.length - ints.length) + ' exterior)</div></div><span class="score ' + cls + '">' + score + '/10 est.</span></div>' +
       '<p class="vd"><b>' + verdict + '.</b></p>' +
-      '<div class="scr-stats"><div><b>' + (dk.length ? asat.toFixed(1) : "–") + '</b><span>Colour (target 8+)</span></div><div><b>' + nRaw + '</b><span>Checked against raw</span></div><div><b>' + al.toFixed(0) + '</b><span>Brightness (160-180)</span></div><div><b>' + flagged.length + '</b><span>Photos flagged</span></div><div><b>' + dupes.length + '</b><span>Possible duplicates</span></div></div>';
+      '<div class="scr-stats"><div><b>' + (dk.length ? asat.toFixed(1) : "–") + '</b><span>Colour (target 8+)</span></div><div><b>' + nRaw + '</b><span>Checked against raw</span></div><div><b>' + al.toFixed(0) + '</b><span>Brightness (160-180)</span></div><div><b>' + major.length + '</b><span>Photos to fix</span></div><div><b>' + dupes.length + '</b><span>Possible duplicates</span></div></div>';
     if (!nRaw) html += '<p class="vd">No raw files added. To check colour against the real house, drop the same-named 0EV raw (e.g. DSC01234.ARW for DSC01234.jpg) for at least three rooms together with the photos. Raws stay on your computer.</p>';
-    if (setIssues.length) html += '<h4>Whole-set issues</h4><ul>' + setIssues.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>";
-    if (dupes.length) html += '<h4>Possible duplicates (check, then remove one)</h4><ul>' + dupes.map(function (p) { return "<li>" + esc(p[0]) + " ≈ " + esc(p[1]) + "</li>"; }).join("") + "</ul>";
-    html += '<h4>Photos to fix</h4>' + (flagged.length ? '<div class="scr-grid">' + flagged.map(function (r) {
-      return '<div class="note"><img src="' + r.thumb + '" alt=""><p><span class="tag bad">Fix</span> <span class="meta">' + esc(r.name) + ' · ' + r.kind + '</span></p><ul>' + r.f.map(function (x) { return "<li>" + esc(x.t) + "</li>"; }).join("") + '</ul></div>';
-    }).join("") + "</div>" : '<p>None. Every photo is inside the targets.</p>');
+    if (setFails.length) html += '<h4>Must fix (whole set)</h4><ul>' + setFails.map(function (s) { return "<li><b>" + esc(s) + "</b></li>"; }).join("") + "</ul>";
+    html += '<h4>Photos to fix</h4>' + (major.length ? '<div class="scr-grid">' + major.map(function (r) {
+      return '<div class="note"><img src="' + r.thumb + '" alt=""><p><span class="tag bad">Fix</span> <span class="meta">' + esc(r.name) + ' · ' + r.kind + '</span></p><ul>' + r.f.filter(function (x) { return x.m; }).map(function (x) { return "<li>" + esc(x.t) + "</li>"; }).join("") + '</ul></div>';
+    }).join("") + "</div>" : '<p>None.</p>');
+    if (setIssues.length || nMinor || dupes.length) html += '<details class="scr-all"><summary>Notes to check (' + (setIssues.length + nMinor + dupes.length) + '), not deal-breakers</summary>' +
+      (setIssues.length ? '<ul>' + setIssues.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>" : "") +
+      (dupes.length ? '<p class="meta">Possible duplicates:</p><ul>' + dupes.map(function (p) { return "<li>" + esc(p[0]) + " ≈ " + esc(p[1]) + "</li>"; }).join("") + "</ul>" : "") +
+      '<ul>' + rs.filter(function (r) { return r.f.some(function (x) { return !x.m; }); }).map(function (r) { return "<li><b>" + esc(r.name) + "</b>: " + r.f.filter(function (x) { return !x.m; }).map(function (x) { return esc(x.t); }).join(" ") + "</li>"; }).join("") + "</ul></details>";
     html += '<h4>Eye checks (zoom to 100% on every photo; tools can\'t catch these)</h4><ul class="scr-eye">' + EYE.map(function (e) { return "<li>☐ " + esc(e) + "</li>"; }).join("") + "</ul>";
     html += '<details class="scr-all"><summary>All photo numbers</summary><table><thead><tr><th>File</th><th>Type</th><th>Walls</th><th>Warmth</th><th>Brightness</th><th>Colour</th><th>Vs raw</th><th>Detail</th><th>Clipped</th><th>Size</th></tr></thead><tbody>' +
       rs.map(function (r) { return "<tr" + (r.f.length ? ' class="flag"' : "") + "><td>" + esc(r.name) + "</td><td>" + r.kind + "</td><td>" + r.wallW.toFixed(0) + "</td><td>" + r.cast.toFixed(1) + "</td><td>" + r.L.toFixed(0) + "</td><td>" + r.sat.toFixed(1) + "</td><td>" + (r.keep == null ? "–" : Math.round(r.keep * 100) + "%") + "</td><td>" + r.crunch.toFixed(0) + "</td><td>" + r.clip.toFixed(1) + "%</td><td>" + r.W + "×" + r.H + "</td></tr>"; }).join("") + "</tbody></table></details>" +
-      '<p class="meta" style="margin-top:12px">Strict check: one flagged photo means not ready. Covered patios can read as "interior" and painted feature walls can trip the colour checks. The tool never asks for more HDR, saturation, sharpening or shadow lift: when unsure, match the raw; if a flag is genuinely wrong, say so in your hand-back note. Baker checks every job by eye.</p>' +
+      '<p class="meta" style="margin-top:12px">Calibrated against Crib Creative (9 Dec 2026): their sets score 9-10. Covered patios can read as "interior" and painted feature walls can trip the colour checks. The tool never asks for more HDR, saturation, sharpening or shadow lift: when unsure, match the raw; if a flag is genuinely wrong, say so in your hand-back note. Baker checks every job by eye.</p>' +
       '<div class="scr-btns"><button type="button" id="scCopy">Copy report text</button><button type="button" id="scPrint">Print / save PDF</button></div></div>';
     out.innerHTML = html;
 
     var txt = "BAKER SELF-CHECK " + VER + ": " + job + "\n" + when + " · " + rs.length + " photos\nScore (est.): " + score + "/10, " + verdict +
       "\nColour " + (dk.length ? asat.toFixed(1) : "-") + " (target 8+) · Brightness " + al.toFixed(0) + " (160-180) · " + nRaw + " photos checked against raw\n" +
-      (setIssues.length ? "\nWHOLE SET:\n- " + setIssues.join("\n- ") + "\n" : "") +
+      (setFails.length ? "\nMUST FIX (WHOLE SET):\n- " + setFails.join("\n- ") + "\n" : "") + (setIssues.length ? "\nNOTES:\n- " + setIssues.join("\n- ") + "\n" : "") +
       (dupes.length ? "\nPOSSIBLE DUPLICATES:\n- " + dupes.map(function (p) { return p[0] + " ≈ " + p[1]; }).join("\n- ") + "\n" : "") +
-      "\nPHOTOS TO FIX:\n" + (flagged.length ? flagged.map(function (r) { return "- " + r.name + ": " + r.f.map(function (x) { return x.t; }).join(" "); }).join("\n") : "- None") +
+      "\nPHOTOS TO FIX:\n" + (major.length ? major.map(function (r) { return "- " + r.name + ": " + r.f.filter(function (x) { return x.m; }).map(function (x) { return x.t; }).join(" "); }).join("\n") : "- None") +
       "\n\nEYE CHECKS (confirm each):\n- " + EYE.join("\n- ");
     $("scCopy").onclick = function () {
       var btn = this;
