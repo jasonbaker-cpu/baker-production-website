@@ -9,9 +9,9 @@
   var VER = "v12 · 18 Nov 2026 · true to the raw"; /* bump on every rule change */
   /* STRICT 9.5 standard (6 Nov 2026): every photo must be inside the targets. One miss = not ready. */
   /* 18 Nov 2026: 31 Tokay Ln seller rejected a set (bleached floors, HDR exteriors). Targets now follow Crib Creative's measured numbers. */
-  var B = { wallLo: 207, wallHi: 226, castLo: -3, castHi: 14, hazeL: 180, hazeSd: 42, flatInt: 95, stripL: 185, stripSat: 6, glow: 7, crunch: 6000, keep: 0.48, lLo: 155, lHi: 194, clip: 0.8, skySat: 0.50, skyLum: 198, skyPale: 0.05, extDark: 118, extShadow: 34, greenSat: 0.40, extHot: 235,
+  var B = { wallLo: 207, wallHi: 226, castLo: -3, castHi: 14, hazeL: 175, hazeSd: 42, flatInt: 78, stripL: 185, stripSat: 6, glow: 7, crunch: 6000, keep: 0.48, lLo: 150, lHi: 182, clip: 0.8, skySat: 0.50, skyLum: 198, skyPale: 0.05, extDark: 118, extShadow: 34, greenSat: 0.40, extHot: 235,
     extCast: 10, flatP5: 75, flatRng: 150,
-    setCastLo: -2, setCastHi: 11, setSat: 7, setLLo: 165, setLHi: 186, setSd: 5, setFlat: 70 };
+    setCastLo: -2, setCastHi: 11, setSat: 7, setLLo: 155, setLHi: 178, setSd: 5, setFlat: 70 };
   var $ = function (id) { return document.getElementById(id); };
   var drop = $("scDrop"), input = $("scInput"), out = $("scOut"), jobEl = $("scJob");
   if (!drop) return;
@@ -142,10 +142,10 @@
       if (r.wallW > B.wallHi) f.push({ k: "hot", t: "Walls blown too white (" + r.wallW.toFixed(0) + "). Pull back until the wall shows its real colour, as in the raw." });
       if (r.cast < B.castLo) f.push({ k: "cold", t: "Walls grey/blue (warmth " + r.cast.toFixed(1) + "). Match the wall colour in the raw." });
       if (r.cast > B.castHi) f.push({ k: "cream", t: "Walls cream/yellow (warmth +" + r.cast.toFixed(1) + "). Only fix if they are warmer than the raw: match the raw, do not force white." });
-      if (r.L < B.lLo && r.wallW < 214) f.push({ k: "dark", t: "Room too dark (brightness " + r.L.toFixed(0) + ", target 165-185)." }); /* dark floors/joinery with good walls are fine */
-      if (r.L > B.lHi) f.push({ k: "bright", t: "Room too bright (brightness " + r.L.toFixed(0) + ", target 165-185). Bring exposure down." });
+      if (r.L < B.lLo && r.wallW < 214) f.push({ k: "dark", t: "Room too dark (brightness " + r.L.toFixed(0) + ", target 160-178)." }); /* dark floors/joinery with good walls are fine */
+      if (r.L > B.lHi) f.push({ k: "bright", t: "Room too bright (brightness " + r.L.toFixed(0) + ", target 160-178). Bring exposure down." });
       if (r.L >= B.hazeL && r.sd < B.hazeSd && r.dark >= 0.03) f.push({ k: "haze", t: "Hazy: blacks and shadows lifted (contrast " + r.sd.toFixed(0) + ", target 42+). Pull blacks and shadows back down, keep the exposure." });
-      else if (r.p5 > B.flatInt && r.dark >= 0.03) f.push({ k: "flat", t: "Blacks lifted (darkest areas " + r.p5 + ", target 70 or less). Dark objects must stay black." });
+      else if (r.p5 > B.flatInt && r.dark >= 0.03) f.push({ k: "flat", t: "Blacks lifted (darkest areas " + r.p5 + ", target 75 or less). Dark objects must stay black." });
       if (r.keep == null && r.L >= B.stripL && r.sat < B.stripSat) f.push({ k: "strip", t: "Very little colour left (" + r.sat.toFixed(1) + ", target 8+)." + (r.dark >= 0.03 ? " Floors and walls look bleached: put the real colour back from the raw." : " If this room has a timber floor or coloured walls in the raw, put that colour back. Add the raw file to check.") });
       if (r.keep != null && r.keep < B.keep) f.push({ k: "raw", t: "Colour stripped compared with the raw: keeps only " + Math.round(r.keep * 100) + "% of the real colour (good jobs keep 55%+). Put the floor and wall colour back." });
       if (r.crunch > B.crunch) f.push({ k: "crunch", t: "Over-sharpened / crunchy (detail " + r.crunch.toFixed(0) + ", target under " + B.crunch + "). Remove extra sharpening, clarity and texture." });
@@ -202,8 +202,8 @@
       if (ac < B.setCastLo) setIssues.push("Whole set cold/grey: average warmth " + ac.toFixed(1) + ". Match the wall colour in the raws.");
       if (ac > B.setCastHi) setIssues.push("Whole set warm/cream: average warmth +" + ac.toFixed(1) + ". Check against the raws: only fix if warmer than the real walls.");
       if (dk.length >= 3 && asat < B.setSat) setIssues.push("Colour flat across the set (" + asat.toFixed(1) + ", target 8+). The rooms have lost their real floor and wall colour.");
-      if (al < B.setLLo && aw < 213) setIssues.push("Whole set too dark: average brightness " + al.toFixed(0) + " (target 165-185).");
-      if (al > B.setLHi) setIssues.push("Whole set too bright: average brightness " + al.toFixed(0) + " (target 165-185).");
+      if (al < B.setLLo && aw < 213) setIssues.push("Whole set too dark: average brightness " + al.toFixed(0) + " (target 160-178).");
+      if (al > B.setLHi) setIssues.push("Whole set too bright: average brightness " + al.toFixed(0) + " (target 160-178).");
       if (sd > B.setSd) setIssues.push("Photos don't match each other (wall brightness varies ±" + sd.toFixed(0) + "). Even out the set.");
     }
     if (Object.keys(widths).length > 1 || arSpread > 0.0015) setIssues.push((Object.keys(widths).length > 1 ? "Mixed resolutions (long side " + Object.keys(widths).join(" / ") + "px): " : "Inconsistent crops: ") + Object.keys(sizes).join(", ") + ". Export every photo full size at the same 3:2 crop.");
@@ -220,7 +220,7 @@
 
     var html = '<div class="scr" id="scReport"><div class="scr-head"><div><div class="job">' + esc(job) + '</div><div class="meta">Self-check ' + VER + ' · run ' + esc(when) + ' · ' + rs.length + ' photos (' + ints.length + ' interior, ' + (rs.length - ints.length) + ' exterior)</div></div><span class="score ' + cls + '">' + score + '/10 est.</span></div>' +
       '<p class="vd"><b>' + verdict + '.</b></p>' +
-      '<div class="scr-stats"><div><b>' + (dk.length ? asat.toFixed(1) : "–") + '</b><span>Colour (target 8+)</span></div><div><b>' + nRaw + '</b><span>Checked against raw</span></div><div><b>' + al.toFixed(0) + '</b><span>Brightness (165-185)</span></div><div><b>' + flagged.length + '</b><span>Photos flagged</span></div><div><b>' + dupes.length + '</b><span>Possible duplicates</span></div></div>';
+      '<div class="scr-stats"><div><b>' + (dk.length ? asat.toFixed(1) : "–") + '</b><span>Colour (target 8+)</span></div><div><b>' + nRaw + '</b><span>Checked against raw</span></div><div><b>' + al.toFixed(0) + '</b><span>Brightness (160-178)</span></div><div><b>' + flagged.length + '</b><span>Photos flagged</span></div><div><b>' + dupes.length + '</b><span>Possible duplicates</span></div></div>';
     if (!nRaw) html += '<p class="vd">No raw files added. To check colour against the real house, drop the same-named 0EV raw (e.g. DSC01234.ARW for DSC01234.jpg) for at least three rooms together with the photos. Raws stay on your computer.</p>';
     if (setIssues.length) html += '<h4>Whole-set issues</h4><ul>' + setIssues.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>";
     if (dupes.length) html += '<h4>Possible duplicates (check, then remove one)</h4><ul>' + dupes.map(function (p) { return "<li>" + esc(p[0]) + " ≈ " + esc(p[1]) + "</li>"; }).join("") + "</ul>";
@@ -235,7 +235,7 @@
     out.innerHTML = html;
 
     var txt = "BAKER SELF-CHECK " + VER + ": " + job + "\n" + when + " · " + rs.length + " photos\nScore (est.): " + score + "/10, " + verdict +
-      "\nColour " + (dk.length ? asat.toFixed(1) : "-") + " (target 8+) · Brightness " + al.toFixed(0) + " (165-185) · " + nRaw + " photos checked against raw\n" +
+      "\nColour " + (dk.length ? asat.toFixed(1) : "-") + " (target 8+) · Brightness " + al.toFixed(0) + " (160-178) · " + nRaw + " photos checked against raw\n" +
       (setIssues.length ? "\nWHOLE SET:\n- " + setIssues.join("\n- ") + "\n" : "") +
       (dupes.length ? "\nPOSSIBLE DUPLICATES:\n- " + dupes.map(function (p) { return p[0] + " ≈ " + p[1]; }).join("\n- ") + "\n" : "") +
       "\nPHOTOS TO FIX:\n" + (flagged.length ? flagged.map(function (r) { return "- " + r.name + ": " + r.f.map(function (x) { return x.t; }).join(" "); }).join("\n") : "- None") +
