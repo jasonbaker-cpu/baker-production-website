@@ -242,7 +242,8 @@ async def main():
                     cands=[c for c in cands if not any(x==c[3].lower() or x in c[2].lower() for x in SKIP)]
                     MUST=[m.lower() for m in job.get('must',[])]   # places the agent asked for (e.g. the CBD) skip the distance rules
                     cands=[c for c in cands if any(m in c[2].lower() for m in MUST) or not ((_km(_cat[c[2]]) or 0)>1.5 and c[3] in ('park','reserve','playground')) and not ((_km(_cat[c[2]]) or 0)>6 and c[3] not in BIG)]
-                    cands=sorted(cands, key=lambda c:(0 if any(m in c[2].lower() for m in MUST) else 1, c[0], c[1]))
+                    def _mi(nm): return next((k for k,m in enumerate(MUST) if m in nm.lower()), None)
+                    cands=sorted(cands, key=lambda c:(0, _mi(c[2]), c[1]) if _mi(c[2]) is not None else (1, c[0], c[1]))   # 9 Dec: must places go in the order listed (CBD/airport first on commercial jobs), not by distance rank
                     cands=[(-1 if any(m in c[2].lower() for m in MUST) else c[0],)+tuple(c[1:]) for c in cands]
                     seen={}; kept=0; TARGET=int(job.get('perPhoto',3))   # 28 Oct (Jason): every location photo carries 3 pins
                     _all=[(rank(cat.split('·')[0].strip(), nm, cat), i, nm, cat.split('·')[0].strip()) for i,(nm,cat) in enumerate(names)]
