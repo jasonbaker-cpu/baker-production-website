@@ -86,7 +86,7 @@
       var half = n / 2; for (var cb = 0; cb < 512; cb++) { ch[0][cb] /= half; ch[1][cb] /= half; }
       var pct = function (p) { var t = n * p, a = 0; for (var k = 0; k < 256; k++) { a += hist[k]; if (a >= t) return k; } return 255; };
       var p55 = pct(0.55), p5 = pct(0.05), p95 = pct(0.95);
-      var wr = 0, wg = 0, wb = 0, wc = 0, topBlue = 0, skyS = 0, topN = 0, topRows = Math.floor(h / 3), top5 = Math.floor(h / 5), warmSky = 0, top5N = 0, green = 0, greenS = 0, ceil = 0, skyL = 0;
+      var botN = 0, orangeN = 0, wr = 0, wg = 0, wb = 0, wc = 0, topBlue = 0, skyS = 0, topN = 0, topRows = Math.floor(h / 3), top5 = Math.floor(h / 5), warmSky = 0, top5N = 0, green = 0, greenS = 0, ceil = 0, skyL = 0;
       for (var y = 0; y < h; y++) for (var xx = 0; xx < w; xx++) {
         var j = (y * w + xx) * 4, r = d[j], g = d[j + 1], b = d[j + 2], LL = (r + g + b) / 3, mx = Math.max(r, g, b), mn = Math.min(r, g, b), sat = (mx - mn) / (mx + 1);
         satSum += sat;
@@ -95,6 +95,7 @@
         if (y < topRows) { topN++; if (b > r + 15 && b > 120) { topBlue++; skyS += sat; skyL += LL; } if (LL > 175 && sat < 0.07) ceil++; }
         if (y < top5) { top5N++; if (LL > 140 && r > b + 12 && sat > 0.08 && sat < 0.55) warmSky++; }
         if (g > r + 8 && g > b + 8 && sat > 0.18) { green++; greenS += sat; }
+        if (y > h * 0.7) { botN++; if (mx > 110 && sat > 0.35 && mx === r && b < g) { var hu = ((g - b) / (mx - mn)) * 60; if (hu >= 10 && hu <= 40) orangeN++; } }
       }
       var wall = wc ? [wr / wc, wg / wc, wb / wc] : [0, 0, 0];
       var blueFrac = topBlue / topN, ceilF = ceil / topN, warmF = warmSky / Math.max(1, top5N), greenF = green / n;
@@ -118,7 +119,12 @@
       var cd = ccx.getImageData(0, 0, cw, chh).data, gy = new Float32Array(cw * chh); for (var ci = 0; ci < cw * chh; ci++) gy[ci] = 0.299 * cd[ci * 4] + 0.587 * cd[ci * 4 + 1] + 0.114 * cd[ci * 4 + 2];
       var ls = 0, ls2 = 0, ln = 0; for (var cy = 1; cy < chh - 1; cy++) for (var cx = 1; cx < cw - 1; cx++) { var q0 = cy * cw + cx, lv = gy[q0 - 1] + gy[q0 + 1] + gy[q0 - cw] + gy[q0 + cw] - 4 * gy[q0]; ls += lv; ls2 += lv * lv; ln++; }
       var crunch = ls2 / ln - Math.pow(ls / ln, 2);
-      var base = { sat: satSum / n * 100, dark: darkN / n, sd: Math.sqrt(Math.max(0, sumL2 / n - Math.pow(sumL / n, 2))), glow: glowN / n * 100, crunch: crunch, keep: null, hasRaw: !!rawFile };
+      var lw = 240, lh = Math.max(1, Math.round(240 * H / W)), lc = document.createElement("canvas"); lc.width = lw; lc.height = lh; var lcx = lc.getContext("2d", { willReadFrequently: true }); lcx.drawImage(im, 0, 0, lw, lh);
+      var la = lcx.getImageData(0, 0, lw, lh).data, sm = document.createElement("canvas"); sm.width = 16; sm.height = Math.max(1, Math.round(16 * H / W)); var smx = sm.getContext("2d"); smx.imageSmoothingQuality = "high"; smx.drawImage(lc, 0, 0, sm.width, sm.height);
+      lcx.imageSmoothingQuality = "high"; lcx.drawImage(sm, 0, 0, lw, lh); var lb = lcx.getImageData(0, 0, lw, lh).data, locS = 0;
+      for (var li = 0; li < la.length; li += 4) locS += Math.abs((la[li] + la[li + 1] + la[li + 2]) - (lb[li] + lb[li + 1] + lb[li + 2])) / 3;
+      var local = locS / (lw * lh);
+      var base = { orange: botN ? orangeN / botN * 100 : 0, local: local, sat: satSum / n * 100, dark: darkN / n, sd: Math.sqrt(Math.max(0, sumL2 / n - Math.pow(sumL / n, 2))), glow: glowN / n * 100, crunch: crunch, keep: null, hasRaw: !!rawFile };
       var fin = function (keep) { base.keep = keep; URL.revokeObjectURL(o.url); return Object.assign(base, { name: file.name, W: W, H: H, kind: isExt ? "EXT" : "INT", dusk: dusk, L: sumL / n, wallW: (wall[0] + wall[1] + wall[2]) / 3,
                cast: wall[0] - wall[2], p5: p5, rng: p95 - p5, p95: p95, greenF: greenF, greenSat: green ? greenS / green : 0, clip: clip / n * 100, skySat: topBlue ? skyS / topBlue : 0, skyLum: topBlue ? skyL / topBlue : 0, blueFrac: blueFrac, hash: hash, ch: ch, lay: lay, thumb: thumb }); };
       return rawFile ? rawKeep(im, rawFile).then(fin) : fin(null);
@@ -179,6 +185,7 @@
 
   function report(rs) {
     rs.forEach(function (r) { r.f = flags(r); });
+    try { window.__scRes = rs.map(function (r) { return { n: r.name, k: r.kind, L: +r.L.toFixed(1), p5: r.p5, p95: r.p95, sd: +r.sd.toFixed(1), dark: +r.dark.toFixed(3), sat: +r.sat.toFixed(1), or: +r.orange.toFixed(1), lc: +r.local.toFixed(1), ww: +r.wallW.toFixed(0), ca: +r.cast.toFixed(1), cr: Math.round(r.crunch), cl: +r.clip.toFixed(2), gl: +r.glow.toFixed(1), du: r.dusk ? 1 : 0, bf: +r.blueFrac.toFixed(2), sl: +r.skyLum.toFixed(0), ss: +r.skySat.toFixed(2), rng: r.rng }; }); } catch (e) { }
     var ints = rs.filter(function (r) { return r.kind === "INT"; });
     var avg = function (a, k) { return a.length ? a.reduce(function (s, r) { return s + r[k]; }, 0) / a.length : 0; };
     var aw = avg(ints, "wallW"), ac = avg(ints, "cast"), al = avg(ints, "L");
