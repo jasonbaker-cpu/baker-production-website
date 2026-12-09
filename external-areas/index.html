@@ -106,7 +106,7 @@
   <div id="offline" class="offline" style="display:none">No signal — you can still fill it in and press Send. It saves on this phone and sends by itself next time the page is open with signal.</div>
   <header>
     <h1>External Areas</h1>
-    <span class="to">Baker Production · v7</span>
+    <span class="to">Baker Production · v8</span>
   </header>
   <div id="dbxNag" class="card" style="display:none;border-color:#e0b100;background:#fffbea;margin-bottom:14px"></div>
 
@@ -491,7 +491,8 @@
     const waiting = new Set(), vidsLeft = {};
     sentList.forEach(d => { if (d.videos && d.videos.got < d.videos.expected) vidsLeft[normAddr(d.addr)] = d.videos; });
     (phoneItems || []).forEach(x => { if (pending(x)) waiting.add(normAddr(x.addr)); else sent.add(normAddr(x.addr)); });
-    const list = showAll ? jobs : jobs.filter(j => j.fp);
+    // default: every job today (floor plan or not, for agent/owner requests) + floor plan jobs from earlier days
+    const list = showAll ? jobs : jobs.filter(j => j.fp || dayLabel(j.start) === "Today");
     const cur = normAddr($("#addr").value);
     let html = "", last = "";
     list.forEach(j => {
@@ -502,8 +503,8 @@
       const wait = !done && (waiting.has(normAddr(j.addr)) || !!vl);
       html += `<button type="button" class="job${done ? " sent" : wait ? " wait" : ""}${normAddr(j.addr)===cur?" on":""}" data-addr="${esc(j.addr)}" data-shooter="${esc(j.shooter || "")}"><span class="addr">${esc(j.addr.replace(/,\s*(Australia|AU)$/,""))}</span><small>${[j.agent, j.shooter ? "shot by " + j.shooter : "", j.fp ? "floor plan" : ""].filter(Boolean).map(esc).join(" · ")}</small>${done ? '<span class="badge">✓ Sent</span>' : vl ? `<span class="badge">Videos ${vl.got}/${vl.expected}</span>` : wait ? '<span class="badge">Waiting</span>' : ""}</button>`;
     });
-    if (!list.length) html += `<div class="hint">${showAll ? "No shoots in the last few days." : "No floor plan jobs in the last few days."}</div>`;
-    html += `<button type="button" class="linkbtn" id="jobsToggle">${showAll ? "Show floor plan jobs only" : "Show all jobs"}</button>` + ($("#addr").value.trim() ? ` &nbsp; <button type="button" class="linkbtn" id="jobsHide">Hide list ▴</button>` : "");
+    if (!list.length) html += `<div class="hint">${showAll ? "No shoots in the last few days." : "No jobs today and no floor plan jobs in the last few days."}</div>`;
+    html += `<button type="button" class="linkbtn" id="jobsToggle">${showAll ? "Show fewer jobs" : "Show every job from earlier days"}</button>` + ($("#addr").value.trim() ? ` &nbsp; <button type="button" class="linkbtn" id="jobsHide">Hide list ▴</button>` : "");
     if (jobsStale) html = `<div class="hint">Saved list from ${esc(when(jobsStale))} — no signal to refresh it.</div>` + html;
     box.innerHTML = html;
     box.querySelectorAll(".job").forEach(b => b.onclick = () => { $("#addr").value = b.dataset.addr; curShooter = b.dataset.shooter || ""; jobsOpen = false; update(); renderJobs(); });
