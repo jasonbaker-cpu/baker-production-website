@@ -119,6 +119,12 @@ def audit_job(day, jd, dj, amap):
     for ph, s in polys:
         if any((x or '').strip() for x in s.get('lens') or []) and j and not j.get('lens'):
             P('FAIL', tag, 'side lengths shown but the day file has no plan lengths')
+    # 4b strata: common property (shared driveway) must be drawn - Jason 9 Dec after Birchley
+    strata = bool(re.search(r'strata plan|survey-strata|\bS?SP\s?\d{3,}', j.get('areaSource') or '', re.I)) or bool(re.match(r'^\d+_\d+_', slug))
+    if polys and strata:
+        has_cp = any(s.get('cp') or s.get('fill') for ph, s in polys)
+        if not has_cp and not j.get('cpNone'):
+            P('FAIL' if dday >= dt.date(2026, 12, 9) else 'WARN', tag, 'strata lot drawn without the common property / shared driveway from the plan (add day-file "cp", or "cpNone": "<why>")')
     # 5 noBlur
     if any(ph.get('noBlur') for ph in photos) or d.get('noBlur'):
         if slug not in NOBLUR_OK: P('FAIL', tag, 'noBlur set - only allowed on jobs Jason named')

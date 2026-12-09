@@ -489,3 +489,12 @@ mkday.py refuses any area whose areaSource doesn't name a plan/title or council 
 
 - Vast Commercial Property (vastgroup.com.au, vastcommercialproperty.com.au) = agency `vast` (9 Dec 2026, Jason): red #C40F25 location pins, same red as the big Vast logo house pin. Preset live in pins/index.html.
 - 94 Welshpool Rd (8 Dec): Jason confirmed the job is 94, not Unit 1/49 - a title for another unit sitting in the job folder does NOT override the booked address; when flights disagree, edit the flight over the booked address and ask.
+
+## STRATA: ALWAYS DRAW THE COMMON PROPERTY (Jason, 9 Dec 2026 - "never want the same issue again")
+2/31 Birchley Sq: the strata plan showed a shared driveway (CP3, 123 m2) and the agent had to email asking for it. Rule:
+- Any job with a strata / survey-strata plan (or a unit address like 2/31): read the plan for every common property area the lot uses
+  (driveway, accessway, visitor parking). Build its corners from the plan dimensions off the lot's own corners and put it in the day file:
+  "cp": [{"ll": [[lat,lng],...], "label": "Common Property Driveway", "source": "SP89227 CP3 123 m2"}].
+  t12 draws it on every top-down (white dashed outline, light fill, "Common Property Driveway" label) glued to the drawn lot.
+- No common property on the plan (or not used by this lot): "cpNone": "<why>". aerial_audit.py FAILs a strata lot with neither.
+- Never blur the common property away: if the lot is blurred outside, the driveway stays sharp (it is a poly too).

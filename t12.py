@@ -154,6 +154,12 @@ async def main():
                     wt=700   # Jason (25 Oct): bold Open Sans lot size with a real ² (like his 195m² example)
                     rg = job.get('reg',{}).get(ph,[0,0])
                     ok = await pg.evaluate("([ll,a,b,l,ar,w,px,z])=>window.__bae.addLot(ll,a,b,l,ar,w,px,z)", [ll, rg[0], rg[1], lens, area, wt, job.get('pxpoly'), job.get('zone') or '']); print('  lot', ph, ok, area, lens, 'squared', await pg.evaluate("[window.__yawFix, window.__squared]"))
+                    # 9 Dec (Jason, 2/31 Birchley: agent had to ask for the shared driveway): strata jobs draw every common
+                    # property area the lot uses (driveway / accessway) from the plan - day-file "cp": [{"ll":[[lat,lng],...], "label":"Common Property Driveway"}]
+                    if ok and job.get('cp'):
+                        for cpa in job['cp']:
+                            okc = await pg.evaluate("([c,a,b,l,t])=>window.__bae.addCP(c,a,b,l,t)", [cpa['ll'], rg[0], rg[1], ll, cpa.get('label') or 'Common Property'])
+                            print('  common property', ph, okc, cpa.get('label'))
                     # 8 Dec (21 Lateral Lp: 18 m and 38 m labels landed on the wrong sides): plan lengths are given in the cadastre's edge order, but
                     # the drawn outline can start on a different corner (closing-point drop, fence-traced pxpoly). Match the numbers to the drawn
                     # edges by shape: try every start corner and both directions, keep the one whose lengths fit the drawn edge lengths best.
