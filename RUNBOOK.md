@@ -498,3 +498,9 @@ mkday.py refuses any area whose areaSource doesn't name a plan/title or council 
   t12 draws it on every top-down (white dashed outline, light fill, "Common Property Driveway" label) glued to the drawn lot.
 - No common property on the plan (or not used by this lot): "cpNone": "<why>". aerial_audit.py FAILs a strata lot with neither.
 - Never blur the common property away: if the lot is blurred outside, the driveway stays sharp (it is a poly too).
+
+## 10 Dec 2026 (morning run for Wed 9 Dec)
+- scripts_local/mkplaces.py now reads `const P=` / `P=[` maps and the `D=[` (n/la/ln) format. It still files hospitals as `park`, so they never auto-pin: tick them by hand (Fiona Stanley Hospital on 9 Nunn Cl 0007).
+- steps.<photo>.hz is a fraction of the FINISHED 3:2 frame, not the 4:3 source. On 9 Nunn Cl 0008 neither 0.18 nor 0.14 kept the hazy Darling Scarp, so the frame was dropped (7 aerials left).
+- Laurie Kelly top-downs: no blur outside the lot, by design (7 Dec rule). A QC agent will call it a defect, so tell it first.
+- 11_oats_st__nadir4 fencefit moved the outline 6.3 m and was right. Stripping the pxpoly let the editor snap misregister the outline.

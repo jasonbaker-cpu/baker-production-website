@@ -3,8 +3,8 @@ html,out,addr=sys.argv[1],sys.argv[2],sys.argv[3]
 extra=json.loads(sys.argv[4]) if len(sys.argv)>4 else []
 drop=set(json.loads(sys.argv[5])) if len(sys.argv)>5 else set()
 s=open(html).read()
-P=json.loads(re.search(r'var P=(\[[^\]]*\])',s).group(1))
-i=re.search(r'\bA\s*=\s*\[',s).start(); j=s.index('[',i); d=0
+P=json.loads(re.search(r'\bP\s*=\s*(\[[^\]]*\])',s).group(1))
+i=(re.search(r'\bA\s*=\s*\[',s) or re.search(r'\bD\s*=\s*\[',s)).start(); j=s.index('[',i); d=0
 for k in range(j,len(s)):
     if s[k]=='[': d+=1
     elif s[k]==']':

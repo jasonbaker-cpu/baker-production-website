@@ -1,0 +1,201 @@
+{
+ "label": "Wed 9 Dec 2026",
+ "jobs": [
+  {
+   "slug": "9_nunn_cl",
+   "addr": "9 Nunn Cl, Bateman WA 6150",
+   "who": "Josh Brockhurst \u00b7 Century 21 Team Brockhurst",
+   "agency": "c21",
+   "photos": "batch/9_nunn_cl/jpg",
+   "map": "batch/9_nunn_cl/9_nunn_cl_places.json",
+   "poly": [
+    [
+     -32.06270625183006,
+     115.84547908882773
+    ],
+    [
+     -32.06239965693653,
+     115.8454815475768
+    ],
+    [
+     -32.06240091514288,
+     115.84569862469506
+    ],
+    [
+     -32.06270751001858,
+     115.8456961669165
+    ]
+   ],
+   "area": 697,
+   "areaSource": "Plan 12739 Lot 245 (agent supplied)",
+   "lens": [
+    "34.00m",
+    "20.50m",
+    "34.00m",
+    "20.50m"
+   ],
+   "lga": "MELVILLE, CITY OF",
+   "nadirPick": [
+    "_0002_",
+    "_0001_"
+   ],
+   "streetRot": {
+    "9_nunn_cl__nadir": 0,
+    "9_nunn_cl__nadir2": 0
+   },
+   "notes": "Entry Notes: Karina 0421594094. Amenities or features to highlight: -. Strata: -. Land size: -. Title/land plan: -. Specific boundaries or land features to mark: -. Client Preferences: (none). Agent email (Donna Plant, 8 Dec): plan attached, \"This property is Lot 245.\"",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/09-12-2026/9 Nunn Cl, Bateman WA 6150, Australia/Aerial - Drone Photography",
+   "docs": [
+    {
+     "name": "Lot 245 - Plan 12739.pdf",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/09-12-2026/9 Nunn Cl, Bateman WA 6150, Australia/Aerial - Drone Photography/Lot 245 - Plan 12739.pdf"
+    },
+    {
+     "name": "9_nunn_cl_bateman_map.html",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/09-12-2026/9 Nunn Cl, Bateman WA 6150, Australia/Aerial - Drone Photography/9_nunn_cl_bateman_map.html"
+    }
+   ],
+   "edgeOffs": {
+    "9_nunn_cl__nadir2": {
+     "1": -0.7
+    }
+   }
+  },
+  {
+   "slug": "11_oats_st",
+   "addr": "11 Oats St, Kewdale WA 6105",
+   "who": "Devon Kelly \u00b7 Laurie Kelly",
+   "agency": "black",
+   "photos": "batch/11_oats_st/jpg",
+   "map": "batch/11_oats_st/11_oats_st_places.json",
+   "poly": [
+    [
+     -31.977665979464554,
+     115.9276710815917
+    ],
+    [
+     -31.97766574261803,
+     115.92758068247572
+    ],
+    [
+     -31.97755761559676,
+     115.92745467514949
+    ],
+    [
+     -31.977249915404208,
+     115.92775692605403
+    ],
+    [
+     -31.977466559623824,
+     115.92790654357957
+    ]
+   ],
+   "area": 997,
+   "areaSource": "Strata Plan 38922 (Lot 1 530 m\u00b2 + Lot 2 467 m\u00b2) = City of Belmont IntraMaps Lot 33 997 m\u00b2",
+   "lens": [
+    "8.53m",
+    "16.90m",
+    "44.50m",
+    "27.88m",
+    "31.38m"
+   ],
+   "zone": "R20/40",
+   "lga": "BELMONT, CITY OF",
+   "cpNone": "SP 38922 has no common property: Lots 1 and 2 cover the whole of Lot 33 (18 Rowlands St + 11 Oats St)",
+   "must": [
+    "Carlisle Primary School",
+    "Tomato Lake",
+    "Australian Islamic College Kewdale",
+    "Belmont Forum",
+    "Peet Park"
+   ],
+   "nadirPick": [
+    "_0163_",
+    "_0171_",
+    "_0169_",
+    "_0173_"
+   ],
+   "nadirMax": 4,
+   "streetRot": {
+    "11_oats_st__nadir": 0,
+    "11_oats_st__nadir2": 0,
+    "11_oats_st__nadir3": 0,
+    "11_oats_st__nadir4": 0
+   },
+   "subdiv": 1,
+   "notes": "Amenities or features to highlight: do like the front photos of both units and also an above shot showing the entire site. Entry Notes: -. Land size: -. Title/land plan: -. Specific boundaries or land features to mark: -. Client Preferences: no. Agent email (Devon Kelly, 8 Dec): \"This one is a bit different can you please create a block plan with the strata plan and aerial combined. I also need the zoning included which is R20/40. I also need photos taken of the front of both duplex's. I need pinpoint added to a google map or drone whatever you think. * CARLISLE PRIMARY * TOMATO LAKE * AUSTRALIAN ISLAMIC COLLEGE * BELMONT FORUM * PEET PARK\"",
+   "emailNotes": "Block plan with strata plan + aerial combined; zoning R20/40; pins: Carlisle Primary, Tomato Lake, Australian Islamic College, Belmont Forum, Peet Park.",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/09-12-2026/11 Oats St, Kewdale WA 6105, Australia/Aerial - Drone Photography",
+   "docs": [
+    {
+     "name": "strata-plan-38922 (1).pdf",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/09-12-2026/11 Oats St, Kewdale WA 6105, Australia/Aerial - Drone Photography/strata-plan-38922 (1).pdf"
+    },
+    {
+     "name": "a3landscape-202612081612316469.pdf",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/09-12-2026/11 Oats St, Kewdale WA 6105, Australia/Aerial - Drone Photography/a3landscape-202612081612316469.pdf"
+    },
+    {
+     "name": "a3landscape-202612081617333576.pdf",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/09-12-2026/11 Oats St, Kewdale WA 6105, Australia/Aerial - Drone Photography/a3landscape-202612081617333576.pdf"
+    },
+    {
+     "name": "11_oats_st_kewdale_map.html",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/09-12-2026/11 Oats St, Kewdale WA 6105, Australia/Aerial - Drone Photography/11_oats_st_kewdale_map.html"
+    }
+   ],
+   "remove": {
+    "dji_fly_20261209_131548_0163_1796793588122_photo.jpg": [
+     {
+      "sheet": [
+       775,
+       300,
+       870,
+       375
+      ]
+     }
+    ],
+    "dji_fly_20261209_132056_0169_1796793583578_photo.jpg": [
+     {
+      "sheet": [
+       780,
+       322,
+       870,
+       392
+      ]
+     }
+    ],
+    "dji_fly_20261209_132146_0173_1796793580164_photo.jpg": [
+     {
+      "sheet": [
+       535,
+       775,
+       612,
+       868
+      ]
+     }
+    ],
+    "dji_fly_20261209_132126_0171_1796793581833_photo.jpg": [
+     {
+      "sheet": [
+       677,
+       775,
+       745,
+       865
+      ]
+     }
+    ]
+   },
+   "edgeOffs": {
+    "11_oats_st__nadir3": {
+     "3": 1.1,
+     "4": -0.45
+    },
+    "11_oats_st__nadir4": {
+     "3": -0.45,
+     "4": -1.1
+    }
+   }
+  }
+ ]
+}
