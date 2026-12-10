@@ -106,7 +106,7 @@
   <div id="offline" class="offline" style="display:none">No signal — you can still fill it in and press Send. It saves on this phone and sends by itself next time the page is open with signal.</div>
   <header>
     <h1>External Areas</h1>
-    <span class="to">Baker Production · v8</span>
+    <span class="to">Baker Production · v9</span>
   </header>
   <div id="dbxNag" class="card" style="display:none;border-color:#e0b100;background:#fffbea;margin-bottom:14px"></div>
 
@@ -202,7 +202,7 @@
   let areas = [], reqs = [], videos = [], sending = false, uid = 0, curShooter = "", dbxFiles = [];
   // Dropbox videos switch on only once the server says Dropbox is connected; until then the page works as before
   let dbxOn = ls.get("ea_dbx") === "1";
-  let jobs = null, jobsErr = "", showAll = false, jobsOpen = true, sentList = [], jobsStale = false;
+  let jobs = null, jobsErr = "", showAll = false, showOthers = false, jobsOpen = true, sentList = [], jobsStale = false;
 
   // ---------- helpers ----------
   function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
@@ -491,24 +491,33 @@
     const waiting = new Set(), vidsLeft = {};
     sentList.forEach(d => { if (d.videos && d.videos.got < d.videos.expected) vidsLeft[normAddr(d.addr)] = d.videos; });
     (phoneItems || []).forEach(x => { if (pending(x)) waiting.add(normAddr(x.addr)); else sent.add(normAddr(x.addr)); });
-    // default: every job today (floor plan or not, for agent/owner requests) + floor plan jobs from earlier days
-    const list = showAll ? jobs : jobs.filter(j => j.fp || dayLabel(j.start) === "Today");
+    // floor plan jobs first; today's jobs without a floor plan sit behind the "Other addresses today" button
     const cur = normAddr($("#addr").value);
+    const btn = j => {
+      const vl = vidsLeft[normAddr(j.addr)];
+      const done = sent.has(normAddr(j.addr)) && !vl;
+      const wait = !done && (waiting.has(normAddr(j.addr)) || !!vl);
+      return `<button type="button" class="job${done ? " sent" : wait ? " wait" : ""}${normAddr(j.addr)===cur?" on":""}" data-addr="${esc(j.addr)}" data-shooter="${esc(j.shooter || "")}"><span class="addr">${esc(j.addr.replace(/,\s*(Australia|AU)$/,""))}</span><small>${[j.agent, j.shooter ? "shot by " + j.shooter : "", j.fp ? "floor plan" : ""].filter(Boolean).map(esc).join(" · ")}</small>${done ? '<span class="badge">✓ Sent</span>' : vl ? `<span class="badge">Videos ${vl.got}/${vl.expected}</span>` : wait ? '<span class="badge">Waiting</span>' : ""}</button>`;
+    };
+    const list = showAll ? jobs : jobs.filter(j => j.fp);
+    const others = showAll ? [] : jobs.filter(j => !j.fp && dayLabel(j.start) === "Today");
     let html = "", last = "";
     list.forEach(j => {
       const lab = dayLabel(j.start);
       if (lab !== last) { html += `<div class="day">${esc(lab)}</div>`; last = lab; }
-      const vl = vidsLeft[normAddr(j.addr)];
-      const done = sent.has(normAddr(j.addr)) && !vl;
-      const wait = !done && (waiting.has(normAddr(j.addr)) || !!vl);
-      html += `<button type="button" class="job${done ? " sent" : wait ? " wait" : ""}${normAddr(j.addr)===cur?" on":""}" data-addr="${esc(j.addr)}" data-shooter="${esc(j.shooter || "")}"><span class="addr">${esc(j.addr.replace(/,\s*(Australia|AU)$/,""))}</span><small>${[j.agent, j.shooter ? "shot by " + j.shooter : "", j.fp ? "floor plan" : ""].filter(Boolean).map(esc).join(" · ")}</small>${done ? '<span class="badge">✓ Sent</span>' : vl ? `<span class="badge">Videos ${vl.got}/${vl.expected}</span>` : wait ? '<span class="badge">Waiting</span>' : ""}</button>`;
+      html += btn(j);
     });
-    if (!list.length) html += `<div class="hint">${showAll ? "No shoots in the last few days." : "No jobs today and no floor plan jobs in the last few days."}</div>`;
-    html += `<button type="button" class="linkbtn" id="jobsToggle">${showAll ? "Show fewer jobs" : "Show every job from earlier days"}</button>` + ($("#addr").value.trim() ? ` &nbsp; <button type="button" class="linkbtn" id="jobsHide">Hide list ▴</button>` : "");
+    if (!list.length) html += `<div class="hint">${showAll ? "No shoots in the last few days." : "No floor plan jobs in the last few days."}</div>`;
+    if (others.length) {
+      html += `<button type="button" class="add" id="othersBtn" style="margin:8px 0">${showOthers ? "Hide other addresses today ▴" : "Other addresses today (" + others.length + ") ▾"}</button>`;
+      if (showOthers) html += `<div class="day">Today · no floor plan</div>` + others.map(btn).join("");
+    }
+    html += `<button type="button" class="linkbtn" id="jobsToggle">${showAll ? "Show floor plan jobs only" : "Show all jobs"}</button>` + ($("#addr").value.trim() ? ` &nbsp; <button type="button" class="linkbtn" id="jobsHide">Hide list ▴</button>` : "");
     if (jobsStale) html = `<div class="hint">Saved list from ${esc(when(jobsStale))} — no signal to refresh it.</div>` + html;
     box.innerHTML = html;
     box.querySelectorAll(".job").forEach(b => b.onclick = () => { $("#addr").value = b.dataset.addr; curShooter = b.dataset.shooter || ""; jobsOpen = false; update(); renderJobs(); });
     $("#jobsToggle").onclick = () => { showAll = !showAll; renderJobs(); };
+    if ($("#othersBtn")) $("#othersBtn").onclick = () => { showOthers = !showOthers; renderJobs(); };
     if ($("#jobsHide")) $("#jobsHide").onclick = () => { jobsOpen = false; renderJobs(); };
   }
   async function loadJobs(){
