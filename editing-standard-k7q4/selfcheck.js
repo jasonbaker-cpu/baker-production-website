@@ -6,12 +6,14 @@
    Optional: drop the same-named 0EV raws (.ARW) with the photos and each one is compared with the
    camera preview inside its raw. */
 (function () {
-  var VER = "v13 · 9 Dec 2026 · Crib-calibrated"; /* bump on every rule change */
+  var VER = "v14 · 10 Dec 2026 · Crib-calibrated + empty-house mode"; /* bump on every rule change */
   /* STRICT 9.5 standard (6 Nov 2026): every photo must be inside the targets. One miss = not ready. */
   /* 18 Nov 2026: 31 Tokay Ln seller rejected a set (bleached floors, HDR exteriors). Targets now follow Crib Creative's measured numbers. */
   var B = { wallLo: 207, wallHi: 226, castLo: -3, castHi: 14, hazeL: 180, hazeSd: 38, flatInt: 95, stripL: 188, stripSat: 5, glow: 7, crunch: 6000, keep: 0.48, lLo: 150, lHi: 190, clip: 1.5, skySat: 0.45, skyLum: 170, skyPale: 0.05, extDark: 100, extShadow: 34, greenSat: 0.40, extHot: 240, keepHi: 1.1, setP5: 85, orangeSet: 30,
     extCast: 10, flatP5: 75, flatRng: 150,
     setCastLo: -2, setCastHi: 11, setSat: 7, setLLo: 155, setLHi: 180, setSd: 5, setFlat: 70 };
+  /* Empty-house mode: calibrated on Crib's empty 149 Cammillo Rd (avg 181, rooms to 196, blacks 76-108) + our Yokine Views / Shrike Ct. White empty rooms have no furniture to hold the blacks down. */
+  var B0 = B, EMPTY = { lHi: 196, setLHi: 185, setP5: 110, flatInt: 110, hazeL: 188 }, isEmpty = false;
   var $ = function (id) { return document.getElementById(id); };
   var drop = $("scDrop"), input = $("scInput"), out = $("scOut"), jobEl = $("scJob");
   if (!drop) return;
@@ -153,9 +155,9 @@
       if (r.cast < B.castLo) f.push({ k: "cold", t: "Walls grey/blue (warmth " + r.cast.toFixed(1) + "). Match the wall colour in the raw." });
       if (r.cast > B.castHi) f.push({ k: "cream", t: "Walls cream/yellow (warmth +" + r.cast.toFixed(1) + "). Only fix if they are warmer than the raw: match the raw, do not force white." });
       if (r.L < B.lLo && r.wallW < 214) f.push({ k: "dark", t: "Room too dark (brightness " + r.L.toFixed(0) + ", target 160-180)." }); /* dark floors/joinery with good walls are fine */
-      if (r.L > B.lHi) f.push({ m: 1, k: "bright", t: "Room too bright (brightness " + r.L.toFixed(0) + ", target 160-180). Bring exposure down." });
+      if (r.L > B.lHi) f.push({ m: 1, k: "bright", t: "Room too bright (brightness " + r.L.toFixed(0) + ", max " + B.lHi + "). Bring exposure down." });
       if (r.L >= B.hazeL && r.sd < B.hazeSd && r.dark >= 0.03) f.push({ k: "haze", t: "Hazy: blacks and shadows lifted (contrast " + r.sd.toFixed(0) + ", target 38+). Pull blacks and shadows back down, keep the exposure." });
-      else if (r.p5 > B.flatInt && r.dark >= 0.03) f.push({ k: "flat", t: "Blacks lifted (darkest areas " + r.p5 + ", aim about 60, flag above 95). Only the darkest things (TV, black frames, deep shadow) should go this dark. If timber floors or furniture look too dark, lift shadows and midtones, not the blacks." });
+      else if (r.p5 > B.flatInt && r.dark >= 0.03) f.push({ k: "flat", t: "Blacks lifted (darkest areas " + r.p5 + ", aim about 60, flag above " + B.flatInt + "). Only the darkest things (TV, black frames, deep shadow) should go this dark. If timber floors or furniture look too dark, lift shadows and midtones, not the blacks." });
       if (r.keep == null && r.L >= B.stripL && r.sat < B.stripSat) f.push({ k: "strip", t: "Very little colour left (" + r.sat.toFixed(1) + ", target 8+)." + (r.dark >= 0.03 ? " Floors and walls look bleached: put the real colour back from the raw." : " If this room has a timber floor or coloured walls in the raw, put that colour back. Add the raw file to check.") });
       if (r.keep != null && r.keep < B.keep) f.push({ m: 1, k: "raw", t: "Colour stripped compared with the raw: keeps only " + Math.round(r.keep * 100) + "% of the real colour (good jobs keep 55%+). Put the floor and wall colour back." });
       if (r.keep != null && r.keep > B.keepHi) f.push({ m: 1, k: "pushed", t: "Colour pushed beyond the raw (" + Math.round(r.keep * 100) + "% of the camera colour, max " + Math.round(B.keepHi * 100) + "%). Timber, bench and wall colour must match the raw/flash frame: no orange floors." });
@@ -175,6 +177,7 @@
   }
 
   function run(files) {
+    var eb = document.getElementById("scEmpty"); isEmpty = !!(eb && eb.checked); B = isEmpty ? Object.assign({}, B0, EMPTY) : B0;
     var raws = {}; Array.prototype.forEach.call(files, function (f) { if (/\.(arw|dng)$/i.test(f.name)) raws[f.name.replace(/\.[^.]+$/, "").toLowerCase()] = f; });
     files = Array.prototype.filter.call(files, function (f) { return /^image\/(jpeg|png|webp)$/.test(f.type) || /\.(jpe?g|png|webp)$/i.test(f.name); });
     if (!files.length) return;
@@ -213,7 +216,7 @@
     if (ints.length) {
       var p5s = ints.map(function (r) { return r.p5; }).sort(function (x, y) { return x - y; }), mp5 = p5s[Math.floor(p5s.length / 2)];
       var aor = avg(ints, "orange");
-      if (al > B.setLHi) setFails.push("Whole set too bright: average brightness " + al.toFixed(0) + " (target 160-180). Bring every interior down.");
+      if (al > B.setLHi) setFails.push("Whole set too bright: average brightness " + al.toFixed(0) + " (target 160-" + B.setLHi + "). Bring every interior down.");
       if (mp5 > B.setP5) setFails.push("Whole set washed out: blacks lifted across the set (" + mp5 + ", aim about 60, max " + B.setP5 + "). Set a true black point on every photo.");
       if (ac < B.setCastLo) setIssues.push("Set cold/grey (warmth " + ac.toFixed(1) + "). Match the wall colour in the raws.");
       if (ac > B.setCastHi) setIssues.push("Set warm/cream (warmth +" + ac.toFixed(1) + "). Only fix if warmer than the real walls.");
