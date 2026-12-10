@@ -195,6 +195,10 @@
      "3": -0.45,
      "4": -1.1
     }
+   },
+   "onlyMust": true,
+   "strataSplit": {
+    "note": "10 Dec (Jason OK): dashed red Lot1/Lot2 line from SP 38922 (N 34.4m along north edge -> 21.78m -> perpendicular to Oats St front at 12.15m), labels LOT 1 530m2 / LOT 2 467m2 / TOTAL 997m2 R20/40. Hand-added in editor: published src/project.json holds it; DO NOT re-run this job from scratch."
    }
   }
  ]
