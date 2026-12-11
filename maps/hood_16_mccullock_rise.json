@@ -1,0 +1,62 @@
+{
+ "sat": "sat/mccullock",
+ "house": [
+  -32.05159,
+  115.86857
+ ],
+ "photo": "../mcc/front.jpg",
+ "W": 3000,
+ "aspect": 1.6,
+ "photoCorner": "auto",
+ "places": [
+  {
+   "name": "Bull Creek Station",
+   "lat": -32.0470374,
+   "lng": 115.8541449,
+   "icon": "train",
+   "dm": 2800
+  },
+  {
+   "name": "Bull Creek Central",
+   "lat": -32.0644549,
+   "lng": 115.8570491,
+   "icon": "shop",
+   "dm": 3400
+  },
+  {
+   "name": "Melville Glades Golf Club",
+   "lat": -32.0743408,
+   "lng": 115.8752059,
+   "icon": "golf",
+   "dm": 3800
+  },
+  {
+   "name": "Piney Lakes Reserve",
+   "lat": -32.0496183,
+   "lng": 115.8386885,
+   "icon": "lake",
+   "dm": 4300
+  },
+  {
+   "name": "Fiona Stanley Hospital",
+   "lat": -32.0703883,
+   "lng": 115.8462669,
+   "icon": "hospital",
+   "dm": 5400
+  },
+  {
+   "name": "Westfield Booragoon",
+   "lat": -32.0339503,
+   "lng": 115.836029,
+   "icon": "mall",
+   "dm": 5800
+  },
+  {
+   "name": "Canning River Regional Park",
+   "lat": -32.0258666,
+   "lng": 115.9214046,
+   "icon": "park",
+   "dm": 8500
+  }
+ ]
+}
