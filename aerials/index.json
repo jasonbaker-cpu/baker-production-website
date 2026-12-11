@@ -1,6 +1,44 @@
 {
  "days": [
   {
+   "id": "10-dec-2026",
+   "label": "Thu 10 Dec 2026",
+   "gallery": "10-dec-2026/",
+   "jobs": [
+    {
+     "slug": "16_mccullock_rise",
+     "addr": "16 McCullock Rise, Bull Creek WA 6149",
+     "who": "Robert Gauci \u00b7 Heron Johns",
+     "agency": "fn",
+     "full": false,
+     "fullPhotos": [
+      "dji_fly_20261210_144844_0353_1796885458866_photo.JPG",
+      "dji_fly_20261210_144852_0354_1796885457487_photo.JPG"
+     ],
+     "src": "10-dec-2026/16_mccullock_rise/src/",
+     "map": "16_mccullock_rise_places.json",
+     "project": "project.json",
+     "photos": [
+      "dji_fly_20261210_144844_0353_1796885458866_photo.JPG",
+      "dji_fly_20261210_144852_0354_1796885457487_photo.JPG",
+      "dji_fly_20261210_144914_0355_1796885456169_photo.JPG",
+      "dji_fly_20261210_144928_0356_1796885454780_photo.JPG",
+      "dji_fly_20261210_144956_0357_1796885453376_photo.JPG",
+      "dji_fly_20261210_145026_0358_1796885450935_photo.JPG",
+      "dji_fly_20261210_145044_0359_1796885449432_photo.JPG",
+      "dji_fly_20261210_145054_0360_1796885447196_photo.JPG",
+      "dji_fly_20261210_145112_0361_1796885445247_photo.JPG",
+      "dji_fly_20261210_145122_0362_1796885443790_photo.JPG",
+      "dji_fly_20261210_145136_0363_1796885442316_photo.JPG",
+      "dji_fly_20261210_145152_0364_1796885440898_photo.JPG"
+     ],
+     "notes": "Booked as Essential Package (Floorplan or Drone = Floorplan) but 12 DJI Fly drone stills were in the raw folder. Entry Notes: meet rob at the property. Amenities or features to highlight: -. Strata: -. Land size: -. Title/land plan: -. Specific boundaries or land features to mark: -. Client Preferences: (none). No agent emails with places. 16 is the REAR home on the long driveway (brown roof, kidney pool) behind the front red-roof house; the drone top-downs are centred on it.",
+     "portrait": false,
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Yanhua chai/10-12-2026/16 McCullock Rise, Bull Creek WA 6149, Australia/Floorplan or Drone"
+    }
+   ]
+  },
+  {
    "id": "09-dec-2026",
    "label": "Wed 9 Dec 2026",
    "gallery": "09-dec-2026/",
