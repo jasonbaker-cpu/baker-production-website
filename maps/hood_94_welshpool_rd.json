@@ -1,0 +1,121 @@
+{
+ "sat": "sat/94_welshpool_rd_loc",
+ "house": [
+  -31.99441,
+  115.91998
+ ],
+ "photo": "batch/94_welshpool_rd/jpg/dji_fly_20261208_110220_0143_1796728517122_photo.jpg",
+ "W": 3000,
+ "aspect": 1.6,
+ "photoCorner": "auto",
+ "places": [
+  {
+   "name": "Bentley Plaza Shopping Centre",
+   "cat": "shopping",
+   "lat": -32.001716523432,
+   "lng": 115.920676950328
+  },
+  {
+   "name": "Oats Street Station",
+   "cat": "train",
+   "lat": -31.986999,
+   "lng": 115.915863
+  },
+  {
+   "name": "Bentley Hospital",
+   "cat": "landmark",
+   "lat": -32.005536659623,
+   "lng": 115.927564611625
+  },
+  {
+   "name": "Curtin University",
+   "cat": "landmark",
+   "lat": -32.005479,
+   "lng": 115.89205
+  },
+  {
+   "name": "Cannington Station",
+   "cat": "train",
+   "lat": -32.013611,
+   "lng": 115.945278
+  },
+  {
+   "name": "Westfield Carousel",
+   "cat": "shopping",
+   "lat": -32.0194958,
+   "lng": 115.937879
+  },
+  {
+   "name": "Canning River Regional Park",
+   "cat": "park",
+   "lat": -32.0240379,
+   "lng": 115.9189434
+  },
+  {
+   "name": "Belmont Forum",
+   "cat": "shopping",
+   "lat": -31.9645866,
+   "lng": 115.9355207
+  },
+  {
+   "name": "Perth CBD",
+   "cat": "landmark",
+   "lat": -31.9545,
+   "lng": 115.858
+  },
+  {
+   "name": "Perth Airport",
+   "cat": "landmark",
+   "lat": -31.94028,
+   "lng": 115.96694
+  },
+  {
+   "name": "Leach Hwy",
+   "cat": "landmark",
+   "lat": -31.991962,
+   "lng": 115.929801
+  },
+  {
+   "name": "Orrong Rd",
+   "cat": "landmark",
+   "lat": -31.987223,
+   "lng": 115.936931
+  },
+  {
+   "name": "Albany Hwy",
+   "cat": "landmark",
+   "lat": -31.995937,
+   "lng": 115.914327
+  },
+  {
+   "name": "Roe Hwy",
+   "cat": "landmark",
+   "lat": -32.005121,
+   "lng": 115.974102
+  },
+  {
+   "name": "Tonkin Hwy",
+   "cat": "landmark",
+   "lat": -31.9615,
+   "lng": 115.953143
+  },
+  {
+   "name": "Kewdale",
+   "cat": "landmark",
+   "lat": -31.966288,
+   "lng": 115.929961
+  },
+  {
+   "name": "Cannington",
+   "cat": "landmark",
+   "lat": -32.019875,
+   "lng": 115.933003
+  },
+  {
+   "name": "Kewdale Freight Terminal",
+   "cat": "landmark",
+   "lat": -31.982642,
+   "lng": 115.968651
+  }
+ ]
+}

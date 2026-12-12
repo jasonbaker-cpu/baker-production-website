@@ -1,0 +1,50 @@
+{
+ "sat": "sat/mccullock17",
+ "house": [
+  -32.05159,
+  115.86857
+ ],
+ "photo": "../mcc/front.jpg",
+ "W": 3000,
+ "aspect": 1.6,
+ "photoCorner": "auto",
+ "pinColor": "#004480",
+ "houseColor": "#004480",
+ "places": [
+  {
+   "name": "Oberthur Primary School",
+   "lat": -32.059425,
+   "lng": 115.8687476,
+   "icon": "school",
+   "dm": 1205
+  },
+  {
+   "name": "Brockman Park",
+   "lat": -32.0524617,
+   "lng": 115.8710687,
+   "icon": "park",
+   "dm": 287
+  },
+  {
+   "name": "Rossmoyne Senior High School",
+   "lat": -32.0455127,
+   "lng": 115.8696989,
+   "icon": "school",
+   "dm": 1643
+  },
+  {
+   "name": "All Saints' College",
+   "lat": -32.0512991,
+   "lng": 115.8667855,
+   "icon": "school",
+   "dm": 1039
+  },
+  {
+   "name": "Bull Creek Station",
+   "lat": -32.0470374,
+   "lng": 115.8541449,
+   "icon": "train",
+   "dm": 2800
+  }
+ ]
+}
