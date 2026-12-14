@@ -1,0 +1,79 @@
+{
+ "address": "13 Bullock Ct, Huntingdale WA 6110",
+ "lat": -32.086137,
+ "lng": 115.960953,
+ "pins": [
+  {
+   "name": "Sutherlands Park",
+   "cat": "park",
+   "lat": -32.091708,
+   "lng": 115.963592
+  },
+  {
+   "name": "Huntingdale Forum",
+   "cat": "shopping",
+   "lat": -32.0818,
+   "lng": 115.9676
+  },
+  {
+   "name": "Southern River Square Shopping Centre",
+   "cat": "shopping",
+   "lat": -32.100539,
+   "lng": 115.965323
+  },
+  {
+   "name": "The Vale Shopping Centre",
+   "cat": "shopping",
+   "lat": -32.089721,
+   "lng": 115.942006
+  },
+  {
+   "name": "Forest Lakes Shopping Centre",
+   "cat": "shopping",
+   "lat": -32.068775,
+   "lng": 115.950185
+  },
+  {
+   "name": "Southern River Shopping Centre",
+   "cat": "shopping",
+   "lat": -32.1061,
+   "lng": 115.9383
+  },
+  {
+   "name": "Thornlie Square Shopping Centre",
+   "cat": "shopping",
+   "lat": -32.055715,
+   "lng": 115.96337
+  },
+  {
+   "name": "Nicholson Road Station",
+   "cat": "train",
+   "lat": -32.06159,
+   "lng": 115.934678
+  },
+  {
+   "name": "Gosnells Station",
+   "cat": "train",
+   "lat": -32.071279,
+   "lng": 115.999676
+  },
+  {
+   "name": "Gosnells Golf Club",
+   "cat": "golf",
+   "lat": -32.09375,
+   "lng": 115.93744
+  },
+  {
+   "name": "Armstrong Park",
+   "cat": "park",
+   "lat": -32.074927,
+   "lng": 115.963489
+  },
+  {
+   "name": "Southern River College",
+   "cat": "school",
+   "lat": -32.085,
+   "lng": 115.9819
+  }
+ ]
+}

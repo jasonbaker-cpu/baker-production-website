@@ -1,0 +1,73 @@
+{
+ "address": "33 Middleton St, Cloverdale WA 6105",
+ "lat": -31.957317,
+ "lng": 115.952304,
+ "pins": [
+  {
+   "name": "Middleton Park",
+   "cat": "park",
+   "lat": -31.95564,
+   "lng": 115.951826
+  },
+  {
+   "name": "Belmay Primary School",
+   "cat": "school",
+   "lat": -31.949643,
+   "lng": 115.947264
+  },
+  {
+   "name": "Notre Dame Catholic Primary School",
+   "cat": "school",
+   "lat": -31.956,
+   "lng": 115.94123
+  },
+  {
+   "name": "Belmont Forum",
+   "cat": "regional shopping",
+   "lat": -31.9645866,
+   "lng": 115.9355207
+  },
+  {
+   "name": "Miles Park",
+   "cat": "park",
+   "lat": -31.9583,
+   "lng": 115.941648
+  },
+  {
+   "name": "Faulkner Park",
+   "cat": "park",
+   "lat": -31.960936,
+   "lng": 115.93274
+  },
+  {
+   "name": "Redcliffe Station",
+   "cat": "train",
+   "lat": -31.93359,
+   "lng": 115.949709
+  },
+  {
+   "name": "Perth Airport",
+   "cat": "landmark",
+   "lat": -31.94132,
+   "lng": 115.974873
+  },
+  {
+   "name": "Ruth Faulkner Library",
+   "cat": "library",
+   "lat": -31.96284,
+   "lng": 115.9342
+  },
+  {
+   "name": "Tomato Lake",
+   "cat": "lake",
+   "lat": -31.9771,
+   "lng": 115.9341
+  },
+  {
+   "name": "Treasure Road Shopping Centre",
+   "cat": "shopping",
+   "lat": -31.999435,
+   "lng": 115.944996
+  }
+ ]
+}
