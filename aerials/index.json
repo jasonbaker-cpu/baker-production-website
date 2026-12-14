@@ -1,6 +1,85 @@
 {
  "days": [
   {
+   "id": "14-dec-2026",
+   "label": "Mon 14 Dec 2026",
+   "gallery": "14-dec-2026/",
+   "jobs": [
+    {
+     "slug": "57_brummels_vista",
+     "addr": "57 Brummels Vista, Harrisdale WA 6112",
+     "who": "Suresh Sama \u00b7 First National RS Group",
+     "agency": "fn-rs",
+     "full": false,
+     "fullPhotos": [
+      "DJI_20261214224052_0328_D.jpg",
+      "DJI_20261214224045_0327_D.jpg"
+     ],
+     "src": "14-dec-2026/57_brummels_vista/src/",
+     "map": "57_brummels_vista_places.json",
+     "project": "project.json",
+     "photos": [
+      "DJI_20261214224052_0328_D.jpg",
+      "DJI_20261214224045_0327_D.jpg",
+      "DJI_20261214224149_0329_D.jpg",
+      "DJI_20261214224209_0330_D.jpg",
+      "DJI_20261214224219_0331_D.jpg",
+      "DJI_20261214224247_0332_D.jpg",
+      "DJI_20261214224304_0333_D.jpg",
+      "DJI_20261214224319_0334_D.jpg",
+      "DJI_20261214224339_0335_D.jpg",
+      "DJI_20261214224356_0336_D.jpg",
+      "DJI_20261214224410_0337_D.jpg",
+      "DJI_20261214224718_0342_D.jpg",
+      "DJI_20261214224801_0343_D.jpg",
+      "DJI_20261214224851_0344_D.jpg",
+      "DJI_20261214224902_0345_D.jpg"
+     ],
+     "notes": "Signature Package + (a la cart) Twilight Add-On (agent asked for a twilight shoot). Entry Notes: -. Amenities or features to highlight: -. Strata: -. Land size: - (booking). Boundaries/land features to mark: -. No agent emails with places. Dropbox: Final plans 309.pdf = house plans + contour & feature survey of Lot 309, DP 427587, 375 m2, 15 x 25 m (CT not yet issued). New estate: Landgate cadastre still shows only the parent lot, so the outline was placed from the top-down drone photo (0328) and the plan figures - VA please check it sits on the fences. Drone flown at dusk -> photo editor. Public schools not pinned (intake zones not checked). Raw folder holds 15 drone files (0327-0337, 0342-0345); 0338-0341 are not in Dropbox.",
+     "portrait": false,
+     "docs": [
+      {
+       "name": "Final plans 309.pdf",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/14-12-2026/57 brummels vista, harrisdale wa 6112, australia/Final plans 309.pdf"
+      }
+     ],
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/14-12-2026/57 brummels vista, harrisdale wa 6112, australia/Aerial - Drone Photography",
+     "toEditor": true,
+     "editorReason": "Twilight shoot - edited by the photo editor",
+     "lot": "375 m\u00b2 \u2014 15.00 / 25.00 / 15.00 / 25.00 m (Lot 309 DP 427587 survey)"
+    },
+    {
+     "slug": "60_tiliqua_cres",
+     "addr": "60 Tiliqua Cres, Wandi WA 6167",
+     "who": "Cory Garrett \u00b7 Belle Property",
+     "agency": "green-belle",
+     "full": false,
+     "fullPhotos": [
+      "dji_fly_20261214_120030_0366_1797220953650_photo_r180_sq.JPG",
+      "dji_fly_20261214_120024_0365_1797220954883_photo.JPG"
+     ],
+     "src": "14-dec-2026/60_tiliqua_cres/src/",
+     "map": "60_tiliqua_cres_places.json",
+     "project": "project.json",
+     "photos": [
+      "dji_fly_20261214_120030_0366_1797220953650_photo_r180_sq.JPG",
+      "dji_fly_20261214_120024_0365_1797220954883_photo.JPG",
+      "dji_fly_20261214_120104_0367_1797220950906_photo.JPG",
+      "dji_fly_20261214_120118_0368_1797220949655_photo.JPG",
+      "dji_fly_20261214_120142_0369_1797220947148_photo.JPG",
+      "dji_fly_20261214_120158_0370_1797220945898_photo.JPG",
+      "dji_fly_20261214_120230_0371_1797220944602_photo.JPG",
+      "dji_fly_20261214_120256_0372_1797220943297_photo.JPG",
+      "dji_fly_20261214_120322_0373_1797220939959_photo.JPG",
+      "dji_fly_20261214_120332_0374_1797220938551_photo.JPG"
+     ],
+     "notes": "Core Listing Package (Aerial / Drone Photography, Sales Photography, Virtual Tour, Included Floorplan, Social Media Walkthrough, Premium Day Photography). Entry Notes: Owner will meet you at property. Amenities or features to highlight: N/A. Strata: No. Land size: 375. Title and land plan: agent said they would email them - nothing received, so no side lengths. Boundaries/land features to mark: -. Client Preferences: no. No agent emails with places. DJI Fly exports (no drone XMP): poses estimated against satellite (estpose). Public school (Honeywood PS) not pinned (intake zone not checked).",
+     "portrait": false,
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/14-12-2026/60 Tiliqua Cres, Wandi WA 6167, Australia/Aerial - Drone Photography"
+    }
+   ]
+  },
+  {
    "id": "12-dec-2026",
    "label": "Sat 12 Dec 2026",
    "gallery": "12-dec-2026/",

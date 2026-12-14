@@ -1,0 +1,79 @@
+{
+ "address": "60 Tiliqua Cres, Wandi WA 6167",
+ "lat": -32.19999,
+ "lng": 115.86256,
+ "pins": [
+  {
+   "name": "Wandi Playing Fields",
+   "cat": "park",
+   "lat": -32.1981,
+   "lng": 115.8633
+  },
+  {
+   "name": "Honeywood Park",
+   "cat": "park",
+   "lat": -32.193829,
+   "lng": 115.860459
+  },
+  {
+   "name": "Wandi Nature Reserve",
+   "cat": "reserve",
+   "lat": -32.201387,
+   "lng": 115.871944
+  },
+  {
+   "name": "Harvest Lakes Shopping Centre",
+   "cat": "shopping",
+   "lat": -32.168914,
+   "lng": 115.861129
+  },
+  {
+   "name": "Kwinana Marketplace",
+   "cat": "shopping",
+   "lat": -32.2451,
+   "lng": 115.8146
+  },
+  {
+   "name": "Cockburn Gateway Shopping City",
+   "cat": "shopping",
+   "lat": -32.1306225,
+   "lng": 115.8579277
+  },
+  {
+   "name": "Aubin Grove Station",
+   "cat": "train",
+   "lat": -32.154936,
+   "lng": 115.85795
+  },
+  {
+   "name": "Kwinana Station",
+   "cat": "train",
+   "lat": -32.234936,
+   "lng": 115.842664
+  },
+  {
+   "name": "Marri Park Golf Course",
+   "cat": "golf",
+   "lat": -32.231132,
+   "lng": 115.870473
+  },
+  {
+   "name": "Hammond Park Catholic Primary School",
+   "cat": "school",
+   "lat": -32.17296,
+   "lng": 115.84873
+  },
+  {
+   "name": "Thomsons Lake Nature Reserve",
+   "cat": "lake",
+   "lat": -32.15699,
+   "lng": 115.8344308
+  },
+  {
+   "name": "Hammond Park Shopping Centre",
+   "cat": "shopping",
+   "lat": -32.1759,
+   "lng": 115.8455
+  }
+ ]
+}
