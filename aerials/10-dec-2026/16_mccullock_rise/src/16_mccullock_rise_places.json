@@ -1,0 +1,91 @@
+{
+ "address": "16 McCullock Rise, Bull Creek",
+ "lat": -32.0515766,
+ "lng": 115.8685807,
+ "pins": [
+  {
+   "name": "Westfield Booragoon",
+   "cat": "shopping",
+   "lat": -32.0339,
+   "lng": 115.836
+  },
+  {
+   "name": "Bull Creek Central Shopping Centre",
+   "cat": "shopping",
+   "lat": -32.064534,
+   "lng": 115.856964
+  },
+  {
+   "name": "Southlands Boulevarde Shopping Centre",
+   "cat": "shopping",
+   "lat": -32.05914,
+   "lng": 115.88232
+  },
+  {
+   "name": "Riverton Forum",
+   "cat": "shopping",
+   "lat": -32.03866,
+   "lng": 115.897685
+  },
+  {
+   "name": "Rossmoyne Shopping Centre",
+   "cat": "shopping",
+   "lat": -32.039,
+   "lng": 115.8683
+  },
+  {
+   "name": "Bull Creek Station",
+   "cat": "train",
+   "lat": -32.047092,
+   "lng": 115.854109
+  },
+  {
+   "name": "Murdoch Station",
+   "cat": "train",
+   "lat": -32.066426,
+   "lng": 115.850474
+  },
+  {
+   "name": "All Saints' College",
+   "cat": "school",
+   "lat": -32.04947,
+   "lng": 115.867023
+  },
+  {
+   "name": "Corpus Christi College",
+   "cat": "school",
+   "lat": -32.0572,
+   "lng": 115.843
+  },
+  {
+   "name": "Fiona Stanley Hospital",
+   "cat": "hospital",
+   "lat": -32.070925,
+   "lng": 115.846968
+  },
+  {
+   "name": "Murdoch University",
+   "cat": "school",
+   "lat": -32.067084,
+   "lng": 115.834802
+  },
+  {
+   "name": "Canning River",
+   "cat": "lake",
+   "lat": -32.026,
+   "lng": 115.856
+  },
+  {
+   "name": "Brockman Park",
+   "cat": "park",
+   "lat": -32.052431,
+   "lng": 115.871058
+  },
+  {
+   "name": "Bull Creek Park",
+   "cat": "park",
+   "lat": -32.044877,
+   "lng": 115.862895
+  }
+ ]
+}
