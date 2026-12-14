@@ -1,6 +1,79 @@
 {
  "days": [
   {
+   "id": "12-dec-2026",
+   "label": "Sat 12 Dec 2026",
+   "gallery": "12-dec-2026/",
+   "jobs": [
+    {
+     "slug": "13_bullock_ct",
+     "addr": "13 Bullock Ct, Huntingdale WA 6110",
+     "who": "Kevin Nurliansyah \u00b7 Stratton Realty",
+     "agency": "stratton",
+     "full": false,
+     "fullPhotos": [
+      "DJI_20261212164306_0012_D.jpg",
+      "DJI_20261212164258_0011_D_sq.jpg"
+     ],
+     "src": "12-dec-2026/13_bullock_ct/src/",
+     "map": "13_bullock_ct_places.json",
+     "project": "project.json",
+     "photos": [
+      "DJI_20261212164306_0012_D.jpg",
+      "DJI_20261212164258_0011_D_sq.jpg",
+      "DJI_20261212164325_0013_D.jpg",
+      "DJI_20261212164342_0014_D.jpg",
+      "DJI_20261212164401_0015_D.jpg",
+      "DJI_20261212164420_0016_D.jpg",
+      "DJI_20261212164435_0017_D.jpg",
+      "DJI_20261212164453_0018_D.jpg",
+      "DJI_20261212164508_0019_D.jpg",
+      "DJI_20261212164522_0020_D.jpg",
+      "DJI_20261212164535_0021_D.jpg",
+      "DJI_20261212164547_0022_D.jpg"
+     ],
+     "notes": "Booking: Premium Package. Amenities/features: -. Land size: -. Title/plan: -. Boundaries/land features to mark: -. Stratton: plain house pin. Public schools left off (intake zone not confirmed). No plan in Dropbox, so no side lengths.",
+     "portrait": false,
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/12-12-2026/13 Bullock Ct, Huntingdale WA 6110, Australia/Aerial - Drone Photography",
+     "lot": "702 m\u00b2 \u2014 City of Gosnells IntraMaps legal area, Lot 63 on DP 93449 (no plan supplied, so no side lengths)"
+    }
+   ]
+  },
+  {
+   "id": "11-dec-2026",
+   "label": "Fri 11 Dec 2026",
+   "gallery": "11-dec-2026/",
+   "jobs": [
+    {
+     "slug": "33_middleton_st",
+     "addr": "33 Middleton St, Cloverdale WA 6105",
+     "who": "Devon Kelly \u00b7 Laurie Kelly",
+     "agency": "black",
+     "full": false,
+     "fullPhotos": [
+      "DJI_20261212151241_0058_D.JPG",
+      "DJI_20261212151257_0059_D.JPG"
+     ],
+     "src": "11-dec-2026/33_middleton_st/src/",
+     "map": "33_middleton_st_places.json",
+     "project": "project.json",
+     "photos": [
+      "DJI_20261212151241_0058_D.JPG",
+      "DJI_20261212151257_0059_D.JPG",
+      "DJI_20261212151315_0060_D.JPG",
+      "DJI_20261212151328_0061_D.JPG",
+      "DJI_20261212151342_0062_D.JPG",
+      "DJI_20261212151434_0063_D.JPG",
+      "DJI_20261212151450_0064_D.JPG"
+     ],
+     "notes": "Booking land size 855. Boundaries/land features to mark: Middleton Park, Belmay Primary, Notre Dame Primary, Belmont Forum, Miles Park, Faulkner Park. Laurie Kelly: black pins, red lot outline, no blur, m2 + density code under it. No title/plan in Dropbox, so no side lengths. Density code from City of Belmont LPS 15 (DPLH layer).",
+     "portrait": false,
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Lee/11-12-2026/33 Middleton St, Cloverdale WA 6105, Australia/Aerial - Drone Photography",
+     "lot": "855 m\u00b2 \u2014 booking land size (no plan supplied, so no side lengths); R20"
+    }
+   ]
+  },
+  {
    "id": "09-dec-2026",
    "label": "Wed 9 Dec 2026",
    "gallery": "09-dec-2026/",
