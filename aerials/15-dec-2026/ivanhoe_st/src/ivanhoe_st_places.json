@@ -1,0 +1,133 @@
+{
+ "address": "7/60 Ivanhoe St, Bassendean WA 6054",
+ "lat": -31.896945,
+ "lng": 115.946674,
+ "pins": [
+  {
+   "name": "Bassendean Station",
+   "cat": "train",
+   "lat": -31.90372,
+   "lng": 115.946997
+  },
+  {
+   "name": "Success Hill Station",
+   "cat": "train",
+   "lat": -31.900185,
+   "lng": 115.955872
+  },
+  {
+   "name": "Guildford Station",
+   "cat": "train",
+   "lat": -31.898949,
+   "lng": 115.965793
+  },
+  {
+   "name": "Hawaiian's Bassendean",
+   "cat": "shopping",
+   "lat": -31.905,
+   "lng": 115.9528
+  },
+  {
+   "name": "Galleria Shopping Centre",
+   "cat": "shopping",
+   "lat": -31.8972,
+   "lng": 115.8992
+  },
+  {
+   "name": "Midland Gate",
+   "cat": "shopping",
+   "lat": -31.8905,
+   "lng": 116.011
+  },
+  {
+   "name": "St Michael's School",
+   "cat": "school",
+   "lat": -31.90425,
+   "lng": 115.95065
+  },
+  {
+   "name": "Good Shepherd Catholic School",
+   "cat": "school",
+   "lat": -31.88645,
+   "lng": 115.94328
+  },
+  {
+   "name": "Steel Blue Oval",
+   "cat": "park",
+   "lat": -31.903145,
+   "lng": 115.955909
+  },
+  {
+   "name": "Success Hill Reserve",
+   "cat": "park",
+   "lat": -31.895984,
+   "lng": 115.956535
+  },
+  {
+   "name": "Jubilee Reserve",
+   "cat": "park",
+   "lat": -31.890989,
+   "lng": 115.939863
+  },
+  {
+   "name": "Kelly Park",
+   "cat": "park",
+   "lat": -31.899317,
+   "lng": 115.957374
+  },
+  {
+   "name": "Anzac Terrace Reserve",
+   "cat": "park",
+   "lat": -31.898404,
+   "lng": 115.946664
+  },
+  {
+   "name": "Ashfield Flats",
+   "cat": "reserve",
+   "lat": -31.918293,
+   "lng": 115.945758
+  },
+  {
+   "name": "Swan River",
+   "cat": "lake",
+   "lat": -31.903,
+   "lng": 115.963
+  },
+  {
+   "name": "Bassendean Library",
+   "cat": "library",
+   "lat": -31.904226,
+   "lng": 115.949299
+  },
+  {
+   "name": "Morley Station",
+   "cat": "train",
+   "lat": -31.896032,
+   "lng": 115.920018
+  },
+  {
+   "name": "Bayswater Station",
+   "cat": "train",
+   "lat": -31.918401,
+   "lng": 115.91187
+  },
+  {
+   "name": "Whiteman Park",
+   "cat": "park",
+   "lat": -31.828094,
+   "lng": 115.937765
+  },
+  {
+   "name": "Mary Crescent Reserve",
+   "cat": "park",
+   "lat": -31.889628,
+   "lng": 115.949506
+  },
+  {
+   "name": "Korbosky Park",
+   "cat": "park",
+   "lat": -31.886722,
+   "lng": 115.948888
+  }
+ ]
+}

@@ -1,6 +1,44 @@
 {
  "days": [
   {
+   "id": "15-dec-2026",
+   "label": "Tue 15 Dec 2026",
+   "gallery": "15-dec-2026/",
+   "jobs": [
+    {
+     "slug": "ivanhoe_st",
+     "addr": "7/60 Ivanhoe St, Bassendean WA 6054",
+     "who": "Nic Pulvirenti \u00b7 Professionals TWT",
+     "agency": "flags-p",
+     "full": false,
+     "fullPhotos": [
+      "dji_fly_20261215_114552_0375_1797306424798_photo_r90.JPG",
+      "dji_fly_20261215_114558_0376_1797306423431_photo_r180_sq.JPG",
+      "dji_fly_20261215_114602_0377_1797306421192_photo_r90_sq.JPG"
+     ],
+     "src": "15-dec-2026/ivanhoe_st/src/",
+     "map": "ivanhoe_st_places.json",
+     "project": "project.json",
+     "photos": [
+      "dji_fly_20261215_114552_0375_1797306424798_photo_r90.JPG",
+      "dji_fly_20261215_114558_0376_1797306423431_photo_r180_sq.JPG",
+      "dji_fly_20261215_114602_0377_1797306421192_photo_r90_sq.JPG",
+      "dji_fly_20261215_114630_0378_1797306419831_photo.JPG",
+      "dji_fly_20261215_114646_0379_1797306418546_photo.JPG",
+      "dji_fly_20261215_114704_0380_1797306417214_photo.JPG",
+      "dji_fly_20261215_114728_0381_1797306415799_photo.JPG",
+      "dji_fly_20261215_114742_0382_1797306414451_photo.JPG",
+      "dji_fly_20261215_114758_0383_1797306412706_photo.JPG",
+      "dji_fly_20261215_114808_0384_1797306410791_photo.JPG",
+      "dji_fly_20261215_114816_0385_1797306409075_photo.JPG"
+     ],
+     "notes": "Premium Package (Aerial / Drone Photography, Sales Photography, Floorplan, Interior Virtual Tour). Entry Notes: -. Amenities or features to highlight: -. Additional notes: none. Strata: - (unit 7/60, grouped dwellings). Land size: -. Title and land plan: - (admin asked Nic for title/strata plan on 15 Dec; nothing received). Boundaries/land features to mark: -. No agent emails with places. DJI Fly exports (no drone XMP): poses estimated against satellite. Unit 7 is not identified on any plan: house pin placed on the unit the drone hovered over for the top-downs (VA please check). Public schools left off (intake zone not confirmed).",
+     "portrait": false,
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Yanhua chai/15-12-2026/7-60 Ivanhoe St, Bassendean WA 6054, Australia/Aerial - Drone Photography"
+    }
+   ]
+  },
+  {
    "id": "14-dec-2026",
    "label": "Mon 14 Dec 2026",
    "gallery": "14-dec-2026/",
