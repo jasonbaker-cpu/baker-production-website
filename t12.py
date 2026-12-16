@@ -10,10 +10,17 @@ time.sleep(1)
 JOBS=json.loads(sys.argv[1]) if len(sys.argv)>1 else []
 
 def street_no(job):
-    """16 Dec 2026 (Laurie Kelly reception, Devon's example): the lot label shows the street number in red above the m2 ('#44', '#1/49')."""
+    """16 Dec 2026 (Laurie Kelly reception, Devon's example): the lot label shows the street number in red above the m2 ('#44', '#1/49').
+    Uses the address when the job has one, otherwise the slug (33_middleton_st__nadir -> 33, 1_49_welshpool_rd -> 1/49)."""
     import re as _re
-    m = _re.match(r'\s*((?:[A-Za-z]{0,2}\d+[A-Za-z]?/)?\d+[A-Za-z]?)\b', str(job.get('addr') or ''))
-    return m.group(1) if m else ''
+    a = str(job.get('addr') or '')
+    m = _re.match(r'\s*((?:[A-Za-z]{0,2}\d+[A-Za-z]?/)?\d+[A-Za-z]?)\b', a)
+    if m: return m.group(1)
+    t = str(job.get('slug') or '').split('__')[0].split('_')
+    num = lambda x: bool(_re.match(r'^[a-z]{0,2}\d+[a-z]?$', x))
+    if len(t) >= 3 and num(t[0]) and num(t[1]) and not num(t[2]): return (t[0] + '/' + t[1]).upper()
+    if t and num(t[0]): return t[0].upper()
+    return ''
 
 
 async def drag(pg, paths):

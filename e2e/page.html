@@ -1044,8 +1044,8 @@ const AGENCIES = {
   "red":         { name:"Laurie Kelly — red pins (Devon, Daniel, Franklin; Cooper Winter)",            kind:"pin",  color:"#E2181C", house:{ type:"pin", w:240, h:340, mark:"house", ring:true } },
   "grey":        { name:"Default — plain grey pins (agency not recognised)", kind:"pin", color:"#8A8A8A", house:{ type:"pin", w:240, h:340, mark:"house", ring:true } },
   "rodway":      { name:"Rodway Group — black pins", kind:"pin", color:"#111111", line:"#2A2A2A", house:{ type:"pin", w:240, h:340, mark:"house", ring:true } },
-  "black":       { name:"Laurie Kelly — black pins, red lot outline", kind:"pin", color:"#111111", line:"#E2181C", lotWidth:12, lotOutside:"none", lensInside:true, lensWeight:700, lensK:0.62, areaFit:0.6, house:{ type:"pin", w:240, h:340, mark:"house", ring:true } },   /* 11 Nov (Jason): Laurie Kelly pins black from now on, "more clean". 7 Dec (Jason, Devon): red lot outline on every LK top-down, like 31 Middleton finals */
-  "lk":          { name:"Laurie Kelly Real Estate — black pins + LK board, red lot outline", kind:"pin", color:"#111111", line:"#E2181C", lotWidth:12, lotOutside:"none", lensInside:true, lensWeight:700, lensK:0.62, areaFit:0.6, house:{ type:"board", w:460, h:177, stem:210, mark:"lk" } },   /* 4 Dec (Jason): Laurie Kelly Real Estate board pin (16 Lyall St) */
+  "black":       { name:"Laurie Kelly — black pins, red lot outline", kind:"pin", color:"#111111", line:"#E2181C", lotWidth:18, lotOutside:"none", lensInside:true, lensWeight:600, lensK:0.74, areaFit:0.22, lkStyle:true, house:{ type:"pin", w:240, h:340, mark:"house", ring:true } },   /* 11 Nov (Jason): Laurie Kelly pins black from now on, "more clean". 7 Dec (Jason, Devon): red lot outline on every LK top-down, like 31 Middleton finals */
+  "lk":          { name:"Laurie Kelly Real Estate — black pins + LK board, red lot outline", kind:"pin", color:"#111111", line:"#E2181C", lotWidth:18, lotOutside:"none", lensInside:true, lensWeight:600, lensK:0.74, areaFit:0.22, lkStyle:true, house:{ type:"board", w:460, h:177, stem:210, mark:"lk" } },   /* 4 Dec (Jason): Laurie Kelly Real Estate board pin (16 Lyall St) */
 "charcoal":    { name:"Raspa — charcoal pins (John O'Brien, Simon Raspa)", kind:"pin", color:"#3A3C40", house:{ type:"pin", w:240, h:340, mark:"house", ring:true } },
   "beshay":      { name:"Beshay Realty — cream flag labels + cream B. pin (David Beshay)", kind:"cream", color:"#F3EFE6", line:"#F3EFE6", scale:1.6, bigHouse:true, house:{ type:"pin", w:190, h:269, mark:"beshay", markR:.86, color:"#F3EFE6" } },   /* 4 Nov (Jason): Beshay's own look — cream B. pin, cream uppercase flags on thin lines */   /* 3 Nov (Jason); 4 Nov: Beshay's own black B. pin (white B, sage dot) */
   "c21":         { name:"Century 21 — Obsessed Grey pins + square C21 seal board (Josh Brockhurst)", kind:"pin", color:"#252526", line:"#BEAF87", lotFill:"rgba(0,0,0,.55)", lotWidth:9, house:{ type:"board", w:178, h:178, stem:260, mark:"c21" } },   /* 4 Nov (Jason, C21 marketing): top-down = thin gold outline + black transparency inside the lot; 10 Nov (Jason): blur outside the lot too */   /* 3 Nov (Jason): square C21 seal board on a post, as in Team Brockhurst marketing */
@@ -1477,10 +1477,12 @@ function drawScene(c, p, opt){
   if (polys.length && AGL.lotFill){ c.save(); c.fillStyle = AGL.lotFill; c.beginPath(); polys.forEach(sh=>{ c.moveTo(sh.pts[0][0],sh.pts[0][1]); for(let i=1;i<sh.pts.length;i++) c.lineTo(sh.pts[i][0],sh.pts[i][1]); c.closePath(); }); c.fill(); c.restore(); }
   for (const sh of p.shapes){
     if (sh.pts.length<2) continue;
-    const w = sh.width*s*3, edges = edgesOf(sh);   // width is per-1000 of 3000 px → ×3
+    const w = sh.width*s*3*lkWidthK(sh, AGL), edges = edgesOf(sh);   // width is per-1000 of 3000 px → ×3
     const occClip = ()=>{ if (!sh.occ || !sh.occ.length) return; c.beginPath(); c.rect(0,0,p.w,p.h); sh.occ.forEach(o=>{ c.moveTo(o[0][0],o[0][1]); for(let i=1;i<o.length;i++) c.lineTo(o[i][0],o[i][1]); c.closePath(); }); c.clip("evenodd"); };   /* 4 Dec: sh.occ = buildings in front of the lot (outline/fill hidden behind them) */
     if (sh.fill && sh.type==="poly" && sh.pts.length>=3){ c.save(); occClip(); c.fillStyle = sh.fill; c.beginPath(); c.moveTo(sh.pts[0][0],sh.pts[0][1]); for(let i=1;i<sh.pts.length;i++) c.lineTo(sh.pts[i][0],sh.pts[i][1]); c.closePath(); c.fill(); c.restore(); }   /* 4 Dec: per-shape shading (Lyall St location shots) */
     c.save(); occClip(); c.strokeStyle = sh.color; c.lineWidth = w; c.lineJoin = "miter"; c.lineCap = "square";
+    /* 16 Dec 2026 (Laurie Kelly reception, Devon's example): thick red outline with a white line either side so it shows on any roof or lawn */
+    if (AGL.lkStyle && sh.type==="poly" && !(sh.dashed && sh.dashed.some(Boolean))){ const T = w*2; c.save(); c.strokeStyle="#FFFFFF"; c.lineWidth=T; edges.forEach(e=>{ c.beginPath(); c.moveTo(e[0][0],e[0][1]); c.lineTo(e[1][0],e[1][1]); c.stroke(); }); c.restore(); }
     edges.forEach((e,i)=>{ const dashed = !!(sh.dashed && sh.dashed[i]); c.setLineDash(dashed ? [w*3,w*2.2] : []); c.lineCap = dashed ? "butt" : "square"; c.beginPath(); c.moveTo(e[0][0],e[0][1]); c.lineTo(e[1][0],e[1][1]); c.stroke(); });
     c.restore();
     if (sh.type==="poly" && sh.showLens && sh.lens) drawEdgeLengths(c, p, sh, s);
@@ -1490,6 +1492,7 @@ function drawScene(c, p, opt){
       const sh = p.shapes.find(x=>x.id===t.link);
       if (sh && t.autoSize !== false) fitAreaText(c, p, t, sh);
     }
+    if (t.style==="area" && (AGENCIES[prefs.agency]||{}).lkStyle){ drawLkLabel(c, p, t); continue; }
     const m = textMetrics(c, t, p);
     c.save(); c.textBaseline="middle"; c.textAlign="center";
     if (t.style==="pill"){ c.fillStyle=t.bg; roundRect(c, m.x, m.y, m.bw, m.bh, m.size*.18); c.fill(); }
@@ -1513,11 +1516,33 @@ function drawScene(c, p, opt){
     c.fillText((p.disc.text||DEFAULT_DISC).trim(), cr[0]+40*ks, cr[1]+cr[3]-30*ks); c.restore();
   }
 }
+/* 16 Dec 2026 (Laurie Kelly reception, Devon's example): lot label = light rounded box, street number in red, then the m2 in dark, then the R-code */
+/* LK jobs saved before 16 Dec have the old thin outline: thicken them at draw time (new ones are made thick, sh.lk2) */
+function lkWidthK(sh, AG){ return (AG && AG.lkStyle && sh.type==="poly" && !sh.lk2 && !sh.cp && sh.color===AG.line && sh.pts.length>=3) ? 1.5 : 1; }
+function drawLkLabel(c, p, t){
+  const s = p.w/3000, size = (t.size||100)*s, lines = String(t.text||"").split("\n"), area = (lines[0]||"").trim(), zone = (lines[1]||"").trim(), num = (t.num||"").trim();
+  const RED="#C8282D", INK="#2B2B2B", wt = Math.max(700, t.weight||700);
+  const rows = [];
+  if (num) rows.push({ txt:"#"+num, size:size*0.74, color:RED, weight:800 });
+  rows.push({ txt:area.replace(/m2$/,"m\u00B2"), size:size, color:INK, weight:800, area:true });
+  if (zone) rows.push({ txt:zone, size:size*0.62, color:INK, weight:700 });
+  let W=0, H=0; rows.forEach(r=>{ c.font=`${r.weight} ${r.size}px ${AREA_FONT}`; r.w = r.area ? areaWidth(c, r.txt, r.size, r.weight, true) : c.measureText(r.txt).width; r.h=r.size*1.12; W=Math.max(W,r.w); H+=r.h; });
+  const px=size*0.34, py=size*0.2, bw=W+px*2, bh=H+py*2, x0=t.x-bw/2;
+  let y=t.y-bh/2;
+  c.save(); c.fillStyle="rgba(246,246,246,0.93)"; roundRect(c, x0, y, bw, bh, size*0.22); c.fill();
+  y+=py; c.textBaseline="middle"; c.textAlign="center";
+  rows.forEach(r=>{ const cy=y+r.h/2; c.fillStyle=r.color; c.font=`${r.weight} ${r.size}px ${AREA_FONT}`;
+    if (r.area){ const [a,b]=areaSplit(r.txt, true); if (b){ const Wt=areaWidth(c,r.txt,r.size,r.weight,true), xs=t.x-Wt/2; c.font=`${r.weight} ${r.size}px ${AREA_FONT}`; const wa=c.measureText(a).width; c.textAlign="left"; c.fillText(a, xs, cy); c.font=`${r.weight} ${r.size*0.42}px ${AREA_FONT}`; c.fillText(b, xs+wa+r.size*0.03, cy-r.size*0.24); c.textAlign="center"; } else c.fillText(r.txt, t.x, cy); }
+    else c.fillText(r.txt, t.x, cy);
+    y+=r.h; });
+  c.restore();
+}
 function fitAreaText(c, p, t, sh){
   const pts = sh.pts; let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity; pts.forEach(q=>{x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1]);});
   const s = p.w/3000; const bw = x1-x0, bh = y1-y0;
-  const w100 = areaWidth(c, t.text||" ", 100, t.weight||700, t.sup) || 1;
-  const byW = (t.fitW||0.5)*bw/w100*100, byH = (t.fitH||0.55)*bh;
+  const LKS = !!(AGENCIES[prefs.agency]||{}).lkStyle;
+  const w100 = areaWidth(c, LKS ? String(t.text||" ").split("\n")[0] : (t.text||" "), 100, t.weight||700, t.sup) || 1;
+  const byW = (LKS ? Math.min(t.fitW||0.22, 0.24) : (t.fitW||0.5))*bw/w100*100, byH = (LKS ? Math.min(t.fitH||0.19, 0.21) : (t.fitH||0.55))*bh;
   t.size = Math.max(20, Math.min(byW, byH)/s);
   if (!t.moved){ /* 12 Nov (Jason): lot size ALWAYS in the centre — true area centroid of the lot */
     let A=0, cx=0, cy=0; for (let i=0;i<pts.length;i++){ const a=pts[i], b=pts[(i+1)%pts.length], k=a[0]*b[1]-b[0]*a[1]; A+=k; cx+=(a[0]+b[0])*k; cy+=(a[1]+b[1])*k; }
@@ -1544,10 +1569,15 @@ function drawEdgeLengths(c, p, sh, s){
     if (Math.abs(Math.abs(ang) - Math.PI/2) < 0.35){                // near-vertical: text top faces outward
       ang = nx < 0 ? -Math.PI/2 : Math.PI/2;
     }
-    const off = (fs*0.85 + sh.width*s*1.5) * (sh.lensInside ? -1 : 1);
+    const LKS = !!(AGENCIES[prefs.agency]||{}).lkStyle;
+    const off = LKS ? -((sh.width*s*3*lkWidthK(sh, AGENCIES[prefs.agency]||{})) + fs*0.78) : (fs*0.85 + sh.width*s*1.5) * (sh.lensInside ? -1 : 1);
     c.save(); c.translate(mx + nx*off, my + ny*off); c.rotate(ang);
     c.font = `${sh.lensWeight||400} ${fs}px ${AREA_FONT}`; c.textAlign="center"; c.textBaseline="middle";
-    c.shadowColor="rgba(0,0,0,.7)"; c.shadowBlur=fs*.25; c.fillStyle="#fff"; c.fillText(txt, 0, 0); c.restore();
+    if (LKS){   /* 16 Dec 2026: side lengths sit in light rounded boxes with dark text (Devon's example) */
+      const tw=c.measureText(txt).width, bw=tw+fs*0.62, bh=fs*1.2; c.fillStyle="rgba(246,246,246,0.92)"; roundRect(c, -bw/2, -bh/2, bw, bh, fs*0.2); c.fill();
+      c.fillStyle="#2B2B2B"; c.fillText(txt, 0, fs*0.02);
+    } else { c.shadowColor="rgba(0,0,0,.7)"; c.shadowBlur=fs*.25; c.fillStyle="#fff"; c.fillText(txt, 0, 0); }
+    c.restore();
   });
 }
 
@@ -2809,7 +2839,7 @@ function setStraight(p, deg, quiet){ deg = Math.max(-10, Math.min(10, Math.round
 function shadeHex(h,k){ const n=parseInt(h.slice(1),16); const f=v=>Math.round(v*k).toString(16).padStart(2,"0"); return "#"+f(n>>16&255)+f(n>>8&255)+f(n&255); }
 window.__bae = { groundStats:(after)=>{ const p=P(); return p ? groundStats(p, after) : null; }, setMatch:(M)=>{ const p=P(); if(!p) return false; p.match = M || null; p._mt = null; refreshAll(); return true; }, cbd:()=>{ const p=P(); return p ? cbdBox(p) : null; }, project:()=>projectJSON(), plain:()=>{ const p=P(); if(!p) return false; commit(); p.pins=[]; p.shapes=[]; p.texts=[]; p.outside='none'; refreshAll(); return true; },   /* 30 Oct: clean photo, no graphics (agent asked) */ setFinish:(on)=>{ const p=P(); if(!p || p.editorPhoto || p.extraEdited) return false; p.finishOn=!!on; p.finKey=null; p.fin=null; ensureFinish(p); refreshAll(); return true; }, setHorizon:(fa,fb)=>{ const p=P(); if(!p) return false; p.skyLineUser = fa==null ? null : [[0,fa*p.h],[p.w,fb*p.h]]; p.skyOn=true; p.skyForce = fa!=null; p.finKey=null; p.fin=null; ensureFinish(p); refreshAll(); return [p.w,p.h]; }, setSky:(on,force)=>{ const p=P(); if(!p || p.editorPhoto || p.extraEdited) return false; p.skyOn=!!on; if (force!==undefined) p.skyForce=!!force; p.finKey=null; ensureFinish(p); refreshAll(); return true; }, setAdj:(o)=>{ const p=P(); if(!p || p.editorPhoto || p.extraEdited) return false; p.adj=Object.assign({}, ADJ0, o); refreshAll(); return true; }, setHouse:(x,y)=>{ const p=P(); const hp=p&&p.pins.find(q=>q.house); if(!hp) return false; hp.ex=x; hp.ey=y; hp.moved=true; tidySides(p); refreshAll(); return true; }, setCam:(o)=>{ const p=P(); if (!p||!p.cam) return false; Object.assign(p.cam, o, { ready:true, fromGimbal:true }); refreshAll(); return true; }, addPolyLL:(ll, dyaw, dp)=>{ const p=P(); if (!p||!p.cam||!p.cam.ready) return false; const c=Object.assign({}, p.cam, { yaw:p.cam.yaw+(dyaw||0), pitch:p.cam.pitch+(dp||0) }); const pts=ll.map(q=>toWork(p, projectOrig(c, p.ow, p.oh, q[0], q[1]))); if (pts.some(q=>!q)) return false; commit(); p.shapes.push({ id:nid(), type:"poly", pts, color:"#FFFFFF", width:prefs.lineWidth, dashed:new Array(pts.length).fill(false), lens:new Array(pts.length).fill(""), showLens:false }); p.outside='none'; const hp=p.pins.find(q=>q.house); if (hp){ let ax=0, ay=0; pts.forEach(q=>{ ax+=q[0]; ay+=q[1]; }); hp.ex=ax/pts.length; hp.ey=ay/pts.length; hp.moved=true; } tidySides(p); refreshAll(); return true; }, autoStraight:()=>{ const p=P(); if (!p) return null; const r=autoHorizon(p); if (!r) return { none:true }; if (Math.abs(r.deg) >= 0.15) setStraight(p, (p.straight||0) - r.deg); return Object.assign({ applied: Math.abs(r.deg) >= 0.15, straight: p.straight||0 }, r); }, setNoBlur:(on)=>{ const p=P(); if(!p) return false; p.noBlur=!!on; p._blur=null; refreshAll(); return true; }, setLotLens:(lens)=>{ const p=P(); const s=p&&p.shapes.find(x=>x.type==="poly"); if(!s||!lens||lens.length!==s.pts.length) return false; s.lens=lens.slice(); refreshAll(); return true; },   /* 8 Dec: pipeline re-orders plan lengths to the drawn edges */ addCP:(ll, dyaw, dp, lotLL, label)=>{ const p=P(); if (!p||!p.cam||!p.cam.ready||!ll||ll.length<3) return false; const c=Object.assign({}, p.cam, { yaw:p.cam.yaw+(dyaw||0), pitch:p.cam.pitch+(dp||0) }); const pr=q=>toWork(p, projectOrig(c, p.ow, p.oh, q[0], q[1])); let pts=ll.map(pr); if (pts.some(q=>!q)) return false;
   const lot=p.shapes.find(x=>x.type==="poly"); if (lot && lotLL && lotLL.length===lot.pts.length && lotLL.length>=3){ const src=lotLL.map(pr); if (!src.some(q=>!q)){ /* least-squares affine: projected lot -> drawn lot (keeps CP glued to a hand-fixed lot) */ const n=src.length; let A=[[0,0,0],[0,0,0],[0,0,0]], bx=[0,0,0], by=[0,0,0]; for(let i=0;i<n;i++){ const r=[src[i][0],src[i][1],1]; for(let a=0;a<3;a++){ for(let b=0;b<3;b++) A[a][b]+=r[a]*r[b]; bx[a]+=r[a]*lot.pts[i][0]; by[a]+=r[a]*lot.pts[i][1]; } } const solve=(M,v)=>{ const m=M.map((row,i)=>row.concat([v[i]])); for(let i=0;i<3;i++){ let k=i; for(let j=i+1;j<3;j++) if(Math.abs(m[j][i])>Math.abs(m[k][i])) k=j; [m[i],m[k]]=[m[k],m[i]]; if(Math.abs(m[i][i])<1e-9) return null; for(let j=0;j<3;j++) if(j!==i){ const f=m[j][i]/m[i][i]; for(let t=i;t<4;t++) m[j][t]-=f*m[i][t]; } } return [m[0][3]/m[0][0], m[1][3]/m[1][1], m[2][3]/m[2][2]]; }; const X=solve(A,bx), Y=solve(A,by); if (X&&Y) pts=pts.map(q=>[X[0]*q[0]+X[1]*q[1]+X[2], Y[0]*q[0]+Y[1]*q[1]+Y[2]]); } }
-  commit(); const id=nid(); p.shapes.push({ id, type:"poly", cp:true, pts, color:"#FFFFFF", width:prefs.lineWidth, dashed:new Array(pts.length).fill(true), lens:new Array(pts.length).fill(""), showLens:false, fill:"rgba(255,255,255,0.25)" }); let ax=0, ay=0; pts.forEach(q=>{ ax+=q[0]; ay+=q[1]; }); p.texts=p.texts||[]; p.texts.push({ id:nid(), style:"pill", bg:"rgba(20,20,20,0.72)", color:"#ffffff", size:Math.round(Math.max(p.w,p.h)*0.012), x:ax/pts.length, y:ay/pts.length, text:label||"Common Property", weight:600 }); refreshAll(); return true; },   /* 9 Dec (Jason, Birchley): strata jobs always show the common property (shared driveway) from the plan */ retidy:()=>{ const p=P(); if(!p) return false; p.pins.forEach(x=>{ x.layoutLocked=false; x.sideLocked=false; }); tidySides(p); refreshAll(); return true; }, setPref:(k,v)=>{ prefs[k]=v; return true; }, addLot:(ll, dyaw, dp, lens, area, wt, pxo, zone)=>{ const p=P(); if (!p||!p.cam||!p.cam.ready) return false; const c=Object.assign({}, p.cam, { yaw:p.cam.yaw+(dyaw||0), pitch:p.cam.pitch+(dp||0) }); const pts= pxo ? pxo.map(q=>toWork(p, q)) : ll.map(q=>toWork(p, projectOrig(c, p.ow, p.oh, q[0], q[1]))); /* pxo: boundary hand-traced on the fences (original-photo pixels) */ if (pts.some(q=>!q)) return false; commit();
+  commit(); const id=nid(); p.shapes.push({ id, type:"poly", cp:true, pts, color:"#FFFFFF", width:prefs.lineWidth, dashed:new Array(pts.length).fill(true), lens:new Array(pts.length).fill(""), showLens:false, fill:"rgba(255,255,255,0.25)" }); let ax=0, ay=0; pts.forEach(q=>{ ax+=q[0]; ay+=q[1]; }); p.texts=p.texts||[]; p.texts.push({ id:nid(), style:"pill", bg:"rgba(20,20,20,0.72)", color:"#ffffff", size:Math.round(Math.max(p.w,p.h)*0.012), x:ax/pts.length, y:ay/pts.length, text:label||"Common Property", weight:600 }); refreshAll(); return true; },   /* 9 Dec (Jason, Birchley): strata jobs always show the common property (shared driveway) from the plan */ retidy:()=>{ const p=P(); if(!p) return false; p.pins.forEach(x=>{ x.layoutLocked=false; x.sideLocked=false; }); tidySides(p); refreshAll(); return true; }, setPref:(k,v)=>{ prefs[k]=v; return true; }, addLot:(ll, dyaw, dp, lens, area, wt, pxo, zone, num)=>{ const p=P(); if (!p||!p.cam||!p.cam.ready) return false; const c=Object.assign({}, p.cam, { yaw:p.cam.yaw+(dyaw||0), pitch:p.cam.pitch+(dp||0) }); const pts= pxo ? pxo.map(q=>toWork(p, q)) : ll.map(q=>toWork(p, projectOrig(c, p.ow, p.oh, q[0], q[1]))); /* pxo: boundary hand-traced on the fences (original-photo pixels) */ if (pts.some(q=>!q)) return false; commit();
     /* 10 Nov 2026 (Jason, 10 Spotted Wy): on a squared top-down the lot must line up with the houses. DJI Fly drones report a
        heading several degrees out, which turns AND shifts the cadastre outline. If the box-shaped lot is up to 20 deg off the
        houses' grid (window.__gridAng), the camera heading is corrected by that amount and the lot re-projected (fixes the turn
@@ -2860,8 +2890,8 @@ window.__bae = { groundStats:(after)=>{ const p=P(); return p ? groundStats(p, a
       if (cw > cmax) cw = Math.max(cmax, need); }
     let chh=cw/1.5;
     let cx=(x0+x1)/2-cw/2, cy=(y0+y1)/2-chh/2; cx=Math.max(0,Math.min(p.w-cw,cx)); cy=Math.max(0,Math.min(p.h-chh,cy)); { const lc=lotCrop(p); if (lc){ [cx,cy,cw]=lc; chh=lc[3]; } } const zf=p.w/cw;
-    const col = prefs.agency==="grey-s" ? "#FFFFFF" : (agency().line || shadeHex(agency().color, 0.75)); const sh={ id:nid(), type:"poly", pts, color:col, width:(agency().lotWidth||17)/(3*zf), dashed:new Array(pts.length).fill(false), lens:lens.slice(0,pts.length), showLens:true, lensScale:1.5*72/(62*zf)*(agency().lensK||1), lensWeight:agency().lensWeight||400, lensInside:!!agency().lensInside };   /* 11 Nov: Laurie Kelly top-down = thin white line, bold white lengths inside the lot, no blur (their reference) */ p.shapes.push(sh); p.outside=agency().lotOutside||'blur'; p.blurAmt=45; p._blur=null; p.pins.length=0;
-    if (area){ p.texts.push({ id:nid(), link:sh.id, style:"area", color:"#ffffff", size:200, x:0, y:0, autoSize:true, lot:area, text:area+"m2"+(zone?"\n"+zone:""), weight:wt||700, fitW:agency().areaFit||0.62, fitH:(agency().areaFit||0.62)*0.88 }); }
+    const col = prefs.agency==="grey-s" ? "#FFFFFF" : (agency().line || shadeHex(agency().color, 0.75)); const sh={ id:nid(), type:"poly", pts, color:col, width:(agency().lotWidth||17)/(3*zf), dashed:new Array(pts.length).fill(false), lk2:!!agency().lkStyle, lens:lens.slice(0,pts.length), showLens:true, lensScale:1.5*72/(62*zf)*(agency().lensK||1), lensWeight:agency().lensWeight||400, lensInside:!!agency().lensInside };   /* 11 Nov: Laurie Kelly top-down = thin white line, bold white lengths inside the lot, no blur (their reference) */ p.shapes.push(sh); p.outside=agency().lotOutside||'blur'; p.blurAmt=45; p._blur=null; p.pins.length=0;
+    if (area){ p.texts.push({ id:nid(), link:sh.id, style:"area", color:"#ffffff", size:200, x:0, y:0, autoSize:true, lot:area, num:num||"", text:area+"m2"+(zone?"\n"+zone:""), weight:wt||700, fitW:agency().areaFit||0.62, fitH:(agency().areaFit||0.62)*0.88 }); }
     refreshAll(); return { crop:[cx,cy,cw,chh], w:p.w, h:p.h, snap:window.__lotSnap }; }, imgToScreen:(x,y)=>{ const r=cv.getBoundingClientRect(); return [r.left + x*view.s+view.tx, r.top + y*view.s+view.ty]; }, photo:()=>{ const p=P(); return p && { skyWater:p.skyWater, needsEditor:p.needsEditor, skyOn:p.skyOn, skyLine:p.skyLine, geoH:p._geoH, skyKept:!!p.skyKept, skyWarm:!!p.skyWarm, skyTexFix:p.skyTexFix||0, finishOn:!!p.finishOn, w:p.w, h:p.h, cam:p.cam, shapes:p.shapes.map(s=>s.pts.map(q=>q.map(Math.round))), snap:window.__lotSnap||null, horizon:p.horizon, anchors:p.anchors.length, pins:p.pins.map(q=>({ name:q.name, ex:Math.round(q.ex), ey:Math.round(q.ey), side:q.side, flip:!!q.flip, lift:Math.round(q.lift||0), rect:pinRect(p,q).map(Math.round), house:!!q.house, clash:!!q.clash })) }; } };
 
 // ---- Previous days: open any published job (original photos + saved edits + map) in one click
