@@ -1,0 +1,91 @@
+{
+ "address": "7/60 Villena Pde, Alkimos WA 6038",
+ "lat": -31.6255,
+ "lng": 115.70316,
+ "pins": [
+  {
+   "name": "Trinity Village Shopping Centre",
+   "cat": "shop",
+   "lat": -31.628201100000002,
+   "lng": 115.6919951
+  },
+  {
+   "name": "The Gateway Shopping Precinct - Alkimos Beach",
+   "cat": "shop",
+   "lat": -31.619681600000003,
+   "lng": 115.68841560000001
+  },
+  {
+   "name": "St James' Anglican School",
+   "cat": "school",
+   "lat": -31.618844900000003,
+   "lng": 115.6864188
+  },
+  {
+   "name": "Jindee Beach",
+   "cat": "beach",
+   "lat": -31.6425576,
+   "lng": 115.67913200000001
+  },
+  {
+   "name": "Butler Central",
+   "cat": "shop",
+   "lat": -31.6363707,
+   "lng": 115.6983412
+  },
+  {
+   "name": "Alkimos Park",
+   "cat": "park",
+   "lat": -31.627789600000003,
+   "lng": 115.70000809999998
+  },
+  {
+   "name": "Alkimos Beach",
+   "cat": "beach",
+   "lat": -31.6262769,
+   "lng": 115.66813270000002
+  },
+  {
+   "name": "Butler Station",
+   "cat": "transit",
+   "lat": -31.635399999999997,
+   "lng": 115.70009999999999
+  },
+  {
+   "name": "Alkimos Station",
+   "cat": "transit",
+   "lat": -31.615147799999995,
+   "lng": 115.69251539999999
+  },
+  {
+   "name": "Alkimos Primary School",
+   "cat": "school",
+   "lat": -31.62706,
+   "lng": 115.70307
+  },
+  {
+   "name": "Alkimos Aquatic Recreation Centre",
+   "cat": "aquatic",
+   "lat": -31.616191,
+   "lng": 115.693801
+  },
+  {
+   "name": "Wanneroo Road",
+   "cat": "transport",
+   "lat": -31.615,
+   "lng": 115.7143
+  },
+  {
+   "name": "Romeo Road",
+   "cat": "transport",
+   "lat": -31.6239,
+   "lng": 115.7108
+  },
+  {
+   "name": "Yanchep Lime Company Kiln Site",
+   "cat": "landmark",
+   "lat": -31.59913,
+   "lng": 115.71385
+  }
+ ]
+}

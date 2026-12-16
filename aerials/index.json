@@ -1,6 +1,166 @@
 {
  "days": [
   {
+   "id": "16-dec-2026",
+   "label": "Wed 16 Dec 2026",
+   "gallery": "16-dec-2026/",
+   "jobs": [
+    {
+     "slug": "55_deller_dr",
+     "addr": "55 Deller Dr, Bibra Lake WA 6163",
+     "who": "Ameli\u00e9 Blanco Bernabeu \u00b7 Raspa Property Group",
+     "agency": "charcoal",
+     "full": false,
+     "fullPhotos": [
+      "DJI_20261216_0347_D_sq.jpg",
+      "DJI_20261216_0346_D_sq.jpg"
+     ],
+     "src": "16-dec-2026/55_deller_dr/src/",
+     "map": "55_deller_dr_places.json",
+     "project": "project.json",
+     "photos": [
+      "DJI_20261216_0347_D_sq.jpg",
+      "DJI_20261216_0346_D_sq.jpg",
+      "DJI_20261216_0348_D.jpg",
+      "DJI_20261216_0349_D.jpg",
+      "DJI_20261216_0350_D.jpg",
+      "DJI_20261216_0351_D.jpg",
+      "DJI_20261216_0352_D.jpg",
+      "DJI_20261216_0353_D.jpg",
+      "DJI_20261216_0354_D.jpg",
+      "DJI_20261216_0355_D.jpg"
+     ],
+     "notes": "Booking: Social Media Lite Package. Amenities or features to highlight: -. Strata: -. Land size: -. Specific boundaries or land features to mark: -. Title docs emailed by the agent 16 Dec (CT 1974/654, Lot 123 on Plan 19258, 940 m2). Shot by Jason 16 Dec.",
+     "portrait": false,
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/16-12-2026/55 Deller Dr, Bibra Lake WA 6163, Australia/Aerial - Drone Photography"
+    },
+    {
+     "slug": "lot506_verna_ct",
+     "addr": "Lot 506/102 Verna Ct, Cockburn Central WA 6164",
+     "who": "Lucy Deng \u00b7 Ausvision Realty",
+     "agency": "ausvision",
+     "full": false,
+     "fullPhotos": [
+      "dji_fly_112922_0185_r180_sq.jpg",
+      "dji_fly_113022_0189.jpg",
+      "dji_fly_112114_0175.jpg"
+     ],
+     "src": "16-dec-2026/lot506_verna_ct/src/",
+     "map": "lot506_verna_ct_places.json",
+     "project": "project.json",
+     "photos": [
+      "dji_fly_112922_0185_r180_sq.jpg",
+      "dji_fly_113022_0189.jpg",
+      "dji_fly_112114_0175.jpg",
+      "dji_fly_112250_0177.jpg",
+      "dji_fly_112312_0178.jpg",
+      "dji_fly_112348_0179.jpg",
+      "dji_fly_112414_0180.jpg",
+      "dji_fly_112446_0181.jpg",
+      "dji_fly_112516_0182.jpg",
+      "dji_fly_112740_0183.jpg",
+      "dji_fly_112816_0184.jpg"
+     ],
+     "notes": "Booking: amenities/features, strata, land size and boundaries all \"-\". Agent sent the sales-contract site plan (Lot 506 and Lot 507, 225 m2 each, mirrored pair). Shot by Jason 16 Dec (first flight 11:21-11:30).",
+     "portrait": false,
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/16-12-2026/Lot 506, 102 Verna Court, Cockburn Central, Western Australia 6164, AU/Aerial - Drone Photography"
+    },
+    {
+     "slug": "lot507_verna_ct",
+     "addr": "Lot 507/102 Verna Ct, Cockburn Central WA 6164",
+     "who": "Lucy Deng \u00b7 Ausvision Realty",
+     "agency": "ausvision",
+     "full": false,
+     "fullPhotos": [
+      "dji_fly_112936_0186_r180_sq.jpg",
+      "dji_fly_112958_0187_sq.jpg",
+      "dji_fly_113012_0188.jpg"
+     ],
+     "src": "16-dec-2026/lot507_verna_ct/src/",
+     "map": "lot507_verna_ct_places.json",
+     "project": "project.json",
+     "photos": [
+      "dji_fly_112936_0186_r180_sq.jpg",
+      "dji_fly_112958_0187_sq.jpg",
+      "dji_fly_113012_0188.jpg",
+      "dji_fly_124320_0190.jpg",
+      "dji_fly_124348_0191.jpg",
+      "dji_fly_124454_0192.jpg",
+      "dji_fly_124530_0193.jpg",
+      "dji_fly_124618_0194.jpg",
+      "dji_fly_124650_0195.jpg",
+      "dji_fly_124722_0196.jpg",
+      "dji_fly_124742_0197.jpg"
+     ],
+     "notes": "Booking: amenities/features, strata, land size and boundaries all \"-\". Agent sent the sales-contract site plan (Lot 506 and Lot 507, 225 m2 each, mirrored pair). Shot by Jason 16 Dec (second flight 12:43-12:47 plus top-downs 0186-0188).",
+     "portrait": false,
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/16-12-2026/lot 507-102 verna court, cockburn central, western australia 6164, au/Aerial - Drone Photography"
+    },
+    {
+     "slug": "7_60_villena_pde",
+     "addr": "7/60 Villena Pde, Alkimos WA 6038",
+     "who": "Brodie Morris \u00b7 Professionals Northern Coast",
+     "agency": "flags-p",
+     "full": false,
+     "fullPhotos": [
+      "dji_fly_20261216_105104_0386_photo_r180.JPG",
+      "dji_fly_20261216_105112_0387_photo.JPG"
+     ],
+     "src": "16-dec-2026/7_60_villena_pde/src/",
+     "map": "7_60_villena_pde_places.json",
+     "project": "project.json",
+     "photos": [
+      "dji_fly_20261216_105104_0386_photo_r180.JPG",
+      "dji_fly_20261216_105112_0387_photo.JPG",
+      "dji_fly_20261216_105146_0388_photo.JPG",
+      "dji_fly_20261216_105208_0389_photo.JPG",
+      "dji_fly_20261216_105238_0390_photo.JPG",
+      "dji_fly_20261216_105308_0391_photo.JPG",
+      "dji_fly_20261216_105328_0392_photo.JPG",
+      "dji_fly_20261216_105338_0393_photo.JPG",
+      "dji_fly_20261216_105404_0394_photo.JPG",
+      "dji_fly_20261216_105418_0395_photo.JPG"
+     ],
+     "notes": "Booking: Floorplan or Drone = Drone. Strata: -No. Land size: -203. Title/land plan: not yet. Specific boundaries or land features to mark: -school over the road. Shot by Yanhua 16 Dec (DJI Fly JPGs, pose estimated against satellite).",
+     "portrait": false,
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Yanhua chai/16-12-2026/7-60 Villena Parade, Alkimos WA 6038, Australia/Floorplan or Drone"
+    },
+    {
+     "slug": "25_sumich_gdns",
+     "addr": "25 Sumich Gdns, Coogee WA 6166",
+     "who": "Pina Ricciardi \u00b7 Realty Plus",
+     "agency": "realty-plus",
+     "full": false,
+     "fullPhotos": [
+      "dji_fly_20261216_193842_0405_photo.JPG",
+      "dji_fly_20261216_193848_0406_photo.JPG"
+     ],
+     "src": "16-dec-2026/25_sumich_gdns/src/",
+     "map": "25_sumich_gdns_places.json",
+     "project": "project.json",
+     "photos": [
+      "dji_fly_20261216_193842_0405_photo.JPG",
+      "dji_fly_20261216_193848_0406_photo.JPG",
+      "dji_fly_20261216_193508_0396_photo.JPG",
+      "dji_fly_20261216_193532_0397_photo.JPG",
+      "dji_fly_20261216_193606_0398_photo.JPG",
+      "dji_fly_20261216_193632_0399_photo.JPG",
+      "dji_fly_20261216_193646_0400_photo.JPG",
+      "dji_fly_20261216_193712_0401_photo.JPG",
+      "dji_fly_20261216_193724_0402_photo.JPG",
+      "dji_fly_20261216_193742_0403_photo.JPG",
+      "dji_fly_20261216_193754_0404_photo.JPG"
+     ],
+     "notes": "Booking: Twilight Add-On. Amenities or features to highlight: -. Strata: -. Land size: -. Specific boundaries or land features to mark: -. Shot by Jason 16 Dec 19:35-19:38 (dusk).",
+     "portrait": false,
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/16-12-2026/25 Sumich Gardens, Coogee WA 6166, Australia/Aerial - Drone Photography",
+     "toEditor": true,
+     "editorReason": "Twilight shoot - edited by the photo editor (dusk sky kept, not replaced)",
+     "lot": "602 m\u00b2 \u2014 30.00 / 20.13 / 30.00 / 19.99 m (DP 401760 Lot 795, CT 2849/295)"
+    }
+   ]
+  },
+  {
    "id": "15-dec-2026",
    "label": "Tue 15 Dec 2026",
    "gallery": "15-dec-2026/",

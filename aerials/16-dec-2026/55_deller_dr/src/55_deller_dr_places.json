@@ -1,0 +1,121 @@
+{
+ "address": "55 Deller Dr, Bibra Lake WA 6163",
+ "lat": -32.09248,
+ "lng": 115.80547,
+ "pins": [
+  {
+   "name": "Spearwood Library",
+   "cat": "library",
+   "lat": -32.100175899999996,
+   "lng": 115.7837086
+  },
+  {
+   "name": "Phoenix Shopping Centre",
+   "cat": "shopping",
+   "lat": -32.0972575,
+   "lng": 115.78413049999999
+  },
+  {
+   "name": "Port Coogee Village Shopping Centre",
+   "cat": "shopping",
+   "lat": -32.103181899999996,
+   "lng": 115.76254030000001
+  },
+  {
+   "name": "Coogee Beach",
+   "cat": "beach",
+   "lat": -32.1184837,
+   "lng": 115.76168
+  },
+  {
+   "name": "Lakelands Shopping Centre",
+   "cat": "shopping",
+   "lat": -32.1194487,
+   "lng": 115.81832229999999
+  },
+  {
+   "name": "Lakes Shopping Centre",
+   "cat": "shopping",
+   "lat": -32.106459799999996,
+   "lng": 115.8276957
+  },
+  {
+   "name": "Yangebup Lake",
+   "cat": "lake",
+   "lat": -32.1195832,
+   "lng": 115.82999419999999
+  },
+  {
+   "name": "Cockburn ARC",
+   "cat": "aquatic",
+   "lat": -32.125503099999996,
+   "lng": 115.850766
+  },
+  {
+   "name": "Fremantle Public Golf Course",
+   "cat": "golf",
+   "lat": -32.05325,
+   "lng": 115.76589459999998
+  },
+  {
+   "name": "Cockburn Central Station",
+   "cat": "train",
+   "lat": -32.12528,
+   "lng": 115.85834
+  },
+  {
+   "name": "Cockburn Gateway Shopping City",
+   "cat": "regional_shopping",
+   "lat": -32.13062250000001,
+   "lng": 115.8579277
+  },
+  {
+   "name": "Sherbrooke Garden Reserve",
+   "cat": "park",
+   "lat": -32.092884,
+   "lng": 115.806968
+  },
+  {
+   "name": "Bibra Lake",
+   "cat": "lake",
+   "lat": -32.095,
+   "lng": 115.8215
+  },
+  {
+   "name": "Adventure World",
+   "cat": "park",
+   "lat": -32.096032,
+   "lng": 115.818572
+  },
+  {
+   "name": "Saint Paul's Shopping Centre",
+   "cat": "shopping",
+   "lat": -32.09082,
+   "lng": 115.813493
+  },
+  {
+   "name": "Perth Waldorf School",
+   "cat": "school",
+   "lat": -32.09223,
+   "lng": 115.8177
+  },
+  {
+   "name": "Fiona Stanley Hospital",
+   "cat": "hospital",
+   "lat": -32.070184,
+   "lng": 115.846392
+  },
+  {
+   "name": "Murdoch Station",
+   "cat": "train",
+   "lat": -32.0681,
+   "lng": 115.8406
+  },
+  {
+   "name": "The Glade",
+   "cat": "park",
+   "lat": -32.090623,
+   "lng": 115.801324
+  }
+ ]
+}
