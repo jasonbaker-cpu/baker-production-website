@@ -1,0 +1,11 @@
+  level DJI_20261212151315_0060_D.JPG -1.07 deg  (n 70 / 78 )
+  level DJI_20261212151328_0061_D.JPG -0.27 deg  (n 75 / 78 )
+  level DJI_20261212151342_0062_D.JPG -0.24 deg  (n 75 / 80 )
+  kept 0
+  kept 2
+batch/33_middleton_st/lvl/DJI_20261212151315_0060_D.JPG {'lat': -32.0, 'lng': 116.0, 'f35': 25.0, 'h': 64.7, 'yaw': -133.6, 'pitch': -17.7, 'roll': 0.4, 'fromGimbal': 1, 'ready': 1} [('House', 1512, 1569, 'right'), ('Belmont Forum', 2102, 399, 'left'), ('Faulkner Park', 2666, 408, 'left')]
+batch/33_middleton_st/lvl/DJI_20261212151328_0061_D.JPG {'lat': -32.0, 'lng': 116.0, 'f35': 25.5, 'h': 62.8, 'yaw': -96.0, 'pitch': -18.9, 'roll': -0.5, 'fromGimbal': 1, 'ready': 1} [('House', 1468, 1494, 'right'), ('Belmont Forum', 616, 338, 'right'), ('Miles Park', 1436, 375, 'left'), ('Notre Dame Primary School', 2014, 374, 'right')]
+batch/33_middleton_st/lvl/DJI_20261212151342_0062_D.JPG {'lat': -32.0, 'lng': 116.0, 'f35': 24.0, 'h': 61.9, 'yaw': -155.9, 'pitch': -19.3, 'roll': -0.3, 'fromGimbal': 1, 'ready': 1} [('House', 1414, 1443, 'right')]
+batch/33_middleton_st/lvl/DJI_20261212151434_0063_D.JPG {'lat': -32.0, 'lng': 116.0, 'f35': 25.5, 'h': 58.2, 'yaw': 26.2, 'pitch': -15.5, 'roll': -1.2, 'fromGimbal': 1, 'ready': 1} []
+batch/33_middleton_st/lvl/DJI_20261212151450_0064_D.JPG {'lat': -32.0, 'lng': 116.0, 'f35': 24.4, 'h': 60.2, 'yaw': -45.7, 'pitch': -15.8, 'roll': -0.7, 'fromGimbal': 1, 'ready': 1} [('House', 1518, 1605, 'right'), ('Middleton Park', 2631, 849, 'left'), ('Belmay Primary School', 2088, 528, 'left')]
+errors []

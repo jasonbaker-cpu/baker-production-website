@@ -1,0 +1,5 @@
+33_middleton_st__nadir: no side lengths from a plan - top-down shows NO side numbers. Add 'lens' (exact plan figures, edge order) and rerun.
+33_middleton_st__nadir2: no side lengths from a plan - top-down shows NO side numbers. Add 'lens' (exact plan figures, edge order) and rerun.
+33_middleton_st__nadir: no side lengths from a plan - top-down shows NO side numbers. Add 'lens' (exact plan figures, edge order) and rerun.
+33_middleton_st__nadir2: no side lengths from a plan - top-down shows NO side numbers. Add 'lens' (exact plan figures, edge order) and rerun.
+33_middleton_st__nadir2: no side lengths from a plan - top-down shows NO side numbers. Add 'lens' (exact plan figures, edge order) and rerun.

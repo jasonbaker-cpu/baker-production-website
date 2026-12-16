@@ -1,0 +1,197 @@
+[
+ {
+  "map": "batch/94_welshpool_rd/94_welshpool_rd_places.json",
+  "agency": "vast",
+  "must": [
+   "Perth CBD",
+   "Perth Airport",
+   "Leach Hwy",
+   "Tonkin Hwy",
+   "Roe Hwy",
+   "Orrong Rd",
+   "Albany Hwy",
+   "Kewdale Freight Terminal",
+   "Kewdale",
+   "Oats Street Station",
+   "Westfield Carousel"
+  ],
+  "skip": [
+   "Crown Perth"
+  ],
+  "perPhoto": 4,
+  "storeys": 1,
+  "roof": {
+   "ll": [
+    -31.993718,
+    115.926028
+   ]
+  },
+  "noArea": "Commercial complex, booking gives no land size and no title/plan for 94; pins only",
+  "slug": "94_welshpool_rd",
+  "photos": [
+   "batch/94_welshpool_rd/lvl/dji_fly_20261208_103724_0133_1796728525483_photo.jpg",
+   "batch/94_welshpool_rd/lvl/dji_fly_20261208_103754_0134_1796728524620_photo.jpg",
+   "batch/94_welshpool_rd/lvl/dji_fly_20261208_103822_0135_1796728523848_photo.jpg",
+   "batch/94_welshpool_rd/lvl/dji_fly_20261208_103908_0136_1796728522940_photo.jpg",
+   "batch/94_welshpool_rd/lvl/dji_fly_20261208_103946_0137_1796728522203_photo.jpg",
+   "batch/94_welshpool_rd/lvl/dji_fly_20261208_104034_0138_1796728521317_photo.jpg",
+   "batch/94_welshpool_rd/lvl/dji_fly_20261208_104042_0139_1796728520458_photo.jpg",
+   "batch/94_welshpool_rd/lvl/dji_fly_20261208_104124_0140_1796728519667_photo.jpg",
+   "batch/94_welshpool_rd/lvl/dji_fly_20261208_104202_0141_1796728518729_photo.jpg",
+   "batch/94_welshpool_rd/lvl/dji_fly_20261208_104306_0142_1796728517961_photo.jpg"
+  ],
+  "poly": null,
+  "cams": {},
+  "steps": {
+   "batch/94_welshpool_rd/lvl/dji_fly_20261208_103754_0134_1796728524620_photo.jpg": {
+    "ticks": [
+     "Perth CBD",
+     "Oats Street Station",
+     "Albany Hwy"
+    ]
+   },
+   "batch/94_welshpool_rd/lvl/dji_fly_20261208_104306_0142_1796728517961_photo.jpg": {
+    "ticks": [
+     "Perth CBD",
+     "Oats Street Station",
+     "Albany Hwy"
+    ]
+   }
+  }
+ },
+ {
+  "map": "batch/94_welshpool_rd/94_welshpool_rd_places.json",
+  "agency": "vast",
+  "must": [
+   "Perth CBD",
+   "Perth Airport",
+   "Leach Hwy",
+   "Tonkin Hwy",
+   "Roe Hwy",
+   "Orrong Rd",
+   "Albany Hwy",
+   "Kewdale Freight Terminal",
+   "Kewdale",
+   "Oats Street Station",
+   "Westfield Carousel"
+  ],
+  "skip": [
+   "Crown Perth"
+  ],
+  "perPhoto": 4,
+  "storeys": 1,
+  "roof": {
+   "ll": [
+    -31.993718,
+    115.926028
+   ]
+  },
+  "noArea": "Commercial complex, booking gives no land size and no title/plan for 94; pins only",
+  "slug": "94_welshpool_rd__nadir",
+  "photos": [
+   "batch/94_welshpool_rd/jpg/dji_fly_20261208_103424_0127_1796728530044_photo.jpg"
+  ],
+  "poly": null,
+  "full": 1,
+  "snap": {
+   "on": true,
+   "mode": "ridge",
+   "sc": 0.0,
+   "R": 2.5,
+   "rot": 3
+  },
+  "edgeOff": {},
+  "cams": {},
+  "gridAng": 0.05
+ },
+ {
+  "map": "batch/94_welshpool_rd/94_welshpool_rd_places.json",
+  "agency": "vast",
+  "must": [
+   "Perth CBD",
+   "Perth Airport",
+   "Leach Hwy",
+   "Tonkin Hwy",
+   "Roe Hwy",
+   "Orrong Rd",
+   "Albany Hwy",
+   "Kewdale Freight Terminal",
+   "Kewdale",
+   "Oats Street Station",
+   "Westfield Carousel"
+  ],
+  "skip": [
+   "Crown Perth"
+  ],
+  "perPhoto": 4,
+  "storeys": 1,
+  "roof": {
+   "ll": [
+    -31.993718,
+    115.926028
+   ]
+  },
+  "noArea": "Commercial complex, booking gives no land size and no title/plan for 94; pins only",
+  "slug": "94_welshpool_rd__nadir2",
+  "photos": [
+   "batch/94_welshpool_rd/jpg/dji_fly_20261208_103528_0128_1796728529242_photo.jpg"
+  ],
+  "poly": null,
+  "full": 1,
+  "snap": {
+   "on": true,
+   "mode": "ridge",
+   "sc": 0.0,
+   "R": 2.5,
+   "rot": 3
+  },
+  "edgeOff": {},
+  "cams": {},
+  "gridAng": -0.0
+ },
+ {
+  "map": "batch/94_welshpool_rd/94_welshpool_rd_places.json",
+  "agency": "vast",
+  "must": [
+   "Perth CBD",
+   "Perth Airport",
+   "Leach Hwy",
+   "Tonkin Hwy",
+   "Roe Hwy",
+   "Orrong Rd",
+   "Albany Hwy",
+   "Kewdale Freight Terminal",
+   "Kewdale",
+   "Oats Street Station",
+   "Westfield Carousel"
+  ],
+  "skip": [
+   "Crown Perth"
+  ],
+  "perPhoto": 4,
+  "storeys": 1,
+  "roof": {
+   "ll": [
+    -31.993718,
+    115.926028
+   ]
+  },
+  "noArea": "Commercial complex, booking gives no land size and no title/plan for 94; pins only",
+  "slug": "94_welshpool_rd__nadir3",
+  "photos": [
+   "batch/94_welshpool_rd/jpg/dji_fly_20261208_103550_0130_1796728527724_photo.jpg"
+  ],
+  "poly": null,
+  "full": 1,
+  "snap": {
+   "on": true,
+   "mode": "ridge",
+   "sc": 0.0,
+   "R": 2.5,
+   "rot": 3
+  },
+  "edgeOff": {},
+  "cams": {},
+  "gridAng": 0.15
+ }
+]

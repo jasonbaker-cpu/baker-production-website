@@ -1,0 +1,28 @@
+  level DJI_20261212151315_0060_D.JPG -1.07 deg  (n 70 / 78 )
+   NAMES [['Miles Park', 'park · 1.1 kmW'], ['Belmont Forum', 'shopping · 1.8 kmSW'], ['Faulkner Park', 'park · 1.8 kmW'], ['Curtin University', 'landmark · 7.8 kmSW'], ['Perth Zoo', 'landmark · 9.5 kmW'], ['The University of Western Australia', 'landmark · 12.8 kmW'], ['Westfield Booragoon', 'landmark · 13.9 kmSW'], ['Fiona Stanley Hospital', 'landmark · 16.0 kmSW'], ['Cottesloe Beach', 'landmark · 19.4 kmW'], ['Fremantle Markets', 'landmark · 22.1 kmSW']]
+   try Belmont Forum [('House', 'right', False), ('Belmont Foru', 'left', False)]
+   try Miles Park [('House', 'right', False), ('Belmont Foru', 'left', False), ('Miles Park', 'left', True)]
+   try Faulkner Park [('House', 'right', False), ('Belmont Foru', 'left', False), ('Faulkner Par', 'left', False)]
+  kept 2
+  level DJI_20261212151328_0061_D.JPG -0.27 deg  (n 75 / 78 )
+   NAMES [['Notre Dame Catholic Primary School', 'school · 1.1 kmW'], ['Miles Park', 'park · 1.1 kmW'], ['Belmont Forum', 'shopping · 1.8 kmSW'], ['Faulkner Park', 'park · 1.8 kmW'], ['Crown Perth', 'landmark · 5.4 kmW'], ['Optus Stadium', 'landmark · 6.0 kmW'], ['Matagarup Bridge', 'landmark · 6.4 kmW'], ['Perth CBD', 'landmark · 9.0 kmW'], ['Elizabeth Quay', 'landmark · 9.0 kmW'], ['RAC Arena', 'landmark · 9.5 kmW'], ['Perth Zoo', 'landmark · 9.5 kmW'], ['Kings Park', 'landmark · 11.3 kmW'], ['The University of Western Australia', 'landmark · 12.8 kmW'], ['Westfield Booragoon', 'landmark · 13.9 kmSW'], ['Cottesloe Beach', 'landmark · 19.4 kmW'], ['Scarborough Beach', 'landmark · 19.9 kmW'], ['Fremantle Markets', 'landmark · 22.1 kmSW']]
+   try Notre Dame Catholic Primary School [('House', 'right', False), ('Notre Dame C', 'right', True)]
+   try Belmont Forum [('House', 'right', False), ('Belmont Foru', 'right', False)]
+   try Miles Park [('House', 'right', False), ('Belmont Foru', 'right', True), ('Miles Park', 'left', True)]
+   try Faulkner Park [('House', 'right', False), ('Belmont Foru', 'right', True), ('Faulkner Par', 'right', True)]
+  kept 1
+  level DJI_20261212151342_0062_D.JPG -0.24 deg  (n 75 / 80 )
+   NAMES [['Westfield Carousel', 'landmark · 7.0 kmS'], ['Curtin University', 'landmark · 7.8 kmSW'], ['Westfield Booragoon', 'landmark · 13.9 kmSW'], ['Fiona Stanley Hospital', 'landmark · 16.0 kmSW']]
+  kept 0
+   NAMES [['Middleton Park', 'park · 250 mN'], ['Belmay Primary School', 'school · 980 mNW'], ['Notre Dame Catholic Primary School', 'school · 1.1 kmW'], ['Karrinyup Shopping Centre', 'landmark · 18.7 kmNW'], ['Scarborough Beach', 'landmark · 19.9 kmW'], ['Hillarys Boat Harbour', 'landmark · 25.0 kmNW']]
+   try Middleton Park [('House', 'right', False), ('Middleton Pa', 'left', False)]
+   try Belmay Primary School [('House', 'right', False), ('Middleton Pa', 'left', False), ('Belmay Prima', 'left', False)]
+   try Notre Dame Catholic Primary School [('House', 'right', False), ('Middleton Pa', 'left', False), ('Belmay Prima', 'left', False), ('Notre Dame C', 'right', True)]
+  kept 2
+SKY [{"h":2000,"hz":[324,315,305,296,287,278],"lt":[309,300,293,284,273,264],"refY":[227,230]},{"h":2000,"hz":[268,269,271,273,275,277],"lt":[262,261,262,264,263,263],"refY":[224,231]},{"h":2000,"hz":[308,305,303,300,297,295],"lt":[290,292,293,291,278,282],"refY":[234,243]},{"h":2000,"hz":[296,296,296,296,296,296],"lt":[279,282,286,286,275,282],"refY":[234,244]},{"h":2000,"hz":[227,225,223,221,218,216],"lt":[215,210,211,208,202,200],"refY":[228,232]},{"h":2000,"hz":[235,232,229,227,224,222],"lt":[205,201,204,205,199,199],"refY":[225,230]},{"h":2000,"hz":[468,494,520,545,571,597],"lt":[415,483,502,536,530,583],"refY":[217,216]},{"h":2000,"hz":[411,412,414,416,418,420],"lt":[403,405,406,405,404,406],"refY":[238,242]}] [{"ydet":296,"geo":323,"bandTex":0},{"yC":296,"yT":37,"geo":323,"geoOk":false},{"ydet":273,"geo":323,"bandTex":0},{"yC":273,"yT":33,"geo":323,"geoOk":false},{"ydet":300,"geo":384,"bandTex":0},{"yC":300,"yT":132,"geo":384,"geoOk":false},{"ydet":296,"geo":384,"bandTex":0},{"yC":296,"yT":76,"geo":384,"geoOk":false},{"ydet":221,"geo":319,"bandTex":0},{"yC":221,"yT":21,"geo":319,"geoOk":false},{"ydet":227,"geo":319,"bandTex":0},{"yC":227,"yT":18,"geo":319,"geoOk":false},{"ydet":545,"geo":499,"bandTex":23.14},{"yC":545,"yT":391,"geo":499,"geoOk":false},{"ydet":416,"geo":499,"bandTex":0},{"yC":416,"yT":14,"geo":499,"geoOk":false}]
+batch/33_middleton_st/lvl/DJI_20261212151315_0060_D.JPG {'lat': -32.0, 'lng': 116.0, 'f35': 25.0, 'h': 64.7, 'yaw': -133.6, 'pitch': -17.7, 'roll': 0.4, 'fromGimbal': 1, 'ready': 1} [('House', 1512, 1569, 'right'), ('Belmont Forum', 2102, 399, 'left'), ('Faulkner Park', 2666, 408, 'left')]
+batch/33_middleton_st/lvl/DJI_20261212151328_0061_D.JPG {'lat': -32.0, 'lng': 116.0, 'f35': 25.5, 'h': 62.8, 'yaw': -96.0, 'pitch': -18.9, 'roll': -0.5, 'fromGimbal': 1, 'ready': 1} [('House', 1468, 1494, 'right'), ('Belmont Forum', 616, 338, 'right')]
+batch/33_middleton_st/lvl/DJI_20261212151342_0062_D.JPG {'lat': -32.0, 'lng': 116.0, 'f35': 24.0, 'h': 61.9, 'yaw': -155.9, 'pitch': -19.3, 'roll': -0.3, 'fromGimbal': 1, 'ready': 1} [('House', 1414, 1443, 'right')]
+batch/33_middleton_st/lvl/DJI_20261212151434_0063_D.JPG {'lat': -32.0, 'lng': 116.0, 'f35': 25.5, 'h': 58.2, 'yaw': 26.2, 'pitch': -15.5, 'roll': -1.2, 'fromGimbal': 1, 'ready': 1} []
+batch/33_middleton_st/lvl/DJI_20261212151450_0064_D.JPG {'lat': -32.0, 'lng': 116.0, 'f35': 24.4, 'h': 60.2, 'yaw': -45.7, 'pitch': -15.8, 'roll': -0.7, 'fromGimbal': 1, 'ready': 1} [('House', 1518, 1605, 'right'), ('Middleton Park', 2631, 849, 'left'), ('Belmay Primary School', 2088, 528, 'left')]
+errors []

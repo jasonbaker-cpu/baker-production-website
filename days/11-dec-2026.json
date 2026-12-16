@@ -1,0 +1,57 @@
+{
+ "label": "Fri 11 Dec 2026",
+ "jobs": [
+  {
+   "slug": "33_middleton_st",
+   "addr": "33 Middleton St, Cloverdale WA 6105",
+   "who": "Devon Kelly \u00b7 Laurie Kelly",
+   "agency": "black",
+   "photos": "batch/33_middleton_st/jpg",
+   "map": "batch/33_middleton_st/33_middleton_st_places.json",
+   "poly": [
+    [
+     -31.957407875324847,
+     115.95206060370258
+    ],
+    [
+     -31.957110683961744,
+     115.9524100314176
+    ],
+    [
+     -31.957227735340645,
+     115.95254664275735
+    ],
+    [
+     -31.957524760705205,
+     115.95219740904302
+    ]
+   ],
+   "must": [
+    "Middleton Park",
+    "Belmay Primary School",
+    "Notre Dame Primary School",
+    "Belmont Forum",
+    "Miles Park",
+    "Faulkner Park"
+   ],
+   "area": 855,
+   "areaSource": "agent (Devon Kelly, Laurie Kelly) land size 855 m2 in booking 9 Dec 2026; cadastre ~851 m2 (SLIP)",
+   "lga": "BELMONT, CITY OF",
+   "zone": "R20",
+   "zoneSource": "WA Planning (SLIP DPLH-070/071) City of Belmont LPS No. 15: Residential R20",
+   "nadirPick": [
+    "_0058_",
+    "_0059_"
+   ],
+   "notes": "Booking (9 Dec): Social Media Lite Package (Sales Photography, Floorplan, Aerial / Drone, Social Media Walkthrough, Interior Virtual Tour). Strata: No. Land size 855 m2 (agent). Title and land plan: agent said he'd email them - never arrived, so outline from the cadastre only, no side lengths. Boundaries/land features to mark: MIDDLETON PARK, BELMAY PRIMARY, NOTRE DAME PRIMARY, BELMONT FORUM, MILES PARK, FAULKNER PARK. Shot by Lee 11 Dec.",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Lee/11-12-2026/33 Middleton St, Cloverdale WA 6105, Australia/Aerial - Drone Photography",
+   "docs": [],
+   "steps": {},
+   "edgeOffs": {
+    "33_middleton_st__nadir2": {
+     "2": -0.4
+    }
+   }
+  }
+ ]
+}

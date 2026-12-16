@@ -451,6 +451,7 @@ use the boundary figure, and DJI gimbal yaw can be ~36° off flight yaw on top-d
 
 ## Laurie Kelly top-downs (7 Dec 2026, Jason/Devon)
 - Every Laurie Kelly job (lauriekelly.com.au → `black`, or `lk` board): RED lot outline (#E2181C), no blur outside, bold white m² and, under it, the zoning code (e.g. R20). Matches Devon's 31 Middleton finals.
+- **16 Dec 2026 — Laurie Kelly layout changed (Leo Unasa / Devon's example, 44 Epsom Ave; Jason told Leo yes by email 16 Dec):** from 16 Dec every Laurie Kelly top-down uses the new look, built into the editor (`AGENCIES.black` / `lk` → `lkStyle:true`): thick RED outline with a WHITE line either side (white/red/white, red ≈ 6 px per 1000 px of width), side lengths in light rounded boxes with dark text (inside the lot), and the lot label as ONE light rounded box: street number in red (`#33`, `#1/49`) over the m² in dark bold, over the R-code. Still no blur outside the lot, still the disclaimer. `t12.py` passes the street number to `addLot` (9th arg, `street_no(job)`); `aerial_audit.py` FAILs an LK label with no `num` from 16 Dec. Lot-split labels (LOT 1 / LOT 2 / TOTAL) take the same box style. Older published LK jobs keep their old look unless Jason asks for a re-do.
 - Zoning: set `"zone": "R20"` on the job in days/<day>.json, from the council IntraMaps zoning layer (same council source as land size). No confirmed zoning → leave `zone` out (m² only). Never guess an R-code.
 - Side lengths only from a plan/title as always (`lens`).
 

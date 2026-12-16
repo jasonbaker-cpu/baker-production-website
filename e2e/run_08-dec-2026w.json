@@ -1,0 +1,226 @@
+[
+ {
+  "map": "batch/1_49_welshpool_rd/1_49_welshpool_rd_places.json",
+  "agency": "vast",
+  "must": [
+   "Perth CBD",
+   "Perth Airport",
+   "Leach Hwy",
+   "Tonkin Hwy",
+   "Roe Hwy",
+   "Orrong Rd",
+   "Albany Hwy",
+   "Kewdale Freight Terminal",
+   "Kewdale",
+   "Oats Street Station",
+   "Westfield Carousel"
+  ],
+  "storeys": 1,
+  "noArea": "Strata unit (Lot 1 on SP 14341) - no survey-strata lot and no land size from the agent; pins only",
+  "slug": "1_49_welshpool_rd",
+  "photos": [
+   "batch/1_49_welshpool_rd/lvl/dji_fly_20261208_110520_0149_1796728511738_photo.jpg",
+   "batch/1_49_welshpool_rd/lvl/dji_fly_20261208_110556_0150_1796728510934_photo.jpg",
+   "batch/1_49_welshpool_rd/lvl/dji_fly_20261208_110640_0151_1796728510175_photo.jpg",
+   "batch/1_49_welshpool_rd/lvl/dji_fly_20261208_110644_0152_1796728509444_photo.jpg",
+   "batch/1_49_welshpool_rd/lvl/dji_fly_20261208_110714_0153_1796728508736_photo.jpg",
+   "batch/1_49_welshpool_rd/lvl/dji_fly_20261208_110744_0154_1796728508020_photo.jpg",
+   "batch/1_49_welshpool_rd/lvl/dji_fly_20261208_110820_0155_1796728507150_photo.jpg",
+   "batch/1_49_welshpool_rd/lvl/dji_fly_20261208_110910_0156_1796728506293_photo.jpg",
+   "batch/1_49_welshpool_rd/lvl/dji_fly_20261208_110930_0157_1796728505458_photo.jpg",
+   "batch/1_49_welshpool_rd/lvl/dji_fly_20261208_110958_0158_1796728504534_photo.jpg"
+  ],
+  "poly": null,
+  "cams": {},
+  "steps": {
+   "batch/1_49_welshpool_rd/lvl/dji_fly_20261208_110520_0149_1796728511738_photo.jpg": {
+    "hz": [
+     0.124,
+     0.124
+    ]
+   },
+   "batch/1_49_welshpool_rd/lvl/dji_fly_20261208_110930_0157_1796728505458_photo.jpg": {
+    "hz": [
+     0.133,
+     0.138
+    ]
+   },
+   "batch/1_49_welshpool_rd/lvl/dji_fly_20261208_110958_0158_1796728504534_photo.jpg": {
+    "hz": [
+     0.126,
+     0.126
+    ]
+   },
+   "batch/1_49_welshpool_rd/lvl/dji_fly_20261208_110820_0155_1796728507150_photo.jpg": {
+    "ticks": [
+     "Perth CBD",
+     "Oats Street Station"
+    ]
+   }
+  },
+  "perPhoto": 4,
+  "skip": [
+   "Crown Perth"
+  ]
+ },
+ {
+  "map": "batch/1_49_welshpool_rd/1_49_welshpool_rd_places.json",
+  "agency": "vast",
+  "must": [
+   "Perth CBD",
+   "Perth Airport",
+   "Leach Hwy",
+   "Orrong Rd",
+   "Albany Hwy",
+   "Roe Hwy",
+   "Tonkin Hwy",
+   "Kewdale",
+   "Kewdale Freight Terminal",
+   "Oats Street Station",
+   "Westfield Carousel"
+  ],
+  "storeys": 1,
+  "noArea": "Strata unit (Lot 1 on SP 14341) - no survey-strata lot and no land size from the agent; pins only",
+  "slug": "1_49_welshpool_rd__nadir",
+  "photos": [
+   "batch/1_49_welshpool_rd/jpg/dji_fly_20261208_110226_0144_1796728516376_photo_r270.jpg"
+  ],
+  "poly": null,
+  "full": 1,
+  "snap": {
+   "on": true,
+   "mode": "ridge",
+   "sc": 0.0,
+   "R": 2.5,
+   "rot": 3
+  },
+  "edgeOff": {},
+  "cams": {
+   "batch/1_49_welshpool_rd/jpg/dji_fly_20261208_110226_0144_1796728516376_photo_r270.jpg": {
+    "yaw": -175.39999999999998,
+    "f35": 40.73176798368717
+   }
+  },
+  "gridAng": -0.1
+ },
+ {
+  "map": "batch/1_49_welshpool_rd/1_49_welshpool_rd_places.json",
+  "agency": "vast",
+  "must": [
+   "Perth CBD",
+   "Perth Airport",
+   "Leach Hwy",
+   "Orrong Rd",
+   "Albany Hwy",
+   "Roe Hwy",
+   "Tonkin Hwy",
+   "Kewdale",
+   "Kewdale Freight Terminal",
+   "Oats Street Station",
+   "Westfield Carousel"
+  ],
+  "storeys": 1,
+  "noArea": "Strata unit (Lot 1 on SP 14341) - no survey-strata lot and no land size from the agent; pins only",
+  "slug": "1_49_welshpool_rd__nadir2",
+  "photos": [
+   "batch/1_49_welshpool_rd/jpg/dji_fly_20261208_110404_0148_1796728512767_photo_r180_sq.jpg"
+  ],
+  "poly": null,
+  "full": 1,
+  "snap": {
+   "on": true,
+   "mode": "ridge",
+   "sc": 0.0,
+   "R": 2.5,
+   "rot": 3
+  },
+  "edgeOff": {},
+  "cams": {
+   "batch/1_49_welshpool_rd/jpg/dji_fly_20261208_110404_0148_1796728512767_photo_r180_sq.jpg": {
+    "yaw": -176.05000000000004,
+    "f35": 24.408458554986233
+   }
+  },
+  "gridAng": 0.0
+ },
+ {
+  "map": "batch/1_49_welshpool_rd/1_49_welshpool_rd_places.json",
+  "agency": "vast",
+  "must": [
+   "Perth CBD",
+   "Perth Airport",
+   "Leach Hwy",
+   "Orrong Rd",
+   "Albany Hwy",
+   "Roe Hwy",
+   "Tonkin Hwy",
+   "Kewdale",
+   "Kewdale Freight Terminal",
+   "Oats Street Station",
+   "Westfield Carousel"
+  ],
+  "storeys": 1,
+  "noArea": "Strata unit (Lot 1 on SP 14341) - no survey-strata lot and no land size from the agent; pins only",
+  "slug": "1_49_welshpool_rd__nadir3",
+  "photos": [
+   "batch/1_49_welshpool_rd/jpg/dji_fly_20261208_110316_0145_1796728515624_photo_r270.jpg"
+  ],
+  "poly": null,
+  "full": 1,
+  "snap": {
+   "on": true,
+   "mode": "ridge",
+   "sc": 0.0,
+   "R": 2.5,
+   "rot": 3
+  },
+  "edgeOff": {},
+  "cams": {
+   "batch/1_49_welshpool_rd/jpg/dji_fly_20261208_110316_0145_1796728515624_photo_r270.jpg": {
+    "yaw": -176.39999999999998,
+    "f35": 40.73176798368717
+   }
+  },
+  "gridAng": -0.0
+ },
+ {
+  "map": "batch/1_49_welshpool_rd/1_49_welshpool_rd_places.json",
+  "agency": "vast",
+  "must": [
+   "Perth CBD",
+   "Perth Airport",
+   "Leach Hwy",
+   "Orrong Rd",
+   "Albany Hwy",
+   "Roe Hwy",
+   "Tonkin Hwy",
+   "Kewdale",
+   "Kewdale Freight Terminal",
+   "Oats Street Station",
+   "Westfield Carousel"
+  ],
+  "storeys": 1,
+  "noArea": "Strata unit (Lot 1 on SP 14341) - no survey-strata lot and no land size from the agent; pins only",
+  "slug": "1_49_welshpool_rd__nadir4",
+  "photos": [
+   "batch/1_49_welshpool_rd/jpg/dji_fly_20261208_111110_0159_1796728503688_photo_r90_sq.jpg"
+  ],
+  "poly": null,
+  "full": 1,
+  "snap": {
+   "on": true,
+   "mode": "ridge",
+   "sc": 0.0,
+   "R": 2.5,
+   "rot": 3
+  },
+  "edgeOff": {},
+  "cams": {
+   "batch/1_49_welshpool_rd/jpg/dji_fly_20261208_111110_0159_1796728503688_photo_r90_sq.jpg": {
+    "yaw": -174.55,
+    "f35": 41.422262912293014
+   }
+  },
+  "gridAng": 0.0
+ }
+]

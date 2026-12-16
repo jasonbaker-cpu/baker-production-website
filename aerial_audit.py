@@ -100,6 +100,8 @@ def audit_job(day, jd, dj, amap):
         if not polys: P('FAIL', tag, 'Laurie Kelly job without the red lot outline')
         for ph, t in areas:
             if '\n' not in (t.get('text') or ''): P(lv, tag, f'Laurie Kelly: R-code line missing under {t.get("text")!r} ({ph["name"][-20:]})')
+            if dday >= dt.date(2026, 12, 16) and not t.get('num') and not re.match(r'\s*(LOT|TOTAL)', t.get('text') or '', re.I) and re.match(r'\s*(?:[A-Za-z]{0,2}\d+[A-Za-z]?/)?\d+[A-Za-z]?\b', j.get('addr') or ''):
+                P('FAIL', tag, f'Laurie Kelly: street number missing in the lot label ({t.get("text")!r}); new layout needs #number above the m2 ({ph["name"][-20:]})')
     if tops and not polys and not j.get('noArea') and not re.search(r'^\d+_\d+_', slug):
         P('WARN', tag, 'house job with top-downs but no lot outline (strata/no map? say why in the day file)')
     for ph, t in areas:

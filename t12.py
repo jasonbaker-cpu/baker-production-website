@@ -8,6 +8,14 @@ ff=''.join(f"@font-face{{font-family:'Source Sans 3';font-weight:{w};src:url(dat
 srv=subprocess.Popen(['python3','-m','http.server','8765','--bind','127.0.0.1'],cwd=SP,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 time.sleep(1)
 JOBS=json.loads(sys.argv[1]) if len(sys.argv)>1 else []
+
+def street_no(job):
+    """16 Dec 2026 (Laurie Kelly reception, Devon's example): the lot label shows the street number in red above the m2 ('#44', '#1/49')."""
+    import re as _re
+    m = _re.match(r'\s*((?:[A-Za-z]{0,2}\d+[A-Za-z]?/)?\d+[A-Za-z]?)\b', str(job.get('addr') or ''))
+    return m.group(1) if m else ''
+
+
 async def drag(pg, paths):
     # real drag-and-drop: build File objects, fire dragenter/dragover/drop on the stage
     await pg.evaluate("""async (paths)=>{
@@ -153,7 +161,7 @@ async def main():
                     else: area=0; open('PLAN_FLAGS.txt','a').write(f"{job.get('slug')}: no plan land size - top-down shows NO m2. Add 'area' + 'areaSource' from the plan/title.\n"); print('  PLAN? no plan land size for', job.get('slug'))
                     wt=700   # Jason (25 Oct): bold Open Sans lot size with a real ² (like his 195m² example)
                     rg = job.get('reg',{}).get(ph,[0,0])
-                    ok = await pg.evaluate("([ll,a,b,l,ar,w,px,z])=>window.__bae.addLot(ll,a,b,l,ar,w,px,z)", [ll, rg[0], rg[1], lens, area, wt, job.get('pxpoly'), job.get('zone') or '']); print('  lot', ph, ok, area, lens, 'squared', await pg.evaluate("[window.__yawFix, window.__squared]"))
+                    ok = await pg.evaluate("([ll,a,b,l,ar,w,px,z,n])=>window.__bae.addLot(ll,a,b,l,ar,w,px,z,n)", [ll, rg[0], rg[1], lens, area, wt, job.get('pxpoly'), job.get('zone') or '', street_no(job)]); print('  lot', ph, ok, area, lens, 'squared', await pg.evaluate("[window.__yawFix, window.__squared]"))
                     # 9 Dec (Jason, 2/31 Birchley: agent had to ask for the shared driveway): strata jobs draw every common
                     # property area the lot uses (driveway / accessway) from the plan - day-file "cp": [{"ll":[[lat,lng],...], "label":"Common Property Driveway"}]
                     if ok and job.get('cp'):

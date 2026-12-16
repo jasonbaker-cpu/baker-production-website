@@ -1,0 +1,66 @@
+[
+ {
+  "map": "batch/1_49_welshpool_rd/1_49_welshpool_rd_places.json",
+  "agency": "grey",
+  "must": [
+   "Perth CBD",
+   "Perth Airport",
+   "Leach Hwy",
+   "Tonkin Hwy",
+   "Roe Hwy",
+   "Orrong Rd",
+   "Albany Hwy",
+   "Kewdale Freight Terminal",
+   "Kewdale",
+   "Oats Street Station",
+   "Westfield Carousel"
+  ],
+  "storeys": 1,
+  "noArea": "Strata unit (Lot 1 on SP 14341) - no survey-strata lot and no land size from the agent; pins only",
+  "slug": "1_49_welshpool_rd",
+  "photos": [
+   "batch/1_49_welshpool_rd/lvl/dji_fly_20261208_110520_0149_1796728511738_photo.jpg",
+   "batch/1_49_welshpool_rd/lvl/dji_fly_20261208_110556_0150_1796728510934_photo.jpg",
+   "batch/1_49_welshpool_rd/lvl/dji_fly_20261208_110640_0151_1796728510175_photo.jpg",
+   "batch/1_49_welshpool_rd/lvl/dji_fly_20261208_110644_0152_1796728509444_photo.jpg",
+   "batch/1_49_welshpool_rd/lvl/dji_fly_20261208_110714_0153_1796728508736_photo.jpg",
+   "batch/1_49_welshpool_rd/lvl/dji_fly_20261208_110744_0154_1796728508020_photo.jpg",
+   "batch/1_49_welshpool_rd/lvl/dji_fly_20261208_110820_0155_1796728507150_photo.jpg",
+   "batch/1_49_welshpool_rd/lvl/dji_fly_20261208_110910_0156_1796728506293_photo.jpg",
+   "batch/1_49_welshpool_rd/lvl/dji_fly_20261208_110930_0157_1796728505458_photo.jpg",
+   "batch/1_49_welshpool_rd/lvl/dji_fly_20261208_110958_0158_1796728504534_photo.jpg"
+  ],
+  "poly": null,
+  "cams": {},
+  "steps": {
+   "batch/1_49_welshpool_rd/lvl/dji_fly_20261208_110520_0149_1796728511738_photo.jpg": {
+    "hz": [
+     0.124,
+     0.124
+    ]
+   },
+   "batch/1_49_welshpool_rd/lvl/dji_fly_20261208_110930_0157_1796728505458_photo.jpg": {
+    "hz": [
+     0.133,
+     0.138
+    ]
+   },
+   "batch/1_49_welshpool_rd/lvl/dji_fly_20261208_110958_0158_1796728504534_photo.jpg": {
+    "hz": [
+     0.126,
+     0.126
+    ]
+   },
+   "batch/1_49_welshpool_rd/lvl/dji_fly_20261208_110820_0155_1796728507150_photo.jpg": {
+    "ticks": [
+     "Perth CBD",
+     "Oats Street Station"
+    ]
+   }
+  },
+  "perPhoto": 4,
+  "skip": [
+   "Crown Perth"
+  ]
+ }
+]
