@@ -1,0 +1,65 @@
+{
+ "sat": "sat/sumich_loc",
+ "house": [
+  -32.108166,
+  115.773845
+ ],
+ "W": 3000,
+ "aspect": 1.6,
+ "places": [
+  {
+   "name": "Stargate Shopping Centre",
+   "lat": -32.1153166,
+   "lng": 115.78321170000001,
+   "icon": "mall"
+  },
+  {
+   "name": "Beale Park",
+   "lat": -32.100401999999995,
+   "lng": 115.7777067,
+   "icon": "park"
+  },
+  {
+   "name": "Phoenix Shopping Centre",
+   "lat": -32.0972575,
+   "lng": 115.78413049999999,
+   "icon": "mall"
+  },
+  {
+   "name": "Coogee Jetty",
+   "lat": -32.111716699999995,
+   "lng": 115.7621918,
+   "icon": "beach"
+  },
+  {
+   "name": "Port Coogee Village Shopping Centre",
+   "lat": -32.103181899999996,
+   "lng": 115.76254030000001,
+   "icon": "mall"
+  },
+  {
+   "name": "Coogee Beach",
+   "lat": -32.1184837,
+   "lng": 115.76168,
+   "icon": "beach"
+  },
+  {
+   "name": "Woodlands Park",
+   "lat": -32.103094,
+   "lng": 115.775932,
+   "icon": "park"
+  },
+  {
+   "name": "Market Garden Swamp Reserve",
+   "lat": -32.112747,
+   "lng": 115.779074,
+   "icon": "park"
+  },
+  {
+   "name": "Len McTaggart Park",
+   "lat": -32.113399,
+   "lng": 115.766565,
+   "icon": "park"
+  }
+ ]
+}

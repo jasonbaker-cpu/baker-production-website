@@ -1,0 +1,247 @@
+{
+ "label": "Wed 16 Dec 2026",
+ "jobs": [
+  {
+   "slug": "55_deller_dr",
+   "addr": "55 Deller Dr, Bibra Lake WA 6163",
+   "who": "Amelié Blanco Bernabeu · Raspa Property Group",
+   "agency": "charcoal",
+   "photos": "batch/55_deller_dr/jpg",
+   "map": "batch/55_deller_dr/55_deller_dr_places.json",
+   "poly": [
+    [
+     -32.09252806,
+     115.80522037
+    ],
+    [
+     -32.09227768,
+     115.80562492
+    ],
+    [
+     -32.09238786,
+     115.80571253
+    ],
+    [
+     -32.09269485,
+     115.80541419
+    ],
+    [
+     -32.09262347,
+     115.80530852
+    ]
+   ],
+   "lens": [
+    "47.21m",
+    "14.75m",
+    "44.18m",
+    "12.73m",
+    "13.46m"
+   ],
+   "area": 940,
+   "areaSource": "title CT 1974/654, Lot 123 on Plan 19258 (agent emailed 16 Dec)",
+   "lga": "COCKBURN, CITY OF",
+   "nadirSplit": 1,
+   "nadirPick": [
+    "_0347_",
+    "_0346_"
+   ],
+   "streetRot": {
+    "55_deller_dr__nadir": 0,
+    "55_deller_dr__nadir2": 0
+   },
+   "notes": "Booking: Social Media Lite Package. Amenities or features to highlight: -. Strata: -. Land size: -. Specific boundaries or land features to mark: -. Title docs emailed by the agent 16 Dec (CT 1974/654, Lot 123 on Plan 19258, 940 m2). Shot by Jason 16 Dec.",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/16-12-2026/55 Deller Dr, Bibra Lake WA 6163, Australia/Aerial - Drone Photography",
+   "docs": [],
+   "steps": {},
+   "lensScale": 0.75,
+   "noSquare": true
+  },
+  {
+   "slug": "lot506_verna_ct",
+   "addr": "Lot 506/102 Verna Ct, Cockburn Central WA 6164",
+   "who": "Lucy Deng · Ausvision Realty",
+   "agency": "ausvision",
+   "photos": "batch/lot506_verna_ct/jpg",
+   "map": "batch/lot506_verna_ct/lot506_verna_ct_places.json",
+   "noArea": "new estate: Landgate cadastre still shows the old parent lot; the sales-contract site plan gives 225 m2 but no surveyed lot to place",
+   "nadirSplit": 1,
+   "nadirMax": 3,
+   "nadirPick": [
+    "_0185.",
+    "_0189.",
+    "_0175."
+   ],
+   "streetRot": {
+    "lot506_verna_ct__nadir": 180,
+    "lot506_verna_ct__nadir2": 0,
+    "lot506_verna_ct__nadir3": 0
+   },
+   "notes": "Booking: amenities/features, strata, land size and boundaries all \"-\". Agent sent the sales-contract site plan (Lot 506 and Lot 507, 225 m2 each, mirrored pair). Shot by Jason 16 Dec (first flight 11:21-11:30).",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/16-12-2026/Lot 506, 102 Verna Court, Cockburn Central, Western Australia 6164, AU/Aerial - Drone Photography",
+   "docs": [],
+   "steps": {}
+  },
+  {
+   "slug": "lot507_verna_ct",
+   "addr": "Lot 507/102 Verna Ct, Cockburn Central WA 6164",
+   "who": "Lucy Deng · Ausvision Realty",
+   "agency": "ausvision",
+   "photos": "batch/lot507_verna_ct/jpg",
+   "map": "batch/lot507_verna_ct/lot507_verna_ct_places.json",
+   "noArea": "new estate: Landgate cadastre still shows the old parent lot; the sales-contract site plan gives 225 m2 but no surveyed lot to place",
+   "nadirSplit": 1,
+   "nadirMax": 3,
+   "nadirPick": [
+    "_0186.",
+    "_0187.",
+    "_0188."
+   ],
+   "streetRot": {
+    "lot507_verna_ct__nadir": 180,
+    "lot507_verna_ct__nadir2": 0,
+    "lot507_verna_ct__nadir3": 0
+   },
+   "notes": "Booking: amenities/features, strata, land size and boundaries all \"-\". Agent sent the sales-contract site plan (Lot 506 and Lot 507, 225 m2 each, mirrored pair). Shot by Jason 16 Dec (second flight 12:43-12:47 plus top-downs 0186-0188).",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/16-12-2026/lot 507-102 verna court, cockburn central, western australia 6164, au/Aerial - Drone Photography",
+   "docs": [],
+   "steps": {}
+  },
+  {
+   "slug": "7_60_villena_pde",
+   "addr": "7/60 Villena Pde, Alkimos WA 6038",
+   "who": "Brodie Morris · Professionals Northern Coast",
+   "agency": "flags-p",
+   "photos": "batch/7_60_villena_pde/jpg",
+   "map": "batch/7_60_villena_pde/7_60_villena_pde_places.json",
+   "poly": [
+    [
+     -31.62542187,
+     115.70314782
+    ],
+    [
+     -31.62543595,
+     115.70316662
+    ],
+    [
+     -31.62552316,
+     115.70328302
+    ],
+    [
+     -31.62552656,
+     115.70327955
+    ],
+    [
+     -31.62556261,
+     115.70324265
+    ],
+    [
+     -31.62552697,
+     115.70319507
+    ],
+    [
+     -31.62553572,
+     115.70318611
+    ],
+    [
+     -31.62552748,
+     115.70315351
+    ],
+    [
+     -31.62559179,
+     115.70308768
+    ],
+    [
+     -31.62554356,
+     115.70302329
+    ],
+    [
+     -31.62553724,
+     115.70302976
+    ],
+    [
+     -31.62547957,
+     115.70308877
+    ]
+   ],
+   "area": 203,
+   "areaSource": "agent (Brodie Morris) land size 203 m2 in booking; Landgate survey-strata lot shape ~202.6 m2",
+   "lga": "WANNEROO, CITY OF",
+   "cpNone": "no strata plan supplied (booking says strata: No)",
+   "must": [
+    "Alkimos Primary School"
+   ],
+   "nadirSplit": 1,
+   "nadirPick": [
+    "_0386_",
+    "_0387_"
+   ],
+   "streetRot": {
+    "7_60_villena_pde__nadir": 180,
+    "7_60_villena_pde__nadir2": 0
+   },
+   "notes": "Booking: Floorplan or Drone = Drone. Strata: -No. Land size: -203. Title/land plan: not yet. Specific boundaries or land features to mark: -school over the road. Shot by Yanhua 16 Dec (DJI Fly JPGs, pose estimated against satellite).",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Yanhua chai/16-12-2026/7-60 Villena Parade, Alkimos WA 6038, Australia/Floorplan or Drone",
+   "docs": [],
+   "steps": {},
+   "storeys": 1,
+   "areaRoomy": 1
+  },
+  {
+   "slug": "25_sumich_gdns",
+   "addr": "25 Sumich Gdns, Coogee WA 6166",
+   "who": "Pina Ricciardi · Realty Plus",
+   "agency": "realty-plus",
+   "photos": "batch/25_sumich_gdns/jpg",
+   "map": "batch/25_sumich_gdns/25_sumich_gdns_places.json",
+   "poly": [
+    [
+     -32.10807564,
+     115.77368661
+    ],
+    [
+     -32.10807456,
+     115.7740045
+    ],
+    [
+     -32.10825605,
+     115.77400534
+    ],
+    [
+     -32.1082559,
+     115.77368744
+    ]
+   ],
+   "lens": [
+    "30.00m",
+    "20.13m",
+    "30.00m",
+    "19.99m"
+   ],
+   "area": 602,
+   "areaSource": "DP 401760 Lot 795 + title CT 2849/295",
+   "lga": "COCKBURN, CITY OF",
+   "twilight": true,
+   "skyPlate": "S",
+   "noMatch": 1,
+   "toEditor": true,
+   "editorReason": "twilight shoot (all dusk drone jobs go to the editor)",
+   "lot": "602 m² — 30.00 / 20.13 / 30.00 / 19.99 m (DP 401760 Lot 795, CT 2849/295)",
+   "nadirSplit": 1,
+   "nadirPick": [
+    "_0405_",
+    "_0406_"
+   ],
+   "streetRot": {
+    "25_sumich_gdns__nadir": 0,
+    "25_sumich_gdns__nadir2": 0
+   },
+   "notes": "Booking: Twilight Add-On. Amenities or features to highlight: -. Strata: -. Land size: -. Specific boundaries or land features to mark: -. Shot by Jason 16 Dec 19:35-19:38 (dusk).",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/16-12-2026/25 Sumich Gardens, Coogee WA 6166, Australia/Aerial - Drone Photography",
+   "docs": [],
+   "steps": {},
+   "edgeOff": {
+    "1": -1.3
+   }
+  }
+ ]
+}

@@ -94,6 +94,8 @@ async def main():
             if len(live)>10000: open(SP+'aerial-editor.html','w').write(live)
         except Exception as e: print('  WARN live editor fetch failed, using local aerial-editor.html:', e)
         html=open(SP+'aerial-editor.html').read()
+        html=html.replace('62*s*(sh.lensScale||1)','62*s*(sh.lensScale||window.__LENSSCALE||1)')
+        html=html.replace('if (best){ /* stays centred; only shrinks to fit */','if (best){ if (window.__AREAROOMY){ t.x=best[0]; t.y=best[1]; }   /* 17 Dec 2026: L-shaped lot (7/60 Villena) - centroid falls in the notch, day-file areaRoomy puts the m2 in the roomiest spot */')   # 17 Dec 2026: day-file 'lensScale' shrinks side-length labels (55 Deller: two short frontage edges overlapped)
         open(SP+'e2e/page.html','w').write('<!doctype html><html><head><meta charset=utf-8><style>'+ff+'html,body{margin:0}[hidden]{display:none!important}.toast{pointer-events:none!important}</style></head><body>'+html+'</body></html>')
         await pg.goto('http://127.0.0.1:8765/e2e/page.html')
         await pg.evaluate("Promise.all([document.fonts.load('400 40px \"Source Sans 3\"'),document.fonts.load('400 40px \"Open Sans\"'),document.fonts.load('700 40px \"Open Sans\"')])"); await pg.wait_for_timeout(800)
@@ -101,6 +103,8 @@ async def main():
         report={}; OBL=[]
         for job in JOBS:
             os.environ['PLAIN_JOB'] = '1' if job.get('plain') else ''
+            await pg.evaluate('v=>{window.__LENSSCALE=v}', job.get('lensScale'))
+            await pg.evaluate('v=>{window.__AREAROOMY=v}', job.get('areaRoomy'))
             await pg.click('#tabBtnPins')
             await pg.evaluate("o=>{window.__edgeOff=o}", job.get('edgeOff',{}))
             if job.get('snap'): await pg.evaluate("c=>{window.__snapCfg=c}", job['snap'])
