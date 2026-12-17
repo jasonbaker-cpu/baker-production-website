@@ -1,0 +1,79 @@
+{
+ "address": "5 Eaton Pl, Noranda WA 6062",
+ "lat": -31.86953,
+ "lng": 115.87961,
+ "pins": [
+  {
+   "name": "Westfield Galleria",
+   "cat": "regional shopping",
+   "lat": -31.8972,
+   "lng": 115.8992
+  },
+  {
+   "name": "The Square Mirrabooka",
+   "cat": "shopping",
+   "lat": -31.87126,
+   "lng": 115.86166
+  },
+  {
+   "name": "Noranda Shopping Village",
+   "cat": "shopping",
+   "lat": -31.87688,
+   "lng": 115.895369
+  },
+  {
+   "name": "Dianella Plaza",
+   "cat": "shopping",
+   "lat": -31.8955,
+   "lng": 115.8731
+  },
+  {
+   "name": "Malaga Central",
+   "cat": "shopping",
+   "lat": -31.850025,
+   "lng": 115.878548
+  },
+  {
+   "name": "Ballajura City Shopping Centre",
+   "cat": "shopping",
+   "lat": -31.840191,
+   "lng": 115.896319
+  },
+  {
+   "name": "Noranda Station",
+   "cat": "train",
+   "lat": -31.874526,
+   "lng": 115.917779
+  },
+  {
+   "name": "Morley Station",
+   "cat": "train",
+   "lat": -31.896032,
+   "lng": 115.920018
+  },
+  {
+   "name": "St Andrew's Grammar",
+   "cat": "school",
+   "lat": -31.871515,
+   "lng": 115.875263
+  },
+  {
+   "name": "Dianella Regional Open Space",
+   "cat": "regional park",
+   "lat": -31.886619,
+   "lng": 115.874912
+  },
+  {
+   "name": "Bunya Reserve",
+   "cat": "reserve",
+   "lat": -31.873464,
+   "lng": 115.880335
+  },
+  {
+   "name": "Catherine O'Neill Library",
+   "cat": "library",
+   "lat": -31.86394,
+   "lng": 115.86601
+  }
+ ]
+}

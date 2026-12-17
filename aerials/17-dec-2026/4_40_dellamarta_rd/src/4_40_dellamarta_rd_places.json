@@ -1,0 +1,109 @@
+{
+ "address": "4/40 Dellamarta Rd, Wangara WA 6065",
+ "lat": -31.78944,
+ "lng": 115.82176,
+ "pins": [
+  {
+   "name": "Perth CBD",
+   "cat": "landmark",
+   "lat": -31.9523,
+   "lng": 115.8613
+  },
+  {
+   "name": "Perth Airport",
+   "cat": "landmark",
+   "lat": -31.94132,
+   "lng": 115.974873
+  },
+  {
+   "name": "Wanneroo Rd",
+   "cat": "transport",
+   "lat": -31.791666,
+   "lng": 115.812834
+  },
+  {
+   "name": "Gnangara Rd",
+   "cat": "transport",
+   "lat": -31.798619,
+   "lng": 115.846739
+  },
+  {
+   "name": "Ocean Reef Rd",
+   "cat": "transport",
+   "lat": -31.783438,
+   "lng": 115.808909
+  },
+  {
+   "name": "Hepburn Ave",
+   "cat": "transport",
+   "lat": -31.820796,
+   "lng": 115.860493
+  },
+  {
+   "name": "Mirrabooka Ave",
+   "cat": "transport",
+   "lat": -31.797557,
+   "lng": 115.856669
+  },
+  {
+   "name": "Whitfords Station",
+   "cat": "train",
+   "lat": -31.799381,
+   "lng": 115.782338
+  },
+  {
+   "name": "Landsdale",
+   "cat": "community",
+   "lat": -31.803745,
+   "lng": 115.86708
+  },
+  {
+   "name": "Madeley",
+   "cat": "community",
+   "lat": -31.818253,
+   "lng": 115.820942
+  },
+  {
+   "name": "Wanneroo",
+   "cat": "community",
+   "lat": -31.752195,
+   "lng": 115.804281
+  },
+  {
+   "name": "Kingsway City Shopping Centre",
+   "cat": "shopping",
+   "lat": -31.818114,
+   "lng": 115.823486
+  },
+  {
+   "name": "Pearsall Shopping Centre",
+   "cat": "shopping",
+   "lat": -31.780872,
+   "lng": 115.818826
+  },
+  {
+   "name": "Darch Plaza",
+   "cat": "shopping",
+   "lat": -31.812583,
+   "lng": 115.844346
+  },
+  {
+   "name": "Woodvale Boulevard",
+   "cat": "shopping",
+   "lat": -31.799073,
+   "lng": 115.794811
+  },
+  {
+   "name": "Joondalup Gate",
+   "cat": "shopping",
+   "lat": -31.773881,
+   "lng": 115.78257
+  },
+  {
+   "name": "Lakelands Country Club",
+   "cat": "golf",
+   "lat": -31.773283,
+   "lng": 115.859557
+  }
+ ]
+}

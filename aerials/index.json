@@ -1,6 +1,76 @@
 {
  "days": [
   {
+   "id": "17-dec-2026",
+   "label": "Thu 17 Dec 2026",
+   "gallery": "17-dec-2026/",
+   "jobs": [
+    {
+     "slug": "5_eaton_pl",
+     "addr": "5 Eaton Pl, Noranda WA 6062",
+     "who": "Gregory Swiatek \u00b7 Ray White Whiteman & Associates",
+     "agency": "yellow",
+     "full": false,
+     "fullPhotos": [
+      "dji_fly_20261217_141334_0408_photo_sq.JPG",
+      "dji_fly_20261217_141340_0409_photo.JPG"
+     ],
+     "src": "17-dec-2026/5_eaton_pl/src/",
+     "map": "5_eaton_pl_places.json",
+     "project": "project.json",
+     "photos": [
+      "dji_fly_20261217_141334_0408_photo_sq.JPG",
+      "dji_fly_20261217_141340_0409_photo.JPG",
+      "dji_fly_20261217_141314_0407_photo.JPG",
+      "dji_fly_20261217_141418_0410_photo.JPG",
+      "dji_fly_20261217_141504_0411_photo.JPG",
+      "dji_fly_20261217_141524_0412_photo.JPG",
+      "dji_fly_20261217_141540_0413_photo.JPG",
+      "dji_fly_20261217_141552_0414_photo.JPG",
+      "dji_fly_20261217_141618_0415_photo.JPG",
+      "dji_fly_20261217_141810_0416_photo.JPG",
+      "dji_fly_20261217_141902_0417_photo.JPG"
+     ],
+     "notes": "Booking: (a la carte) Aerial / Drone Photography. Entry Notes: -. Amenities or features to highlight: Close up drone showing the neighbourhood. Strata: -. Land size: -. Title/land plan: -. Specific boundaries or land features to mark: -. Vacant lot. Shot by Yanhua 17 Dec. Vacant block appears to be a new lot cut from the parent lot (the cadastre still shows one lot with the house next door), so no boundary drawn: VA please check.",
+     "portrait": false,
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Yanhua chai/17-12-2026/5 Eaton Pl, Noranda WA 6062, Australia/Aerial - Drone Photography"
+    },
+    {
+     "slug": "4_40_dellamarta_rd",
+     "addr": "4/40 Dellamarta Rd, Wangara WA 6065",
+     "who": "Jordan O'Connor \u00b7 First Western Realty",
+     "agency": "grey",
+     "full": false,
+     "fullPhotos": [
+      "dji_fly_20261217_152212_0431_photo_r270.JPG",
+      "dji_fly_20261217_152216_0432_photo_r90_sq.JPG"
+     ],
+     "src": "17-dec-2026/4_40_dellamarta_rd/src/",
+     "map": "4_40_dellamarta_rd_places.json",
+     "project": "project.json",
+     "photos": [
+      "dji_fly_20261217_152212_0431_photo_r270.JPG",
+      "dji_fly_20261217_152216_0432_photo_r90_sq.JPG",
+      "dji_fly_20261217_152306_0435_photo.JPG",
+      "dji_fly_20261217_152404_0438_photo.JPG",
+      "dji_fly_20261217_152420_0439_photo.JPG",
+      "dji_fly_20261217_152430_0440_photo.JPG",
+      "dji_fly_20261217_152444_0441_photo.JPG",
+      "dji_fly_20261217_152454_0442_photo.JPG"
+     ],
+     "notes": "Booking: Sales + Drone (commercial unit, drone complimentary). Entry Notes: collect keys at the office. Amenities or features to highlight: -. Strata: -. Land size: -. Title/land plan: -. Specific boundaries or land features to mark: -. Agent emailed Strata Plan 58576 on 17 Dec: Lot 4 = 226 m2 unit (283 m2 with car bays), the south end unit. Commercial job: roads, stations, CBD, airport and suburbs pinned.",
+     "portrait": false,
+     "docs": [
+      {
+       "name": "Strata Plan 58576.pdf",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Yanhua chai/17-12-2026/4-40 Dellamarta Rd, Wangara WA 6065, Australia/Aerial - Drone Photography"
+      }
+     ],
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Yanhua chai/17-12-2026/4-40 Dellamarta Rd, Wangara WA 6065, Australia/Aerial - Drone Photography"
+    }
+   ]
+  },
+  {
    "id": "16-dec-2026",
    "label": "Wed 16 Dec 2026",
    "gallery": "16-dec-2026/",
