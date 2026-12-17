@@ -1,0 +1,73 @@
+{
+ "label": "Thu 17 Dec 2026",
+ "jobs": [
+  {
+   "slug": "5_eaton_pl",
+   "addr": "5 Eaton Pl, Noranda WA 6062",
+   "who": "Gregory Swiatek \u00b7 Ray White Whiteman & Associates",
+   "agency": "yellow",
+   "photos": "batch/5_eaton_pl/jpg",
+   "map": "batch/5_eaton_pl/5_eaton_pl_places.json",
+   "noArea": "pins only: the Landgate cadastre still shows the parent lot (house next door + this vacant block); no survey/plan of the new lot was supplied and Bayswater IntraMaps blocks cloud IPs",
+   "lga": "BAYSWATER, CITY OF",
+   "nadirSplit": 1,
+   "nadirPick": [
+    "_0408_",
+    "_0409_"
+   ],
+   "streetRot": {
+    "5_eaton_pl__nadir": 0,
+    "5_eaton_pl__nadir2": 0
+   },
+   "notes": "Booking: (a la carte) Aerial / Drone Photography. Entry Notes: -. Amenities or features to highlight: Close up drone showing the neighbourhood. Strata: -. Land size: -. Title/land plan: -. Specific boundaries or land features to mark: -. Vacant lot. Shot by Yanhua 17 Dec. Vacant block appears to be a new lot cut from the parent lot (the cadastre still shows one lot with the house next door), so no boundary drawn: VA please check.",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Yanhua chai/17-12-2026/5 Eaton Pl, Noranda WA 6062, Australia/Aerial - Drone Photography",
+   "docs": [],
+   "steps": {}
+  },
+  {
+   "slug": "4_40_dellamarta_rd",
+   "addr": "4/40 Dellamarta Rd, Wangara WA 6065",
+   "who": "Jordan O'Connor \u00b7 First Western Realty",
+   "agency": "grey",
+   "photos": "batch/4_40_dellamarta_rd/jpg",
+   "map": "batch/4_40_dellamarta_rd/4_40_dellamarta_rd_places.json",
+   "noArea": "building strata SP 58576 Lot 4 (unit 226 m2, 283 m2 incl. car bays) - no land lot",
+   "cpNone": "building strata unit, pins only",
+   "must": [
+    "Perth CBD",
+    "Perth Airport",
+    "Wanneroo Rd",
+    "Gnangara Rd",
+    "Ocean Reef Rd",
+    "Hepburn Ave",
+    "Mirrabooka Ave",
+    "Whitfords Station",
+    "Landsdale",
+    "Madeley",
+    "Wanneroo",
+    "Kingsway City Shopping Centre"
+   ],
+   "storeys": 1,
+   "lga": "WANNEROO, CITY OF",
+   "nadirSplit": 1,
+   "nadirMax": 2,
+   "nadirPick": [
+    "_0431_",
+    "_0432_"
+   ],
+   "streetRot": {
+    "4_40_dellamarta_rd__nadir": 270,
+    "4_40_dellamarta_rd__nadir2": 90
+   },
+   "notes": "Booking: Sales + Drone (commercial unit, drone complimentary). Entry Notes: collect keys at the office. Amenities or features to highlight: -. Strata: -. Land size: -. Title/land plan: -. Specific boundaries or land features to mark: -. Agent emailed Strata Plan 58576 on 17 Dec: Lot 4 = 226 m2 unit (283 m2 with car bays), the south end unit. Commercial job: roads, stations, CBD, airport and suburbs pinned.",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Yanhua chai/17-12-2026/4-40 Dellamarta Rd, Wangara WA 6065, Australia/Aerial - Drone Photography",
+   "docs": [
+    {
+     "name": "Strata Plan 58576.pdf",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Yanhua chai/17-12-2026/4-40 Dellamarta Rd, Wangara WA 6065, Australia/Aerial - Drone Photography"
+    }
+   ],
+   "steps": {}
+  }
+ ]
+}
