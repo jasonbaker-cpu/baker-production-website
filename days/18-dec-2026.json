@@ -1,0 +1,157 @@
+{
+ "label": "Fri 18 Dec 2026",
+ "jobs": [
+  {
+   "slug": "13_monmouth_st",
+   "addr": "13 Monmouth St, Mount Lawley WA 6050",
+   "who": "Saffron Marche \u00b7 Peard",
+   "agency": "peard",
+   "photos": "batch/13_monmouth_st/jpg",
+   "map": "batch/13_monmouth_st/13_monmouth_st_places.json",
+   "noArea": "pins only: no plan/title supplied (requested 15 Dec), 13 Monmouth St has no address point in the Landgate cadastre and City of Vincent has no IntraMaps lookup set up",
+   "lga": "VINCENT, CITY OF",
+   "roof": {
+    "ll": [
+     -31.932025,
+     115.867283
+    ]
+   },
+   "nadirSplit": 1,
+   "nadirPick": [
+    "_0445_",
+    "_0444_"
+   ],
+   "streetRot": {
+    "13_monmouth_st__nadir": 270,
+    "13_monmouth_st__nadir2": 90
+   },
+   "must": [
+    "Perth CBD"
+   ],
+   "notes": "Booking: Signature Package incl. Aerial. Entry Notes: meet agent at the property. Amenities or features to highlight: -. Strata: -. Land size: -. Title/land plan: -. Specific boundaries or land features to mark: -. Client Preferences: no but come a little earlier for drone and prep. DJI Fly JPGs (no drone XMP): pose estimated against satellite, VA please check pins.",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/18-12-2026/13 monmouth st, mount lawley wa 6050, australia/Aerial - Drone Photography",
+   "docs": [],
+   "steps": {}
+  },
+  {
+   "slug": "7_carona_rise",
+   "addr": "7 Carona Rise, Madeley WA 6065",
+   "who": "Alana Foley \u00b7 Ray White",
+   "agency": "yellow",
+   "photos": "batch/7_carona_rise/jpg",
+   "map": "batch/7_carona_rise/7_carona_rise_places.json",
+   "poly": [
+    [
+     -31.8074508,
+     115.8228205
+    ],
+    [
+     -31.8077548,
+     115.8228204
+    ],
+    [
+     -31.8077547,
+     115.8226811
+    ],
+    [
+     -31.8074508,
+     115.8226812
+    ]
+   ],
+   "area": 444,
+   "areaSource": "agent (Alana Foley): land size 444 m2 in the booking",
+   "lga": "WANNEROO, CITY OF",
+   "nadirSplit": 1,
+   "nadirPick": [
+    "_0029_",
+    "_0028_"
+   ],
+   "streetRot": {
+    "7_carona_rise__nadir": 0,
+    "7_carona_rise__nadir2": 0
+   },
+   "notes": "Booking: Entry Notes: Agent. Amenities or features to highlight: N/A. Strata: No. Land size: 444. Title/land plan: N/A. Specific boundaries or land features to mark: N/A. Client Preferences: No.",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/18-12-2026/7 Carona Rise, Madeley WA 6065, Australia/Aerial - Drone Photography",
+   "docs": [],
+   "steps": {}
+  },
+  {
+   "slug": "5_13_belcastro_way",
+   "addr": "5/13 Belcastro Way, Madeley WA 6065",
+   "who": "Mandie Cubeddu \u00b7 Realmark",
+   "agency": "pill-r",
+   "photos": "batch/5_13_belcastro_way/jpg",
+   "map": "batch/5_13_belcastro_way/5_13_belcastro_way_places.json",
+   "noArea": "building strata SP 75189 Lot 5 - no land lot",
+   "cpNone": "building strata unit, pins only",
+   "storeys": 2,
+   "roof": {
+    "ll": [
+     -31.80293,
+     115.8195
+    ]
+   },
+   "lga": "WANNEROO, CITY OF",
+   "notes": "Booking: Social Media Lite incl. Aerial. Entry Notes: meet mandie at the property. Amenities or features to highlight: -. Strata: -. Land size: -. Title/land plan: -. Specific boundaries or land features to mark: -. Agent emailed the strata plan 17 Dec: Lot 5 on Strata Plan 75189 (building strata, parent Lot 931 DP 403611).",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/18-12-2026/13 Belcastro Way, Madeley WA 6065, Australia 5/Aerial - Drone Photography",
+   "docs": [
+    {
+     "name": "Certificate of Title + Strata Plan.pdf",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/18-12-2026/13 Belcastro Way, Madeley WA 6065, Australia 5/Aerial - Drone Photography"
+    }
+   ],
+   "steps": {}
+  },
+  {
+   "slug": "11_dancy_way",
+   "addr": "11 Dancy Way, Seville Grove WA 6112",
+   "who": "Ryan Sheak \u00b7 Stratton Realty",
+   "agency": "stratton",
+   "photos": "batch/11_dancy_way/jpg",
+   "map": "batch/11_dancy_way/11_dancy_way_places.json",
+   "poly": [
+    [
+     -32.1418578,
+     115.9791223
+    ],
+    [
+     -32.1416839,
+     115.9792409
+    ],
+    [
+     -32.1417743,
+     115.9793952
+    ],
+    [
+     -32.1418482,
+     115.9795214
+    ],
+    [
+     -32.1418765,
+     115.9795049
+    ],
+    [
+     -32.1420059,
+     115.9794299
+    ]
+   ],
+   "area": 682,
+   "areaSource": "City of Armadale IntraMaps: Lot Area 0.0682 ha (DP 16061)",
+   "noSquare": true,
+   "lga": "ARMADALE, CITY OF",
+   "nadirSplit": 1,
+   "nadirPick": [
+    "_0199_",
+    "_0198_"
+   ],
+   "streetRot": {
+    "11_dancy_way__nadir": 180,
+    "11_dancy_way__nadir2": 0
+   },
+   "notes": "Booking: Essential Package (Floorplan or Drone - Floorplan). Entry Notes: -. Amenities or features to highlight: -. Strata: -. Land size: -. Title/land plan: -. Specific boundaries or land features to mark: -. 10 drone stills in the Aerials folder (Andrew Seo), edited.",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/18-12-2026/11 Dancy Way, Seville Grove WA 6112, Australia/Aerials",
+   "docs": [],
+   "steps": {}
+  }
+ ]
+}
