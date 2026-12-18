@@ -1,0 +1,103 @@
+{
+ "address": "13 Monmouth St, Mount Lawley WA 6050",
+ "lat": -31.932025,
+ "lng": 115.867283,
+ "pins": [
+  {
+   "name": "Perth CBD",
+   "cat": "landmark",
+   "lat": -31.9523,
+   "lng": 115.8613
+  },
+  {
+   "name": "Hyde Street Reserve",
+   "cat": "park",
+   "lat": -31.932707,
+   "lng": 115.864485
+  },
+  {
+   "name": "Memorial Gardens",
+   "cat": "park",
+   "lat": -31.931334,
+   "lng": 115.870532
+  },
+  {
+   "name": "Beaufort Street",
+   "cat": "shopping",
+   "lat": -31.930823,
+   "lng": 115.87528
+  },
+  {
+   "name": "Hyde Park",
+   "cat": "park",
+   "lat": -31.93852,
+   "lng": 115.86471
+  },
+  {
+   "name": "Forrest Park",
+   "cat": "park",
+   "lat": -31.938,
+   "lng": 115.87473
+  },
+  {
+   "name": "Perth College",
+   "cat": "school",
+   "lat": -31.931248,
+   "lng": 115.87545
+  },
+  {
+   "name": "Sacred Heart Primary School",
+   "cat": "school",
+   "lat": -31.937307,
+   "lng": 115.868228
+  },
+  {
+   "name": "St Paul's Primary School",
+   "cat": "school",
+   "lat": -31.9255,
+   "lng": 115.8642
+  },
+  {
+   "name": "Mount Lawley Station",
+   "cat": "train",
+   "lat": -31.9347732,
+   "lng": 115.88084409
+  },
+  {
+   "name": "Perth Station",
+   "cat": "train",
+   "lat": -31.951428,
+   "lng": 115.860416
+  },
+  {
+   "name": "Forrest Chase",
+   "cat": "shopping",
+   "lat": -31.95353,
+   "lng": 115.86079
+  },
+  {
+   "name": "Kings Park",
+   "cat": "park",
+   "lat": -31.95781,
+   "lng": 115.84339
+  },
+  {
+   "name": "Lake Monger",
+   "cat": "lake",
+   "lat": -31.934313,
+   "lng": 115.835272
+  },
+  {
+   "name": "Edith Cowan University Mount Lawley",
+   "cat": "landmark",
+   "lat": -31.9193259,
+   "lng": 115.8691526
+  },
+  {
+   "name": "Mount Lawley Golf Club",
+   "cat": "golf",
+   "lat": -31.914863,
+   "lng": 115.875764
+  }
+ ]
+}

@@ -1,6 +1,135 @@
 {
  "days": [
   {
+   "id": "18-dec-2026",
+   "label": "Fri 18 Dec 2026",
+   "gallery": "18-dec-2026/",
+   "jobs": [
+    {
+     "slug": "13_monmouth_st",
+     "addr": "13 Monmouth St, Mount Lawley WA 6050",
+     "who": "Saffron Marche \u00b7 Peard",
+     "agency": "peard",
+     "full": false,
+     "fullPhotos": [
+      "dji_fly_20261218_085042_0445_1797555166627_photo_r270_sq.JPG",
+      "dji_fly_20261218_085036_0444_1797555168353_photo_r90_sq.JPG"
+     ],
+     "src": "18-dec-2026/13_monmouth_st/src/",
+     "map": "13_monmouth_st_places.json",
+     "project": "project.json",
+     "photos": [
+      "dji_fly_20261218_085042_0445_1797555166627_photo_r270_sq.JPG",
+      "dji_fly_20261218_085036_0444_1797555168353_photo_r90_sq.JPG",
+      "dji_fly_20261218_085144_0446_1797555165053_photo.JPG",
+      "dji_fly_20261218_085206_0447_1797555163740_photo.JPG",
+      "dji_fly_20261218_085220_0448_1797555162394_photo.JPG",
+      "dji_fly_20261218_085234_0449_1797555160988_photo.JPG",
+      "dji_fly_20261218_085246_0450_1797555159585_photo.JPG",
+      "dji_fly_20261218_085306_0451_1797555158231_photo.JPG",
+      "dji_fly_20261218_085318_0452_1797555156944_photo.JPG",
+      "dji_fly_20261218_085338_0453_1797555155580_photo.JPG",
+      "dji_fly_20261218_085354_0454_1797555154237_photo.JPG"
+     ],
+     "notes": "Booking: Signature Package incl. Aerial. Entry Notes: meet agent at the property. Amenities or features to highlight: -. Strata: -. Land size: -. Title/land plan: -. Specific boundaries or land features to mark: -. Client Preferences: no but come a little earlier for drone and prep. DJI Fly JPGs (no drone XMP): pose estimated against satellite, VA please check pins.",
+     "portrait": false,
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/18-12-2026/13 monmouth st, mount lawley wa 6050, australia/Aerial - Drone Photography"
+    },
+    {
+     "slug": "7_carona_rise",
+     "addr": "7 Carona Rise, Madeley WA 6065",
+     "who": "Alana Foley \u00b7 Ray White",
+     "agency": "yellow",
+     "full": false,
+     "fullPhotos": [
+      "DJI_20261218160250_0029_D_sq.jpg",
+      "DJI_20261218160242_0028_D.jpg"
+     ],
+     "src": "18-dec-2026/7_carona_rise/src/",
+     "map": "7_carona_rise_places.json",
+     "project": "project.json",
+     "photos": [
+      "DJI_20261218160250_0029_D_sq.jpg",
+      "DJI_20261218160242_0028_D.jpg",
+      "DJI_20261218160311_0030_D.jpg",
+      "DJI_20261218160351_0031_D.jpg",
+      "DJI_20261218160407_0032_D.jpg",
+      "DJI_20261218160420_0033_D.jpg",
+      "DJI_20261218160438_0034_D.jpg",
+      "DJI_20261218160450_0035_D.jpg",
+      "DJI_20261218160503_0036_D.jpg",
+      "DJI_20261218160517_0037_D.jpg",
+      "DJI_20261218160536_0038_D.jpg"
+     ],
+     "notes": "Booking: Entry Notes: Agent. Amenities or features to highlight: N/A. Strata: No. Land size: 444. Title/land plan: N/A. Specific boundaries or land features to mark: N/A. Client Preferences: No.",
+     "portrait": false,
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/18-12-2026/7 Carona Rise, Madeley WA 6065, Australia/Aerial - Drone Photography"
+    },
+    {
+     "slug": "5_13_belcastro_way",
+     "addr": "5/13 Belcastro Way, Madeley WA 6065",
+     "who": "Mandie Cubeddu \u00b7 Realmark",
+     "agency": "pill-r",
+     "full": false,
+     "fullPhotos": [],
+     "src": "18-dec-2026/5_13_belcastro_way/src/",
+     "map": "5_13_belcastro_way_places.json",
+     "project": "project.json",
+     "photos": [
+      "DJI_20261218170706_0044_D.jpg",
+      "DJI_20261218170720_0045_D.jpg",
+      "DJI_20261218170738_0046_D.jpg",
+      "DJI_20261218170755_0047_D.jpg",
+      "DJI_20261218170811_0048_D.jpg",
+      "DJI_20261218170830_0049_D.jpg",
+      "DJI_20261218170842_0050_D.jpg",
+      "DJI_20261218170900_0051_D.jpg",
+      "DJI_20261218170932_0052_D.jpg",
+      "DJI_20261218180839_0053_D.jpg",
+      "DJI_20261218180906_0054_D.jpg"
+     ],
+     "notes": "Booking: Social Media Lite incl. Aerial. Entry Notes: meet mandie at the property. Amenities or features to highlight: -. Strata: -. Land size: -. Title/land plan: -. Specific boundaries or land features to mark: -. Agent emailed the strata plan 17 Dec: Lot 5 on Strata Plan 75189 (building strata, parent Lot 931 DP 403611).",
+     "portrait": false,
+     "docs": [
+      {
+       "name": "Certificate of Title + Strata Plan.pdf",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/18-12-2026/13 Belcastro Way, Madeley WA 6065, Australia 5/Aerial - Drone Photography"
+      }
+     ],
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/18-12-2026/13 Belcastro Way, Madeley WA 6065, Australia 5/Aerial - Drone Photography"
+    },
+    {
+     "slug": "11_dancy_way",
+     "addr": "11 Dancy Way, Seville Grove WA 6112",
+     "who": "Ryan Sheak \u00b7 Stratton Realty",
+     "agency": "stratton",
+     "full": false,
+     "fullPhotos": [
+      "dji_fly_20261218_152846_0199_1797581648789_photo_r180.jpg",
+      "dji_fly_20261218_152838_0198_1797581649476_photo.jpg"
+     ],
+     "src": "18-dec-2026/11_dancy_way/src/",
+     "map": "11_dancy_way_places.json",
+     "project": "project.json",
+     "photos": [
+      "dji_fly_20261218_152846_0199_1797581648789_photo_r180.jpg",
+      "dji_fly_20261218_152838_0198_1797581649476_photo.jpg",
+      "dji_fly_20261218_152922_0200_1797581648094_photo.jpg",
+      "dji_fly_20261218_152944_0201_1797581647414_photo.jpg",
+      "dji_fly_20261218_153010_0202_1797581646693_photo.jpg",
+      "dji_fly_20261218_153034_0203_1797581645982_photo.jpg",
+      "dji_fly_20261218_153058_0204_1797581645278_photo.jpg",
+      "dji_fly_20261218_153128_0205_1797581644619_photo.jpg",
+      "dji_fly_20261218_153158_0206_1797581643817_photo.jpg",
+      "dji_fly_20261218_153222_0207_1797581642815_photo.jpg"
+     ],
+     "notes": "Booking: Essential Package (Floorplan or Drone - Floorplan). Entry Notes: -. Amenities or features to highlight: -. Strata: -. Land size: -. Title/land plan: -. Specific boundaries or land features to mark: -. 10 drone stills in the Aerials folder (Andrew Seo), edited.",
+     "portrait": false,
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/18-12-2026/11 Dancy Way, Seville Grove WA 6112, Australia/Aerials"
+    }
+   ]
+  },
+  {
    "id": "17-dec-2026",
    "label": "Thu 17 Dec 2026",
    "gallery": "17-dec-2026/",

@@ -1,0 +1,127 @@
+{
+ "address": "11 Dancy Way, Seville Grove WA 6112",
+ "lat": -32.14183,
+ "lng": 115.97935,
+ "pins": [
+  {
+   "name": "Perth CBD",
+   "cat": "landmark",
+   "lat": -31.9523,
+   "lng": 115.8613
+  },
+  {
+   "name": "Cam Clay Reserve",
+   "cat": "park",
+   "lat": -32.144279,
+   "lng": 115.975804
+  },
+  {
+   "name": "Matthew Stott Reserve",
+   "cat": "park",
+   "lat": -32.143532,
+   "lng": 115.986067
+  },
+  {
+   "name": "Corondale Reserve",
+   "cat": "park",
+   "lat": -32.1377997,
+   "lng": 115.9856161
+  },
+  {
+   "name": "Seminole Gardens Reserve",
+   "cat": "park",
+   "lat": -32.146718,
+   "lng": 115.98358
+  },
+  {
+   "name": "Haynes Shopping Centre",
+   "cat": "shopping",
+   "lat": -32.152939,
+   "lng": 115.99016
+  },
+  {
+   "name": "Champion Drive Shopping Centre",
+   "cat": "shopping",
+   "lat": -32.131598,
+   "lng": 116.0011647
+  },
+  {
+   "name": "Armadale Shopping City",
+   "cat": "shopping",
+   "lat": -32.1536111,
+   "lng": 116.0155556
+  },
+  {
+   "name": "Sherwood Station",
+   "cat": "train",
+   "lat": -32.13761,
+   "lng": 116.01046
+  },
+  {
+   "name": "Armadale Station",
+   "cat": "train",
+   "lat": -32.1539387,
+   "lng": 116.0128997
+  },
+  {
+   "name": "Armadale Fitness and Aquatic Centre",
+   "cat": "reserve",
+   "lat": -32.1332459,
+   "lng": 116.0029443
+  },
+  {
+   "name": "Armadale Health Service",
+   "cat": "hospital",
+   "lat": -32.1331888,
+   "lng": 116.0195393
+  },
+  {
+   "name": "Champion Lakes",
+   "cat": "lake",
+   "lat": -32.114606,
+   "lng": 115.9892028
+  },
+  {
+   "name": "Armadale Golf Club",
+   "cat": "golf",
+   "lat": -32.1582395,
+   "lng": 115.958889
+  },
+  {
+   "name": "John Calvin Christian College",
+   "cat": "school",
+   "lat": -32.1488162,
+   "lng": 116.007335
+  },
+  {
+   "name": "Xavier Catholic School",
+   "cat": "school",
+   "lat": -32.1606,
+   "lng": 115.992
+  },
+  {
+   "name": "Morgan Park",
+   "cat": "park",
+   "lat": -32.1447117,
+   "lng": 115.9991437
+  },
+  {
+   "name": "Reg Williams Reserve",
+   "cat": "park",
+   "lat": -32.1507174,
+   "lng": 115.9944681
+  },
+  {
+   "name": "Forrestdale Business Park",
+   "cat": "landmark",
+   "lat": -32.1366,
+   "lng": 115.9614
+  },
+  {
+   "name": "Seville Central Park",
+   "cat": "park",
+   "lat": -32.1287901,
+   "lng": 115.9853475
+  }
+ ]
+}

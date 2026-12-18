@@ -1,0 +1,103 @@
+{
+ "address": "7 Carona Rise, Madeley WA 6065",
+ "lat": -31.8076,
+ "lng": 115.82275,
+ "pins": [
+  {
+   "name": "Carona Park",
+   "cat": "park",
+   "lat": -31.807171,
+   "lng": 115.822879
+  },
+  {
+   "name": "Jackson Park",
+   "cat": "park",
+   "lat": -31.802669,
+   "lng": 115.820532
+  },
+  {
+   "name": "Perth CBD",
+   "cat": "landmark",
+   "lat": -31.9523,
+   "lng": 115.8613
+  },
+  {
+   "name": "Kingsway City Shopping Centre",
+   "cat": "shopping",
+   "lat": -31.818114,
+   "lng": 115.823486
+  },
+  {
+   "name": "Darch Plaza",
+   "cat": "shopping",
+   "lat": -31.812583,
+   "lng": 115.844346
+  },
+  {
+   "name": "Pearsall Shopping Centre",
+   "cat": "shopping",
+   "lat": -31.780872,
+   "lng": 115.818826
+  },
+  {
+   "name": "Woodvale Boulevard",
+   "cat": "shopping",
+   "lat": -31.799073,
+   "lng": 115.794811
+  },
+  {
+   "name": "Whitfords Station",
+   "cat": "train",
+   "lat": -31.799381,
+   "lng": 115.782338
+  },
+  {
+   "name": "Kingsway Christian College",
+   "cat": "school",
+   "lat": -31.812944,
+   "lng": 115.837456
+  },
+  {
+   "name": "St Luke's Catholic Primary School",
+   "cat": "school",
+   "lat": -31.802007,
+   "lng": 115.805471
+  },
+  {
+   "name": "Lake Goollelal",
+   "cat": "lake",
+   "lat": -31.819,
+   "lng": 115.8163
+  },
+  {
+   "name": "Kingsway Sporting Complex",
+   "cat": "reserve",
+   "lat": -31.817405,
+   "lng": 115.83398
+  },
+  {
+   "name": "Lakelands Country Club",
+   "cat": "golf",
+   "lat": -31.773283,
+   "lng": 115.859557
+  },
+  {
+   "name": "Wanneroo Rd",
+   "cat": "transport",
+   "lat": -31.791666,
+   "lng": 115.812834
+  },
+  {
+   "name": "Gnangara Rd",
+   "cat": "transport",
+   "lat": -31.798619,
+   "lng": 115.846739
+  },
+  {
+   "name": "Winston Park",
+   "cat": "park",
+   "lat": -31.81066,
+   "lng": 115.822961
+  }
+ ]
+}
