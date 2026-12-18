@@ -94,6 +94,37 @@
      ],
      "notes": "Estate (new subdivision), no lot plan or land size supplied. Jason 18 Dec: publish all 12 frames as plain photos, no overlays (no pins, boundary or text).",
      "portrait": false
+    },
+    {
+     "slug": "15_tokay_ln",
+     "addr": "15 Tokay Ln, The Vines WA 6069, Australia",
+     "who": "Annique Woodford \u00b7 Professionals Granger Clark",
+     "agency": "flags-p",
+     "full": false,
+     "fullPhotos": [
+      "DJI_20261217224745_0014_D.jpg",
+      "DJI_20261217224738_0013_D.jpg"
+     ],
+     "src": "17-dec-2026/15_tokay_ln/src/",
+     "map": "15_tokay_ln_places.json",
+     "project": "project.json",
+     "photos": [
+      "DJI_20261217224745_0014_D.jpg",
+      "DJI_20261217224738_0013_D.jpg",
+      "DJI_20261217224813_0015_D.jpg",
+      "DJI_20261217224825_0016_D.jpg",
+      "DJI_20261217224844_0017_D.jpg",
+      "DJI_20261217224858_0018_D.jpg",
+      "DJI_20261217224916_0019_D.jpg",
+      "DJI_20261217224929_0020_D.jpg",
+      "DJI_20261217224947_0021_D.jpg"
+     ],
+     "notes": "Signature Package + (a la carte) Twilight Add-On. Entry Notes: meet annique at the property. Amenities: -. Strata: -. Land size: - (booking). Title/land plan: agent asked 7 and 16 Dec, nothing received, so boundary and 4034 m2 are the Landgate cadastre only (no side lengths from a plan; VA please check it sits on the fences). No agent emails with places. Drone flown at dusk -> photo editor. Shot by Yanhua 17 Dec.",
+     "portrait": false,
+     "rawPath": "/Baker Production team folder/Baker Production Media/Finals/Annique Woodford/15 Tokay Ln, The Vines WA 6069, Australia/Aerial - Drone Photography",
+     "toEditor": true,
+     "editorReason": "Twilight shoot - edited by the photo editor (dusk sky kept, not replaced)",
+     "lot": "about 4,034 m\u00b2 (Landgate cadastre outline only: no title, plan or land size supplied, so no side lengths and no m\u00b2 on the photos)"
     }
    ]
   },
