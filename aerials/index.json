@@ -67,6 +67,33 @@
       }
      ],
      "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Yanhua chai/17-12-2026/4-40 Dellamarta Rd, Wangara WA 6065, Australia/Aerial - Drone Photography"
+    },
+    {
+     "slug": "rxxm_5gg_haynes",
+     "addr": "RXXM+5GG, Haynes WA 6112, Australia",
+     "who": "Phil Lankowski \u00b7 Rodway Group",
+     "agency": "grey",
+     "full": false,
+     "fullPhotos": [],
+     "src": "17-dec-2026/rxxm_5gg_haynes/src/",
+     "map": "rxxm_5gg_haynes_places.json",
+     "project": "project.json",
+     "photos": [
+      "DJI_20261217123930_0001_D.jpg",
+      "DJI_20261217124003_0002_D.jpg",
+      "DJI_20261217124037_0003_D.jpg",
+      "DJI_20261217124106_0004_D.jpg",
+      "DJI_20261217124135_0005_D.jpg",
+      "DJI_20261217124205_0006_D.jpg",
+      "DJI_20261217124226_0007_D.jpg",
+      "DJI_20261217124308_0008_D.jpg",
+      "DJI_20261217124337_0009_D.jpg",
+      "DJI_20261217124356_0010_D.jpg",
+      "DJI_20261217124429_0011_D.jpg",
+      "DJI_20261217124611_0012_D.jpg"
+     ],
+     "notes": "Estate (new subdivision), no lot plan or land size supplied. Jason 18 Dec: publish all 12 frames as plain photos, no overlays (no pins, boundary or text).",
+     "portrait": false
     }
    ]
   },
