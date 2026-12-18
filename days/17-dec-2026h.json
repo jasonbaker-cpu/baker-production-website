@@ -1,0 +1,15 @@
+{
+ "label": "Thu 17 Dec 2026",
+ "jobs": [
+  {
+   "slug": "rxxm_5gg_haynes",
+   "addr": "RXXM+5GG, Haynes WA 6112, Australia",
+   "who": "Phil Lankowski \u00b7 Rodway Group",
+   "agency": "plain",
+   "photos": "batch/rxxm_5gg_haynes/jpg",
+   "map": "batch/rxxm_5gg_haynes/rxxm_5gg_haynes_places.json",
+   "noClean": true,
+   "notes": "Estate (new subdivision), no lot plan or land size supplied. Jason 18 Dec: publish all 12 frames as plain photos, no overlays (no pins, boundary or text)."
+  }
+ ]
+}
