@@ -1,0 +1,41 @@
+{
+ "label": "Thu 17 Dec 2026",
+ "jobs": [
+  {
+   "slug": "15_tokay_ln",
+   "addr": "15 Tokay Ln, The Vines WA 6069, Australia",
+   "who": "Annique Woodford \u00b7 Professionals Granger Clark",
+   "agency": "flags-p",
+   "twilight": 1,
+   "skyPlate": "S",
+   "photos": "batch/15_tokay_ln/jpg",
+   "map": "batch/15_tokay_ln/15_tokay_ln_places.json",
+   "poly": [
+    [
+     -31.7697384,
+     116.0013928
+    ],
+    [
+     -31.7698031,
+     116.0016642
+    ],
+    [
+     -31.7703753,
+     116.0013741
+    ],
+    [
+     -31.7702761,
+     116.0008245
+    ],
+    [
+     -31.7697259,
+     116.0009601
+    ]
+   ],
+   "notes": "Signature Package + (a la carte) Twilight Add-On. Entry Notes: meet annique at the property. Amenities: -. Strata: -. Land size: - (booking). Title/land plan: agent asked 7 and 16 Dec, nothing received, so boundary and 4034 m2 are the Landgate cadastre only (no side lengths from a plan; VA please check it sits on the fences). No agent emails with places. Drone flown at dusk -> photo editor. Shot by Yanhua 17 Dec.",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Finals/Annique Woodford/15 Tokay Ln, The Vines WA 6069, Australia/Aerial - Drone Photography",
+   "nadirSplit": 1,
+   "noArea": "no land size in booking, no title/plan from agent (asked 7 and 16 Dec); council IntraMaps not checked - cadastre outline only (about 4,034 m2 by Landgate geometry, unconfirmed)"
+  }
+ ]
+}
