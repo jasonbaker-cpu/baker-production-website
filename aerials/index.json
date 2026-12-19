@@ -1,6 +1,51 @@
 {
  "days": [
   {
+   "id": "19-dec-2026",
+   "label": "Sat 19 Dec 2026",
+   "gallery": "19-dec-2026/",
+   "jobs": [
+    {
+     "slug": "8_ningaloo_st",
+     "addr": "8 Ningaloo St, Hilbert WA 6112",
+     "who": "Sally Bulpitt \u00b7 Rodway Group",
+     "agency": "rodway",
+     "full": false,
+     "fullPhotos": [
+      "DJI_20261219143352_0056_D_sq.jpg",
+      "DJI_20261219143337_0055_D_sq.jpg"
+     ],
+     "src": "19-dec-2026/8_ningaloo_st/src/",
+     "map": "8_ningaloo_st_places.json",
+     "project": "project.json",
+     "photos": [
+      "DJI_20261219143352_0056_D_sq.jpg",
+      "DJI_20261219143337_0055_D_sq.jpg",
+      "DJI_20261219143414_0057_D.jpg",
+      "DJI_20261219143426_0058_D.jpg",
+      "DJI_20261219143443_0059_D.jpg",
+      "DJI_20261219143516_0060_D.jpg",
+      "DJI_20261219143539_0061_D.jpg",
+      "DJI_20261219143553_0062_D.jpg",
+      "DJI_20261219143606_0063_D.jpg",
+      "DJI_20261219143621_0064_D.jpg"
+     ],
+     "notes": "Booking (Social Media Lite incl. Aerial). Entry Notes: owner and agent will attend. Amenities or features to highlight: no. Strata: No. Land size: 450m2. Title/land plan: yes and potentially a floor plan (title CT 4054/929, Lot 87 on DP 427106, emailed 27 Nov; no plan sketch, so no side lengths). Any specific boundaries or land features to mark on the aerial photos: tonkin highway, schools, armadale shops, train line, byford ? Additional notes: requesting Jason on this one but feel free to call me if he cant please.",
+     "portrait": false,
+     "docs": [
+      {
+       "name": "Certificate of Title - 8 Ningaloo Street, Hilbert.pdf",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/19-12-2026/8 Ningaloo St, Hilbert WA 6112, Australia/Aerial - Drone Photography/Certificate of Title - 8 Ningaloo Street, Hilbert.pdf"
+      }
+     ],
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/19-12-2026/8 Ningaloo St, Hilbert WA 6112, Australia/Aerial - Drone Photography",
+     "toEditor": true,
+     "editorReason": "Sky line above the hazy Darling Scarp: a grey strip of the old sky is left between the new sky and the hills on 0063 and 0064, and a darker band sits along the horizon right of the Perth CBD on 0059. Please replace the sky on those three.",
+     "lot": "450 m\u00b2 (agent's land size in the booking; Lot 87 DP 427106, CT 4054/929; no plan supplied, so no side lengths)"
+    }
+   ]
+  },
+  {
    "id": "18-dec-2026",
    "label": "Fri 18 Dec 2026",
    "gallery": "18-dec-2026/",

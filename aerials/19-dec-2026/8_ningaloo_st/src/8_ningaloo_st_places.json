@@ -1,0 +1,103 @@
+{
+ "address": "8 Ningaloo St, Hilbert WA 6112",
+ "lat": -32.17252,
+ "lng": 116.00122,
+ "pins": [
+  {
+   "name": "Tonkin Highway",
+   "cat": "landmark",
+   "lat": -32.194168,
+   "lng": 115.962084
+  },
+  {
+   "name": "Armadale Shopping City",
+   "cat": "shopping",
+   "lat": -32.153587,
+   "lng": 116.015576
+  },
+  {
+   "name": "Haynes Shopping Centre",
+   "cat": "shopping",
+   "lat": -32.152939,
+   "lng": 115.99016
+  },
+  {
+   "name": "Byford Village Shopping Centre",
+   "cat": "shopping",
+   "lat": -32.2201,
+   "lng": 116.0072
+  },
+  {
+   "name": "Armadale Station",
+   "cat": "train",
+   "lat": -32.153689,
+   "lng": 116.012962
+  },
+  {
+   "name": "Byford Station",
+   "cat": "train",
+   "lat": -32.21646,
+   "lng": 116.007381
+  },
+  {
+   "name": "Xavier Catholic School",
+   "cat": "school",
+   "lat": -32.1606,
+   "lng": 115.992
+  },
+  {
+   "name": "Dale Christian College",
+   "cat": "school",
+   "lat": -32.15933,
+   "lng": 115.99874
+  },
+  {
+   "name": "John Calvin Christian College",
+   "cat": "school",
+   "lat": -32.1488162,
+   "lng": 116.007335
+  },
+  {
+   "name": "Armadale Health Service",
+   "cat": "hospital",
+   "lat": -32.1331888,
+   "lng": 116.0195393
+  },
+  {
+   "name": "Armadale Golf Club",
+   "cat": "golf",
+   "lat": -32.1582395,
+   "lng": 115.958889
+  },
+  {
+   "name": "Don Simmons Reserve",
+   "cat": "park",
+   "lat": -32.163747,
+   "lng": 116.001339
+  },
+  {
+   "name": "Fletcher Park",
+   "cat": "park",
+   "lat": -32.17814,
+   "lng": 116.010467
+  },
+  {
+   "name": "Champion Lakes",
+   "cat": "lake",
+   "lat": -32.114606,
+   "lng": 115.9892028
+  },
+  {
+   "name": "Perth CBD",
+   "cat": "landmark",
+   "lat": -31.9523,
+   "lng": 115.8613
+  },
+  {
+   "name": "Armadale Settlers Common",
+   "cat": "park",
+   "lat": -32.156006,
+   "lng": 116.036419
+  }
+ ]
+}
