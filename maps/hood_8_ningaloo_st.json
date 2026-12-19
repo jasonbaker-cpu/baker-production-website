@@ -1,0 +1,74 @@
+{
+ "sat": "sat/8_ningaloo_st_loc",
+ "house": [
+  -32.17252,
+  116.00122
+ ],
+ "photo": "e2e/8_ningaloo_st/DJI_20261219143539_0061_D.jpg",
+ "W": 3000,
+ "aspect": 1.6,
+ "photoCorner": "auto",
+ "places": [
+  {
+   "name": "Tonkin Highway",
+   "lat": -32.194168,
+   "lng": 115.962084,
+   "icon": "star"
+  },
+  {
+   "name": "Armadale Shopping City",
+   "lat": -32.153587,
+   "lng": 116.015576,
+   "icon": "shop"
+  },
+  {
+   "name": "Armadale Station",
+   "lat": -32.153689,
+   "lng": 116.012962,
+   "icon": "train"
+  },
+  {
+   "name": "Byford Station",
+   "lat": -32.21646,
+   "lng": 116.007381,
+   "icon": "train"
+  },
+  {
+   "name": "Xavier Catholic School",
+   "lat": -32.1606,
+   "lng": 115.992,
+   "icon": "school"
+  },
+  {
+   "name": "Dale Christian College",
+   "lat": -32.15933,
+   "lng": 115.99874,
+   "icon": "school"
+  },
+  {
+   "name": "John Calvin Christian College",
+   "lat": -32.1488162,
+   "lng": 116.007335,
+   "icon": "school"
+  },
+  {
+   "name": "Armadale Golf Club",
+   "lat": -32.1582395,
+   "lng": 115.958889,
+   "icon": "golf"
+  },
+  {
+   "name": "Don Simmons Reserve",
+   "lat": -32.163747,
+   "lng": 116.001339,
+   "icon": "park"
+  },
+  {
+   "name": "Fletcher Park",
+   "lat": -32.17814,
+   "lng": 116.010467,
+   "icon": "park"
+  }
+ ],
+ "houseY": 0.36
+}
