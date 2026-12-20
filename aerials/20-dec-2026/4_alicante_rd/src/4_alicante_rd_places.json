@@ -1,0 +1,14 @@
+{"address":"4 Alicante Rd, Caversham WA 6055","lat":-31.871339,"lng":115.968568,"pins":[
+{"name":"Whiteman Park","cat":"regional park","lat":-31.868625,"lng":115.957},
+{"name":"Caversham Wildlife Park","cat":"landmark","lat":-31.833905,"lng":115.949911},
+{"name":"Sandalford Wines","cat":"landmark","lat":-31.871808,"lng":115.981571},
+{"name":"Midland Gate Shopping Centre","cat":"regional shopping","lat":-31.889645,"lng":116.010371},
+{"name":"Altone Park Shopping Centre","cat":"shopping","lat":-31.870428,"lng":115.945848},
+{"name":"Guildford Station","cat":"train","lat":-31.898949,"lng":115.965793},
+{"name":"Bassendean Station","cat":"train","lat":-31.90372,"lng":115.946997},
+{"name":"Whiteman Park Station","cat":"train","lat":-31.835897,"lng":115.964538},
+{"name":"Guildford Grammar School","cat":"school","lat":-31.8941,"lng":115.9812},
+{"name":"Noonan Park","cat":"park","lat":-31.870523,"lng":115.967954},
+{"name":"Lilac Hill Park","cat":"park","lat":-31.891014,"lng":115.973892},
+{"name":"Ellenbrook Central","cat":"regional shopping","lat":-31.782569,"lng":115.969426}
+]}

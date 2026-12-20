@@ -1,6 +1,45 @@
 {
  "days": [
   {
+   "id": "20-dec-2026",
+   "label": "Sun 20 Dec 2026",
+   "gallery": "20-dec-2026/",
+   "jobs": [
+    {
+     "slug": "4_alicante_rd",
+     "addr": "4 Alicante Rd, Caversham WA 6055",
+     "who": "Saffron Marche \u00b7 Peard Real Estate",
+     "agency": "peard",
+     "full": false,
+     "fullPhotos": [
+      "DJI_20261220143009_0066_D_sq.jpg",
+      "DJI_20261220142958_0065_D.jpg"
+     ],
+     "src": "20-dec-2026/4_alicante_rd/src/",
+     "map": "4_alicante_rd_places.json",
+     "project": "project.json",
+     "photos": [
+      "DJI_20261220143009_0066_D_sq.jpg",
+      "DJI_20261220142958_0065_D.jpg",
+      "DJI_20261220143029_0067_D.jpg",
+      "DJI_20261220143045_0068_D.jpg",
+      "DJI_20261220143105_0069_D.jpg",
+      "DJI_20261220143120_0070_D.jpg",
+      "DJI_20261220143134_0071_D.jpg",
+      "DJI_20261220143146_0072_D.jpg",
+      "DJI_20261220143202_0073_D.jpg",
+      "DJI_20261220143217_0074_D.jpg"
+     ],
+     "notes": "Booking (Signature Package incl. Aerial / Drone Photography). Entry Notes: meet saffron at the property. Amenities or features to highlight: -. Strata: -. Land size: -. Title/land plan: - (requested by email 18 Dec, none received). Any specific boundaries or land features to mark on the aerial photos: -. Additional notes: no but come a little earlier for drone and prep",
+     "portrait": false,
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/20-12-2026/4 Alicante Rd, Caversham WA 6055, Australia/Aerial - Drone Photography",
+     "toEditor": true,
+     "editorReason": "grey strip of old sky above the Darling Scarp hills on 3 aerials (0071, 0072, 0073)",
+     "lot": "no m\u00b2 (no title/plan; City of Swan map blocked from cloud) \u2014 boundary from Landgate cadastre, approx. 12.5 x 34 m"
+    }
+   ]
+  },
+  {
    "id": "19-dec-2026",
    "label": "Sat 19 Dec 2026",
    "gallery": "19-dec-2026/",
