@@ -1,0 +1,73 @@
+{
+ "sat": "sat/4_alicante_rd_loc",
+ "house": [
+  -31.871347,
+  115.96855
+ ],
+ "photo": "e2e/4_alicante_rd/DJI_20261220143105_0069_D.jpg",
+ "W": 3000,
+ "aspect": 1.6,
+ "photoCorner": "auto",
+ "places": [
+  {
+   "name": "Whiteman Park",
+   "lat": -31.868625,
+   "lng": 115.957,
+   "icon": "park"
+  },
+  {
+   "name": "Caversham Wildlife Park",
+   "lat": -31.833905,
+   "lng": 115.949911,
+   "icon": "park"
+  },
+  {
+   "name": "Sandalford Wines",
+   "lat": -31.871808,
+   "lng": 115.981571,
+   "icon": "picnic"
+  },
+  {
+   "name": "Midland Gate Shopping Centre",
+   "lat": -31.889645,
+   "lng": 116.010371,
+   "icon": "shop"
+  },
+  {
+   "name": "Altone Park Shopping Centre",
+   "lat": -31.870428,
+   "lng": 115.945848,
+   "icon": "shop"
+  },
+  {
+   "name": "Guildford Station",
+   "lat": -31.898949,
+   "lng": 115.965793,
+   "icon": "train"
+  },
+  {
+   "name": "Bassendean Station",
+   "lat": -31.90372,
+   "lng": 115.946997,
+   "icon": "train"
+  },
+  {
+   "name": "Whiteman Park Station",
+   "lat": -31.835897,
+   "lng": 115.964538,
+   "icon": "train"
+  },
+  {
+   "name": "Guildford Grammar School",
+   "lat": -31.8941,
+   "lng": 115.9812,
+   "icon": "school"
+  },
+  {
+   "name": "Noonan Park",
+   "lat": -31.870523,
+   "lng": 115.967954,
+   "icon": "park"
+  }
+ ]
+}
