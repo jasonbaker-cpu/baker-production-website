@@ -1,0 +1,309 @@
+{
+ "label": "Mon 21 Dec 2026",
+ "jobs": [
+  {
+   "slug": "4_34_the_vale",
+   "addr": "4/34 The Vale, Willetton WA 6155",
+   "who": "Danny Sharrett \u00b7 Century 21",
+   "agency": "c21",
+   "photos": "batch/4_34_the_vale/jpg",
+   "map": "batch/4_34_the_vale/4_34_the_vale_places.json",
+   "lga": "CANNING, CITY OF",
+   "poly": [
+    [
+     -32.04349076873352,
+     115.89716102348589
+    ],
+    [
+     -32.04331181656232,
+     115.89728409914933
+    ],
+    [
+     -32.04337574327277,
+     115.89743112086744
+    ],
+    [
+     -32.04344606568678,
+     115.89742230197005
+    ],
+    [
+     -32.04344609409839,
+     115.8974318398502
+    ],
+    [
+     -32.04351120731765,
+     115.89741844072078
+    ],
+    [
+     -32.043510731896575,
+     115.89725884019308
+    ]
+   ],
+   "area": 381,
+   "areaSource": "Strata Plan 26155 Lot 4 (CT from agent, 18 Dec)",
+   "lens": [
+    "23.00m",
+    "15.57m",
+    "",
+    "",
+    "7.31m",
+    "15.06m",
+    "9.50m"
+   ],
+   "cp": [
+    {
+     "ll": [
+      [
+       -32.04331181656232,
+       115.89728409914933
+      ],
+      [
+       -32.042897863430994,
+       115.8975687916532
+      ],
+      [
+       -32.042898006728144,
+       115.89759984566379
+      ],
+      [
+       -32.04300427040677,
+       115.89759931577834
+      ],
+      [
+       -32.0430038182209,
+       115.89752544974544
+      ],
+      [
+       -32.04307372615586,
+       115.89747850189383
+      ],
+      [
+       -32.04311568900427,
+       115.89747807798547
+      ],
+      [
+       -32.04313630867978,
+       115.89748973546556
+      ],
+      [
+       -32.04314869857252,
+       115.89748962948846
+      ],
+      [
+       -32.04329421198435,
+       115.8974827409775
+      ],
+      [
+       -32.04330379832472,
+       115.89748104534404
+      ],
+      [
+       -32.04333834532492,
+       115.89743992623247
+      ],
+      [
+       -32.04337574327277,
+       115.89743112086744
+      ]
+     ],
+     "label": "Common Property Driveway",
+     "source": "SP 26155 common property (traced from plan)"
+    }
+   ],
+   "noSquare": true,
+   "nadirSplit": 1,
+   "nadirPick": [
+    "_0225_",
+    "_0209_"
+   ],
+   "streetRot": {
+    "4_34_the_vale__nadir": 180,
+    "4_34_the_vale__nadir2": 180
+   },
+   "must": [],
+   "notes": "Booking (Aerial / Drone Photography). Entry Notes: Agent will meet you there. Amenities or features to highlight: Will discuss with photographer. Strata: Yes. Land size: -. Any specific boundaries or land features to mark on the aerial photos: -. Agent email 18 Dec: \"Please find attached the certificate of title for your records. Page 4 has the strata plan with the lot size and dimensions for Lot 4.\" Lot 4 drawn from Strata Plan 26155 (381 m2); common property driveway traced from the plan - VA please check.",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/21-12-2026/4-34 The Vale, Willetton WA 6155, Australia/Aerial - Drone Photography",
+   "docs": [
+    {
+     "name": "4.34 The Vale Certficate of Title.pdf",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/21-12-2026/4-34 The Vale, Willetton WA 6155, Australia/Aerial - Drone Photography/4.34 The Vale Certficate of Title.pdf"
+    }
+   ],
+   "storeys": 1,
+   "edgeOff": {
+    "6": -0.4
+   }
+  },
+  {
+   "slug": "9_35_mccoy_st",
+   "addr": "U9/35 McCoy St, Myaree WA 6154",
+   "who": "Eddie Iustini \u00b7 Vast Commercial Property",
+   "agency": "vast",
+   "photos": "batch/9_35_mccoy_st/jpg",
+   "map": "batch/9_35_mccoy_st/9_35_mccoy_st_places.json",
+   "lga": "MELVILLE, CITY OF",
+   "noArea": "commercial strata unit: no strata plan supplied and City of Melville IntraMaps blocks cloud IPs",
+   "storeys": 2,
+   "must": [
+    "Leach Hwy",
+    "North Lake Rd",
+    "Kwinana Fwy",
+    "Canning Hwy",
+    "Bull Creek Station",
+    "Perth CBD",
+    "Perth Airport",
+    "Westfield Booragoon",
+    "Willagee",
+    "Melville"
+   ],
+   "notes": "Booking (Aerial / Drone Photography, commercial unit). All booking fields: -. Agent email: \"I need a premium package (photos + floor Plan and drone $349.00 For this property/Unit.\" Commercial job: roads, station, Perth CBD, Perth Airport and nearby suburbs pinned. Unit 9 sits in a strata complex - pins only, no boundary.",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/21-12-2026/U-9-35 McCoy Street, Myaree, Western Australia 6154, AU/Aerial - Drone Photography",
+   "docs": [],
+   "steps": {
+    "batch/9_35_mccoy_st/und/DJI_20261221155136_0083_D.jpg": {
+     "ticks": [
+      "Perth CBD",
+      "Perth Airport",
+      "North Lake Rd",
+      "Westfield Booragoon"
+     ],
+     "housepin": [
+      1520,
+      1620
+     ]
+    },
+    "batch/9_35_mccoy_st/und/DJI_20261221155158_0084_D.jpg": {
+     "housepin": [
+      900,
+      1720
+     ]
+    }
+   }
+  },
+  {
+   "slug": "33_lord_st",
+   "addr": "33 Lord St, Bassendean WA 6054",
+   "who": "Paul Hanich \u00b7 Professionals",
+   "agency": "flags-p",
+   "photos": "batch/33_lord_st/jpg",
+   "map": "batch/33_lord_st/33_lord_st_places.json",
+   "lga": "BASSENDEAN, TOWN OF",
+   "poly": [
+    [
+     -31.895795537769377,
+     115.95398993962785
+    ],
+    [
+     -31.895797254884968,
+     115.9534597164608
+    ],
+    [
+     -31.895615787261615,
+     115.95346070825966
+    ],
+    [
+     -31.895614070157208,
+     115.9539907494381
+    ]
+   ],
+   "area": 1009,
+   "areaSource": "Plan 1785 Lot 90 + CT 1376/416 (from agent, 21 Dec)",
+   "nadirSplit": 1,
+   "nadirPick": [
+    "_0226_",
+    "_0227_"
+   ],
+   "streetRot": {
+    "33_lord_st__nadir": 90,
+    "33_lord_st__nadir2": 180
+   },
+   "must": [],
+   "notes": "Booking (Aerial / Drone Photography). Entry Notes: The property is vacant and Paul could meet there to open up. All other booking fields: -. Agent email 21 Dec: \"Certificate of title attached for 33 Lord Street, Bassendean. This one is Lot-90 on the Landgate plan.\" Plan 1785 gives 1009 m2 but no frontage width, so side numbers are left off.",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/21-12-2026/33 Lord St, Bassendean WA 6054, Australia/Aerial - Drone Photography",
+   "docs": [
+    {
+     "name": "Certificate of Title 1376-416 33 Lord Street, BASSENDEAN 6054.pdf",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/21-12-2026/33 Lord St, Bassendean WA 6054, Australia/Aerial - Drone Photography/Certificate of Title 1376-416 33 Lord Street, BASSENDEAN 6054.pdf"
+    },
+    {
+     "name": "Plan 1785 (1).pdf",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/21-12-2026/33 Lord St, Bassendean WA 6054, Australia/Aerial - Drone Photography/Plan 1785 (1).pdf"
+    }
+   ],
+   "steps": {
+    "batch/33_lord_st/clean/dji_fly_20261221_131124_0232_1797829921089_photo.jpg": {
+     "ticks": [
+      "Galleria Shopping Centre",
+      "Jubilee Reserve"
+     ]
+    }
+   },
+   "edgeOff": {
+    "0": 0.9
+   },
+   "edgeOffs": {
+    "33_lord_st__nadir2": {
+     "0": 0.85
+    }
+   }
+  },
+  {
+   "slug": "12_nowra_pl",
+   "addr": "12 Nowra Pl, Kelmscott WA 6111",
+   "who": "Grant Wilson \u00b7 Armadale Real Estate",
+   "agency": "flags-p",
+   "photos": "batch/12_nowra_pl/jpg",
+   "map": "batch/12_nowra_pl/12_nowra_pl_places.json",
+   "lga": "ARMADALE, CITY OF",
+   "poly": [
+    [
+     -32.1067825012986,
+     116.02596517555256
+    ],
+    [
+     -32.10633665446303,
+     116.02618760243361
+    ],
+    [
+     -32.10643722336203,
+     116.02642852727864
+    ],
+    [
+     -32.106592539283426,
+     116.02642826283267
+    ]
+   ],
+   "area": 1056,
+   "areaSource": "CT 1658/052 Lot 656 on Diagram 65737 (from agent)",
+   "lens": [
+    "53.74m",
+    "25.33m",
+    "17.23m",
+    "48.54m"
+   ],
+   "twilight": true,
+   "noMatch": 1,
+   "nadirSplit": 1,
+   "nadirPick": [
+    "_0091_",
+    "_0092_"
+   ],
+   "streetRot": {
+    "12_nowra_pl__nadir": 0,
+    "12_nowra_pl__nadir2": 270
+   },
+   "must": [],
+   "notes": "Booking (Twilight Add-On, Aerial / Drone Photography, Social Media Video). Agent email 30 Nov: \"Twilight shoot, Social media video, Floorplan/site plan, 3d walkthrough, Drone with boundaries. May require a small amount of item removals around the place but not much.\" Agent sent the title for Lot 656 (1056 m2).",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/21-12-2026/12 nowra pl, kelmscott wa 6111, australia/Aerial - Drone Photography",
+   "docs": [
+    {
+     "name": "Lot 656 Certificate of Title with Sketch 1658-52 12 Nowra Place, KELMSCOTT 6111 - Sketch for 1658-52.pdf",
+     "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/21-12-2026/12 nowra pl, kelmscott wa 6111, australia/Aerial - Drone Photography/Lot 656 Certificate of Title with Sketch 1658-52 12 Nowra Place, KELMSCOTT 6111 - Sketch for 1658-52.pdf"
+    }
+   ],
+   "edgeOff": {
+    "3": 0.35
+   }
+  }
+ ]
+}
