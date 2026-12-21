@@ -1,6 +1,160 @@
 {
  "days": [
   {
+   "id": "21-dec-2026",
+   "label": "Mon 21 Dec 2026",
+   "gallery": "21-dec-2026/",
+   "jobs": [
+    {
+     "slug": "4_34_the_vale",
+     "addr": "4/34 The Vale, Willetton WA 6155",
+     "who": "Danny Sharrett \u00b7 Century 21",
+     "agency": "c21",
+     "full": false,
+     "fullPhotos": [
+      "dji_fly_20261221_093620_0225_photo_r180.jpg",
+      "dji_fly_20261221_092902_0209_photo_r180.jpg"
+     ],
+     "src": "21-dec-2026/4_34_the_vale/src/",
+     "map": "4_34_the_vale_places.json",
+     "project": "project.json",
+     "photos": [
+      "dji_fly_20261221_093620_0225_photo_r180.jpg",
+      "dji_fly_20261221_092902_0209_photo_r180.jpg",
+      "dji_fly_20261221_092956_0211_photo.jpg",
+      "dji_fly_20261221_093036_0212_photo.jpg",
+      "dji_fly_20261221_093236_0215_photo.jpg",
+      "dji_fly_20261221_093244_0216_photo.jpg",
+      "dji_fly_20261221_093310_0217_photo.jpg",
+      "dji_fly_20261221_093348_0219_photo.jpg",
+      "dji_fly_20261221_093410_0220_photo.jpg",
+      "dji_fly_20261221_093436_0221_photo.jpg",
+      "dji_fly_20261221_093500_0222_photo.jpg"
+     ],
+     "notes": "Booking (Aerial / Drone Photography). Entry Notes: Agent will meet you there. Amenities or features to highlight: Will discuss with photographer. Strata: Yes. Land size: -. Any specific boundaries or land features to mark on the aerial photos: -. Agent email 18 Dec: \"Please find attached the certificate of title for your records. Page 4 has the strata plan with the lot size and dimensions for Lot 4.\" Lot 4 drawn from Strata Plan 26155 (381 m2); common property driveway traced from the plan - VA please check.",
+     "portrait": false,
+     "docs": [
+      {
+       "name": "4.34 The Vale Certficate of Title.pdf",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/21-12-2026/4-34 The Vale, Willetton WA 6155, Australia/Aerial - Drone Photography/4.34 The Vale Certficate of Title.pdf"
+      }
+     ],
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/21-12-2026/4-34 The Vale, Willetton WA 6155, Australia/Aerial - Drone Photography"
+    },
+    {
+     "slug": "9_35_mccoy_st",
+     "addr": "U9/35 McCoy St, Myaree WA 6154",
+     "who": "Eddie Iustini \u00b7 Vast Commercial Property",
+     "agency": "vast",
+     "full": false,
+     "fullPhotos": [],
+     "src": "21-dec-2026/9_35_mccoy_st/src/",
+     "map": "9_35_mccoy_st_places.json",
+     "project": "project.json",
+     "photos": [
+      "DJI_20261221155013_0080_D.jpg",
+      "DJI_20261221155036_0081_D.jpg",
+      "DJI_20261221155136_0083_D.jpg",
+      "DJI_20261221155158_0084_D.jpg",
+      "DJI_20261221155239_0087_D.jpg",
+      "DJI_20261221155301_0088_D.jpg",
+      "DJI_20261221155325_0089_D.jpg"
+     ],
+     "notes": "Booking (Aerial / Drone Photography, commercial unit). All booking fields: -. Agent email: \"I need a premium package (photos + floor Plan and drone $349.00 For this property/Unit.\" Commercial job: roads, station, Perth CBD, Perth Airport and nearby suburbs pinned. Unit 9 sits in a strata complex - pins only, no boundary.",
+     "portrait": false,
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/21-12-2026/U-9-35 McCoy Street, Myaree, Western Australia 6154, AU/Aerial - Drone Photography"
+    },
+    {
+     "slug": "33_lord_st",
+     "addr": "33 Lord St, Bassendean WA 6054",
+     "who": "Paul Hanich \u00b7 Professionals",
+     "agency": "flags-p",
+     "full": false,
+     "fullPhotos": [
+      "dji_fly_20261221_130842_0226_1797829925282_photo_r90.jpg",
+      "dji_fly_20261221_130856_0227_1797829924583_photo_r180.jpg"
+     ],
+     "src": "21-dec-2026/33_lord_st/src/",
+     "map": "33_lord_st_places.json",
+     "project": "project.json",
+     "photos": [
+      "dji_fly_20261221_130842_0226_1797829925282_photo_r90.jpg",
+      "dji_fly_20261221_130856_0227_1797829924583_photo_r180.jpg",
+      "dji_fly_20261221_131004_0228_1797829923911_photo.jpg",
+      "dji_fly_20261221_131026_0229_1797829923166_photo.jpg",
+      "dji_fly_20261221_131038_0230_1797829922467_photo.jpg",
+      "dji_fly_20261221_131054_0231_1797829921798_photo.jpg",
+      "dji_fly_20261221_131124_0232_1797829921089_photo.jpg",
+      "dji_fly_20261221_131226_0234_1797829919636_photo.jpg",
+      "dji_fly_20261221_131422_0235_1797829918841_photo.jpg",
+      "dji_fly_20261221_131518_0236_1797829917953_photo.jpg"
+     ],
+     "notes": "Booking (Aerial / Drone Photography). Entry Notes: The property is vacant and Paul could meet there to open up. All other booking fields: -. Agent email 21 Dec: \"Certificate of title attached for 33 Lord Street, Bassendean. This one is Lot-90 on the Landgate plan.\" Plan 1785 gives 1009 m2 but no frontage width, so side numbers are left off.",
+     "portrait": false,
+     "docs": [
+      {
+       "name": "Certificate of Title 1376-416 33 Lord Street, BASSENDEAN 6054.pdf",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/21-12-2026/33 Lord St, Bassendean WA 6054, Australia/Aerial - Drone Photography/Certificate of Title 1376-416 33 Lord Street, BASSENDEAN 6054.pdf"
+      },
+      {
+       "name": "Plan 1785 (1).pdf",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/21-12-2026/33 Lord St, Bassendean WA 6054, Australia/Aerial - Drone Photography/Plan 1785 (1).pdf"
+      }
+     ],
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/21-12-2026/33 Lord St, Bassendean WA 6054, Australia/Aerial - Drone Photography"
+    },
+    {
+     "slug": "12_nowra_pl",
+     "addr": "12 Nowra Pl, Kelmscott WA 6111",
+     "who": "Grant Wilson \u00b7 Armadale Real Estate",
+     "agency": "flags-p",
+     "full": false,
+     "fullPhotos": [
+      "DJI_20261221223818_0091_D_sq.jpg",
+      "DJI_20261221223826_0092_D_r270_sq.jpg"
+     ],
+     "src": "21-dec-2026/12_nowra_pl/src/",
+     "map": "12_nowra_pl_places.json",
+     "project": "project.json",
+     "photos": [
+      "DJI_20261221223818_0091_D_sq.jpg",
+      "DJI_20261221223826_0092_D_r270_sq.jpg",
+      "DJI_20261221223759_0090_D.jpg",
+      "DJI_20261221223858_0093_D.jpg",
+      "DJI_20261221223943_0094_D.jpg",
+      "DJI_20261221223958_0095_D.jpg",
+      "DJI_20261221224014_0096_D.jpg",
+      "DJI_20261221224039_0097_D.jpg",
+      "DJI_20261221224054_0098_D.jpg",
+      "DJI_20261221224112_0099_D.jpg",
+      "DJI_20261221224122_0100_D.jpg",
+      "DJI_20261221224235_0101_D.jpg",
+      "DJI_20261221224240_0102_D.jpg",
+      "DJI_20261221224326_0103_D.jpg",
+      "DJI_20261221224344_0104_D.jpg",
+      "DJI_20261221224419_0105_D.jpg",
+      "DJI_20261221224444_0106_D.jpg",
+      "DJI_20261221225025_0119_D.jpg",
+      "DJI_20261221225034_0120_D.jpg",
+      "DJI_20261221225049_0121_D.jpg",
+      "DJI_20261221225106_0122_D.jpg"
+     ],
+     "notes": "Booking (Twilight Add-On, Aerial / Drone Photography, Social Media Video). Agent email 30 Nov: \"Twilight shoot, Social media video, Floorplan/site plan, 3d walkthrough, Drone with boundaries. May require a small amount of item removals around the place but not much.\" Agent sent the title for Lot 656 (1056 m2).",
+     "portrait": false,
+     "docs": [
+      {
+       "name": "Lot 656 Certificate of Title with Sketch 1658-52 12 Nowra Place, KELMSCOTT 6111 - Sketch for 1658-52.pdf",
+       "path": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/21-12-2026/12 nowra pl, kelmscott wa 6111, australia/Aerial - Drone Photography/Lot 656 Certificate of Title with Sketch 1658-52 12 Nowra Place, KELMSCOTT 6111 - Sketch for 1658-52.pdf"
+      }
+     ],
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Andrew Seo/21-12-2026/12 nowra pl, kelmscott wa 6111, australia/Aerial - Drone Photography",
+     "toEditor": true,
+     "editorReason": "twilight shoot - editor does sky/colour; agent asked for small item removals around the place",
+     "lot": "1056 m\u00b2 \u2014 53.74 / 25.33 / 17.23 / 48.54 m (title)"
+    }
+   ]
+  },
+  {
    "id": "20-dec-2026",
    "label": "Sun 20 Dec 2026",
    "gallery": "20-dec-2026/",

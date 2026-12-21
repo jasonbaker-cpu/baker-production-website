@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Check · U9/35 McCoy St, Myaree WA 6154</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>html,body{margin:0;height:100%;font:13px/1.35 system-ui,-apple-system,Segoe UI,sans-serif;background:#111;color:#eee}
+.w{display:grid;grid-template-columns:1fr 1.4fr;gap:6px;height:100%}@media(max-width:700px){.w{grid-template-columns:1fr;grid-auto-rows:300px}}
+.p{position:relative}.m{position:absolute;inset:0}.h{position:absolute;z-index:500;left:8px;top:8px;background:rgba(0,0,0,.72);padding:4px 9px;border-radius:5px;font-weight:600}
+.leaflet-tooltip.t{background:rgba(30,32,36,.9);color:#fff;border:0;font-weight:600;box-shadow:none;padding:2px 6px}.leaflet-tooltip.t:before{display:none}</style></head>
+<body><div class="w"><div class="p"><div id="b" class="m"></div><div class="h">Boundary</div></div><div class="p"><div id="a" class="m"></div><div class="h">Pinned places (12)</div></div></div>
+<script>const D={"lat": -32.044284934634916, "lng": 115.80979036194273, "poly": [], "places": [{"name": "Canning Hwy", "lat": -32.032325, "lng": 115.804915, "d": "1.4 km"}, {"name": "Melville", "lat": -32.043863, "lng": 115.799391, "d": "980 m"}, {"name": "Melville Plaza", "lat": -32.033944, "lng": 115.791326, "d": "2.1 km"}, {"name": "Perth CBD", "lat": -31.9523, "lng": 115.8613, "d": "11.3 km"}, {"name": "Perth Airport", "lat": -31.9403, "lng": 115.9669, "d": "18.8 km"}, {"name": "North Lake Rd", "lat": -32.041415, "lng": 115.815674, "d": "640 m"}, {"name": "Westfield Booragoon", "lat": -32.0339, "lng": 115.836, "d": "2.7 km"}, {"name": "Kwinana Fwy", "lat": -32.043916, "lng": 115.854502, "d": "4.2 km"}, {"name": "Bull Creek Station", "lat": -32.047092, "lng": 115.854109, "d": "4.2 km"}, {"name": "Fiona Stanley Hospital", "lat": -32.0699, "lng": 115.8467, "d": "4.5 km"}, {"name": "Leach Hwy", "lat": -32.04768, "lng": 115.804815, "d": "600 m"}, {"name": "Willagee", "lat": -32.048557, "lng": 115.805275, "d": "640 m"}]};
+const T='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', O={maxZoom:21,maxNativeZoom:19,attribution:'Esri World Imagery'};
+const H=[D.lat,D.lng];
+const b=L.map('b',{zoomControl:false,attributionControl:false}); L.tileLayer(T,O).addTo(b);
+if(D.poly&&D.poly.length){const pg=L.polygon(D.poly,{color:'#ffd400',weight:3,fill:false}).addTo(b); b.fitBounds(pg.getBounds(),{padding:[40,40],maxZoom:20});}
+else{b.setView(H,19); L.marker(H).addTo(b).bindTooltip('No boundary (strata / pins only)',{permanent:true,className:'t'});}
+L.circleMarker(H,{radius:5,color:'#fff',weight:2,fillColor:'#e33',fillOpacity:1}).addTo(b);
+const a=L.map('a',{attributionControl:false}); L.tileLayer(T,O).addTo(a);
+L.circleMarker(H,{radius:8,color:'#fff',weight:3,fillColor:'#e33',fillOpacity:1}).addTo(a).bindTooltip('House',{permanent:true,direction:'top',className:'t'});
+const pts=[H]; D.places.forEach(q=>{pts.push([q.lat,q.lng]); L.polyline([H,[q.lat,q.lng]],{color:'#fff',weight:1.5,dashArray:'6 6',opacity:.7}).addTo(a);
+ L.circleMarker([q.lat,q.lng],{radius:6,color:'#fff',weight:2,fillColor:'#1f5fbf',fillOpacity:1}).addTo(a).bindTooltip(q.name+' · '+q.d,{permanent:true,direction:'right',className:'t'});});
+a.fitBounds(L.latLngBounds(pts),{paddingTopLeft:[40,50],paddingBottomRight:[230,40]});
+</script></body></html>

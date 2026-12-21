@@ -1,0 +1,49 @@
+{
+ "address": "4/34 The Vale, Willetton WA 6155",
+ "lat": -32.04323446594726,
+ "lng": 115.89751824870204,
+ "pins": [
+  {
+   "name": "Stockland Riverton",
+   "cat": "regional shopping",
+   "lat": -32.0399,
+   "lng": 115.9056
+  },
+  {
+   "name": "Riverton Shopping Centre",
+   "cat": "shopping",
+   "lat": -32.039,
+   "lng": 115.8875
+  },
+  {
+   "name": "Orana Catholic Primary School",
+   "cat": "school",
+   "lat": -32.044344,
+   "lng": 115.892177
+  },
+  {
+   "name": "Riverton Leisureplex",
+   "cat": "aquatic",
+   "lat": -32.038376,
+   "lng": 115.902077
+  },
+  {
+   "name": "Leymar Park",
+   "cat": "park",
+   "lat": -32.043932,
+   "lng": 115.898871
+  },
+  {
+   "name": "Vale Park",
+   "cat": "park",
+   "lat": -32.041384,
+   "lng": 115.900721
+  },
+  {
+   "name": "Perth CBD",
+   "cat": "landmark",
+   "lat": -31.9523,
+   "lng": 115.8613
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "address": "33 Lord St, Bassendean WA 6054",
+ "lat": -31.895675543516386,
+ "lng": 115.9536865925475,
+ "pins": [
+  {
+   "name": "Success Hill Station",
+   "cat": "train",
+   "lat": -31.900185,
+   "lng": 115.955872
+  },
+  {
+   "name": "Bassendean Station",
+   "cat": "train",
+   "lat": -31.90372,
+   "lng": 115.946997
+  },
+  {
+   "name": "Guildford Station",
+   "cat": "train",
+   "lat": -31.898949,
+   "lng": 115.965793
+  },
+  {
+   "name": "Success Hill Reserve",
+   "cat": "regional park",
+   "lat": -31.895984,
+   "lng": 115.956535
+  },
+  {
+   "name": "Point Reserve",
+   "cat": "park",
+   "lat": -31.901305,
+   "lng": 115.961122
+  },
+  {
+   "name": "Bassendean Shopping Village",
+   "cat": "shopping",
+   "lat": -31.903487,
+   "lng": 115.953527
+  },
+  {
+   "name": "Whiteman Park",
+   "cat": "regional park",
+   "lat": -31.886507,
+   "lng": 115.964296
+  },
+  {
+   "name": "St Michael's School",
+   "cat": "school",
+   "lat": -31.90554,
+   "lng": 115.94992
+  },
+  {
+   "name": "Good Shepherd Catholic School",
+   "cat": "school",
+   "lat": -31.88645,
+   "lng": 115.94328
+  },
+  {
+   "name": "Perth CBD",
+   "cat": "landmark",
+   "lat": -31.9523,
+   "lng": 115.8613
+  },
+  {
+   "name": "Galleria Shopping Centre",
+   "cat": "regional shopping",
+   "lat": -31.897936,
+   "lng": 115.899534
+  },
+  {
+   "name": "Jubilee Reserve",
+   "cat": "park",
+   "lat": -31.890989,
+   "lng": 115.939863
+  }
+ ]
+}

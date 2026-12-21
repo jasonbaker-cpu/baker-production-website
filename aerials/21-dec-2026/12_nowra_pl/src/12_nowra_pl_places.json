@@ -1,0 +1,43 @@
+{
+ "address": "12 Nowra Pl, Kelmscott WA 6111",
+ "lat": -32.10659132589841,
+ "lng": 116.02617418930623,
+ "pins": [
+  {
+   "name": "Kelmscott Station",
+   "cat": "train",
+   "lat": -32.113178,
+   "lng": 116.013234
+  },
+  {
+   "name": "Stargate Shopping Centre",
+   "cat": "regional shopping",
+   "lat": -32.1129,
+   "lng": 116.0147
+  },
+  {
+   "name": "John Wollaston Anglican Community School",
+   "cat": "school",
+   "lat": -32.1038,
+   "lng": 116.007
+  },
+  {
+   "name": "Good Shepherd Catholic Primary School",
+   "cat": "school",
+   "lat": -32.124662,
+   "lng": 116.026132
+  },
+  {
+   "name": "Frye Park",
+   "cat": "park",
+   "lat": -32.112574,
+   "lng": 116.020917
+  },
+  {
+   "name": "Lloyd Hughes Park",
+   "cat": "park",
+   "lat": -32.118124,
+   "lng": 116.027485
+  }
+ ]
+}

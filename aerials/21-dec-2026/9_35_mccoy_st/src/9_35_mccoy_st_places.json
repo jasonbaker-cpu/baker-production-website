@@ -1,0 +1,97 @@
+{
+ "address": "9/35 McCoy St, Myaree WA 6154",
+ "lat": -32.044284934634916,
+ "lng": 115.80979036194273,
+ "pins": [
+  {
+   "name": "Leach Hwy",
+   "cat": "transport",
+   "lat": -32.04768,
+   "lng": 115.804815
+  },
+  {
+   "name": "North Lake Rd",
+   "cat": "transport",
+   "lat": -32.041415,
+   "lng": 115.815674
+  },
+  {
+   "name": "Kwinana Fwy",
+   "cat": "transport",
+   "lat": -32.043916,
+   "lng": 115.854502
+  },
+  {
+   "name": "Canning Hwy",
+   "cat": "transport",
+   "lat": -32.032325,
+   "lng": 115.804915
+  },
+  {
+   "name": "Bull Creek Station",
+   "cat": "train",
+   "lat": -32.047092,
+   "lng": 115.854109
+  },
+  {
+   "name": "Perth CBD",
+   "cat": "landmark",
+   "lat": -31.9523,
+   "lng": 115.8613
+  },
+  {
+   "name": "Perth Airport",
+   "cat": "landmark",
+   "lat": -31.9403,
+   "lng": 115.9669
+  },
+  {
+   "name": "Westfield Booragoon",
+   "cat": "regional shopping",
+   "lat": -32.0339,
+   "lng": 115.836
+  },
+  {
+   "name": "Melville Plaza",
+   "cat": "shopping",
+   "lat": -32.033944,
+   "lng": 115.791326
+  },
+  {
+   "name": "Kardinya Park Shopping Centre",
+   "cat": "shopping",
+   "lat": -32.067783,
+   "lng": 115.816089
+  },
+  {
+   "name": "Fiona Stanley Hospital",
+   "cat": "hospital",
+   "lat": -32.0699,
+   "lng": 115.8467
+  },
+  {
+   "name": "St John of God Murdoch Hospital",
+   "cat": "hospital",
+   "lat": -32.068186,
+   "lng": 115.845388
+  },
+  {
+   "name": "Willagee",
+   "cat": "community",
+   "lat": -32.048557,
+   "lng": 115.805275
+  },
+  {
+   "name": "Melville",
+   "cat": "community",
+   "lat": -32.043863,
+   "lng": 115.799391
+  },
+  {
+   "name": "Booragoon",
+   "cat": "community",
+   "lat": -32.045518,
+   "lng": 115.836411
+  }
+ ]
+}
