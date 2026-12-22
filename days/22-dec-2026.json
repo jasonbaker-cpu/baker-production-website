@@ -1,0 +1,113 @@
+{
+ "label": "Tue 22 Dec 2026",
+ "jobs": [
+  {
+   "slug": "136a_west_rd",
+   "addr": "136A West Rd, Bassendean WA 6054",
+   "who": "Nic Pulvirenti · Professionals TWT",
+   "agency": "flags-p",
+   "photos": "batch/136a_west_rd/jpg",
+   "map": "batch/136a_west_rd/136a_west_rd_places.json",
+   "lga": "BASSENDEAN, TOWN OF",
+   "roof": {
+    "ll": [
+     -31.9147886,
+     115.9526056
+    ]
+   },
+   "storeys": 1,
+   "noArea": "pins only: rear strata home, the Landgate cadastre only has the shared parent lot (136 + 136A) and no title or strata plan was supplied (requested 19 Dec, no reply)",
+   "cpNone": "no strata plan supplied, pins only",
+   "nadirSplit": 1,
+   "nadirPick": [
+    "_0125_",
+    "_0124_"
+   ],
+   "streetRot": {
+    "136a_west_rd__nadir": 180,
+    "136a_west_rd__nadir2": 0
+   },
+   "noClean": true,
+   "must": [
+    "Swan River"
+   ],
+   "notes": "Booking (Aerial / Drone Photography). Amenities or features to highlight: \"It’s empty Rear house Mainly want photos of the river and surrounds etc\". Entry Notes: -. Land size: -. Title and land plan: -. Any specific boundaries or land features to mark on the aerial photos: -. Title and land plan requested from the agent 19 Dec, no reply yet: pins only, no boundary or land size. 136A is the rear house.",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/22-12-2026/136a west rd, bassendean wa 6054, australia/Aerial - Drone Photography",
+   "docs": [],
+   "noAutoLevel": true,
+   "steps": {
+    "batch/136a_west_rd/lvl/DJI_20261222154055_0126_D.jpg": {
+     "ticks": [
+      "Swan River",
+      "Pickering Park",
+      "Perth Airport"
+     ]
+    },
+    "batch/136a_west_rd/lvl/DJI_20261222154110_0127_D.jpg": {
+     "ticks": [
+      "Swan River",
+      "Bindaring Park",
+      "Guildford Station"
+     ],
+     "hz": [
+      0.14,
+      0.113
+     ]
+    },
+    "batch/136a_west_rd/lvl/DJI_20261222154136_0128_D.jpg": {
+     "ticks": [
+      "Hawaiian's Bassendean",
+      "Bassendean Oval",
+      "Guildford Station"
+     ],
+     "hz": [
+      0.158,
+      0.14
+     ]
+    },
+    "batch/136a_west_rd/lvl/DJI_20261222154157_0129_D.jpg": {
+     "ticks": [
+      "Bassendean Station",
+      "St Michael's School",
+      "Galleria Shopping Centre"
+     ]
+    },
+    "batch/136a_west_rd/lvl/DJI_20261222154212_0130_D.jpg": {
+     "ticks": [
+      "Galleria Shopping Centre",
+      "Ashfield Station",
+      "Ashfield Flats"
+     ]
+    },
+    "batch/136a_west_rd/lvl/DJI_20261222154226_0131_D.jpg": {
+     "ticks": [
+      "Swan River",
+      "Perth CBD",
+      "Ashfield Flats"
+     ],
+     "lift": {
+      "Swan River": 130
+     }
+    },
+    "batch/136a_west_rd/lvl/DJI_20261222154255_0132_D.jpg": {
+     "ticks": [
+      "Swan River",
+      "Sandy Beach Reserve",
+      "DFO Perth"
+     ]
+    },
+    "batch/136a_west_rd/lvl/DJI_20261222154321_0133_D.jpg": {
+     "ticks": [
+      "Swan River",
+      "Perth Airport",
+      "Airport Central Station"
+     ],
+     "hz": [
+      0.174,
+      0.214
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -236,7 +236,15 @@ async def main():
                     for t in st['ticks']:
                         import re as _r2   # exact name match first ("Lake Goollelal" must not hit "Lake Goollelal Boardwalk")
                         ex = pg.locator('.place').filter(has=pg.locator('.t', has_text=_r2.compile('^\\s*'+_r2.escape(t)+'\\s*$')))
+                        exv = pg.locator('.place:not(.off)').filter(has=pg.locator('.t', has_text=_r2.compile('^\\s*'+_r2.escape(t)+'\\s*$')))
+                        if await exv.count(): ex = exv   # 23 Dec: one place can be listed at several points (Swan River wraps the suburb) - take the one in this photo
                         await (ex.first if await ex.count() else pg.locator('.place', has_text=t).first).click(); await pg.wait_for_timeout(250)
+                    for nm_,lf_ in st.get('lift',{}).items():   # 23 Dec: raise one box label by hand (e.g. clear of a skyline): {"Swan River": 130}
+                        q_=next((q for q in (await pg.evaluate("window.__bae.photo()"))['pins'] if q.get('name')==nm_), None)
+                        if not q_: print('  lift: no pin', nm_); continue
+                        await clickImg(pg, q_['ex'], q_['ey']-175-(q_.get('lift') or 0)); await pg.wait_for_timeout(200)
+                        await pg.locator('#pnLift').evaluate("(e,v)=>{ e.value=v; e.dispatchEvent(new Event('input',{bubbles:true})); e.dispatchEvent(new Event('change',{bubbles:true})); }", lf_)
+                        await pg.click('#pnDone'); await pg.wait_for_timeout(200)
                 else:  # add places one at a time (landmarks first); keep each only if it doesn't clash; stop at 5
                     names = await pg.evaluate("""()=>[...document.querySelectorAll('.place:not(.off)')].map(b=>[b.querySelector('.t').textContent,b.querySelector('small').textContent+' · '+((b.querySelector('.d')||{}).textContent||'')])""")
                     if os.environ.get('DBG'): print('   NAMES', names)

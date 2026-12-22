@@ -507,3 +507,9 @@ mkday.py refuses any area whose areaSource doesn't name a plan/title or council 
 - Laurie Kelly top-downs: no blur outside the lot, by design (7 Dec rule). A QC agent will call it a defect, so tell it first.
 - 11_oats_st__nadir4 fencefit moved the outline 6.3 m and was right. Stripping the pxpoly let the editor snap misregister the outline.
 - 17 Dec 2026 (16 Dec run): wedge-shaped lots (55 Deller Dr: rear 14.75 m, frontage ~26 m, long sides 14 deg apart) count as "box-shaped" for the editor's gridAng squaring and get forced into a rectangle that misses the fences. Set `"noSquare": true` on such jobs. New day-file keys (t12 html patch): `"lensScale": 0.75` shrinks side-length labels when two short frontage segments overlap; `"areaRoomy": 1` puts the m² at the roomiest point inside an L-shaped lot (centroid falls in the notch, 7/60 Villena Pde). DJI Fly DNG filenames end in `_0185.jpg`, so nadirPick patterns need `_0185.` not `_0185_` (no match silently falls back to the auto pick). prep_day's subdivision regex also matches "lots 506" in notes.
+
+## 23 Dec 2026 (morning run for Tue 22 Dec)
+- Editor auto level tilted frames that face the Darling Scarp (up to 1.7 deg, it levels to the sloping hills) and undid prep_day's levelling. Set `"noAutoLevel": true` on the job and compare the finals with lvl/.
+- DJI Mini 4 Pro (FC8482) GimbalYawDegree was ~45 deg off on every frame; FlightYawDegree was right. Rewrite it in working copies before regall.
+- steps.<photo>.hz set just above the hills keeps the scarp from fading into the new sky (136A West Rd 0127/0128/0133).
+- A place can be listed at several points in the places file (Swan River wraps Bassendean); ticks now take the one in view. New `steps.<photo>.lift`: {"Swan River": 130} raises one box label, e.g. clear of the skyline.
