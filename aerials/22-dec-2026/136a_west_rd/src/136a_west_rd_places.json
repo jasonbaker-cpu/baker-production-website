@@ -1,0 +1,157 @@
+{
+ "address": "136A West Rd, Bassendean",
+ "lat": -31.9147886,
+ "lng": 115.9526056,
+ "pins": [
+  {
+   "name": "Swan River",
+   "cat": "landmark",
+   "lat": -31.91443,
+   "lng": 115.95764
+  },
+  {
+   "name": "Swan River",
+   "cat": "landmark",
+   "lat": -31.91965,
+   "lng": 115.9531
+  },
+  {
+   "name": "Swan River",
+   "cat": "landmark",
+   "lat": -31.9209,
+   "lng": 115.94283
+  },
+  {
+   "name": "Perth CBD",
+   "cat": "landmark",
+   "lat": -31.9523,
+   "lng": 115.8613
+  },
+  {
+   "name": "Perth Airport",
+   "cat": "landmark",
+   "lat": -31.9285,
+   "lng": 115.9685
+  },
+  {
+   "name": "Sandy Beach Reserve",
+   "cat": "reserve",
+   "lat": -31.921523,
+   "lng": 115.950271
+  },
+  {
+   "name": "Bindaring Park",
+   "cat": "park",
+   "lat": -31.911632,
+   "lng": 115.958541
+  },
+  {
+   "name": "Pickering Park",
+   "cat": "park",
+   "lat": -31.913431,
+   "lng": 115.95837
+  },
+  {
+   "name": "Garvey Park",
+   "cat": "park",
+   "lat": -31.925358,
+   "lng": 115.944751
+  },
+  {
+   "name": "Ascot Racecourse",
+   "cat": "landmark",
+   "lat": -31.9345,
+   "lng": 115.9245
+  },
+  {
+   "name": "Bassendean Station",
+   "cat": "train",
+   "lat": -31.90372,
+   "lng": 115.946997
+  },
+  {
+   "name": "Success Hill Station",
+   "cat": "train",
+   "lat": -31.900185,
+   "lng": 115.955872
+  },
+  {
+   "name": "Guildford Station",
+   "cat": "train",
+   "lat": -31.898949,
+   "lng": 115.965793
+  },
+  {
+   "name": "Ashfield Station",
+   "cat": "train",
+   "lat": -31.912812,
+   "lng": 115.936091
+  },
+  {
+   "name": "Airport Central Station",
+   "cat": "train",
+   "lat": -31.944042,
+   "lng": 115.974845
+  },
+  {
+   "name": "Redcliffe Station",
+   "cat": "train",
+   "lat": -31.93359,
+   "lng": 115.949709
+  },
+  {
+   "name": "Hawaiian's Bassendean",
+   "cat": "shopping",
+   "lat": -31.90348,
+   "lng": 115.953222
+  },
+  {
+   "name": "Galleria Shopping Centre",
+   "cat": "regional shopping",
+   "lat": -31.897936,
+   "lng": 115.899534
+  },
+  {
+   "name": "DFO Perth",
+   "cat": "shopping",
+   "lat": -31.9384,
+   "lng": 115.9486
+  },
+  {
+   "name": "Bassendean Oval",
+   "cat": "sport",
+   "lat": -31.903145,
+   "lng": 115.955909
+  },
+  {
+   "name": "St Michael's School",
+   "cat": "school",
+   "lat": -31.904239,
+   "lng": 115.950762
+  },
+  {
+   "name": "Cyril Jackson Reserve",
+   "cat": "reserve",
+   "lat": -31.911786,
+   "lng": 115.942593
+  },
+  {
+   "name": "Success Hill Reserve",
+   "cat": "reserve",
+   "lat": -31.895984,
+   "lng": 115.956535
+  },
+  {
+   "name": "Perth Airport",
+   "cat": "landmark",
+   "lat": -31.925,
+   "lng": 115.9662
+  },
+  {
+   "name": "Ashfield Flats",
+   "cat": "reserve",
+   "lat": -31.9168,
+   "lng": 115.9445
+  }
+ ]
+}
