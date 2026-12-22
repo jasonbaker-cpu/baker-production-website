@@ -61,6 +61,9 @@ header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .zoom output{font:500 11px var(--mono);color:var(--muted);min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
 .compare{position:absolute;left:10px;bottom:10px}
 .drawbar{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:6px;background:rgba(18,20,23,.9);border:1px solid var(--line);border-radius:10px;padding:5px}
+.erasebar{align-items:center;padding:5px 5px 5px 10px;max-width:calc(100% - 20px);flex-wrap:wrap;justify-content:center;z-index:2;bottom:54px}
+.erasebar[hidden]{display:none}
+.erasebar input[type=range]{width:110px;flex:none}
 .drop{position:absolute;inset:0;display:grid;place-items:center;background:rgba(242,179,61,.12);border:2px dashed var(--accent);border-radius:10px;font-family:var(--display);font-weight:700;font-size:18px;color:var(--accent);pointer-events:none}
 .busy{position:absolute;inset:0;display:grid;place-items:center;background:rgba(11,12,14,.55);font-weight:600;pointer-events:none}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:auto;min-height:0;display:flex;flex-direction:column}
@@ -209,6 +212,8 @@ input[type=color]{width:30px;height:26px;border:1px solid var(--line);border-rad
       <button class="tool" data-tool="line" title="Add line (L)" aria-label="Add line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19 10 9l4 5 6-10"/></svg><kbd>L</kbd></button>
       <button class="tool" data-tool="text" title="Add text (T)" aria-label="Add text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><kbd>T</kbd></button>
       <button class="tool" data-tool="crop" id="cropTool" title="Crop (C)" aria-label="Crop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2v14a2 2 0 0 0 2 2h14M2 6h14a2 2 0 0 1 2 2v14"/></svg><kbd>C</kbd></button>
+      <button class="tool" data-tool="erase" title="Remove cars and other things (E)" aria-label="Remove brush"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 20 3.5 15.5a1.8 1.8 0 0 1 0-2.5L13 3.5a1.8 1.8 0 0 1 2.5 0l5 5a1.8 1.8 0 0 1 0 2.5L11.5 20z"/><path d="M8.5 8l7.5 7.5M8 20h13"/></svg><kbd>E</kbd></button>
+      <button class="tool" id="lotsTool" title="Potential lots (S)" aria-label="Potential lots"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 3h16v18H4zM4 12h11M15 3v18"/></svg><kbd>S</kbd></button>
       <hr>
       <button class="tool" id="hideBtn" title="Hide graphics to check the photo (H)" aria-label="Hide graphics" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><kbd>H</kbd></button>
     </nav>
@@ -219,6 +224,13 @@ input[type=color]{width:30px;height:26px;border:1px solid var(--line);border-rad
       <div class="drawbar" id="drawbar" hidden>
         <button class="btn" id="finishBtn">Finish</button>
         <button class="btn ghost" id="cancelBtn">Cancel</button>
+      </div>
+      <div class="drawbar erasebar" id="erasebar" hidden>
+        <span class="note" id="erStat" role="status" hidden></span>
+        <label class="note" for="erSize">Brush</label><input type="range" id="erSize" min="4" max="90" step="1" title="Brush size ( , and . keys )">
+        <button class="btn primary" id="erGo" disabled>Delete</button>
+        <button class="btn ghost" id="erClear" disabled>Clear</button>
+        <button class="btn ghost" id="erAll" hidden>Put everything back</button>
       </div>
       <button class="btn fixjump" id="fixJump" hidden>Fix boundary</button><button class="navbtn" id="prevImg" title="Previous photo ([)" aria-label="Previous photo">‹</button><button class="navbtn" id="nextImg" title="Next photo (])" aria-label="Next photo">›</button><div class="navcount" id="navCount"></div>
       <button class="btn compare" id="beforeBtn" title="Hold to see the photo before the Baker finish">Hold for before</button>
@@ -1458,12 +1470,12 @@ function blurredCopy(img, w, h, amt, sigma){
 }
 function drawScene(c, p, opt){
   const img = photoImage(p, opt.before);
-  c.drawImage(img, 0, 0, p.w, p.h);
+  c.drawImage(img, 0, 0, p.w, p.h); if (opt.before) drawUnder(c, p);
   if (opt.hide) return;
   const s = p.w/3000;
   const polys = p.shapes.filter(x=>x.type==="poly" && x.pts.length>=3);
   const AGL = AGENCIES[prefs.agency] || {};
-  if (polys.length && AGL.lotOutside!=="none" && !p.noBlur){   /* 8 Dec: p.noBlur = this photo only, no blur outside the lot (2/31 Birchley: "sellers don't like that") */   // a boundary photo is always blurred outside the lot (except overlay-look agencies, e.g. C21)
+  if (polys.length && AGL.lotOutside!=="none" && !p.noBlur && !polys.some(sh=>splitOf(sh,opt) && !sh.split.blur)){   /* 8 Dec: p.noBlur = this photo only, no blur outside the lot (2/31 Birchley: "sellers don't like that") */   // a boundary photo is always blurred outside the lot (except overlay-look agencies, e.g. C21)
     c.save(); c.beginPath(); c.rect(0,0,p.w,p.h);
     polys.forEach(sh=>{ c.moveTo(sh.pts[0][0],sh.pts[0][1]); for(let i=1;i<sh.pts.length;i++) c.lineTo(sh.pts[i][0],sh.pts[i][1]); c.closePath(); });
     c.clip("evenodd");
@@ -1480,6 +1492,7 @@ function drawScene(c, p, opt){
     const w = sh.width*s*3*lkWidthK(sh, AGL), edges = edgesOf(sh);   // width is per-1000 of 3000 px → ×3
     const occClip = ()=>{ if (!sh.occ || !sh.occ.length) return; c.beginPath(); c.rect(0,0,p.w,p.h); sh.occ.forEach(o=>{ c.moveTo(o[0][0],o[0][1]); for(let i=1;i<o.length;i++) c.lineTo(o[i][0],o[i][1]); c.closePath(); }); c.clip("evenodd"); };   /* 4 Dec: sh.occ = buildings in front of the lot (outline/fill hidden behind them) */
     if (sh.fill && sh.type==="poly" && sh.pts.length>=3){ c.save(); occClip(); c.fillStyle = sh.fill; c.beginPath(); c.moveTo(sh.pts[0][0],sh.pts[0][1]); for(let i=1;i<sh.pts.length;i++) c.lineTo(sh.pts[i][0],sh.pts[i][1]); c.closePath(); c.fill(); c.restore(); }   /* 4 Dec: per-shape shading (Lyall St location shots) */
+    if (splitOf(sh,opt)){ c.save(); occClip(); drawSplitLines(c, p, sh, w); c.restore(); }
     c.save(); occClip(); c.strokeStyle = sh.color; c.lineWidth = w; c.lineJoin = "miter"; c.lineCap = "square";
     /* 16 Dec 2026 (Laurie Kelly reception, Devon's example): thick red outline with a white line either side so it shows on any roof or lawn */
     if (AGL.lkStyle && sh.type==="poly" && !(sh.dashed && sh.dashed.some(Boolean))){ const T = w*2; c.save(); c.strokeStyle="#FFFFFF"; c.lineWidth=T; edges.forEach(e=>{ c.beginPath(); c.moveTo(e[0][0],e[0][1]); c.lineTo(e[1][0],e[1][1]); c.stroke(); }); c.restore(); }
@@ -1489,7 +1502,7 @@ function drawScene(c, p, opt){
   }
   for (const t of p.texts){
     if (t.style==="area"){
-      const sh = p.shapes.find(x=>x.id===t.link);
+      const sh = p.shapes.find(x=>x.id===t.link); if (sh && splitOf(sh,opt)) continue;   /* the lots carry the labels; the total is drawn outside the block */
       if (sh && t.autoSize !== false) fitAreaText(c, p, t, sh);
     }
     if (t.style==="area" && (AGENCIES[prefs.agency]||{}).lkStyle){ drawLkLabel(c, p, t); continue; }
@@ -1508,12 +1521,13 @@ function drawScene(c, p, opt){
     });
     c.restore();
   }
+  p.shapes.forEach(sh=>{ if (splitOf(sh,opt)) drawSplitLabels(c, p, sh); });
   drawPins(c, p);
   if (!p.disc.off && (p.disc.text||DEFAULT_DISC).trim() && p.shapes.some(x=>x.type==="poly")){   /* 4 Nov (Jason): disclaimer ON by default, inside the export area */
     const cr = lotCrop(p) || [0,0,p.w,p.h], ks = cr[2]/3000, fs = Math.max(10, 30*ks);
     c.save(); c.font=`400 ${fs}px "Source Sans 3", sans-serif`; c.textBaseline="bottom"; c.textAlign="left";
     c.shadowColor="rgba(0,0,0,.8)"; c.shadowBlur=fs*.4; c.fillStyle="rgba(255,255,255,.92)";
-    c.fillText((p.disc.text||DEFAULT_DISC).trim(), cr[0]+40*ks, cr[1]+cr[3]-30*ks); c.restore();
+    c.fillText(((p.disc.text||DEFAULT_DISC)===DEFAULT_DISC && !opt.noLots && hasLots(p) ? "Potential lots and boundary lines are approximate and for illustration only." : (p.disc.text||DEFAULT_DISC)).trim(), cr[0]+40*ks, cr[1]+cr[3]-30*ks); c.restore();
   }
 }
 /* 16 Dec 2026 (Laurie Kelly reception, Devon's example): lot label = light rounded box, street number in red, then the m2 in dark, then the R-code */
@@ -1623,13 +1637,230 @@ function newPhoto(name, base, meta, sample){
     disc:{ on:prefs.discOn, text:prefs.discText }, adj:Object.assign({}, ADJ0, (!sample && prefs.skyPlate !== "S") ? { con:10 } : {}), undo:[], redo:[] };
   return p;
 }
-const SNAP_KEYS = ["pins","shapes","texts","cam","anchors","finishOn","skyOn","skyKeepReal","outside","blurAmt","darkAmt","disc","adj","crop","brightSet","skyForce","skyLineUser","straight","tune","match","noBlur"];
+const SNAP_KEYS = ["pins","shapes","texts","cam","anchors","finishOn","skyOn","skyKeepReal","outside","blurAmt","darkAmt","disc","adj","crop","brightSet","skyForce","skyLineUser","straight","tune","match","noBlur","erase"];
 function snapshotOf(p){ const o={}; SNAP_KEYS.forEach(k=>o[k]=p[k]); return JSON.stringify(o); }
 function commit(){ const p=P(); if(!p) return; p.undo.push(snapshotOf(p)); if(p.undo.length>120) p.undo.shift(); p.redo.length=0; updateUndo(); }
-function restore(p, s){ const o=JSON.parse(s); SNAP_KEYS.forEach(k=>p[k]=o[k]); if ((p.straight||0)!==(p._straightBuilt||0)) buildStraightBase(p); ensureFinish(p); }
-function undo(){ const p=P(); if(!p||!p.undo.length) return; p.redo.push(snapshotOf(p)); restore(p,p.undo.pop()); sel=null; refreshAll(); }
+function restore(p, s){ const o=JSON.parse(s); SNAP_KEYS.forEach(k=>p[k]=o[k]); if ((p.straight||0)!==(p._straightBuilt||0)) buildStraightBase(p); syncErase(p); ensureFinish(p); }
+function undo(){ const p=P(); if (p && tool==="erase" && erStrokes.length){ erStrokes.pop(); updateEraseBar(); requestDraw(); return; } if(!p||!p.undo.length) return; p.redo.push(snapshotOf(p)); restore(p,p.undo.pop()); sel=null; refreshAll(); }
 function redo(){ const p=P(); if(!p||!p.redo.length) return; p.undo.push(snapshotOf(p)); restore(p,p.redo.pop()); sel=null; refreshAll(); }
-function updateUndo(){ const p=P(); $("undoBtn").disabled=!p||!p.undo.length; $("redoBtn").disabled=!p||!p.redo.length; }
+function updateUndo(){ const p=P(); $("undoBtn").disabled=!p||!(p.undo.length||erStrokes.length); $("redoBtn").disabled=!p||!p.redo.length; }
+
+// ================= Remove brush (22 Dec 2026, Jason: "easily brush and delete stuff ... like cars") =================
+// Paint over cars, bins etc, press Delete. The fill runs in a worker on this computer (pins/erase, LaMa). Nothing is uploaded, no cost per photo.
+// p.erase = [{id,x,y,w,h,on,st}] in photo pixels before straightening. The filled pixels live in ERASE_PX so undo snapshots stay small;
+// they are written straight into the photo underneath the finish, and p._under keeps what was there so undo can put it back.
+const ERASE_PX = {};   // id -> { cv, url }
+const eraseTag = p => p.editorPhoto ? "editor" : "";   // a patch only fits the version of the photo it was made on
+let erStrokes = [], erCur = null, erBusy = 0, erStatus = "", _erWorkers = [], _erSeq = 0;
+const _erWait = {};
+function eraseCanvas(p){ return p.base0 || p.base; }
+function syncErase(p){
+  const T = eraseCanvas(p); if (!T) return false;
+  const want = (p.erase||[]).filter(e=>e.on===eraseTag(p) && ERASE_PX[e.id]), U = p._under || (p._under = []);
+  let k = 0; while (k < U.length && k < want.length && U[k].id===want[k].id) k++;
+  if (k===U.length && k===want.length) return false;
+  const x = T.getContext("2d");
+  while (U.length > k){ const u = U.pop(); x.drawImage(u.cv, u.x, u.y); }
+  for (; k<want.length; k++){ const e = want[k], c = document.createElement("canvas"); c.width=e.w; c.height=e.h; c.getContext("2d").drawImage(T, e.x, e.y, e.w, e.h, 0, 0, e.w, e.h); U.push({ id:e.id, x:e.x, y:e.y, cv:c }); x.drawImage(ERASE_PX[e.id].cv, e.x, e.y); }
+  if (p.straight) buildStraightBase(p);
+  p.fin=null; p.finKey=null; p._adj=null; p._blur=null; p._mt=null; if (!p.finishOn) makeThumb(p);
+  return true;
+}
+/* photo as drawn -> photo before straightening */
+function unstraight(p, x, y){ const deg=p.straight||0; if (!deg) return [x,y,1]; const z=straightZoom(p,deg), a=deg*Math.PI/180, u=(x-p.w/2)/z, v=(y-p.h/2)/z, cs=Math.cos(a), sn=Math.sin(a); return [p.w/2+u*cs-v*sn, p.h/2+u*sn+v*cs, 1/z]; }
+function drawUnder(c, p){ const U=p._under||[]; if (!U.length) return; c.save(); c.beginPath(); c.rect(0,0,p.w,p.h); c.clip(); const deg=p.straight||0; if (deg){ const z=straightZoom(p,deg); c.translate(p.w/2,p.h/2); c.rotate(-deg*Math.PI/180); c.scale(z,z); c.translate(-p.w/2,-p.h/2); }
+  for (let i=U.length-1;i>=0;i--) c.drawImage(U[i].cv, U[i].x, U[i].y); c.restore(); }
+function eraseNote(t){ erStatus = t; const s=$("erStat"); if (s){ s.textContent=t; s.hidden=!t; } }
+function eraseWorker(i){
+  if (_erWorkers[i]) return _erWorkers[i];
+  const w = new Worker((/^https?:$/.test(location.protocol) ? "/" : "https://bakerproduction.com/")+"pins/erase/erase-worker.js");
+  w.onmessage = e=>{ const m=e.data;
+    if (m.type==="load"){ if (i===0 && !w._ready) eraseNote(m.p<1 ? `Getting the remover ready ${Math.round(m.p*100)}% (first time only)` : "Starting the remover…"); }
+    else if (m.type==="ready"){ w._ready = true; if (i===0 && !erBusy) eraseNote(""); }
+    else if (m.id && _erWait[m.id]){ const q=_erWait[m.id]; delete _erWait[m.id]; m.type==="done" ? q.res(m.img) : q.rej(new Error(m.message)); }
+    else if (m.type==="error") eraseNote(""); };
+  w.onerror = ()=>{ Object.keys(_erWait).forEach(id=>{ if (_erWait[id].w===w){ _erWait[id].rej(new Error("the remover didn't load")); delete _erWait[id]; } }); _erWorkers[i]=null; eraseNote(""); };
+  return _erWorkers[i] = w;
+}
+function strokePath(c, st, grow){ const r=st.r+(grow||0); c.lineWidth=2*r; c.lineCap="round"; c.lineJoin="round"; c.beginPath(); c.moveTo(st.p[0][0],st.p[0][1]); if (st.p.length===1) c.lineTo(st.p[0][0]+0.01,st.p[0][1]); for (let i=1;i<st.p.length;i++) c.lineTo(st.p[i][0],st.p[i][1]); c.stroke(); }
+function strokeBox(st){ let a=1e9,b=1e9,c=-1e9,d=-1e9; st.p.forEach(q=>{ a=Math.min(a,q[0]); b=Math.min(b,q[1]); c=Math.max(c,q[0]); d=Math.max(d,q[1]); }); return [a-st.r,b-st.r,c+st.r,d+st.r]; }
+/* strokes that touch are one object; separate small objects that sit close together share one pass */
+function eraseGroups(sts){
+  const G = sts.map(s=>({ st:[s], b:strokeBox(s) })), un=(a,b)=>[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[2],b[2]),Math.max(a[3],b[3])];
+  for (let again=true; again;){ again=false;
+    for (let i=0;i<G.length && !again;i++) for (let j=i+1;j<G.length;j++){ const a=G[i].b, b=G[j].b, u=un(a,b), hit=a[0]<=b[2]&&b[0]<=a[2]&&a[1]<=b[3]&&b[1]<=a[3];
+      if (hit || Math.max(u[2]-u[0],u[3]-u[1]) <= 230){ G[i].st.push(...G[j].st); G[i].b=u; G.splice(j,1); again=true; break; } } }
+  return G;
+}
+function shrinkTo(src, sx, sy, sw, sh, W, H){ let s=src;   // halves first, so big crops don't alias
+  while (sw > W*2.2){ const c=document.createElement("canvas"); c.width=Math.round(sw/2); c.height=Math.round(sh/2); const x=c.getContext("2d"); x.imageSmoothingQuality="high"; x.drawImage(s,sx,sy,sw,sh,0,0,c.width,c.height); s=c; sx=0; sy=0; sw=c.width; sh=c.height; }
+  const c=document.createElement("canvas"); c.width=W; c.height=H; const x=c.getContext("2d",{willReadFrequently:true}); x.imageSmoothingQuality="high"; x.drawImage(s,sx,sy,sw,sh,0,0,W,H); return c; }
+async function eraseFill(p, st, wi){
+  const T=eraseCanvas(p), W=T.width, H=T.height, N=512, b=strokeBox({ p:st.flatMap(s=>{ const q=strokeBox(s); return [[q[0],q[1]],[q[2],q[3]]]; }), r:0 }), grow=Math.max(3, Math.max(...st.map(s=>s.r))*0.08);
+  const ext=Math.max(b[2]-b[0], b[3]-b[1])+2*grow, side=Math.round(Math.max(N, ext*2.2)), cw=Math.min(W,side), ch=Math.min(H,side);
+  const x0=Math.round(Math.max(0,Math.min(W-cw,(b[0]+b[2]-cw)/2))), y0=Math.round(Math.max(0,Math.min(H-ch,(b[1]+b[3]-ch)/2)));
+  const mc=document.createElement("canvas"); mc.width=cw; mc.height=ch; const mx=mc.getContext("2d",{willReadFrequently:true}); mx.fillStyle="#000"; mx.fillRect(0,0,cw,ch); mx.translate(-x0,-y0); mx.strokeStyle="#fff"; st.forEach(s=>strokePath(mx,s,grow));
+  const small=shrinkTo(T,x0,y0,cw,ch,N,N).getContext("2d").getImageData(0,0,N,N), sm=shrinkTo(mc,0,0,cw,ch,N,N).getContext("2d").getImageData(0,0,N,N).data, mask=new Uint8Array(N*N);
+  for (let i=0;i<N*N;i++) mask[i]=sm[i*4]>20?1:0;
+  const id="f"+(++_erSeq), w=eraseWorker(wi), out=await new Promise((res,rej)=>{ _erWait[id]={res,rej,w}; w.postMessage({ type:"fill", id, img:small.data.buffer, mask:mask.buffer }, [small.data.buffer, mask.buffer]); });
+  const rc=document.createElement("canvas"); rc.width=rc.height=N; rc.getContext("2d").putImageData(new ImageData(new Uint8ClampedArray(out),N,N),0,0);
+  // only the brushed box is kept: soft edge, plus fine grain where the fill had to be enlarged
+  const f=Math.max(2,Math.round(grow)), px=Math.max(0,Math.floor(b[0]-grow-2*f)-x0), py=Math.max(0,Math.floor(b[1]-grow-2*f)-y0), pw=Math.min(cw,Math.ceil(b[2]+grow+2*f)-x0)-px, ph=Math.min(ch,Math.ceil(b[3]+grow+2*f)-y0)-py;
+  const pc=document.createElement("canvas"); pc.width=pw; pc.height=ph; const pq=pc.getContext("2d",{willReadFrequently:true}); pq.drawImage(T,x0+px,y0+py,pw,ph,0,0,pw,ph); const O=pq.getImageData(0,0,pw,ph), od=O.data;
+  const uc=document.createElement("canvas"); uc.width=pw; uc.height=ph; const ux=uc.getContext("2d",{willReadFrequently:true}); ux.imageSmoothingQuality="high"; ux.drawImage(rc,-px,-py,cw,ch); const rd=ux.getImageData(0,0,pw,ph).data;
+  const M=mx.getImageData(px,py,pw,ph).data, n=pw*ph, A=new Float32Array(n), B=new Float32Array(n); for (let i=0;i<n;i++) A[i]=M[i*4]/255;
+  const box=(S,D,len,cnt,stp,ln)=>{ const k=2*f+1; for (let j=0;j<cnt;j++){ let s=0; const o=j*ln, g=i=>S[o+Math.max(0,Math.min(len-1,i))*stp]; for (let i=-f;i<=f;i++) s+=g(i); for (let i=0;i<len;i++){ D[o+i*stp]=s/k; s+=g(i+f+1)-g(i-f); } } };
+  box(A,B,pw,ph,1,pw); box(B,A,ph,pw,pw,1);
+  let g2=0, gn=0; const lum=(d,i)=>.3*d[i*4]+.59*d[i*4+1]+.11*d[i*4+2]; for (let y=1;y<ph-1;y+=2) for (let x=1;x<pw-1;x+=2){ const i=y*pw+x; if (A[i]>0.01) continue; const v=Math.min(12,Math.abs(lum(od,i)-(lum(od,i-1)+lum(od,i+1)+lum(od,i-pw)+lum(od,i+pw))/4)); g2+=v; gn++; }
+  const grain=gn ? Math.max(0,Math.min(1,(cw/N-1)))*(g2/gn)*1.1 : 0;
+  for (let i=0;i<n;i++){ const a=A[i]; if (a<=0) continue; const e=grain ? (Math.random()+Math.random()-1)*2*grain : 0; for (let k=0;k<3;k++) od[i*4+k]=od[i*4+k]*(1-a)+(rd[i*4+k]+e)*a; }
+  if (eraseCanvas(p)!==T && !(p.straight||p._straightBuilt)) throw new Error("the photo changed");
+  pq.putImageData(O,0,0);
+  return { x:x0+px, y:y0+py, w:pw, h:ph, cv:pc };
+}
+function eraseKeep(p, r, st){ const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7); ERASE_PX[id]={ cv:r.cv, url:r.cv.toDataURL("image/jpeg",.95) };
+  const e={ id, x:r.x, y:r.y, w:r.w, h:r.h, on:eraseTag(p), st:st.map(s=>({ r:+s.r.toFixed(1), p:s.p.map(q=>[Math.round(q[0]),Math.round(q[1])]) })) }; p.erase=(p.erase||[]).concat([e]); }
+/* sts: strokes in photo pixels before straightening */
+async function eraseRun(p, sts, quiet){
+  const G=eraseGroups(sts), tag=eraseTag(p); let done=0, bad=null; erBusy++; p._erasing=(p._erasing||0)+1; updateEraseBar();
+  const note=()=>eraseNote(G.length>1 ? `Removing ${Math.min(done+1,G.length)} of ${G.length}…` : "Removing…"); if (_erWorkers[0] && _erWorkers[0]._ready) note();
+  const lanes = G.length>1 && (navigator.hardwareConcurrency||4)>=8 && (navigator.deviceMemory||8)>=8 ? 2 : 1, todo=G.slice(), got=[];
+  await Promise.all([...Array(lanes)].map(async (_,wi)=>{ for (let g; (g=todo.shift());){ try{ got.push([await eraseFill(p,g.st,wi), g.st]); }catch(err){ console.error(err); bad=err; } done++; if (done<G.length) note(); } }));
+  p._erasing--; erBusy--; if (!erBusy) eraseNote("");
+  if (got.length && photos.includes(p) && eraseTag(p)===tag){
+    if (!quiet){ p.undo.push(snapshotOf(p)); if (p.undo.length>120) p.undo.shift(); p.redo.length=0; }
+    got.forEach(([r,st])=>eraseKeep(p,r,st)); syncErase(p); if (p===P()){ ensureFinish(p); refreshAll(); } else { queueFinish(p); refreshStrip(); }
+  }
+  updateEraseBar();
+  if (bad) toast("Couldn't remove that: "+bad.message+". Check the internet connection and try again.", 7000);
+  return !bad;
+}
+async function eraseGo(){ const p=P(); if (!p || !erStrokes.length || erBusy) return; const sts=erStrokes.map(s=>({ r:s.r*unstraight(p,0,0)[2], p:s.p.map(q=>unstraight(p,q[0],q[1]).slice(0,2)) })); const keep=erStrokes; erStrokes=[]; erCur=null; requestDraw();
+  const ok=await eraseRun(p,sts); if (!ok && p===P() && tool==="erase" && !erStrokes.length && !(p.erase||[]).length){ erStrokes=keep; updateEraseBar(); requestDraw(); } }
+/* the photo editor's version was dropped in: brushed areas are redone on their photo */
+async function eraseAfterSwap(p, fromCloud){
+  p._under=[]; const L=(p.erase||[]).filter(e=>ERASE_PX[e.id] || e.st);
+  const redo=L.filter(e=>!(fromCloud && e.on==="editor" && ERASE_PX[e.id])); p.erase=L.filter(e=>!redo.includes(e)); syncErase(p);
+  if (redo.length){ toast("Redoing the removed areas on the editor's photo…", 5000); await eraseRun(p, redo.flatMap(e=>e.st), true); }
+}
+async function eraseLoad(map){ await Promise.all(Object.entries(map||{}).map(async ([id,url])=>{ if (ERASE_PX[id] || !/^data:image\/jpeg;base64,/.test(url)) return; const im=new Image(); im.src=url; try{ await im.decode(); }catch(e){ return; } const c=document.createElement("canvas"); c.width=im.naturalWidth; c.height=im.naturalHeight; c.getContext("2d").drawImage(im,0,0); ERASE_PX[id]={ cv:c, url }; })); }
+function eraseIds(){ return [...new Set(photos.flatMap(q=>(q.erase||[]).map(e=>e.id)))].filter(id=>ERASE_PX[id]); }
+function erRadius(){ return (prefs.eraseSize||18)/view.s; }
+function drawEraseUI(){
+  const dpr=window.devicePixelRatio||1, L=erCur ? erStrokes.concat([erCur]) : erStrokes;
+  if (L.length){ const c=drawEraseUI.c||(drawEraseUI.c=document.createElement("canvas")); c.width=cv.width; c.height=cv.height; const x=c.getContext("2d"); x.setTransform(view.s*dpr,0,0,view.s*dpr,view.tx*dpr,view.ty*dpr); x.strokeStyle="#ff2d2d"; L.forEach(s=>strokePath(x,s));
+    ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=.5; ctx.drawImage(c,0,0); ctx.restore(); }
+  if (hover){ const k=1/view.s; ctx.save(); ctx.lineWidth=3*k; ctx.strokeStyle="rgba(0,0,0,.6)"; ctx.beginPath(); ctx.arc(hover[0],hover[1],erRadius(),0,7); ctx.stroke(); ctx.lineWidth=1.4*k; ctx.strokeStyle="#fff"; ctx.stroke(); ctx.restore(); }
+}
+function updateEraseBar(){ const b=$("erasebar"); if (!b) return; const p=P(); b.hidden = tool!=="erase" || !p; $("erGo").disabled = !erStrokes.length || !!erBusy; $("erClear").disabled = !erStrokes.length; $("erAll").hidden = !(p && (p.erase||[]).length); }
+function setEraseSize(v){ prefs.eraseSize=Math.max(4,Math.min(90,Math.round(v))); savePrefs(); $("erSize").value=prefs.eraseSize; requestDraw(); }
+$("erSize").value = prefs.eraseSize||18; $("erSize").oninput = ev=>setEraseSize(+ev.target.value);
+$("erGo").onclick = eraseGo; $("erClear").onclick = ()=>{ erStrokes=[]; updateEraseBar(); requestDraw(); };
+$("erAll").onclick = ()=>{ const p=P(); if (!p || p._erasing) return; commit(); p.erase=[]; syncErase(p); ensureFinish(p); refreshAll(); toast("Everything you removed is back. Undo to remove it again."); };
+
+// ================= Potential lots (22 Dec 2026, Jason) =================
+// Lives on the boundary: sh.split. Works on straight-down photos and on angled ones (perspective from the 4 corners). Same look as /lots.
+// cuts = [[a,b],...] position of each dividing line, 0 = street, 1 = back (or left to right when side by side); a and b are its two ends.
+let lotsPending = false, lastSplit = null;
+const splitOf = (sh, opt) => sh.type==="poly" && !sh.cp && sh.pts.length>=4 && sh.split && sh.split.on && !(opt && opt.noLots) ? sh.split : null;
+const hasLots = p => p.shapes.some(sh=>splitOf(sh));
+const mix = (a,b,t) => [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t];
+function lotQuad(pts){   // the 4 corners that hold most of the block
+  const n=pts.length; if (n===4) return [0,1,2,3]; let best=null, ba=-1; const step=n>18?Math.ceil(n/18):1;
+  for (let a=0;a<n;a+=step) for (let b=a+1;b<n;b+=step) for (let c=b+1;c<n;c+=step) for (let d=c+1;d<n;d+=step){ const A=polyArea([pts[a],pts[b],pts[c],pts[d]]); if (A>ba){ ba=A; best=[a,b,c,d]; } }
+  return best;
+}
+function lotArea(p, sh){ const t=p.texts.find(x=>x.link===sh.id && x.style==="area"); const v=t ? num(String(t.lot||t.text||"").replace(/,/g,"")) : NaN; return v>0 ? v : 0; }
+function splitGeom(p, sh){
+  const S=sh.split, n=sh.pts.length;
+  if (!S.q || S.np!==n){ S.q=lotQuad(sh.pts); S.np=n; S.e=null; }
+  const Q=S.q.map(i=>sh.pts[i]); if (S.e==null){ S.e=0; let by=-1e9; for (let i=0;i<4;i++){ const y=Q[i][1]+Q[(i+1)%4][1]; if (y>by){ by=y; S.e=i; } } }   // street is at the bottom of our top-downs
+  let A=Q[S.e], B=Q[(S.e+1)%4], C=Q[(S.e+2)%4], D=Q[(S.e+3)%4];
+  if (Math.abs(A[0]-B[0])>Math.abs(A[1]-B[1]) ? A[0]>B[0] : A[1]>B[1]) [A,B,C,D]=[B,A,D,C];
+  const flat = !p.cam || p.cam.pitch==null || p.cam.pitch < -75; let M;
+  if (flat) M=(u,v)=>mix(mix(A,B,u),mix(D,C,u),v);
+  else { const dx1=B[0]-C[0], dy1=B[1]-C[1], dx2=D[0]-C[0], dy2=D[1]-C[1], sx=A[0]-B[0]+C[0]-D[0], sy=A[1]-B[1]+C[1]-D[1], den=dx1*dy2-dx2*dy1||1e-9, g=(sx*dy2-dx2*sy)/den, h=(dx1*sy-sx*dy1)/den;
+    const a=B[0]-A[0]+g*B[0], b=D[0]-A[0]+h*D[0], d=B[1]-A[1]+g*B[1], e=D[1]-A[1]+h*D[1]; M=(u,v)=>{ const w=g*u+h*v+1; return [(a*u+b*v+A[0])/w,(d*u+e*v+A[1])/w]; }; }
+  // real size: side length from the plan, else worked out from the land size on a straight-down photo
+  const total=lotArea(p,sh), edgeM=(i,j)=>{ const a=S.q[i], b=S.q[j]; return (a+1)%n===b ? num((sh.lens||[])[a]) : NaN; }; let front=S.front||edgeM(S.e,(S.e+1)%4), depth=edgeM((S.e+1)%4,(S.e+2)%4);
+  if (!(front>0) && total && depth>0) front=total/depth;
+  if (!(front>0) && total && flat) front=dist(A,B)*Math.sqrt(total/(polyArea(sh.pts)||1));
+  if (!(front>0)) front=20; if (!(depth>0)) depth = total ? total/front : flat ? front*(dist(A,D)+dist(B,C))/2/(dist(A,B)||1) : front*2;
+  const stack=S.layout!=="side", dr=stack ? S.drive : "none", dwf=dr==="none" ? 0 : Math.min(.45,(S.dw||4)/front), ua=dr==="left"?dwf:0, ub=dr==="right"?1-dwf:1;
+  const at=(c,t)=>c[0]+(c[1]-c[0])*t, E=[[0,0],...S.cuts,[1,1]], cm=Math.min(2,(S.dw||4)*.4), cu=cm/front, cd=cm/depth, lots=[];
+  for (let i=0;i<S.n;i++){ let P4 = stack ? [[ua,at(E[i],ua)],[ub,at(E[i],ub)],[ub,at(E[i+1],ub)],[ua,at(E[i+1],ua)]] : [[E[i][0],0],[E[i+1][0],0],[E[i+1][1],1],[E[i][1],1]];
+    if (dwf){ const ue=dr==="left"?ua:ub, sg=dr==="left"?1:-1, out=[]; P4.forEach((c,j)=>{ if (Math.abs(c[0]-ue)>1e-9 || c[1]>1-1e-6){ out.push(c); return; } const low=j<2, other=P4[3-j], dv=Math.min(cd,Math.abs(other[1]-c[1])*.4), inn=[c[0]+sg*cu, c[1]], up=[c[0], c[1]+(low?dv:-dv)], first = (j===1||j===3) ? inn : up; out.push(first, first===inn?up:inn); }); P4=out; }   // small corner cuts beside the driveway, like the agency diagrams
+    lots.push(P4); }
+  return { S, A, B, C, D, M, flat, front, depth, total, stack, dr, dwf, ua, ub, at, lots };
+}
+function clipTo(sub, clip){ let s=0; clip.forEach((a,i)=>{ const b=clip[(i+1)%clip.length]; s+=a[0]*b[1]-b[0]*a[1]; }); const sg=s>0?1:-1; let out=sub;
+  for (let i=0;i<clip.length && out.length;i++){ const a=clip[i], b=clip[(i+1)%clip.length], side=q=>sg*((b[0]-a[0])*(q[1]-a[1])-(b[1]-a[1])*(q[0]-a[0])), inp=out; out=[];
+    inp.forEach((q,j)=>{ const r=inp[(j+1)%inp.length], d0=side(q), d1=side(r); if (d0>=0) out.push(q); if ((d0>=0)!==(d1>=0)) out.push(mix(q,r,d0/(d0-d1))); }); } return out; }
+/* each lot as drawn: outline, middle, approx m2 */
+function splitLots(p, sh, G){ const all=polyArea(sh.pts)||1, uvA=L=>{ let s=0; L.forEach((a,i)=>{ const b=L[(i+1)%L.length]; s+=a[0]*b[1]-b[0]*a[1]; }); return Math.abs(s/2); };
+  return G.lots.map(L=>{ const px=L.map(q=>G.M(q[0],q[1])); let c=clipTo(sh.pts,px); if (c.length<3) c=px; const fr=G.flat ? polyArea(c)/all : uvA(L); return { L, px:c, mid:centroid(c), m2:G.total ? Math.round(G.total*fr) : 0 }; }); }
+const lotName = (S,i) => (S.names && S.names[i]) || `Lot ${i+1}`;
+const lotSizeText = (S,i,m2) => { const v=S.areas && S.areas[i]; return v ? (/^[\d.,]+$/.test(v) ? v+"m²" : v) : m2 ? `≈ ${m2}m²` : ""; };
+function drawSplitLines(c, p, sh, w){
+  const G=splitGeom(p,sh), z=(q,r,k)=>Math.abs(q[k]-r[k])<1e-6, edge=(q,r)=>[0,1].some(k=>z(q,r,k) && (q[k]<1e-6 || q[k]>1-1e-6)), on=q=>[0,1].some(k=>q[k]<1e-6||q[k]>1-1e-6);
+  c.save(); c.beginPath(); sh.pts.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])); c.closePath(); c.clip();
+  c.strokeStyle=G.S.color||"#FFFFFF"; c.lineWidth=w; c.lineCap="round"; c.lineJoin="miter"; c.shadowColor="rgba(0,0,0,.35)"; c.shadowBlur=w;
+  G.lots.forEach(L=>L.forEach((q,i)=>{ const r=L[(i+1)%L.length]; if (edge(q,r)) return; let a=G.M(q[0],q[1]), b=G.M(r[0],r[1]); const ea=on(q)?mix(a,b,-.12):a, eb=on(r)?mix(b,a,-.12):b; c.beginPath(); c.moveTo(ea[0],ea[1]); c.lineTo(eb[0],eb[1]); c.stroke(); }));
+  c.restore();
+}
+function drawSplitLabels(c, p, sh){
+  const G=splitGeom(p,sh), S=G.S, cr=lotCrop(p)||[0,0,p.w,p.h], s=p.w/3000;
+  const txt=(t,x,y,size,dark,ang)=>{ c.save(); c.translate(x,y); if (ang) c.rotate(ang); c.font=`700 ${size}px ${AREA_FONT}`; c.textAlign="center"; c.textBaseline="middle"; c.lineJoin="round";
+    if (dark){ c.lineWidth=size/5; c.strokeStyle="#fff"; c.shadowColor="rgba(0,0,0,.35)"; c.shadowBlur=size/10; c.strokeText(t,0,0); c.shadowBlur=0; c.fillStyle="#111"; } else { c.shadowColor="rgba(0,0,0,.8)"; c.shadowBlur=size/4; c.lineWidth=size/14; c.strokeStyle="rgba(0,0,0,.5)"; c.strokeText(t,0,0); c.fillStyle="#fff"; }
+    c.fillText(t,0,0); c.restore(); };
+  const L=splitLots(p,sh,G); let size=cr[2]/24;   // one size for every lot
+  const chord=(P,m,k)=>{ let lo=-1e9, hi=1e9; P.forEach((a,i)=>{ const b=P[(i+1)%P.length], o=1-k; if ((a[o]>m[o])===(b[o]>m[o])) return; const v=a[k]+(b[k]-a[k])*(m[o]-a[o])/(b[o]-a[o]); if (v<m[k]) lo=Math.max(lo,v); else hi=Math.min(hi,v); }); return Math.max(1, 2*Math.min(m[k]-lo, hi-m[k])); };   // room either side of the middle
+  L.forEach((o,i)=>{ const a=S.sizes?lotSizeText(S,i,o.m2):""; c.font=`700 100px ${AREA_FONT}`; const w=Math.max(c.measureText(lotName(S,i)).width, a?c.measureText(a).width*.6:0); size=Math.min(size, 100*chord(o.px,o.mid,0)*.76/w, chord(o.px,o.mid,1)*(a?.42:.6)); });
+  size=Math.max(size,cr[2]/130);
+  L.forEach((o,i)=>{ const a=S.sizes?lotSizeText(S,i,o.m2):"", dy=a?size*.36:0; txt(lotName(S,i),o.mid[0],o.mid[1]-dy,size,true); if (a) txt(a,o.mid[0],o.mid[1]+size*.58,size*.6,true); });
+  if (G.dwf){ const u=G.dr==="left"?G.dwf/2:1-G.dwf/2, m=G.M(u,.5), a=G.M(u,.4), b=G.M(u,.6), l=G.M(G.dr==="left"?0:1-G.dwf,.5), r=G.M(G.dr==="left"?G.dwf:1,.5); let g=Math.atan2(b[1]-a[1],b[0]-a[0]); if (g>Math.PI/2) g-=Math.PI; if (g<=-Math.PI/2+.01) g+=Math.PI;
+    const nx=-Math.sin(g), ny=Math.cos(g), wide=Math.abs((r[0]-l[0])*nx+(r[1]-l[1])*ny), sz=Math.min(wide*.5,size*.62); if (sz>cr[2]/220) txt("Driveway",m[0],m[1],sz,false,g); }
+  if (S.total!==false && G.total){ const m=mix(G.D,G.C,.5), f=mix(G.A,G.B,.5), l=dist(m,f)||1, fs=Math.min(62*s*(sh.lensScale||1), cr[2]/42), hasLen=(sh.lens||[]).some(v=>(v||"").trim()) && sh.showLens, off=(hasLen?62*s*(sh.lensScale||1)*1.6:0)+fs*1.05+sh.width*s*1.5, e=[G.C[0]-G.D[0],G.C[1]-G.D[1]], el2=Math.hypot(e[0],e[1])||1; let nx=-e[1]/el2, ny=e[0]/el2; if (nx*(m[0]-f[0])+ny*(m[1]-f[1])<0){ nx=-nx; ny=-ny; } let g=Math.atan2(e[1],e[0]); if (g>Math.PI/2) g-=Math.PI; if (g<=-Math.PI/2+.01) g+=Math.PI;
+    const room=q=>q[0]>cr[0]+fs*.7 && q[0]<cr[0]+cr[2]-fs*.7 && q[1]>cr[1]+fs*.7 && q[1]<cr[1]+cr[3]-fs*.7; let q=[m[0]+nx*off,m[1]+ny*off]; if (!room(q)){ const r=[f[0]-nx*off,f[1]-ny*off]; q = room(r) ? r : [Math.max(cr[0]+fs*.8,Math.min(cr[0]+cr[2]-fs*.8,q[0])),Math.max(cr[1]+fs*.8,Math.min(cr[1]+cr[3]-fs*.8,q[1]))]; }
+    txt(`Total ${G.total.toLocaleString("en-AU")}m²`, q[0], q[1], fs*1.1, false, g); }
+}
+function splitHandles(p, sh){ if (!splitOf(sh)) return []; const G=splitGeom(p,sh); return G.S.cuts.flatMap((k,i)=>{ const f=t=>G.stack?G.M(t,G.at(k,t)):G.M(G.at(k,t),t), t0=G.stack?G.ua:0, t1=G.stack?G.ub:1, a=f(t0), b=f(t1); return [{ i, end:0, at:mix(a,b,.06) },{ i, end:1, at:mix(a,b,.94) },{ i, end:-1, at:mix(a,b,.5) }]; }); }
+function dragCut(p, sh, h, pt){ const G=splitGeom(p,sh), S=G.S, k=S.cuts[h.i], t0=G.stack?G.ua:0, t1=G.stack?G.ub:1, t=h.end===0?t0:h.end===1?t1:(t0+t1)/2; let best=0, bd=1e18;
+  for (let j=0;j<=400;j++){ const v=j/400, q=G.stack?G.M(t,v):G.M(v,t), d=dist(q,pt); if (d<bd){ bd=d; best=v; } }
+  const lo=(S.cuts[h.i-1]||[0,0]), hi=(S.cuts[h.i+1]||[1,1]), g=.05, lim=(v,tt)=>Math.max(G.at(lo,tt)+g,Math.min(G.at(hi,tt)-g,v)); let v0=G.at(k,t0), v1=G.at(k,t1);
+  if (h.end===-1){ const d=best-G.at(k,t); if (lim(v0+d,t0)!==v0+d || lim(v1+d,t1)!==v1+d) return; v0+=d; v1+=d; } else if (h.end===0) v0=lim(best,t0); else v1=lim(best,t1);
+  const m=(v1-v0)/((t1-t0)||1); S.cuts[h.i]=[v0-m*t0, v0+m*(1-t0)]; }
+const evenCuts = n => [...Array(n-1)].map((_,i)=>[(i+1)/n,(i+1)/n]);
+function startSplit(p, sh){ commit(); const a=lotArea(p,sh), L=lastSplit && lastSplit.job===(window.__curJob&&window.__curJob.id) ? lastSplit.S : null;
+  if (sh.split) sh.split.on=true; else { const n=L ? L.n : a ? Math.max(2,Math.min(4,Math.floor(a/350))) : 2;   // same rule as the nightly potential-lots image
+    sh.split = L ? Object.assign(JSON.parse(JSON.stringify(L)), { on:true, q:null, e:null }) : { on:true, n, layout:"stack", drive:"right", dw:4, cuts:evenCuts(n), sizes:false, total:true, blur:false, color:"#FFFFFF", names:[], areas:[] }; }
+  sel={kind:"shape", id:sh.id}; setTool("select"); setTab("boundary"); refreshAll(); }
+function startLots(){ const p=P(); if (!p) return; const sh=(sel&&sel.kind==="shape"&&p.shapes.find(x=>x.id===sel.id&&x.type==="poly"&&!x.cp)) || p.shapes.find(x=>x.type==="poly"&&!x.cp);
+  if (sh && sh.pts.length>=4){ startSplit(p,sh); return; } setTool("poly"); lotsPending=true; setTab("boundary"); setHint(); }
+$("lotsTool").onclick = startLots;
+function splitSection(p, sh){
+  const box=el(`<section class="sec" id="lotsSec"><h2><span>Potential lots</span></h2></section>`), S=sh && splitOf(sh);
+  if (!S){ const b=el(`<div class="row"><button class="btn wide">Split into potential lots</button></div>`); b.firstChild.onclick=startLots; box.appendChild(b); box.appendChild(el(`<p class="note">${sh && sh.pts.length>=4 ? "Divides this boundary into lots with a driveway." : "Click the 4 corners of the block first, then the lots appear."}</p>`)); return box; }
+  const G=splitGeom(p,sh), redo=f=>()=>{ commit(); f(); lastSplit={ job:window.__curJob&&window.__curJob.id, S }; refreshBoundaryTab(); requestDraw(); };
+  const seg=(label,opts,cur,fn)=>{ const r=el(`<div class="row"><label class="lbl">${label}</label><div class="seg">${opts.map(([v,t])=>`<button data-v="${v}">${t}</button>`).join("")}</div></div>`); r.querySelectorAll("button").forEach(b=>{ b.setAttribute("aria-pressed", b.dataset.v===cur); b.onclick=redo(()=>fn(b.dataset.v)); }); return r; };
+  const setN=n=>{ S.n=n; S.cuts=evenCuts(n); };
+  const nr=el(`<div class="row"><label class="lbl">Lots</label><button class="btn icon" aria-label="Fewer lots">−</button><b id="lotsN" style="min-width:20px;text-align:center">${S.n}</b><button class="btn icon" aria-label="More lots">+</button><button class="btn">Make equal</button></div>`), nb=nr.querySelectorAll("button");
+  nb[0].disabled=S.n<=2; nb[1].disabled=S.n>=10; nb[0].onclick=redo(()=>setN(S.n-1)); nb[1].onclick=redo(()=>setN(S.n+1)); nb[2].onclick=redo(()=>setN(S.n)); box.appendChild(nr);
+  box.appendChild(seg("Layout",[["stack","Front to back"],["side","Side by side"]],S.layout,v=>{ S.layout=v; S.cuts=evenCuts(S.n); }));
+  if (G.stack){ box.appendChild(seg("Driveway",[["left","Left"],["right","Right"],["none","None"]],S.drive,v=>{ S.drive=v; }));
+    if (S.drive!=="none"){ const r=el(`<div class="row"><label class="lbl" for="lotsDw">Drive width</label><input type="number" id="lotsDw" min="2" max="12" step="0.5"><span class="val" style="width:auto">m</span></div>`), i=r.querySelector("input"); i.value=S.dw; i.onchange=()=>redo(()=>{ S.dw=Math.max(1,Math.min(20,+i.value||4)); })(); box.appendChild(r);
+      const f=el(`<div class="row"><label class="lbl" for="lotsFr">Frontage</label><input type="number" id="lotsFr" min="5" step="0.1"><span class="val" style="width:auto">m</span></div>`), j=f.querySelector("input"); j.value=+G.front.toFixed(1); j.onchange=()=>redo(()=>{ S.front=+j.value>0?+j.value:0; })(); box.appendChild(f); } }
+  const st=el(`<button class="btn" style="align-self:flex-start">Street is on another side</button>`); st.onclick=redo(()=>{ S.e=((S.e||0)+1)%4; S.front=0; }); box.appendChild(st);
+  const chk=(label,on,fn)=>{ const c=el(`<label class="check"><input type="checkbox" ${on?"checked":""}> ${label}</label>`); c.querySelector("input").onchange=ev=>{ const v=ev.target.checked; redo(()=>fn(v))(); }; box.appendChild(c); };
+  chk("Show lot sizes",S.sizes,v=>{ S.sizes=v; }); if (G.total) chk("Show total land size",S.total!==false,v=>{ S.total=v; }); chk("Blur outside the block",!!S.blur,v=>{ S.blur=v; });
+  const g=el(`<div class="edges" style="grid-template-columns:1fr 1fr"></div>`), LL=splitLots(p,sh,G); S.names=S.names||[]; S.areas=S.areas||[];
+  LL.forEach((o,i)=>{ const a=el(`<input type="text" aria-label="Name of lot ${i+1}">`), b=el(`<input type="text" aria-label="Size of lot ${i+1}">`); a.value=lotName(S,i); b.value=S.areas[i]||""; b.placeholder=o.m2?`≈ ${o.m2}m²`:"m²"; a.onchange=redo(()=>{ S.names[i]=a.value.trim(); }); b.onchange=redo(()=>{ S.areas[i]=b.value.replace(/\s*(m2|m²|sqm)\s*$/i,"").trim(); if (S.areas[i]) S.sizes=true; }); g.append(a,b); });
+  box.appendChild(g);
+  const cr=el(`<div class="row"><label class="lbl">Lot lines</label><input type="color"></div>`), ci=cr.querySelector("input"); ci.value=S.color||"#FFFFFF"; ci.onpointerdown=()=>commit(); ci.oninput=()=>{ S.color=ci.value; requestDraw(); }; box.appendChild(cr);
+  box.appendChild(el(`<p class="note">Drag the blue dots on the photo to move a line, or an end dot to tilt it. Sizes with ≈ are worked out from the picture: type the plan's figure if there is one. Export saves two photos, one with the lots and one without.</p>`));
+  const rm=el(`<button class="btn" style="align-self:flex-start;color:var(--danger)">Remove lots</button>`); rm.onclick=()=>{ commit(); sh.split=null; refreshBoundaryTab(); requestDraw(); }; box.appendChild(rm);
+  return box;
+}
 
 // ================= finish (async so the page stays responsive) =================
 let finishing = 0;
@@ -1680,6 +1911,7 @@ function draw(){
   if (window.__gridOn && !hideGfx && !showBefore){ const k=1/view.s; ctx.save(); ctx.strokeStyle="rgba(255,255,255,.55)"; ctx.lineWidth=1*k; for (let i=1;i<12;i++){ ctx.beginPath(); ctx.moveTo(0,p.h*i/12); ctx.lineTo(p.w,p.h*i/12); ctx.stroke(); ctx.beginPath(); ctx.moveTo(p.w*i/12,0); ctx.lineTo(p.w*i/12,p.h); ctx.stroke(); } ctx.restore(); }   /* 10 Nov: straighten grid */
   { const cr = !hideGfx && lotCrop(p); if (cr){ const k=1/view.s; ctx.save(); ctx.fillStyle="rgba(0,0,0,.45)"; ctx.beginPath(); ctx.rect(0,0,p.w,p.h); ctx.rect(cr[0],cr[1],cr[2],cr[3]); ctx.fill("evenodd");
     ctx.strokeStyle="#f2b33d"; ctx.lineWidth=2*k; ctx.setLineDash([8*k,6*k]); ctx.strokeRect(cr[0],cr[1],cr[2],cr[3]); ctx.setLineDash([]); ctx.font=`600 ${14*k}px system-ui`; ctx.fillStyle="#f2b33d"; ctx.fillText(tool==="crop" ? "Crop · drag to move, corners to resize" : (p.crop ? "Export area · cropped" : "Export area · 3:2"), cr[0]+8*k, cr[1]+20*k); if (tool==="crop"){ ctx.fillStyle="#f2b33d"; [[0,0],[1,0],[0,1],[1,1]].forEach(([a,b])=>ctx.fillRect(cr[0]+a*cr[2]-7*k, cr[1]+b*cr[3]-7*k, 14*k, 14*k)); } ctx.restore(); } }
+  if (tool==="erase" && !showBefore) drawEraseUI();
   if (hideGfx || showBefore) return;
   const k = 1/view.s;
   if (tool==="level" && lvDraft){ const k=1/view.s; ctx.save(); ctx.strokeStyle="#4fd1ff"; ctx.lineWidth=3*k; ctx.setLineDash([10*k,6*k]); ctx.beginPath(); ctx.moveTo(lvDraft[0],lvDraft[1]); const e=hover||lvDraft; ctx.lineTo(e[0],e[1]); ctx.stroke(); ctx.restore(); }   /* 13 Nov: level tool */
@@ -1693,6 +1925,7 @@ function draw(){
     if (sh){
       if (sel.edge!=null){ const e=edgesOf(sh)[sel.edge]; if(e){ ctx.save(); ctx.strokeStyle="#f2b33d"; ctx.lineWidth=4*k; ctx.setLineDash([6*k,4*k]); ctx.beginPath(); ctx.moveTo(e[0][0],e[0][1]); ctx.lineTo(e[1][0],e[1][1]); ctx.stroke(); ctx.restore(); } }
       sh.pts.forEach((q,i)=>{ ctx.beginPath(); ctx.arc(q[0],q[1], (sel.vtx===i?10:8)*k, 0, Math.PI*2); ctx.fillStyle = sel.vtx===i ? "#f2b33d" : "#fff"; ctx.fill(); ctx.lineWidth=1.6*k; ctx.strokeStyle="#111"; ctx.stroke(); });
+      splitHandles(p,sh).forEach(h=>{ ctx.beginPath(); ctx.arc(h.at[0],h.at[1],(h.end===-1?8:6)*k,0,Math.PI*2); ctx.fillStyle="#1f9dff"; ctx.fill(); ctx.lineWidth=1.8*k; ctx.strokeStyle="#fff"; ctx.stroke(); });
     }
   }
   if (sel && sel.kind==="text"){ const t = p.texts.find(x=>x.id===sel.id); if (t){ const m=textMetrics(ctx,t,p); const pad=5*k; ctx.save(); ctx.strokeStyle="#f2b33d"; ctx.lineWidth=1.5*k; ctx.setLineDash([5*k,4*k]); ctx.strokeRect(m.x-pad,m.y-pad,m.bw+pad*2,m.bh+pad*2); ctx.restore(); } }
@@ -1824,7 +2057,7 @@ function addHousePin(){
 let drag = null; const pointers = new Map(); let pinch = null; let spaceDown = false;
 function hitTest(pt){
   const p=P(); const k=1/view.s; const tol=8*k;
-  if (sel && sel.kind==="shape"){ const sh=p.shapes.find(x=>x.id===sel.id); if (sh){ for(let i=0;i<sh.pts.length;i++) if (dist(pt,sh.pts[i])<tol+8*k) return {kind:"vtx", shape:sh, i}; } }
+  if (sel && sel.kind==="shape"){ const sh=p.shapes.find(x=>x.id===sel.id); if (sh){ const hs=splitHandles(p,sh).find(h=>dist(pt,h.at)<tol+6*k); if (hs) return {kind:"cut", shape:sh, h:hs}; for(let i=0;i<sh.pts.length;i++) if (dist(pt,sh.pts[i])<tol+8*k) return {kind:"vtx", shape:sh, i}; } }
   for (let i=p.pins.length-1;i>=0;i--) if (pinHit(p, p.pins[i], pt, 2*k)) return { kind:"pin", pin:p.pins[i] };
   for (let i=p.texts.length-1;i>=0;i--){ const t=p.texts[i]; const m=textMetrics(ctx,t,p); if (pt[0]>=m.x-4*k && pt[0]<=m.x+m.bw+4*k && pt[1]>=m.y-4*k && pt[1]<=m.y+m.bh+4*k) return {kind:"text", text:t}; }
   for (let i=p.shapes.length-1;i>=0;i--){ const sh=p.shapes[i]; const edges=edgesOf(sh); for (let j=0;j<edges.length;j++) if (distSeg(pt,edges[j][0],edges[j][1])<tol+sh.width*p.w/1000) return {kind:"edge", shape:sh, i:j}; }
@@ -1855,12 +2088,13 @@ function handleArmedClick(p, pt){
 cv.addEventListener("pointerdown", e=>{
   if (!P()) return;
   cv.setPointerCapture(e.pointerId); pointers.set(e.pointerId, toScr(e));
-  if (pointers.size===2){ drag=null; const [a,b]=[...pointers.values()]; pinch={ d:dist(a,b), mid:[(a[0]+b[0])/2,(a[1]+b[1])/2] }; return; }
+  if (pointers.size===2){ drag=null; erCur=null; const [a,b]=[...pointers.values()]; pinch={ d:dist(a,b), mid:[(a[0]+b[0])/2,(a[1]+b[1])/2] }; return; }
   const pt = toImg(e);
   if (e.button===1 || spaceDown){ drag={type:"pan", last:toScr(e)}; return; }
   if (e.button!==0 && e.pointerType==="mouse") return;
   const p = P();
   if (armed){ handleArmedClick(p, pt); return; }
+  if (tool==="erase"){ erCur={ r:erRadius(), p:[pt] }; hover=pt; drag={type:"erase"}; requestDraw(); return; }
   if (tool==="pin"){ armed = { kind:"custom" }; handleArmedClick(p, pt); return; }
   if (tool==="poly" || tool==="line"){
     if (!draft) draft = { type:tool, pts:[] };
@@ -1884,6 +2118,7 @@ cv.addEventListener("pointerdown", e=>{
   const h = hitTest(pt);
   if (!h){ sel=null; drag={type:"pan", last:toScr(e)}; refreshPanel(); requestDraw(); return; }
   if (h.kind==="pin"){ sel={kind:"pin", id:h.pin.id}; drag={type:"pin", pin:h.pin, last:pt, committed:false}; }
+  else if (h.kind==="cut"){ drag={type:"cut", shape:h.shape, h:h.h, committed:false}; }
   else if (h.kind==="vtx"){ sel={kind:"shape", id:h.shape.id, vtx:h.i}; drag={type:"vtx", shape:h.shape, i:h.i, committed:false}; }
   else if (h.kind==="text"){ sel={kind:"text", id:h.text.id}; drag={type:"text", text:h.text, last:pt, committed:false}; }
   else if (h.kind==="edge"){ const same = sel && sel.id===h.shape.id; sel={kind:"shape", id:h.shape.id, edge: same ? h.i : null}; drag={type:"move", shape:h.shape, last:pt, committed:false}; }
@@ -1895,11 +2130,13 @@ cv.addEventListener("pointermove", e=>{
   if (pinch && pointers.size===2){ const [a,b]=[...pointers.values()]; const d=dist(a,b); const mid=[(a[0]+b[0])/2,(a[1]+b[1])/2]; view.tx+=mid[0]-pinch.mid[0]; view.ty+=mid[1]-pinch.mid[1]; zoomAt(d/pinch.d, mid[0], mid[1]); pinch={d,mid}; return; }
   if (!P()) return;
   const pt = toImg(e);
-  if (draft){ hover=pt; requestDraw(); }
+  if (draft || tool==="erase"){ hover=pt; requestDraw(); }
+  if (drag && drag.type==="erase"){ if (erCur){ const l=erCur.p[erCur.p.length-1]; if (dist(l,pt)>erCur.r*.12) erCur.p.push(pt); } return; }
   if (!drag){ updateCursor(pt); return; }
   if (drag.type==="pan"){ userMoved=true; const s=toScr(e); view.tx+=s[0]-drag.last[0]; view.ty+=s[1]-drag.last[1]; drag.last=s; requestDraw(); return; }
   if (!drag.committed){ commit(); drag.committed=true; }
   if (drag.type==="pin"){ drag.pin.ex+=pt[0]-drag.last[0]; drag.pin.ey+=pt[1]-drag.last[1]; drag.pin.moved=true; drag.last=pt; }
+  else if (drag.type==="cut") dragCut(P(), drag.shape, drag.h, pt);
   else if (drag.type==="vtx"){ drag.shape.pts[drag.i]=[pt[0],pt[1]]; }
   else if (drag.type==="move"){ const dx=pt[0]-drag.last[0], dy=pt[1]-drag.last[1]; drag.shape.pts.forEach(q=>{q[0]+=dx;q[1]+=dy;}); drag.last=pt; }
   else if (drag.type==="cropmove"){ const c=P().crop, pp=P(); c[0]=Math.max(0,Math.min(pp.w-c[2], c[0]+pt[0]-drag.last[0])); c[1]=Math.max(0,Math.min(pp.h-c[3], c[1]+pt[1]-drag.last[1])); drag.last=pt; pp._blur=null; }
@@ -1909,9 +2146,9 @@ cv.addEventListener("pointermove", e=>{
   else if (drag.type==="text"){ drag.text.x+=pt[0]-drag.last[0]; drag.text.y+=pt[1]-drag.last[1]; drag.text.moved=true; drag.last=pt; }
   requestDraw();
 });
-function endPointer(e){ pointers.delete(e.pointerId); if (pointers.size<2) pinch=null; if (drag && drag.committed){ if (drag.type==="vtx"||drag.type==="move") refreshBoundaryTab(); refreshLayers(); } drag=null; }
+function endPointer(e){ pointers.delete(e.pointerId); if (pointers.size<2) pinch=null; if (erCur){ erStrokes.push(erCur); erCur=null; updateEraseBar(); updateUndo(); requestDraw(); } if (drag && drag.committed){ if (drag.type==="vtx"||drag.type==="move"||drag.type==="cut") refreshBoundaryTab(); refreshLayers(); } drag=null; }
 cv.addEventListener("pointerup", endPointer); cv.addEventListener("pointercancel", endPointer);
-cv.addEventListener("pointerleave", ()=>{ if(draft){ hover=null; requestDraw(); } });
+cv.addEventListener("pointerleave", ()=>{ if(draft || tool==="erase"){ hover=null; requestDraw(); } });
 cv.addEventListener("dblclick", e=>{
   if (!P()) return; const pt = toImg(e), p=P();
   if (draft){ if (draft.pts.length>=2 && dist(draft.pts[draft.pts.length-1], draft.pts[draft.pts.length-2]) < 4/view.s) draft.pts.pop(); finishDraft(); return; }
@@ -1923,8 +2160,9 @@ cv.addEventListener("dblclick", e=>{
 stage.addEventListener("wheel", e=>{ if(!P()) return; e.preventDefault(); const s=toScr(e); zoomAt(Math.exp(-e.deltaY*(e.ctrlKey?0.01:0.0018)), s[0], s[1]); }, {passive:false});
 function updateCursor(pt){
   if (spaceDown){ cv.style.cursor="grab"; return; }
+  if (tool==="erase"){ cv.style.cursor="none"; return; }
   if (armed || tool!=="select"){ cv.style.cursor="crosshair"; return; }
-  const h=hitTest(pt); cv.style.cursor = !h ? "grab" : h.kind==="vtx" ? "pointer" : "move";
+  const h=hitTest(pt); cv.style.cursor = !h ? "grab" : h.kind==="cut" ? "move" : h.kind==="vtx" ? "pointer" : "move";
 }
 function finishDraft(){
   if (!draft) return;
@@ -1934,7 +2172,7 @@ function finishDraft(){
     const n = draft.type==="poly" ? draft.pts.length : draft.pts.length-1;
     const sh = { id:nid(), type:draft.type, pts:draft.pts, color:((AGENCIES[prefs.agency]||{}).line||prefs.lineColor), width:prefs.lineWidth, dashed:new Array(n).fill(draft.type==="line"), lens:new Array(n).fill(""), showLens:true };
     P().shapes.push(sh); sel={kind:"shape", id:sh.id};
-    draft=null; hover=null; setTool("select"); setTab("boundary"); refreshAll();
+    const lp=lotsPending; draft=null; hover=null; setTool("select"); setTab("boundary"); refreshAll(); if (lp){ if (sh.pts.length>=4) startSplit(P(), sh); else toast("Potential lots need a block with at least 4 corners"); }
   } else toast(draft.type==="poly" ? "A boundary needs at least 3 corners" : "A line needs at least 2 points");
 }
 function cancelDraft(){ draft=null; hover=null; updateDrawbar(); requestDraw(); }
@@ -1948,10 +2186,11 @@ function defaultCrop(p, r){   /* biggest box of ratio r centred on the current e
 }
 function startCrop(){ const p=P(); if(!p) return; if (!p.crop){ commit(); const lc=lotCrop(p); p.crop = lc ? lc.slice() : defaultCrop(p, 1.5); } setTool("crop"); requestDraw(); }
 let hzDraft = null;
-function setTool(t){ if (t!=="horizon") hzDraft = null;
+function setTool(t){ if (t!=="horizon") hzDraft = null; if (t!=="poly") lotsPending = false;
+  if (t!=="erase"){ erStrokes=[]; erCur=null; if (tool==="erase") hover=null; } else { armed=null; if (t!==tool && !erBusy) eraseWorker(0).postMessage({ type:"load" }); }
   if (draft && t!==draft.type) cancelDraft();
   tool=t; document.querySelectorAll(".tool[data-tool]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.tool===t));
-  cv.style.cursor = t==="select" ? "default" : "crosshair"; setHint();
+  cv.style.cursor = t==="select" ? "default" : t==="erase" ? "none" : "crosshair"; setHint(); updateEraseBar(); updateUndo(); requestDraw();
 }
 function setHint(){
   const h = $("hint"); h.classList.remove("go");
@@ -1967,7 +2206,8 @@ function setHint(){
     h.textContent += " · Esc to cancel"; return;
   }
   const msg = { select:"Drag pins to adjust. Pick places on the Pins tab.", pin:"Click a spot to drop a custom pin.",
-    poly: draft ? "Click each corner. Click the first point (or Finish) to close." : "Click each corner of the lot.",
+    erase:"Paint over the car and its shadow, then press Delete. Do as many as you like in one go.",
+    poly: lotsPending && !(draft && draft.pts.length>=4) ? "Click the 4 corners of the block." : draft ? "Click each corner. Click the first point (or Finish) to close." : "Click each corner of the lot.",
     line: draft ? "Click to add points. Double-click or Finish to end." : "Click to start an open line.", text:"Click where the label should go." }[tool];
   h.textContent = msg;
 }
@@ -1988,8 +2228,10 @@ document.addEventListener("keydown", e=>{
   if (typing) return;
   if (e.code==="Space"){ spaceDown=true; cv.style.cursor="grab"; e.preventDefault(); return; }
   const k=e.key.toLowerCase();
-  if (k==="v") setTool("select"); else if (k==="p") setTool("pin"); else if (k==="b") setTool("poly"); else if (k==="l") setTool("line"); else if (k==="t") setTool("text"); else if (k==="c") startCrop(); else if (k==="h") toggleHide();
+  if (k==="v") setTool("select"); else if (k==="p") setTool("pin"); else if (k==="b") setTool("poly"); else if (k==="l") setTool("line"); else if (k==="t") setTool("text"); else if (k==="c") startCrop(); else if (k==="e") setTool("erase"); else if (k==="s") startLots(); else if (tool==="erase" && (k===","||k===".")) setEraseSize((prefs.eraseSize||18)*(k==="."?1.18:.85)); else if (k==="h") toggleHide();
   else if (k==="\\"){ beforeOn(); }
+  else if (tool==="erase" && (e.key==="Enter"||e.key==="Backspace"||e.key==="Delete")){ eraseGo(); e.preventDefault(); }
+  else if (tool==="erase" && e.key==="Escape"){ if (erStrokes.length){ erStrokes=[]; updateEraseBar(); updateUndo(); requestDraw(); } else setTool("select"); }
   else if (e.key==="Enter") finishDraft();
   else if (e.key==="Escape"){ if (armed){ armed=null; setHint(); refreshPinsTab(); } else if (draft) cancelDraft(); else { sel=null; refreshPanel(); requestDraw(); } }
   else if (e.key==="Backspace"||e.key==="Delete"){ if (draft){ draft.pts.pop(); if(!draft.pts.length) cancelDraft(); requestDraw(); } else deleteSelection(); e.preventDefault(); }
@@ -2015,7 +2257,7 @@ function setTab(t){
   refreshPanel();
 }
 Object.keys(tabs).forEach(k=>$("tabBtn"+k[0].toUpperCase()+k.slice(1)).addEventListener("click",()=>{ if (k!=="boundary" && sel && sel.kind==="shape"){ sel=null; requestDraw(); } setTab(k); }));   /* 4 Nov: a selected boundary no longer bounces you off the Photo tab */
-function refreshAll(){ refreshStrip(); refreshPinsTab(); refreshBoundaryTab(); refreshPhotoTab(); refreshPanel(); updateUndo(); updateDrawbar(); setHint(); requestDraw(); }
+function refreshAll(){ refreshStrip(); refreshPinsTab(); refreshBoundaryTab(); refreshPhotoTab(); refreshPanel(); updateUndo(); updateDrawbar(); updateEraseBar(); setHint(); requestDraw(); }
 function slider(id, label, min, max, step, val, fmt, onInput, onStart){
   const r = el(`<div class="row"><label class="lbl" for="${id}">${label}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><span class="val">${fmt(val)}</span></div>`);
   const i = r.querySelector("input");
@@ -2165,6 +2407,7 @@ function refreshBoundaryTab(){
   const sh = sel && sel.kind==="shape" ? p.shapes.find(x=>x.id===sel.id) : polys[0];
   if (sh && sh.type==="poly"){ if (!sel){ sel={kind:"shape", id:sh.id}; requestDraw(); } box.appendChild(fixSection(p, sh)); }
   if (sh) box.appendChild(shapeSection(p, sh));
+  box.insertBefore(splitSection(p, sh && sh.type==="poly" && !sh.cp ? sh : polys.find(x=>!x.cp)), s0.nextSibling);
   const s2 = el(`<section class="sec"><h2><span>Outside the lot</span></h2></section>`);
   s2.appendChild(el(`<p class="note">Always blurred outside the lot.</p>`));
   s2.appendChild(slider("blurAmt","Blur",35,120,2,Math.max(35,p.blurAmt||45),v=>v,v=>{ p.blurAmt=v; prefs.blurAmt=v; savePrefs(); p._blur=null; requestDraw(); }, commit));
@@ -2449,7 +2692,7 @@ function finishNext(){ _finT = null;
   const next = todo.filter(q=>q.w*q.h <= 9e6).sort((a,b)=>a.w*a.h-b.w*b.h)[0];
   if (!next) return;
   _finQ.delete(next); ensureFinish(next, true); _finT = setTimeout(finishNext, 600); }
-function selectPhoto(i){ if (draft) cancelDraft(); armed=null; cur=i; sel=null; $("sampleTag").hidden = !(P()&&P().sample); ensureFinish(P()); refreshAll(); fit(); }
+function selectPhoto(i){ if (draft) cancelDraft(); erStrokes=[]; erCur=null; armed=null; cur=i; sel=null; $("sampleTag").hidden = !(P()&&P().sample); ensureFinish(P()); refreshAll(); fit(); }
 function removePhoto(i){ photos.splice(i,1); if (!photos.length){ cur=-1; refreshAll(); return; } selectPhoto(Math.min(cur>i?cur-1:cur, photos.length-1)); }
 
 // ================= import =================
@@ -2482,13 +2725,13 @@ async function decodeToWorking(file){
 const fileIn = $("fileIn");
 $("addBtn").onclick=()=>fileIn.click();
 fileIn.onchange=()=>{ addFiles([...fileIn.files]); fileIn.value=""; };
-function projectJSON(){ return JSON.stringify({ bakerProject:1, saved:new Date().toISOString(), job: job||null, agency: prefs.agency, skyPlate: prefs.skyPlate||"C", photos: photos.filter(q=>!q.sample).map(q=>{ const o={ name:q.name }; SNAP_KEYS.forEach(k=>o[k]=q[k]); return o; }) }); }
+function projectJSON(cloud){ return JSON.stringify({ bakerProject:1, patches: cloud ? undefined : Object.fromEntries(eraseIds().map(id=>[id, ERASE_PX[id].url])), saved:new Date().toISOString(), job: job||null, agency: prefs.agency, skyPlate: prefs.skyPlate||"C", photos: photos.filter(q=>!q.sample).map(q=>{ const o={ name:q.name }; SNAP_KEYS.forEach(k=>o[k]=q[k]); return o; }) }); }
 let pendingProject = null;
 function applyProject(){ if (!pendingProject) return 0; let n=0;
-  photos.forEach(q=>{ const s = pendingProject.photos.find(o=>o.name===q.name); if (!s) return; SNAP_KEYS.forEach(k=>{ if (s[k]!==undefined) q[k]=JSON.parse(JSON.stringify(s[k])); }); q.fin=null; q.finKey=null; q._blur=null; q._adj=null; if (q.straight) buildStraightBase(q); queueFinish(q); n++; });   /* 2 Dec: finish on demand, not all at once */
+  photos.forEach(q=>{ const s = pendingProject.photos.find(o=>o.name===q.name); if (!s) return; SNAP_KEYS.forEach(k=>{ if (s[k]!==undefined) q[k]=JSON.parse(JSON.stringify(s[k])); }); q.fin=null; q.finKey=null; q._blur=null; q._adj=null; if (q.straight) buildStraightBase(q); syncErase(q); queueFinish(q); n++; });   /* 2 Dec: finish on demand, not all at once */
   return n; }
 async function addFiles(files){
-  const pf = []; for (const f of files){ if (/\.json$/i.test(f.name)){ try{ const o=JSON.parse(await f.text()); if (o && o.bakerProject){ pendingProject=o; if (o.job) job=o.job; if (o.skyPlate && typeof SKY_PLATES!=="undefined" && SKY_PLATES[o.skyPlate]) prefs.skyPlate=o.skyPlate; if (o.agency) { prefs.agency=o.agency; savePrefs(); } pf.push(f); } }catch(e){} } }
+  const pf = []; for (const f of files){ if (/\.json$/i.test(f.name)){ try{ const o=JSON.parse(await f.text()); if (o && o.bakerProject){ await eraseLoad(o.patches); pendingProject=o; if (o.job) job=o.job; if (o.skyPlate && typeof SKY_PLATES!=="undefined" && SKY_PLATES[o.skyPlate]) prefs.skyPlate=o.skyPlate; if (o.agency) { prefs.agency=o.agency; savePrefs(); } pf.push(f); } }catch(e){} } }
   files = files.filter(f=>!pf.includes(f));
   if (pf.length && !files.length){ const n=applyProject(); refreshAll(); toast(n ? `Project restored on ${n} photo${n>1?"s":""}` : "Project loaded. Now add its photos."); return; }
   const jf = files.find(f=>/\.(json|html?)$/i.test(f.name)); if (jf) await loadJobFile(jf);
@@ -2531,7 +2774,7 @@ async function addFiles(files){
         else { cx.drawImage(bmp, 0, 0, nw, nh, 0, 0, q.w, q.h); fit = "stretched"; }
         if (bmp.close) bmp.close();
         commit && (P()===q) && commit();
-        q.base = c; q.base0 = null; q.straight = 0; q._straightBuilt = 0; q.finishOn = false; q.skyOn = false; q.adj = Object.assign({}, ADJ0); q.fin = null; q.finKey = null; q._adj = null; q._blur = null; q.editorPhoto = f.name; q.editorFit = fit;
+        q.base = c; q.base0 = null; q.straight = 0; q._straightBuilt = 0; q.finishOn = false; q.skyOn = false; q.adj = Object.assign({}, ADJ0); q.fin = null; q.finKey = null; q._adj = null; q._blur = null; q.editorPhoto = f.name; q.editorFit = fit; eraseAfterSwap(q, window.__cloudSwap);
         makeThumb(q); swapped.push(q.name + (fit === "stretched" ? " (different shape — check carefully)" : ""));
       }catch(err){ console.error(err); }
       if (qs.some(q => q.editorPhoto === f.name)) imgs.splice(imgs.indexOf(f), 1);
@@ -2643,12 +2886,12 @@ async function loadJobFile(f){
 
 // ================= export =================
 function baseName(n){ return (n||"photo").replace(/\.[^.]+$/,""); }
-async function fontsReady(){ if (!document.fonts) return; try{ await Promise.all([document.fonts.load(`400 40px "Source Sans 3"`), document.fonts.load(`300 40px "Source Sans 3"`), document.fonts.load(`700 40px "Source Sans 3"`)]); }catch(e){} }
-function renderFull(p){
+async function fontsReady(){ if (!document.fonts) return; try{ await Promise.all([document.fonts.load(`400 40px "Source Sans 3"`), document.fonts.load(`300 40px "Source Sans 3"`), document.fonts.load(`700 40px "Source Sans 3"`), document.fonts.load(`700 40px "Open Sans"`), document.fonts.load(`400 40px "Open Sans"`)]); }catch(e){} }
+function renderFull(p, noLots){
   return new Promise(res=>{
     const c=document.createElement("canvas"); c.width=p.w; c.height=p.h;
     const x=c.getContext("2d"); x.imageSmoothingQuality="high";
-    const keep = ctx.font, smk = window.__showMask; window.__showMask = false; drawScene(x, p, { hide:false }); window.__showMask = smk; ctx.font = keep;   /* never export the red mask preview */
+    const keep = ctx.font, smk = window.__showMask; window.__showMask = false; drawScene(x, p, { hide:false, noLots }); window.__showMask = smk; ctx.font = keep;   /* never export the red mask preview */
     const cr = lotCrop(p);
     if (cr){ const OW = cr[2]>=cr[3] ? 3000 : Math.round(3000*cr[2]/cr[3]), OH = Math.round(OW*cr[3]/cr[2]); const o=document.createElement("canvas"); o.width=OW; o.height=OH; const ox=o.getContext("2d"); ox.imageSmoothingQuality="high"; ox.drawImage(c, cr[0],cr[1],cr[2],cr[3], 0,0,OW,OH); o.toBlob(b=>res(b), "image/jpeg", 0.95); return; }
     c.toBlob(b=>res(b), "image/jpeg", 0.95);
@@ -2667,15 +2910,15 @@ async function deliver(blob, filename){
   m.querySelector("strong").textContent = filename; const im = m.querySelector("img"); if (im) im.src = url;
   m.querySelector("button").onclick=()=>{ m.remove(); URL.revokeObjectURL(url); }; document.body.appendChild(m);
 }
-function waitFinished(p){ return new Promise(res=>{ const tick=()=>{ if (!p.finishOn || p.sample || (p.fin && !p._finPending)) res(); else setTimeout(tick, 100); }; ensureFinish(p); tick(); }); }
-$("exportBtn").onclick = async ()=>{ const p=P(); if(!p) return; await fontsReady(); await waitFinished(p); toast("Rendering…"); const b = await renderFull(p); deliver(b, `${baseName(p.name)}.jpg`); };
+function waitFinished(p){ return new Promise(res=>{ const tick=()=>{ if (p._erasing){ setTimeout(tick, 200); return; } if (!p.finishOn || p.sample || (p.fin && !p._finPending)) res(); else { ensureFinish(p); setTimeout(tick, 100); } }; ensureFinish(p); tick(); }); }
+$("exportBtn").onclick = async ()=>{ const p=P(); if(!p) return; await fontsReady(); await waitFinished(p); toast("Rendering…"); const b = await renderFull(p, true); await deliver(b, `${baseName(p.name)}.jpg`); if (hasLots(p)){ await new Promise(r=>setTimeout(r,700)); await deliver(await renderFull(p), `${baseName(p.name)} - potential lots.jpg`); toast("Saved two photos: with the lots and without", 5000); } };
 $("exportAllBtn").onclick = async ()=>{
   if (!window.JSZip){ toast("ZIP export couldn't load. Export photos one at a time."); return; }
   await fontsReady(); const zip=new JSZip(); const used=new Set();
   for (let i=0;i<photos.length;i++){
     toast(`Rendering ${i+1} of ${photos.length}…`, 10000);
-    await waitFinished(photos[i]); const b = await renderFull(photos[i]); if(!b) continue;
-    let n = baseName(photos[i].name); while (used.has(n)) n += " ("+(i+1)+")"; used.add(n); zip.file(`${n}.jpg`, b);
+    await waitFinished(photos[i]); const b = await renderFull(photos[i], true); if(!b) continue;
+    let n = baseName(photos[i].name); while (used.has(n)) n += " ("+(i+1)+")"; used.add(n); zip.file(`${n}.jpg`, b); if (hasLots(photos[i])) zip.file(`${n} - potential lots.jpg`, await renderFull(photos[i]));
   }
   const z = await zip.generateAsync({type:"blob"});
   deliver(z, job ? `${job.address.split(",")[0]} aerials.zip` : `aerials_${new Date().toISOString().slice(0,10)}.zip`);
@@ -2837,7 +3080,7 @@ function setStraight(p, deg, quiet){ deg = Math.max(-10, Math.min(10, Math.round
   if (p.cam){ const d=deg-old, nad=(p.cam.pitch||0) < -75; if (nad) p.cam.yaw=(p.cam.yaw||0)+d; else p.cam.roll=(p.cam.roll||0)-d; p.cam.f35=(p.cam.f35||24)*s; }
   p.straight=deg; buildStraightBase(p); ensureFinish(p); if (quiet) requestDraw(); else refreshAll(); }
 function shadeHex(h,k){ const n=parseInt(h.slice(1),16); const f=v=>Math.round(v*k).toString(16).padStart(2,"0"); return "#"+f(n>>16&255)+f(n>>8&255)+f(n&255); }
-window.__bae = { groundStats:(after)=>{ const p=P(); return p ? groundStats(p, after) : null; }, setMatch:(M)=>{ const p=P(); if(!p) return false; p.match = M || null; p._mt = null; refreshAll(); return true; }, cbd:()=>{ const p=P(); return p ? cbdBox(p) : null; }, project:()=>projectJSON(), plain:()=>{ const p=P(); if(!p) return false; commit(); p.pins=[]; p.shapes=[]; p.texts=[]; p.outside='none'; refreshAll(); return true; },   /* 30 Oct: clean photo, no graphics (agent asked) */ setFinish:(on)=>{ const p=P(); if(!p || p.editorPhoto || p.extraEdited) return false; p.finishOn=!!on; p.finKey=null; p.fin=null; ensureFinish(p); refreshAll(); return true; }, setHorizon:(fa,fb)=>{ const p=P(); if(!p) return false; p.skyLineUser = fa==null ? null : [[0,fa*p.h],[p.w,fb*p.h]]; p.skyOn=true; p.skyForce = fa!=null; p.finKey=null; p.fin=null; ensureFinish(p); refreshAll(); return [p.w,p.h]; }, setSky:(on,force)=>{ const p=P(); if(!p || p.editorPhoto || p.extraEdited) return false; p.skyOn=!!on; if (force!==undefined) p.skyForce=!!force; p.finKey=null; ensureFinish(p); refreshAll(); return true; }, setAdj:(o)=>{ const p=P(); if(!p || p.editorPhoto || p.extraEdited) return false; p.adj=Object.assign({}, ADJ0, o); refreshAll(); return true; }, setHouse:(x,y)=>{ const p=P(); const hp=p&&p.pins.find(q=>q.house); if(!hp) return false; hp.ex=x; hp.ey=y; hp.moved=true; tidySides(p); refreshAll(); return true; }, setCam:(o)=>{ const p=P(); if (!p||!p.cam) return false; Object.assign(p.cam, o, { ready:true, fromGimbal:true }); refreshAll(); return true; }, addPolyLL:(ll, dyaw, dp)=>{ const p=P(); if (!p||!p.cam||!p.cam.ready) return false; const c=Object.assign({}, p.cam, { yaw:p.cam.yaw+(dyaw||0), pitch:p.cam.pitch+(dp||0) }); const pts=ll.map(q=>toWork(p, projectOrig(c, p.ow, p.oh, q[0], q[1]))); if (pts.some(q=>!q)) return false; commit(); p.shapes.push({ id:nid(), type:"poly", pts, color:"#FFFFFF", width:prefs.lineWidth, dashed:new Array(pts.length).fill(false), lens:new Array(pts.length).fill(""), showLens:false }); p.outside='none'; const hp=p.pins.find(q=>q.house); if (hp){ let ax=0, ay=0; pts.forEach(q=>{ ax+=q[0]; ay+=q[1]; }); hp.ex=ax/pts.length; hp.ey=ay/pts.length; hp.moved=true; } tidySides(p); refreshAll(); return true; }, autoStraight:()=>{ const p=P(); if (!p) return null; const r=autoHorizon(p); if (!r) return { none:true }; if (Math.abs(r.deg) >= 0.15) setStraight(p, (p.straight||0) - r.deg); return Object.assign({ applied: Math.abs(r.deg) >= 0.15, straight: p.straight||0 }, r); }, setNoBlur:(on)=>{ const p=P(); if(!p) return false; p.noBlur=!!on; p._blur=null; refreshAll(); return true; }, setLotLens:(lens)=>{ const p=P(); const s=p&&p.shapes.find(x=>x.type==="poly"); if(!s||!lens||lens.length!==s.pts.length) return false; s.lens=lens.slice(); refreshAll(); return true; },   /* 8 Dec: pipeline re-orders plan lengths to the drawn edges */ addCP:(ll, dyaw, dp, lotLL, label)=>{ const p=P(); if (!p||!p.cam||!p.cam.ready||!ll||ll.length<3) return false; const c=Object.assign({}, p.cam, { yaw:p.cam.yaw+(dyaw||0), pitch:p.cam.pitch+(dp||0) }); const pr=q=>toWork(p, projectOrig(c, p.ow, p.oh, q[0], q[1])); let pts=ll.map(pr); if (pts.some(q=>!q)) return false;
+window.__bae = { groundStats:(after)=>{ const p=P(); return p ? groundStats(p, after) : null; }, setMatch:(M)=>{ const p=P(); if(!p) return false; p.match = M || null; p._mt = null; refreshAll(); return true; }, cbd:()=>{ const p=P(); return p ? cbdBox(p) : null; }, project:()=>projectJSON(), erase:(sts)=>eraseRun(P(), sts), lots:()=>startLots(), plain:()=>{ const p=P(); if(!p) return false; commit(); p.pins=[]; p.shapes=[]; p.texts=[]; p.outside='none'; refreshAll(); return true; },   /* 30 Oct: clean photo, no graphics (agent asked) */ setFinish:(on)=>{ const p=P(); if(!p || p.editorPhoto || p.extraEdited) return false; p.finishOn=!!on; p.finKey=null; p.fin=null; ensureFinish(p); refreshAll(); return true; }, setHorizon:(fa,fb)=>{ const p=P(); if(!p) return false; p.skyLineUser = fa==null ? null : [[0,fa*p.h],[p.w,fb*p.h]]; p.skyOn=true; p.skyForce = fa!=null; p.finKey=null; p.fin=null; ensureFinish(p); refreshAll(); return [p.w,p.h]; }, setSky:(on,force)=>{ const p=P(); if(!p || p.editorPhoto || p.extraEdited) return false; p.skyOn=!!on; if (force!==undefined) p.skyForce=!!force; p.finKey=null; ensureFinish(p); refreshAll(); return true; }, setAdj:(o)=>{ const p=P(); if(!p || p.editorPhoto || p.extraEdited) return false; p.adj=Object.assign({}, ADJ0, o); refreshAll(); return true; }, setHouse:(x,y)=>{ const p=P(); const hp=p&&p.pins.find(q=>q.house); if(!hp) return false; hp.ex=x; hp.ey=y; hp.moved=true; tidySides(p); refreshAll(); return true; }, setCam:(o)=>{ const p=P(); if (!p||!p.cam) return false; Object.assign(p.cam, o, { ready:true, fromGimbal:true }); refreshAll(); return true; }, addPolyLL:(ll, dyaw, dp)=>{ const p=P(); if (!p||!p.cam||!p.cam.ready) return false; const c=Object.assign({}, p.cam, { yaw:p.cam.yaw+(dyaw||0), pitch:p.cam.pitch+(dp||0) }); const pts=ll.map(q=>toWork(p, projectOrig(c, p.ow, p.oh, q[0], q[1]))); if (pts.some(q=>!q)) return false; commit(); p.shapes.push({ id:nid(), type:"poly", pts, color:"#FFFFFF", width:prefs.lineWidth, dashed:new Array(pts.length).fill(false), lens:new Array(pts.length).fill(""), showLens:false }); p.outside='none'; const hp=p.pins.find(q=>q.house); if (hp){ let ax=0, ay=0; pts.forEach(q=>{ ax+=q[0]; ay+=q[1]; }); hp.ex=ax/pts.length; hp.ey=ay/pts.length; hp.moved=true; } tidySides(p); refreshAll(); return true; }, autoStraight:()=>{ const p=P(); if (!p) return null; const r=autoHorizon(p); if (!r) return { none:true }; if (Math.abs(r.deg) >= 0.15) setStraight(p, (p.straight||0) - r.deg); return Object.assign({ applied: Math.abs(r.deg) >= 0.15, straight: p.straight||0 }, r); }, setNoBlur:(on)=>{ const p=P(); if(!p) return false; p.noBlur=!!on; p._blur=null; refreshAll(); return true; }, setLotLens:(lens)=>{ const p=P(); const s=p&&p.shapes.find(x=>x.type==="poly"); if(!s||!lens||lens.length!==s.pts.length) return false; s.lens=lens.slice(); refreshAll(); return true; },   /* 8 Dec: pipeline re-orders plan lengths to the drawn edges */ addCP:(ll, dyaw, dp, lotLL, label)=>{ const p=P(); if (!p||!p.cam||!p.cam.ready||!ll||ll.length<3) return false; const c=Object.assign({}, p.cam, { yaw:p.cam.yaw+(dyaw||0), pitch:p.cam.pitch+(dp||0) }); const pr=q=>toWork(p, projectOrig(c, p.ow, p.oh, q[0], q[1])); let pts=ll.map(pr); if (pts.some(q=>!q)) return false;
   const lot=p.shapes.find(x=>x.type==="poly"); if (lot && lotLL && lotLL.length===lot.pts.length && lotLL.length>=3){ const src=lotLL.map(pr); if (!src.some(q=>!q)){ /* least-squares affine: projected lot -> drawn lot (keeps CP glued to a hand-fixed lot) */ const n=src.length; let A=[[0,0,0],[0,0,0],[0,0,0]], bx=[0,0,0], by=[0,0,0]; for(let i=0;i<n;i++){ const r=[src[i][0],src[i][1],1]; for(let a=0;a<3;a++){ for(let b=0;b<3;b++) A[a][b]+=r[a]*r[b]; bx[a]+=r[a]*lot.pts[i][0]; by[a]+=r[a]*lot.pts[i][1]; } } const solve=(M,v)=>{ const m=M.map((row,i)=>row.concat([v[i]])); for(let i=0;i<3;i++){ let k=i; for(let j=i+1;j<3;j++) if(Math.abs(m[j][i])>Math.abs(m[k][i])) k=j; [m[i],m[k]]=[m[k],m[i]]; if(Math.abs(m[i][i])<1e-9) return null; for(let j=0;j<3;j++) if(j!==i){ const f=m[j][i]/m[i][i]; for(let t=i;t<4;t++) m[j][t]-=f*m[i][t]; } } return [m[0][3]/m[0][0], m[1][3]/m[1][1], m[2][3]/m[2][2]]; }; const X=solve(A,bx), Y=solve(A,by); if (X&&Y) pts=pts.map(q=>[X[0]*q[0]+X[1]*q[1]+X[2], Y[0]*q[0]+Y[1]*q[1]+Y[2]]); } }
   commit(); const id=nid(); p.shapes.push({ id, type:"poly", cp:true, pts, color:"#FFFFFF", width:prefs.lineWidth, dashed:new Array(pts.length).fill(true), lens:new Array(pts.length).fill(""), showLens:false, fill:"rgba(255,255,255,0.25)" }); let ax=0, ay=0; pts.forEach(q=>{ ax+=q[0]; ay+=q[1]; }); p.texts=p.texts||[]; p.texts.push({ id:nid(), style:"pill", bg:"rgba(20,20,20,0.72)", color:"#ffffff", size:Math.round(Math.max(p.w,p.h)*0.012), x:ax/pts.length, y:ay/pts.length, text:label||"Common Property", weight:600 }); refreshAll(); return true; },   /* 9 Dec (Jason, Birchley): strata jobs always show the common property (shared driveway) from the plan */ retidy:()=>{ const p=P(); if(!p) return false; p.pins.forEach(x=>{ x.layoutLocked=false; x.sideLocked=false; }); tidySides(p); refreshAll(); return true; }, setPref:(k,v)=>{ prefs[k]=v; return true; }, addLot:(ll, dyaw, dp, lens, area, wt, pxo, zone, num)=>{ const p=P(); if (!p||!p.cam||!p.cam.ready) return false; const c=Object.assign({}, p.cam, { yaw:p.cam.yaw+(dyaw||0), pitch:p.cam.pitch+(dp||0) }); const pts= pxo ? pxo.map(q=>toWork(p, q)) : ll.map(q=>toWork(p, projectOrig(c, p.ow, p.oh, q[0], q[1]))); /* pxo: boundary hand-traced on the fences (original-photo pixels) */ if (pts.some(q=>!q)) return false; commit();
     /* 10 Nov 2026 (Jason, 10 Spotted Wy): on a squared top-down the lot must line up with the houses. DJI Fly drones report a
@@ -3059,7 +3302,7 @@ $("prevImg").onclick = ()=>goPhoto(-1); $("nextImg").onclick = ()=>goPhoto(1);
 document.addEventListener("keydown", e=>{ if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||"")) return; if (e.key==="]"||e.key==="PageDown") { e.preventDefault(); goPhoto(1); } else if (e.key==="["||e.key==="PageUp") { e.preventDefault(); goPhoto(-1); } });
 // swipe left/right on the photo (one finger, quick horizontal flick, only when not dragging something)
 { let sx=null, sy=null, st=0; const stage=$("cv");
-  stage.addEventListener("touchstart", e=>{ if (e.touches.length===1 && !sel){ sx=e.touches[0].clientX; sy=e.touches[0].clientY; st=Date.now(); } else sx=null; }, {passive:true});
+  stage.addEventListener("touchstart", e=>{ if (e.touches.length===1 && !sel && tool!=="erase"){ sx=e.touches[0].clientX; sy=e.touches[0].clientY; st=Date.now(); } else sx=null; }, {passive:true});
   stage.addEventListener("touchend", e=>{ if (sx==null) return; const t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy; if (Date.now()-st<400 && Math.abs(dx)>80 && Math.abs(dy)<50 && (()=>{ const p=P(), r=stage.getBoundingClientRect(); return p ? view.s <= Math.min((r.width-48)/p.w,(r.height-48)/p.h)*1.05 : true; })()) goPhoto(dx<0?1:-1); sx=null; }, {passive:true}); }
 setInterval(refreshNav, 600);
 
@@ -3114,7 +3357,7 @@ async function loadCloudEdits(){
     for (let c=0;c<n;c++){ const cd = await fsGet(`${J.id}/photos/${id}/c/${c}`); parts.push(unb64(fv(cd, "b"))); }
     files.push(new File(parts, fv(m, "name") || names[i], { type:"image/jpeg" })); }
   $("busy").hidden = true;
-  if (files.length){ await addFiles(files); window.__cloudEdit = { by: fv(d,"by"), at: fv(d,"at"), n: files.length };
+  if (files.length){ window.__cloudSwap = true; try{ await addFiles(files); } finally{ window.__cloudSwap = false; } window.__cloudEdit = { by: fv(d,"by"), at: fv(d,"at"), n: files.length };
     toast(`${fv(d,"by")||"The editor"}'s edited photos are in (${files.length}, sent ${new Date(fv(d,"at")).toLocaleString("en-AU",{dateStyle:"medium",timeStyle:"short"})}). Check every pin, then Export all.`, 9000); }
 }
 (()=>{ const ex = $("exportAllBtn"); if (!ex) return; const b = el(`<button class="btn" id="sendBakerBtn" title="Save your edited photos to Baker for checking" hidden>Send to Baker</button>`);
@@ -3126,13 +3369,17 @@ window.__bae.editorMap = () => photos.map(q => [q.name, q.editorPhoto || ""]);
 
 // ===== 31 Oct 2026 (Jason): "make a way to save photos online" — the whole job (pins, boundary, labels, adjustments)
 // is saved to Baker's online storage; anyone who opens the same job link gets exactly that version.
+const _erSaved = new Set();
 async function saveOnline(){
   const J = window.__curJob; if (!J){ toast("Open the job from Previous days first."); return; }
   try { commit && commit(); } catch(e){}
   $("busy").hidden = false; $("busy").textContent = "Saving online…";
   try{
     const who = (()=>{ try { return localStorage.getItem("bae_who") || ""; } catch(e){ return ""; } })();
-    await fsPut(`${J.id}/state/project`, { json:{ stringValue: projectJSON() }, at:{ stringValue:new Date().toISOString() }, by:{ stringValue: who || "Baker" } });
+    while (erBusy) await new Promise(r=>setTimeout(r,200));
+    for (const id of eraseIds()){ if (_erSaved.has(J.id+id)) continue; const t=ERASE_PX[id].url.split(",")[1], n=Math.ceil(t.length/FS_CHUNK);   /* 22 Dec: brushed-out areas are saved beside the project (a Firestore document holds 1 MB) */
+      for (let c=0;c<n;c++) await fsPut(`${J.id}/state/erase_${id}_${c}`, { b:{ stringValue:t.slice(c*FS_CHUNK,(c+1)*FS_CHUNK) }, n:{ integerValue:String(n) } }); _erSaved.add(J.id+id); }
+    await fsPut(`${J.id}/state/project`, { json:{ stringValue: projectJSON(true) }, at:{ stringValue:new Date().toISOString() }, by:{ stringValue: who || "Baker" } });
     window.__savedOnline = new Date(); $("busy").hidden = true; toast("Saved online. Anyone opening this job now sees this version.", 6000);
   }catch(err){ console.error(err); $("busy").hidden = true; toast("Couldn't save online: " + err.message, 8000); }
 }
@@ -3140,6 +3387,9 @@ async function loadCloudState(){
   const J = window.__curJob; if (!J || !fsKey()) return;
   const d = await fsGet(`${J.id}/state/project`); if (!d) return;
   const json = fv(d, "json"); if (!json) return;
+  try{ const ids=[...new Set((JSON.parse(json).photos||[]).flatMap(q=>(q.erase||[]).map(e=>e.id)))].filter(id=>/^\w+$/.test(id) && !ERASE_PX[id]), map={}; let lost=0;
+    await Promise.all(ids.map(async id=>{ try{ const a=await fsGet(`${J.id}/state/erase_${id}_0`); if (!a){ lost++; return; } const t=[fv(a,"b")], n=+fv(a,"n")||1; for (let c=1;c<n;c++) t.push(fv(await fsGet(`${J.id}/state/erase_${id}_${c}`),"b")); map[id]="data:image/jpeg;base64,"+t.join(""); _erSaved.add(J.id+id); }catch(e){ console.error(e); lost++; } }));
+    await eraseLoad(map); if (lost) setTimeout(()=>toast(`${lost} removed item${lost>1?"s":""} couldn't be loaded. Check the photos for cars before you export.`, 9000), 6500); }catch(e){ console.error(e); }
   await addFiles([new File([json], "project.json", { type:"application/json" })]);
   window.__savedOnline = new Date(fv(d, "at"));
   toast(`Loaded the version saved online ${window.__savedOnline.toLocaleString("en-AU",{dateStyle:"medium",timeStyle:"short"})}.`, 6000);
