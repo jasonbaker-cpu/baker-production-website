@@ -4,7 +4,7 @@
   {
    "slug": "136a_west_rd",
    "addr": "136A West Rd, Bassendean WA 6054",
-   "who": "Nic Pulvirenti · Professionals TWT",
+   "who": "Nic Pulvirenti \u00b7 Professionals TWT",
    "agency": "flags-p",
    "photos": "batch/136a_west_rd/jpg",
    "map": "batch/136a_west_rd/136a_west_rd_places.json",
@@ -16,8 +16,8 @@
     ]
    },
    "storeys": 1,
-   "noArea": "pins only: rear strata home, the Landgate cadastre only has the shared parent lot (136 + 136A) and no title or strata plan was supplied (requested 19 Dec, no reply)",
-   "cpNone": "no strata plan supplied, pins only",
+   "noArea": "no title or strata plan supplied (requested 19 Dec, no reply); outline traced from the fences, so no land size printed",
+   "cpNone": "rear lot with its own driveway inside the outline; no strata plan supplied to show common property",
    "nadirSplit": 1,
    "nadirPick": [
     "_0125_",
@@ -31,7 +31,7 @@
    "must": [
     "Swan River"
    ],
-   "notes": "Booking (Aerial / Drone Photography). Amenities or features to highlight: \"It’s empty Rear house Mainly want photos of the river and surrounds etc\". Entry Notes: -. Land size: -. Title and land plan: -. Any specific boundaries or land features to mark on the aerial photos: -. Title and land plan requested from the agent 19 Dec, no reply yet: pins only, no boundary or land size. 136A is the rear house.",
+   "notes": "Booking (Aerial / Drone Photography). Amenities or features to highlight: \"It\u2019s empty Rear house Mainly want photos of the river and surrounds etc\". Entry Notes: -. Land size: -. Title and land plan: -. Any specific boundaries or land features to mark on the aerial photos: -. 136A is the rear house. Title and land plan requested from the agent 19 Dec, no reply yet. Jason 23 Dec: \"draw the boundary outline as well\". Outline on the top-downs traced from the fences and driveway (not from a title), please check against the title when it arrives. No land size printed.",
    "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/22-12-2026/136a west rd, bassendean wa 6054, australia/Aerial - Drone Photography",
    "docs": [],
    "noAutoLevel": true,
@@ -107,6 +107,98 @@
       0.214
      ]
     }
+   },
+   "outlineLL": [
+    [
+     -31.914860744602226,
+     115.952469175747
+    ],
+    [
+     -31.914682782590837,
+     115.95251058157594
+    ],
+    [
+     -31.91477104375102,
+     115.95303214520735
+    ],
+    [
+     -31.914800907238806,
+     115.95302519697312
+    ],
+    [
+     -31.914759804245282,
+     115.95278230613873
+    ],
+    [
+     -31.914782016834938,
+     115.95274511943849
+    ],
+    [
+     -31.914902489202454,
+     115.9527158580579
+    ]
+   ],
+   "outlinePx": {
+    "136a_west_rd__nadir": [
+     [
+      1694,
+      236
+     ],
+     [
+      2570,
+      236
+     ],
+     [
+      2570,
+      2437
+     ],
+     [
+      2423,
+      2437
+     ],
+     [
+      2423,
+      1412
+     ],
+     [
+      2288,
+      1282
+     ],
+     [
+      1694,
+      1277
+     ]
+    ],
+    "136a_west_rd__nadir2": [
+     [
+      3458.39990234375,
+      1257.4000244140625
+     ],
+     [
+      3452.60009765625,
+      2211.10009765625
+     ],
+     [
+      1068.0,
+      2202.39990234375
+     ],
+     [
+      1067.5,
+      2044.5999755859375
+     ],
+     [
+      2172.199951171875,
+      2047.800048828125
+     ],
+     [
+      2313.300048828125,
+      1902.300048828125
+     ],
+     [
+      2319.800048828125,
+      1258.300048828125
+     ]
+    ]
    }
   }
  ]
