@@ -1,0 +1,103 @@
+{
+ "address": "26 Flinn Ave, Kelmscott WA 6111",
+ "lat": -32.129878,
+ "lng": 116.01647,
+ "pins": [
+  {
+   "name": "Challis Station",
+   "cat": "train",
+   "lat": -32.126855,
+   "lng": 116.012547
+  },
+  {
+   "name": "Kelmscott Station",
+   "cat": "train",
+   "lat": -32.113178,
+   "lng": 116.013234
+  },
+  {
+   "name": "Sherwood Station",
+   "cat": "train",
+   "lat": -32.137874,
+   "lng": 116.010429
+  },
+  {
+   "name": "Armadale Station",
+   "cat": "train",
+   "lat": -32.153689,
+   "lng": 116.012962
+  },
+  {
+   "name": "Armadale Health Service",
+   "cat": "hospital",
+   "lat": -32.133154,
+   "lng": 116.019719
+  },
+  {
+   "name": "Champion Drive Shopping Centre",
+   "cat": "shopping",
+   "lat": -32.131574,
+   "lng": 116.001194
+  },
+  {
+   "name": "Armadale Shopping City",
+   "cat": "shopping",
+   "lat": -32.153587,
+   "lng": 116.015576
+  },
+  {
+   "name": "Stargate Shopping Centre",
+   "cat": "shopping",
+   "lat": -32.1129,
+   "lng": 116.0147
+  },
+  {
+   "name": "Good Shepherd Catholic Primary School",
+   "cat": "school",
+   "lat": -32.124662,
+   "lng": 116.026132
+  },
+  {
+   "name": "Sowilo Community High School",
+   "cat": "school",
+   "lat": -32.131125,
+   "lng": 116.010253
+  },
+  {
+   "name": "Champion Lakes Regatta Centre",
+   "cat": "lake",
+   "lat": -32.10137,
+   "lng": 116.00333
+  },
+  {
+   "name": "Creyk Park",
+   "cat": "park",
+   "lat": -32.131928,
+   "lng": 116.014443
+  },
+  {
+   "name": "Rushton Park",
+   "cat": "park",
+   "lat": -32.121338,
+   "lng": 116.021711
+  },
+  {
+   "name": "John Dunn Memorial Park",
+   "cat": "park",
+   "lat": -32.125226,
+   "lng": 116.006761
+  },
+  {
+   "name": "Lloyd Hughes Park",
+   "cat": "park",
+   "lat": -32.118124,
+   "lng": 116.027485
+  },
+  {
+   "name": "Derry Avenue Park",
+   "cat": "park",
+   "lat": -32.140298,
+   "lng": 116.019914
+  }
+ ]
+}

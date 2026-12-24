@@ -1,6 +1,72 @@
 {
  "days": [
   {
+   "id": "24-dec-2026",
+   "label": "Thu 24 Dec 2026",
+   "gallery": "24-dec-2026/",
+   "jobs": [
+    {
+     "slug": "26_flinn_ave",
+     "addr": "26 Flinn Ave, Kelmscott WA 6111",
+     "who": "Jason Shier \u00b7 Armadale Real Estate",
+     "agency": "flags-p",
+     "full": false,
+     "fullPhotos": [
+      "DJI_20261224163724_0161_D_r180_sq.JPG",
+      "DJI_20261224163718_0160_D_sq.JPG"
+     ],
+     "src": "24-dec-2026/26_flinn_ave/src/",
+     "map": "26_flinn_ave_places.json",
+     "project": "project.json",
+     "photos": [
+      "DJI_20261224163724_0161_D_r180_sq.JPG",
+      "DJI_20261224163718_0160_D_sq.JPG",
+      "DJI_20261224163753_0162_D.JPG",
+      "DJI_20261224163812_0163_D.JPG",
+      "DJI_20261224163827_0164_D.JPG",
+      "DJI_20261224163844_0165_D.JPG",
+      "DJI_20261224163903_0166_D.JPG",
+      "DJI_20261224163920_0167_D.JPG",
+      "DJI_20261224163949_0168_D.JPG",
+      "DJI_20261224164004_0169_D.JPG",
+      "DJI_20261224164031_0170_D.JPG"
+     ],
+     "notes": "Booking (Aerial / Drone Photography). Amenities or features to highlight: -. Entry Notes: -. Land size: -. Any specific boundaries or land features to mark on the aerial photos: none given. Land size from the City of Armadale map (Lot 28, Plan 24587). No side lengths printed: no title or plan supplied.",
+     "portrait": false,
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/24-12-2026/26 Flinn Ave, Kelmscott WA 6111, Australia/Aerial - Drone Photography"
+    },
+    {
+     "slug": "10_bogey_wy",
+     "addr": "10 Bogey Wy, Yanchep WA 6035",
+     "who": "Ryan Sheak \u00b7 Stratton Realty",
+     "agency": "stratton",
+     "full": false,
+     "fullPhotos": [
+      "DJI_20261224105203_0151_D_r180_sq.JPG",
+      "DJI_20261224105141_0150_D.JPG"
+     ],
+     "src": "24-dec-2026/10_bogey_wy/src/",
+     "map": "10_bogey_wy_places.json",
+     "project": "project.json",
+     "photos": [
+      "DJI_20261224105203_0151_D_r180_sq.JPG",
+      "DJI_20261224105141_0150_D.JPG",
+      "DJI_20261224105226_0152_D.JPG",
+      "DJI_20261224105254_0153_D.JPG",
+      "DJI_20261224105329_0154_D.JPG",
+      "DJI_20261224105352_0155_D.JPG",
+      "DJI_20261224105407_0156_D.JPG",
+      "DJI_20261224105428_0157_D.JPG",
+      "DJI_20261224105454_0158_D.JPG",
+      "DJI_20261224105549_0159_D.JPG"
+     ],
+     "notes": "Booking (Aerial / Drone Photography). Amenities or features to highlight: -. Entry Notes: -. Land size: -. Any specific boundaries or land features to mark on the aerial photos: none given. No title or plan supplied and the City of Wanneroo map could not be opened, so no land size is printed. VA please check.",
+     "portrait": false,
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/24-12-2026/10 Bogey Wy, Yanchep WA 6035, Australia/Aerial - Drone Photography"
+    }
+   ]
+  },
+  {
    "id": "23-dec-2026",
    "label": "Wed 23 Dec 2026",
    "gallery": "23-dec-2026/",
