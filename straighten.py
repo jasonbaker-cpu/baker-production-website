@@ -104,7 +104,7 @@ def level_file(src, out_dir):
     if r[0] == 'levelled': return dst, r[1], r[2]
     return src, 0.0, 1.0
 
-def level_flight(files, out_dir, force=None):
+def level_flight(files, out_dir, force=None, per=None):
     """Level a whole flight. A drone's gimbal tilt is the same on every photo of a flight, so the per-photo skyline
     angles are pooled: if they agree (median spread < 0.6 deg) the median is applied to every oblique photo. If they
     don't agree, a photo is only levelled when two independent horizon measurements match. Returns {src: (dst, ang, zoom)}."""
@@ -124,7 +124,8 @@ def level_flight(files, out_dir, force=None):
     for f in files:
         if f not in obl: res[f] = (f, 0.0, 1.0); continue
         dst = os.path.join(out_dir, os.path.basename(f))
-        r = process(f, dst, force=med) if (med is not None and spread < 0.6) else process(f, dst)
+        hand = next((v for k, v in (per or {}).items() if k in os.path.basename(f)), None)   # day json "levels": {"_0165_": -0.55} = one photo measured by hand
+        r = process(f, dst, force=float(hand)) if hand is not None else process(f, dst, force=med) if (med is not None and spread < 0.6) else process(f, dst)
         res[f] = (dst, r[1], r[2]) if r[0] == 'levelled' else (f, 0.0, 1.0)
     return res
 

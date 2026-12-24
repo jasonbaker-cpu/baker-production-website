@@ -1,0 +1,412 @@
+{
+ "label": "Thu 24 Dec 2026",
+ "jobs": [
+  {
+   "slug": "26_flinn_ave",
+   "addr": "26 Flinn Ave, Kelmscott WA 6111",
+   "who": "Jason Shier \u00b7 Armadale Real Estate",
+   "agency": "flags-p",
+   "photos": "batch/26_flinn_ave/jpg",
+   "map": "batch/26_flinn_ave/26_flinn_ave_places.json",
+   "lga": "ARMADALE, CITY OF",
+   "poly": [
+    [
+     -32.12973981295886,
+     116.01631013254145
+    ],
+    [
+     -32.12974003652035,
+     116.01663669157496
+    ],
+    [
+     -32.13001212706405,
+     116.01664898453878
+    ],
+    [
+     -32.1300118884228,
+     116.01628571352111
+    ]
+   ],
+   "area": 982,
+   "areaSource": "IntraMaps City of Armadale Lot Area",
+   "storeys": 1,
+   "noAutoLevel": true,
+   "nadirPick": [
+    "_0161_",
+    "_0160_"
+   ],
+   "streetRot": {
+    "26_flinn_ave__nadir": 180,
+    "26_flinn_ave__nadir2": 0
+   },
+   "notes": "Booking (Aerial / Drone Photography). Amenities or features to highlight: -. Entry Notes: -. Land size: -. Any specific boundaries or land features to mark on the aerial photos: none given. Land size from the City of Armadale map (Lot 28, Plan 24587). No side lengths printed: no title or plan supplied.",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/24-12-2026/26 Flinn Ave, Kelmscott WA 6111, Australia/Aerial - Drone Photography",
+   "docs": [],
+   "levels": {
+    "_0162_": -0.5,
+    "_0163_": -0.9,
+    "_0164_": -0.45,
+    "_0165_": -0.55,
+    "_0166_": -0.4,
+    "_0167_": -0.27,
+    "_0168_": -0.6,
+    "_0169_": -0.5,
+    "_0170_": -0.5
+   },
+   "steps": {
+    "_0166_": {
+     "housepin": [
+      1480,
+      1665
+     ],
+     "hz": [
+      0.1475,
+      0.146
+     ]
+    },
+    "_0167_": {
+     "housepin": [
+      1650,
+      1630
+     ]
+    },
+    "_0168_": {
+     "housepin": [
+      1560,
+      1640
+     ],
+     "hz": [
+      0.142,
+      0.135
+     ]
+    },
+    "_0162_": {
+     "hz": [
+      0.038,
+      0.008
+     ],
+     "housepin": [
+      1493,
+      1709
+     ]
+    },
+    "_0164_": {
+     "housepin": [
+      1508,
+      1678
+     ]
+    },
+    "_0163_": {
+     "housepin": [
+      1653,
+      1621
+     ]
+    },
+    "_0165_": {
+     "housepin": [
+      1599,
+      1725
+     ]
+    },
+    "_0169_": {
+     "housepin": [
+      1638,
+      1642
+     ]
+    },
+    "_0170_": {
+     "housepin": [
+      1535,
+      1621
+     ]
+    }
+   },
+   "outlinePx": {
+    "26_flinn_ave__nadir": [
+     [
+      2700,
+      659
+     ],
+     [
+      2712,
+      2150
+     ],
+     [
+      1225,
+      2220
+     ],
+     [
+      1218,
+      559
+     ]
+    ],
+    "26_flinn_ave__nadir2": [
+     [
+      3036,
+      2277
+     ],
+     [
+      1256,
+      2286
+     ],
+     [
+      1194,
+      533
+     ],
+     [
+      3170,
+      533
+     ]
+    ]
+   },
+   "camsFinal": {
+    "0162": {
+     "yaw": 86.923,
+     "pitch": -23.846,
+     "f35": 26.87
+    },
+    "0163": {
+     "yaw": 141.082,
+     "pitch": -20.493,
+     "f35": 26.87
+    },
+    "0164": {
+     "yaw": 183.2,
+     "pitch": -17.4,
+     "f35": 27.0
+    },
+    "0165": {
+     "yaw": -135.5,
+     "pitch": -17.5,
+     "f35": 26.956
+    },
+    "0166": {
+     "yaw": -84.476,
+     "pitch": -17.405,
+     "f35": 26.992
+    },
+    "0167": {
+     "yaw": -51.23,
+     "pitch": -17.362,
+     "f35": 27.312
+    },
+    "0168": {
+     "yaw": 0.5,
+     "pitch": -16.9,
+     "f35": 27.0
+    },
+    "0169": {
+     "yaw": 33.88,
+     "pitch": -16.5,
+     "f35": 27.0
+    },
+    "0170": {
+     "yaw": 87.45,
+     "pitch": -17.4,
+     "f35": 27.0
+    }
+   }
+  },
+  {
+   "slug": "10_bogey_wy",
+   "addr": "10 Bogey Wy, Yanchep WA 6035",
+   "who": "Ryan Sheak \u00b7 Stratton Realty",
+   "agency": "stratton",
+   "photos": "batch/10_bogey_wy/jpg",
+   "map": "batch/10_bogey_wy/10_bogey_wy_places.json",
+   "lga": "WANNEROO, CITY OF",
+   "poly": [
+    [
+     -31.548346784576076,
+     115.6642157603084
+    ],
+    [
+     -31.54832806498531,
+     115.66434558106664
+    ],
+    [
+     -31.54859487556373,
+     115.66439803669705
+    ],
+    [
+     -31.548613595156162,
+     115.66426821493344
+    ]
+   ],
+   "noArea": "council map blocked from cloud, Mac mini not reachable; no title or plan supplied",
+   "storeys": 1,
+   "nadirPick": [
+    "_0151_",
+    "_0150_"
+   ],
+   "streetRot": {
+    "10_bogey_wy__nadir": 180,
+    "10_bogey_wy__nadir2": 0
+   },
+   "notes": "Booking (Aerial / Drone Photography). Amenities or features to highlight: -. Entry Notes: -. Land size: -. Any specific boundaries or land features to mark on the aerial photos: none given. No title or plan supplied and the City of Wanneroo map could not be opened, so no land size is printed. VA please check.",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/24-12-2026/10 Bogey Wy, Yanchep WA 6035, Australia/Aerial - Drone Photography",
+   "docs": [],
+   "levels": {
+    "_0152_": 0,
+    "_0153_": -0.47,
+    "_0154_": -0.33,
+    "_0155_": -0.15,
+    "_0156_": -0.4,
+    "_0157_": -0.6,
+    "_0158_": -0.5,
+    "_0159_": -0.42
+   },
+   "noAutoLevel": true,
+   "steps": {
+    "_0152_": {
+     "housepin": [
+      1565,
+      1740
+     ],
+     "hz": [
+      0.128,
+      0.1245
+     ]
+    },
+    "_0153_": {
+     "housepin": [
+      1564,
+      1738
+     ],
+     "hz": [
+      0.121,
+      0.1225
+     ]
+    },
+    "_0154_": {
+     "housepin": [
+      1526,
+      1839
+     ],
+     "hz": [
+      0.1325,
+      0.132
+     ]
+    },
+    "_0155_": {
+     "housepin": [
+      1495,
+      1672
+     ],
+     "hz": [
+      0.1355,
+      0.135
+     ]
+    },
+    "_0156_": {
+     "housepin": [
+      1492,
+      1708
+     ]
+    },
+    "_0157_": {
+     "housepin": [
+      1519,
+      1715
+     ]
+    },
+    "_0158_": {
+     "housepin": [
+      1493,
+      1695
+     ]
+    },
+    "_0159_": {
+     "housepin": [
+      1590,
+      1784
+     ],
+     "hz": [
+      0.112,
+      0.113
+     ]
+    }
+   },
+   "outlinePx": {
+    "10_bogey_wy__nadir": [
+     [
+      2361,
+      2562
+     ],
+     [
+      1519,
+      2568
+     ],
+     [
+      1526,
+      542
+     ],
+     [
+      2368,
+      544
+     ]
+    ],
+    "10_bogey_wy__nadir2": [
+     [
+      3116,
+      1145
+     ],
+     [
+      3126,
+      2161
+     ],
+     [
+      696,
+      2161
+     ],
+     [
+      694,
+      1145
+     ]
+    ]
+   },
+   "camsFinal": {
+    "0152": {
+     "yaw": -11.851,
+     "pitch": -19.06,
+     "f35": 26.264
+    },
+    "0153": {
+     "yaw": -42.796,
+     "pitch": -18.752,
+     "f35": 27.162
+    },
+    "0154": {
+     "yaw": -102.304,
+     "pitch": -18.464,
+     "f35": 27.048
+    },
+    "0155": {
+     "yaw": -153.773,
+     "pitch": -18.248,
+     "f35": 27.038
+    },
+    "0156": {
+     "yaw": 173.753,
+     "pitch": -18.215,
+     "f35": 27.172
+    },
+    "0157": {
+     "yaw": 128.727,
+     "pitch": -18.38,
+     "f35": 27.328
+    },
+    "0158": {
+     "yaw": 78.877,
+     "pitch": -18.779,
+     "f35": 26.966
+    },
+    "0159": {
+     "yaw": -53.406,
+     "pitch": -19.098,
+     "f35": 27.406
+    }
+   }
+  }
+ ]
+}

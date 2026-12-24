@@ -85,7 +85,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
         ctx = await b.new_context(viewport={'width':1500,'height':950}, accept_downloads=True, )
-        pg = await ctx.new_page(); errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg = await ctx.new_page(); pg.set_default_timeout(120000); errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
         # 5 Dec: always render with the LIVE editor (main: pins/index.html) so editor fixes (e.g. label-below-pin ban) can never go stale here
         try:
             if os.environ.get('NOLIVE'): raise RuntimeError('NOLIVE set - using local aerial-editor.html')

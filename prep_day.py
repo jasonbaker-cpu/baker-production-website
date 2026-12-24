@@ -41,7 +41,7 @@ for j in D['jobs']:
         for f in list(ph):
             if UD[f] != f and f in cams: cams[UD[f]] = cams.pop(f)
         ph = [UD[f] for f in ph]
-    LF = level_flight(ph, os.path.join(os.path.dirname(os.path.dirname(ph[0])), 'lvl'), force=j.get('level'))
+    LF = level_flight(ph, os.path.join(os.path.dirname(os.path.dirname(ph[0])), 'lvl'), force=j.get('level'), per=j.get('levels'))
     for f in ph:
         nf, ang, zm = LF[f]
         if nf != f:
@@ -98,8 +98,9 @@ for j in D['jobs']:
         msg = f"SUBDIVISION {j['slug']}: booking/email/docs mention subdivision or zoning - deliver both versions: the plain set (outline only) AND a set with the subdivision/zoning overlay (lot lines, zone shading, plan lengths). Name the overlay set '<file> - subdivision.jpg'."
         print(msg); open('e2e/SUBDIV_FLAGS.txt', 'a').write(msg + '\n')
     else: meta_sub = False
-    for k in ('skip', 'perPhoto', 'tune', 'storeys', 'roofH', 'roof', 'noMatch', 'pinPoly'):   # 25 Nov: storeys/roofH = house pin on the roof; noMatch = skip set-match   # 8 Nov: tune = editor TUNE overrides per job (e.g. noSolid)
-        if j.get(k): base[k] = j[k]
+    for k in ('skip', 'perPhoto', 'tune', 'storeys', 'roofH', 'roof', 'noMatch', 'pinPoly', 'noAutoLevel'):   # 25 Nov: storeys/roofH = house pin on the roof; noMatch = skip set-match   # 8 Nov: tune = editor TUNE overrides per job (e.g. noSolid)
+        if j.get(k): base[k] = j[k]   # 25 Dec: noAutoLevel was missing here, so the editor still tilted hill frames
+    if j.get('steps'): base['steps'] = {f: v for f in ph for k, v in j['steps'].items() if k in os.path.basename(f)}   # 25 Dec: day-file steps ({"_0162_": {"hz": [..]}}) reach the run file by photo-name fragment
     if base['agency'] == 'green-belle':   # 29 Oct (Jason): every Belle Property office matches their listing look
         base.setdefault('skyPlate', 'B')   # 5 Nov (Jason): soft plain sky like 23 Karabil Way, every job; base.setdefault('perPhoto', 2)
     if j.get('skyPlate'): base['skyPlate'] = j['skyPlate']   # e.g. 'S' = editors' sunset sky for twilight shoots

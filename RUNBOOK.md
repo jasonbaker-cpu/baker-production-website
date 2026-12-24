@@ -514,3 +514,15 @@ mkday.py refuses any area whose areaSource doesn't name a plan/title or council 
 - steps.<photo>.hz set just above the hills keeps the scarp from fading into the new sky (136A West Rd 0127/0128/0133).
 - A place can be listed at several points in the places file (Swan River wraps Bassendean); ticks now take the one in view. New `steps.<photo>.lift`: {"Swan River": 130} raises one box label, e.g. clear of the skyline.
 - Rear lot with no title (136A West Rd, Jason asked for the outline): trace fence corners on the straightest top-down, scale with the Landgate parent frontage/depth, check the traced area against the advertised lot size (573 v 573 m2), carry the corners to the second top-down by SIFT homography, and set `poly` + `pxpoly` + `nosnap` on both nadir jobs in the run file (corners kept in the day file as outlineLL / outlinePx). No m2 printed without a title. edgeruler's "UP = OUTSIDE" label is wrong on the concave edges of an L-shaped lot: tell the checker.
+
+## 25 Dec 2026 (Thu 24 Dec shoot: 26 Flinn Ave, 10 Bogey Wy)
+- `"levels": {"_0165_": -0.55, ...}` on a job in the day file = hand-measured tilt per photo (+ = right side high), wins over the skyline finder. Use it with `"noAutoLevel": true` when frames face the Darling Scarp: the finder read a sloping ridge as tilt (0169 Flinn got -2.0 deg). Measure the flat/ocean frames of the flight; the hill frames get about the same angle.
+- Mini 4 Pro horizons are slightly bowed (middle ~7 px lower than the ends at 4032 wide): judge level by the two ends, not one half.
+- A 270/90 street turn is only 2016 px deep on a Mini frame: a 36 m lot at ~50 m height does not fit, use streetRot 0/180 (the existing rule) and say so in the report.
+- New-estate lots: the drone takes off below the house pad, so nadir height was 4.1 m too big on Bogey (sized to the fence bases by hand in reg_all).
+- City of Wanneroo IntraMaps is on t1cloud and blocks the container (403). City of Armadale works.
+- Mini 4 Pro aiming: use f35 = 27 (not 24), pitch = GimbalPitch (or up to ~1 deg flatter where the far ground is lower), yaw = FlightYaw + 3 to 8 deg. Solve it against two landmarks you can see (an oval, a station), then set the house pin by hand with `housepin`. With 24 mm every distant pin lands too low or too close.
+- prep_day now copies `noAutoLevel` and `steps` from the day file. `levels` {"_0165_": -0.55} is a per-photo tilt. `camsFinal` and `outlinePx` in the day file record what was used; re-apply them by hand after any prep_day.
+- Ocean frames: set `steps.<photo>.hz` ~0.013 below the true sea line, and run those photos as their own job with `"tune": {"landUp": 0.012}`. The default leaves a blue smudge above the water. The live editor doesn't read `tune`, so parity can differ there.
+- Wedge lots: remove `gridAng` on the __nadir jobs and set `pxpoly` by hand on the fence bases.
+- To halve render time, run a second clone (t12 on port 8766) side by side.
