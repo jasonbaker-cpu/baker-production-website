@@ -1,6 +1,40 @@
 {
  "days": [
   {
+   "id": "23-dec-2026",
+   "label": "Wed 23 Dec 2026",
+   "gallery": "23-dec-2026/",
+   "jobs": [
+    {
+     "slug": "18_scallop_la",
+     "addr": "18 Scallop La, Singleton WA 6175",
+     "who": "James Yancazos \u00b7 Peard Property",
+     "agency": "peard",
+     "full": false,
+     "fullPhotos": [],
+     "src": "23-dec-2026/18_scallop_la/src/",
+     "map": "18_scallop_la_places.json",
+     "project": "project.json",
+     "photos": [
+      "DJI_20261223172449_0134_D.JPG",
+      "DJI_20261223172510_0135_D.JPG",
+      "DJI_20261223172610_0138_D.JPG",
+      "DJI_20261223172629_0139_D.JPG",
+      "DJI_20261223172645_0140_D.JPG",
+      "DJI_20261223172657_0141_D.JPG",
+      "DJI_20261223172714_0142_D.JPG",
+      "DJI_20261223172730_0143_D.JPG",
+      "DJI_20261223172742_0144_D.JPG",
+      "DJI_20261223172752_0145_D.JPG",
+      "DJI_20261223172804_0146_D.JPG"
+     ],
+     "notes": "Rental. No drone notes on the booking.",
+     "portrait": false,
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/23-12-2026/18 scallop la, singleton wa 6175, australia/Aerial - Drone Photography"
+    }
+   ]
+  },
+  {
    "id": "22-dec-2026",
    "label": "Tue 22 Dec 2026",
    "gallery": "22-dec-2026/",
