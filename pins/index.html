@@ -676,9 +676,9 @@ function refMatch(cv, sky, p){
     G = [wr/wn, wg/wn, wb/wn].map((v,k) => { const gk = (REF.white[k]/rm)/(v/m); return Math.max(0.86, Math.min(1.14, 1 + a*(gk-1))); }); }
   // tone curve on luminance, knots pulled toward the reference
   const s = T.refAmt ?? 0.7, RQ = top ? REF.qTop : REF.q, kx=[0], ky=[0];
-  Q.forEach((q,k) => { const end = k===0 || k===Q.length-1, y = q + (end || k<=2 || RQ[k] > q ? s : (T.midDown ?? 0.5))*(RQ[k]-q);   /* black + white points to the reference; mids only lifted (grey-roof estates are brighter than the ref street) */ if (q > kx[kx.length-1]+2) { kx.push(q); ky.push(Math.max(ky[ky.length-1]+1, y)); } }); kx.push(255); ky.push(255);
+  Q.forEach((q,k) => { const end = k===0 || k===Q.length-1, y = q + (end || k<=2 || RQ[k] > q ? s : (T.midDown ?? 0.9))*(RQ[k]-q);   /* black + white points to the reference; bright mids also pulled down to the reference (29 Dec 2026) */ if (q > kx[kx.length-1]+2) { kx.push(q); ky.push(Math.max(ky[ky.length-1]+1, y)); } }); kx.push(255); ky.push(255);
   const curve = new Float32Array(256); for (let v=0, k=0; v<256; v++){ while (k < kx.length-2 && v > kx[k+1]) k++; const f=(v-kx[k])/Math.max(1,kx[k+1]-kx[k]); curve[v] = ky[k] + f*(ky[k+1]-ky[k]); }
-  const ourC = ch/cn, kc = Math.max(0.85, Math.min(1.4, 1 + (T.refSat ?? 1)*(REF.chroma/Math.max(1,ourC) - 1)));
+  const ourC = ch/cn, kc = Math.max(0.85, Math.min(1.4, 1 + (T.refSat ?? 0.6)*(REF.chroma/Math.max(1,ourC) - 1)));
   // sky: per-row-band shift toward the reference gradient
   const sa = T.refSky ?? 0.85, shift = new Float32Array(SB*4);
   for (let t=0; t<SB; t++){ const n=sr[t*4+3]; if (!n) continue; const u=t/(SB-1)*2, k0=Math.min(1,u|0), f=u-k0, R=REF.sky[k0], R2=REF.sky[k0+1];
