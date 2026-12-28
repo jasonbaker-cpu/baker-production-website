@@ -2,7 +2,7 @@
 
 Prices last checked: 17 November 2026, against the live booking system.
 All prices are in Australian dollars and **include GST**.
-Travel within 50 km of the Perth CBD is included — that covers the whole metro area (Alkimos to Rockingham, coast to the Perth Hills). Further out is a flat $50 travel fee.
+Travel within 50 km of the Perth CBD is included — that covers the whole metro area (Alkimos to Rockingham, coast to the Perth Hills). Further out, the travel fee goes by driving distance one way from the CBD: $50 for 50–75 km, $100 for 75–90 km and $150 for 90 km or more, with a custom quote past about 120 km.
 Every floor plan includes a free 360° interior virtual tour.
 Photography, drone and floor plans are delivered **next day**. Video is delivered in two days.
 
