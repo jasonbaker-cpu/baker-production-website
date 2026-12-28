@@ -1,0 +1,61 @@
+{
+ "address": "10 Bogey Wy, Yanchep WA 6035",
+ "lat": -31.54847,
+ "lng": 115.664307,
+ "pins": [
+  {
+   "name": "Yanchep Station",
+   "cat": "train",
+   "lat": -31.532943,
+   "lng": 115.643412
+  },
+  {
+   "name": "Eglinton Station",
+   "cat": "train",
+   "lat": -31.583668,
+   "lng": 115.672539
+  },
+  {
+   "name": "Yanchep Central",
+   "cat": "shopping",
+   "lat": -31.549444,
+   "lng": 115.638859
+  },
+  {
+   "name": "Yanchep Lagoon",
+   "cat": "beach",
+   "lat": -31.549341,
+   "lng": 115.624782
+  },
+  {
+   "name": "Yanchep National Park",
+   "cat": "reserve",
+   "lat": -31.548806,
+   "lng": 115.685396
+  },
+  {
+   "name": "Sun City Country Club",
+   "cat": "golf",
+   "lat": -31.535282,
+   "lng": 115.65152
+  },
+  {
+   "name": "Yanchep National Park Golf Course",
+   "cat": "golf",
+   "lat": -31.5415,
+   "lng": 115.6829
+  },
+  {
+   "name": "Linksman Park",
+   "cat": "park",
+   "lat": -31.549207,
+   "lng": 115.658582
+  },
+  {
+   "name": "Bewick Park",
+   "cat": "park",
+   "lat": -31.546974,
+   "lng": 115.649207
+  }
+ ]
+}

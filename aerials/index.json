@@ -1,6 +1,142 @@
 {
  "days": [
   {
+   "id": "24-dec-2026",
+   "label": "Thu 24 Dec 2026",
+   "gallery": "24-dec-2026/",
+   "jobs": [
+    {
+     "slug": "26_flinn_ave",
+     "addr": "26 Flinn Ave, Kelmscott WA 6111",
+     "who": "Jason Shier \u00b7 Armadale Real Estate",
+     "agency": "flags-p",
+     "full": false,
+     "fullPhotos": [
+      "DJI_20261224163724_0161_D_r180_sq.JPG",
+      "DJI_20261224163718_0160_D_sq.JPG"
+     ],
+     "src": "24-dec-2026/26_flinn_ave/src/",
+     "map": "26_flinn_ave_places.json",
+     "project": "project.json",
+     "photos": [
+      "DJI_20261224163724_0161_D_r180_sq.JPG",
+      "DJI_20261224163718_0160_D_sq.JPG",
+      "DJI_20261224163753_0162_D.JPG",
+      "DJI_20261224163812_0163_D.JPG",
+      "DJI_20261224163827_0164_D.JPG",
+      "DJI_20261224163844_0165_D.JPG",
+      "DJI_20261224163903_0166_D.JPG",
+      "DJI_20261224163920_0167_D.JPG",
+      "DJI_20261224163949_0168_D.JPG",
+      "DJI_20261224164004_0169_D.JPG",
+      "DJI_20261224164031_0170_D.JPG"
+     ],
+     "notes": "Booking (Aerial / Drone Photography). Amenities or features to highlight: -. Entry Notes: -. Land size: -. Any specific boundaries or land features to mark on the aerial photos: none given. Land size from the City of Armadale map (Lot 28, Plan 24587). No side lengths printed: no title or plan supplied.",
+     "portrait": false,
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/24-12-2026/26 Flinn Ave, Kelmscott WA 6111, Australia/Aerial - Drone Photography"
+    },
+    {
+     "slug": "10_bogey_wy",
+     "addr": "10 Bogey Wy, Yanchep WA 6035",
+     "who": "Ryan Sheak \u00b7 Stratton Realty",
+     "agency": "stratton",
+     "full": false,
+     "fullPhotos": [
+      "DJI_20261224105203_0151_D_r180_sq.JPG",
+      "DJI_20261224105141_0150_D.JPG"
+     ],
+     "src": "24-dec-2026/10_bogey_wy/src/",
+     "map": "10_bogey_wy_places.json",
+     "project": "project.json",
+     "photos": [
+      "DJI_20261224105203_0151_D_r180_sq.JPG",
+      "DJI_20261224105141_0150_D.JPG",
+      "DJI_20261224105226_0152_D.JPG",
+      "DJI_20261224105254_0153_D.JPG",
+      "DJI_20261224105329_0154_D.JPG",
+      "DJI_20261224105352_0155_D.JPG",
+      "DJI_20261224105407_0156_D.JPG",
+      "DJI_20261224105428_0157_D.JPG",
+      "DJI_20261224105454_0158_D.JPG",
+      "DJI_20261224105549_0159_D.JPG"
+     ],
+     "notes": "Booking (Aerial / Drone Photography). Amenities or features to highlight: -. Entry Notes: -. Land size: -. Any specific boundaries or land features to mark on the aerial photos: none given. No title or plan supplied and the City of Wanneroo map could not be opened, so no land size is printed. VA please check.",
+     "portrait": false,
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/24-12-2026/10 Bogey Wy, Yanchep WA 6035, Australia/Aerial - Drone Photography"
+    }
+   ]
+  },
+  {
+   "id": "23-dec-2026",
+   "label": "Wed 23 Dec 2026",
+   "gallery": "23-dec-2026/",
+   "jobs": [
+    {
+     "slug": "18_scallop_la",
+     "addr": "18 Scallop La, Singleton WA 6175",
+     "who": "James Yancazos \u00b7 Peard Property",
+     "agency": "peard",
+     "full": false,
+     "fullPhotos": [],
+     "src": "23-dec-2026/18_scallop_la/src/",
+     "map": "18_scallop_la_places.json",
+     "project": "project.json",
+     "photos": [
+      "DJI_20261223172449_0134_D.JPG",
+      "DJI_20261223172510_0135_D.JPG",
+      "DJI_20261223172610_0138_D.JPG",
+      "DJI_20261223172629_0139_D.JPG",
+      "DJI_20261223172645_0140_D.JPG",
+      "DJI_20261223172657_0141_D.JPG",
+      "DJI_20261223172714_0142_D.JPG",
+      "DJI_20261223172730_0143_D.JPG",
+      "DJI_20261223172742_0144_D.JPG",
+      "DJI_20261223172752_0145_D.JPG",
+      "DJI_20261223172804_0146_D.JPG"
+     ],
+     "notes": "Rental. No drone notes on the booking.",
+     "portrait": false,
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/23-12-2026/18 scallop la, singleton wa 6175, australia/Aerial - Drone Photography"
+    }
+   ]
+  },
+  {
+   "id": "22-dec-2026",
+   "label": "Tue 22 Dec 2026",
+   "gallery": "22-dec-2026/",
+   "jobs": [
+    {
+     "slug": "136a_west_rd",
+     "addr": "136A West Rd, Bassendean WA 6054",
+     "who": "Nic Pulvirenti \u00b7 Professionals TWT",
+     "agency": "flags-p",
+     "full": false,
+     "fullPhotos": [
+      "DJI_20261222154013_0125_D_r180_sq.jpg",
+      "DJI_20261222154003_0124_D_sq.jpg"
+     ],
+     "src": "22-dec-2026/136a_west_rd/src/",
+     "map": "136a_west_rd_places.json",
+     "project": "project.json",
+     "photos": [
+      "DJI_20261222154013_0125_D_r180_sq.jpg",
+      "DJI_20261222154003_0124_D_sq.jpg",
+      "DJI_20261222154055_0126_D.jpg",
+      "DJI_20261222154110_0127_D.jpg",
+      "DJI_20261222154136_0128_D.jpg",
+      "DJI_20261222154157_0129_D.jpg",
+      "DJI_20261222154212_0130_D.jpg",
+      "DJI_20261222154226_0131_D.jpg",
+      "DJI_20261222154255_0132_D.jpg",
+      "DJI_20261222154321_0133_D.jpg"
+     ],
+     "notes": "Booking (Aerial / Drone Photography). Amenities or features to highlight: \"It\u2019s empty Rear house Mainly want photos of the river and surrounds etc\". Entry Notes: -. Land size: -. Title and land plan: -. Any specific boundaries or land features to mark on the aerial photos: -. 136A is the rear house. Title and land plan requested from the agent 19 Dec, no reply yet. Jason 23 Dec: \"draw the boundary outline as well\". Outline on the top-downs traced from the fences and driveway (not from a title), please check against the title when it arrives. No land size printed.",
+     "portrait": false,
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/22-12-2026/136a west rd, bassendean wa 6054, australia/Aerial - Drone Photography"
+    }
+   ]
+  },
+  {
    "id": "21-dec-2026",
    "label": "Mon 21 Dec 2026",
    "gallery": "21-dec-2026/",
