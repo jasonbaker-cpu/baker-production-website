@@ -526,3 +526,10 @@ mkday.py refuses any area whose areaSource doesn't name a plan/title or council 
 - Ocean frames: set `steps.<photo>.hz` ~0.013 below the true sea line, and run those photos as their own job with `"tune": {"landUp": 0.012}`. The default leaves a blue smudge above the water. The live editor doesn't read `tune`, so parity can differ there.
 - Wedge lots: remove `gridAng` on the __nadir jobs and set `pxpoly` by hand on the fence bases.
 - To halve render time, run a second clone (t12 on port 8766) side by side.
+
+## 30 Dec 2026 (Tue 29 Dec shoot: 6 Kyarra St, Innaloo)
+- When regall's oblique cameras disagree with the horizon (this flight: pitch up to 2.8 deg out), solve them from the terrain skyline: `skysolve.py` then `tiesolve.py`. Far pins then land within ~20 px. Flat-sea frames can settle on the wrong yaw (0182 was 9 deg off): check one tower or road by eye and give it a start yaw. Put the solved cams in reg_all.json with sc >= sc0; `levels` = minus the solved roll.
+- New step in t12.py: `steps.<photo>.tip` {"Trigg Beach": [745, 216]} sets exact pin tips (3000x2000 frame) after `ticks`. Use the terrain-projected point minus 125 px, because the editor projects on flat ground. Beach tips go on the visible coastline, CBD tip on top of the towers.
+- Don't start your own http.server on 8765: t12 uses that port and every render then fails on #tabBtnPins.
+- clean_lot removed a neighbour's car (0178) and a non-person (0171): look at the sheets, use `keep`.
+- City of Stirling map: see council_maps.json.

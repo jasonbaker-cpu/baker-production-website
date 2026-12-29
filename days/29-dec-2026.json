@@ -1,0 +1,281 @@
+{
+ "label": "Tue 29 Dec 2026",
+ "jobs": [
+  {
+   "slug": "6_kyarra_st",
+   "addr": "6 Kyarra St, Innaloo WA 6018",
+   "who": "Scott Ellwood · Sellwood Realty",
+   "agency": "sellwood",
+   "photos": "batch/6_kyarra_st/jpg",
+   "map": "batch/6_kyarra_st/6_kyarra_st_places.json",
+   "lga": "STIRLING, CITY OF",
+   "poly": [
+    [
+     -31.893304387,
+     115.797177046
+    ],
+    [
+     -31.89330517,
+     115.797368419
+    ],
+    [
+     -31.893668008,
+     115.797366368
+    ],
+    [
+     -31.893667226,
+     115.797175008
+    ]
+   ],
+   "area": 728,
+   "areaSource": "IntraMaps City of Stirling Lot 415",
+   "storeys": 1,
+   "noAutoLevel": true,
+   "levels": {
+    "_0173_": 0.02,
+    "_0174_": -0.64,
+    "_0175_": -0.63,
+    "_0176_": -0.24,
+    "_0177_": 0.06,
+    "_0178_": -0.09,
+    "_0179_": -0.06,
+    "_0180_": -0.68,
+    "_0181_": -0.58,
+    "_0182_": 0.99
+   },
+   "nadirPick": [
+    "_0172_",
+    "_0171_"
+   ],
+   "streetRot": {
+    "6_kyarra_st__nadir": 0,
+    "6_kyarra_st__nadir2": 0
+   },
+   "must": [
+    "Perth CBD",
+    "Scarborough Beach"
+   ],
+   "notes": "Booking (Floor Plan or Drone - Drone): This property has development potential so birds eye view outlining land dimensions. Drone footage to focus on proximity to ocean & Perth CBD. Entry Notes: Owner will be at home once I confirm time. Land size: -. Title/plan: none supplied. Land size from the City of Stirling map (Lot 415, 728 m²). No side lengths printed: no title or plan supplied yet (asked for 29 Dec).",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/29-12-2026/6 kyarra st, innaloo wa 6018, australia/Floorplan or Drone",
+   "docs": [],
+   "keep": {
+    "DJI_20261229170024_0178_D.jpg": [
+     "c1"
+    ],
+    "DJI_20261229165829_0171_D.jpg": [
+     "c2"
+    ]
+   },
+   "steps": {
+    "_0173_": {
+     "ticks": [
+      "Lake Gwelup",
+      "Warwick Station"
+     ],
+     "tip": {
+      "Lake Gwelup": [
+       820,
+       330
+      ],
+      "Warwick Station": [
+       1484,
+       228
+      ]
+     }
+    },
+    "_0174_": {
+     "ticks": [
+      "Trigg Beach",
+      "Karrinyup Shopping Centre",
+      "Birralee Reserve"
+     ],
+     "tip": {
+      "Trigg Beach": [
+       745,
+       216
+      ],
+      "Karrinyup Shopping Centre": [
+       1800,
+       220
+      ],
+      "Birralee Reserve": [
+       1200,
+       775
+      ]
+     }
+    },
+    "_0175_": {
+     "ticks": [
+      "Scarborough Beach",
+      "Trigg Beach",
+      "St Dominic's Primary School"
+     ],
+     "tip": {
+      "Scarborough Beach": [
+       1366,
+       287
+      ],
+      "Trigg Beach": [
+       2490,
+       285
+      ],
+      "St Dominic's Primary School": [
+       1280,
+       511
+      ]
+     }
+    },
+    "_0176_": {
+     "ticks": [
+      "City Beach",
+      "Hale School",
+      "St Dominic's Primary School"
+     ],
+     "tip": {
+      "City Beach": [
+       1400,
+       277
+      ],
+      "Hale School": [
+       998,
+       303
+      ],
+      "St Dominic's Primary School": [
+       2590,
+       547
+      ]
+     }
+    },
+    "_0177_": {
+     "ticks": [
+      "Westfield Innaloo",
+      "Herdsman Lake",
+      "Newman College"
+     ],
+     "tip": {
+      "Westfield Innaloo": [
+       1180,
+       505
+      ],
+      "Herdsman Lake": [
+       690,
+       340
+      ],
+      "Newman College": [
+       2182,
+       330
+      ]
+     }
+    },
+    "_0178_": {
+     "ticks": [
+      "Perth CBD",
+      "Stirling Station",
+      "Westfield Innaloo"
+     ],
+     "tip": {
+      "Perth CBD": [
+       1635,
+       222
+      ],
+      "Stirling Station": [
+       140,
+       587
+      ],
+      "Westfield Innaloo": [
+       2476,
+       543
+      ]
+     }
+    },
+    "_0179_": {
+     "ticks": [
+      "Perth CBD",
+      "Stirling Station",
+      "IKEA Perth"
+     ],
+     "tip": {
+      "Perth CBD": [
+       2530,
+       265
+      ],
+      "Stirling Station": [
+       912,
+       598
+      ],
+      "IKEA Perth": [
+       1770,
+       565
+      ]
+     }
+    },
+    "_0180_": {
+     "ticks": [
+      "Stirling Station",
+      "Roselea Shopping Centre",
+      "Northlands Plaza"
+     ],
+     "tip": {
+      "Stirling Station": [
+       1812,
+       602
+      ],
+      "Roselea Shopping Centre": [
+       1182,
+       407
+      ],
+      "Northlands Plaza": [
+       140,
+       362
+      ]
+     },
+     "housepin": [
+      1530,
+      1830
+     ]
+    },
+    "_0181_": {
+     "ticks": [
+      "Osborne Park Hospital",
+      "Northlands Plaza"
+     ],
+     "tip": {
+      "Osborne Park Hospital": [
+       1593,
+       497
+      ],
+      "Northlands Plaza": [
+       2131,
+       341
+      ]
+     },
+     "housepin": [
+      1540,
+      1725
+     ]
+    },
+    "_0182_": {
+     "ticks": [
+      "Scarborough Beach",
+      "Trigg Beach",
+      "Karrinyup Shopping Centre"
+     ],
+     "tip": {
+      "Scarborough Beach": [
+       400,
+       235
+      ],
+      "Trigg Beach": [
+       1605,
+       229
+      ],
+      "Karrinyup Shopping Centre": [
+       2700,
+       230
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

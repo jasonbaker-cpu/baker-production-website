@@ -83,5 +83,10 @@
  "joondalup": {
   "verified": true,
   "note": "Used 7 Dec 2026 for 21 Lateral Loop, Beldon (lot boundaries 18 x 38 m). Add the exact map URL next time it is opened."
+ },
+ "stirling": {
+  "url": "https://stirling.spatial.t1cloud.com/spatial/intramaps/?configId=7c833520-7b62-4228-8522-fb1a220b32e8&project=b3d5a10d-2d39-4a85-8029-9e0984b97e09",
+  "verified": "30 Dec 2026",
+  "how": "Blocked from the cloud (403); open it in Chrome on the Mac mini, no accept button. Address tab, type, pick the suggestion, Search. General module at zoom ~120 labels the lot number and m2. The map also shows side lengths, but those are council figures, not a plan: never print them without Jason's OK."
  }
 }

@@ -96,6 +96,7 @@ async def main():
         html=open(SP+'aerial-editor.html').read()
         html=html.replace('62*s*(sh.lensScale||1)','62*s*(sh.lensScale||window.__LENSSCALE||1)')
         html=html.replace('if (best){ /* stays centred; only shrinks to fit */','if (best){ if (window.__AREAROOMY){ t.x=best[0]; t.y=best[1]; }   /* 17 Dec 2026: L-shaped lot (7/60 Villena) - centroid falls in the notch, day-file areaRoomy puts the m2 in the roomiest spot */')   # 17 Dec 2026: day-file 'lensScale' shrinks side-length labels (55 Deller: two short frontage edges overlapped)
+        if 'setTip:' not in html: html=html.replace('window.__bae = {','window.__bae = { setTip:(n,x,y)=>{ const p=P(); const q=p&&p.pins.find(q=>q.name===n); if(!q) return false; q.ex=x; q.ey=y; q.moved=true; tidySides(p); refreshAll(); return true; },',1)   # 30 Dec: exact pin tips (steps.<photo>.tip)
         open(SP+'e2e/page.html','w').write('<!doctype html><html><head><meta charset=utf-8><style>'+ff+'html,body{margin:0}[hidden]{display:none!important}.toast{pointer-events:none!important}</style></head><body>'+html+'</body></html>')
         await pg.goto('http://127.0.0.1:8765/e2e/page.html')
         await pg.evaluate("Promise.all([document.fonts.load('400 40px \"Source Sans 3\"'),document.fonts.load('400 40px \"Open Sans\"'),document.fonts.load('700 40px \"Open Sans\"')])"); await pg.wait_for_timeout(800)
@@ -245,6 +246,10 @@ async def main():
                         await clickImg(pg, q_['ex'], q_['ey']-175-(q_.get('lift') or 0)); await pg.wait_for_timeout(200)
                         await pg.locator('#pnLift').evaluate("(e,v)=>{ e.value=v; e.dispatchEvent(new Event('input',{bubbles:true})); e.dispatchEvent(new Event('change',{bubbles:true})); }", lf_)
                         await pg.click('#pnDone'); await pg.wait_for_timeout(200)
+                    for nm_,xy_ in st.get('tip',{}).items():   # 30 Dec: exact pin tips (terrain-corrected, 3000x2000 frame), e.g. {"Trigg Beach": [745, 215]}
+                        if not await pg.evaluate('([n,x,y])=>window.__bae.setTip(n,x,y)', [nm_, xy_[0], xy_[1]]): print('  tip: no pin', nm_)
+                    if st.get('tip'):
+                        await pg.wait_for_timeout(300); print('  tips', os.path.basename(ph), [(q['name'],q['side'],q['clash']) for q in (await pg.evaluate('window.__bae.photo()'))['pins']])
                 else:  # add places one at a time (landmarks first); keep each only if it doesn't clash; stop at 5
                     names = await pg.evaluate("""()=>[...document.querySelectorAll('.place:not(.off)')].map(b=>[b.querySelector('.t').textContent,b.querySelector('small').textContent+' · '+((b.querySelector('.d')||{}).textContent||'')])""")
                     if os.environ.get('DBG'): print('   NAMES', names)
