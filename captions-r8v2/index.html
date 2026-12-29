@@ -240,6 +240,14 @@ document.addEventListener('dragover', e => e.preventDefault());
 document.addEventListener('drop', e => { e.preventDefault(); const f = e.dataTransfer?.files?.[0]; if (f && f.type.startsWith('video')) loadVideo(f); });
 
 let curFile = null;
+/* Auto-save (29 Dec 2026): the captions for each video, with your fixes, stay in this browser. Open the same video again and they come back. */
+const wordsKey = f => 'bc_words:' + f.name + ':' + f.size;
+function saveWords(){ if (!curFile || !words.length) return;
+  const put = () => localStorage.setItem(wordsKey(curFile), JSON.stringify({at: Date.now(), words}));
+  const prune = n => { const at = k => { try { return JSON.parse(localStorage.getItem(k)).at || 0; } catch(e){ return 0; } };
+    Object.keys(localStorage).filter(k => k.startsWith('bc_words:') && k !== wordsKey(curFile)).sort((a,b) => at(b) - at(a)).slice(n).forEach(k => localStorage.removeItem(k)); };
+  try { put(); prune(19); } catch(e){ try { prune(3); put(); } catch(x){} } }
+function savedWords(f){ try { const w = JSON.parse(localStorage.getItem(wordsKey(f)) || 'null'); return w && Array.isArray(w.words) && w.words.length ? w.words : null; } catch(e){ return null; } }
 function loadVideo(f){
   curFile = f; vidName = f.name.replace(/\.[^.]+$/,'');
   if (vidURL) URL.revokeObjectURL(vidURL);
@@ -251,7 +259,9 @@ function loadVideo(f){
     drop.classList.add('hide'); cv.style.display = 'block'; $('ctrls').style.display = 'flex'; $('newVid').classList.remove('hide');
     cv.style.aspectRatio = `${cv.width}/${cv.height}`;
     $('btnTx').disabled = false; $('btnExp').disabled = false;
-    setStatus('txStatus', 'Ready. Hit Generate captions.');
+    const back = savedWords(f);
+    if (back) { words = back; buildPages(); $('btnTx').textContent = 'Re-generate (replaces your edits)'; setStatus('txStatus', 'Brought back the captions you had for this video.', 'ok'); }
+    else setStatus('txStatus', 'Ready. Hit Generate captions.');
     video.currentTime = 0.01;
   };
   video.onseeked = draw; video.onerror = () => setStatus('txStatus', 'That video format won’t play in this browser. Try an MP4 (H.264).', 'err');
@@ -285,7 +295,7 @@ function buildPages(){
   });
   pages.forEach(p => { p.start = words[p.idx[0]].start; p.end = words[p.idx[p.idx.length-1]].end; });
   pages.forEach((p,k) => { const nx = pages[k+1]; p.hold = nx ? Math.min(nx.start, p.end + 0.6) : p.end + 0.8; });
-  renderPages(); draw();
+  renderPages(); draw(); saveWords();
 }
 function renderPages(){
   const box = $('pages');
@@ -298,7 +308,7 @@ function renderPages(){
     const ws = document.createElement('div'); ws.className = 'ws';
     p.idx.forEach(i => { const inp = document.createElement('input'); inp.className = 'w'; inp.value = words[i].text.trim(); inp.dataset.i = i;
       inp.size = Math.max(2, inp.value.length);
-      inp.oninput = () => { inp.size = Math.max(2, inp.value.length); words[i].text = inp.value; draw(); };
+      inp.oninput = () => { inp.size = Math.max(2, inp.value.length); words[i].text = inp.value; draw(); clearTimeout(saveWords.t); saveWords.t = setTimeout(saveWords, 400); };
       inp.onchange = () => editWord(i, inp.value);
       inp.onfocus = () => { if (video.paused) { video.currentTime = words[i].start + 0.01; } };
       ws.appendChild(inp); });
@@ -307,7 +317,7 @@ function renderPages(){
 }
 function editWord(i, val){
   const parts = val.trim().split(/\s+/).filter(Boolean); const w = words[i];
-  if (parts.length === 1) { w.text = parts[0]; return; }
+  if (parts.length === 1) { w.text = parts[0]; saveWords(); return; }
   const n = parts.length, dur = (w.end - w.start) / Math.max(1,n);
   const repl = parts.map((t,j) => ({text:t, start:w.start + j*dur, end:w.start + (j+1)*dur}));
   words.splice(i, 1, ...repl); buildPages(); draw();

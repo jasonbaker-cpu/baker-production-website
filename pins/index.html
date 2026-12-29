@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=Open+Sans:wght@400;700&family=Source+Sans+3:wght@300;400;700&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="/autosave.js"></script>
 <style>
 /* Layout: editor shell — tool rail | photo stage | inspector, photo strip along the bottom. Single dark look, like a darkroom. */
 :root{
@@ -3503,12 +3504,13 @@ async function saveOnline(){
   try { commit && commit(); } catch(e){}
   $("busy").hidden = false; $("busy").textContent = "Saving online…";
   try{
-    const who = (()=>{ try { return localStorage.getItem("bae_who") || ""; } catch(e){ return ""; } })();
+    const who = (()=>{ try { return localStorage.getItem("bae_who") || ""; } catch(e){ return ""; } })(), at = new Date();
     while (erBusy) await new Promise(r=>setTimeout(r,200));
     for (const id of eraseIds()){ if (_erSaved.has(J.id+id)) continue; const t=ERASE_PX[id].url.split(",")[1], n=Math.ceil(t.length/FS_CHUNK);   /* 22 Dec: brushed-out areas are saved beside the project (a Firestore document holds 1 MB) */
       for (let c=0;c<n;c++) await fsPut(`${J.id}/state/erase_${id}_${c}`, { b:{ stringValue:t.slice(c*FS_CHUNK,(c+1)*FS_CHUNK) }, n:{ integerValue:String(n) } }); _erSaved.add(J.id+id); }
-    await fsPut(`${J.id}/state/project`, { json:{ stringValue: projectJSON(true) }, at:{ stringValue:new Date().toISOString() }, by:{ stringValue: who || "Baker" } });
-    window.__savedOnline = new Date(); $("busy").hidden = true; toast("Saved online. Anyone opening this job now sees this version.", 6000);
+    const sigNow = window.__draftSig && window.__draftSig();
+    await fsPut(`${J.id}/state/project`, { json:{ stringValue: projectJSON(true) }, at:{ stringValue:at.toISOString() }, by:{ stringValue: who || "Baker" } });
+    window.__savedOnline = at; if (window.__draftDone) window.__draftDone(sigNow); $("busy").hidden = true; toast("Saved online. Anyone opening this job now sees this version.", 6000);
   }catch(err){ console.error(err); $("busy").hidden = true; toast("Couldn't save online: " + err.message, 8000); }
 }
 async function loadCloudState(){
@@ -3539,6 +3541,76 @@ async function markChecked(){
 (()=>{ const ex = $("exportAllBtn"); if (!ex) return; const b = el(`<button class="btn" id="checkedBtn" title="Mark this job as checked (pins and boundary verified)" hidden>Mark checked</button>`);
   ex.parentNode.insertBefore(b, ex); b.onclick = markChecked;
   setInterval(()=>{ b.hidden = !window.__curJob; b.textContent = window.__checked ? "Checked ✓" : "Mark checked"; }, 800); })();
+
+// ===== 29 Dec 2026 (Jason): auto-save. Unfinished work stays on this computer and comes back when the job, or the editor, is reopened.
+// Nothing goes online by itself: Save online is still what shares it. Off for the nightly drone run (webdriver).
+(()=>{ if (!window.BakerDraft || navigator.webdriver) return;
+  const D = BakerDraft("aerial"), isImg = f => /^image\//.test(f.type) || /\.(jpe?g|png|webp)$/i.test(f.name);
+  let added = new Map(), quiet = 0, last = null, base = "", touched = 0, loadedAt = 0, entryNow = null;
+  ["pointerdown","keydown","drop","paste"].forEach(t=>addEventListener(t, ()=>{ touched = Date.now(); }, { passive:true, capture:true }));
+  const real = () => photos.filter(q=>!q.sample);
+  const sig = () => JSON.stringify([job && !job.sample ? job.address : "", real().map(q=>[q.name, q.editorPhoto||"", snapshotOf(q)])]);
+  const hash = s => { let h = 5381; for (let i=0;i<s.length;i++) h = (h*33 ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
+  // which published or online version the edits were made on
+  const version = () => window.__savedOnline ? "on:"+window.__savedOnline.toISOString() : "pub:"+hash(JSON.stringify(pendingProject||0));
+  window.__draftSig = sig;
+  window.__draftDone = s => { base = version(); last = s; D.clear(); };
+  function save(){
+    const R = real(), J = window.__curJob, names = R.map(q=>q.name), files = [...added].filter(([k,f])=>R.some(q=>k[0]==="o" ? q.name===f.name : q.editorPhoto===f.name));
+    files.forEach(([k,f])=>D.blob(k, f));
+    const data = { jobId: J ? J.id : null, entry: J ? entryNow : null, base, names, files: files.map(([k,f])=>[k, f.name, f.type]) };
+    D.save(()=>{ data.json = projectJSON(); return { title: (J && J.addr) || (job && !job.sample && job.address) || names[0] || "your photos", data }; });
+  }
+  function tick(){
+    if (quiet || erBusy) return;
+    if (!real().length){ if (last !== null){ D.clear(); last = null; added.clear(); } return; }
+    const s = sig(); if (s === last) return;
+    if (window.__curJob && touched <= loadedAt){ last = s; return; }   // still settling after opening, nobody has edited yet
+    last = s; save();
+  }
+  setInterval(tick, 1500);
+  document.addEventListener("visibilitychange", ()=>{ if (document.hidden) tick(); });
+
+  const add0 = addFiles, open0 = openRemoteJob;
+  addFiles = async files => { files = [...files]; const was = new Map(photos.map(q=>[q, q.base]));
+    quiet++; try { return await add0(files); }
+    finally { quiet--; if (!quiet) for (const f of files.filter(isImg)){ const sw = photos.some(q=>was.has(q) && was.get(q)!==q.base && q.editorPhoto===f.name); if (sw || photos.some(q=>!was.has(q) && q.name===f.name)) added.set((sw?"s/":"o/")+f.name, f); } } };
+  openRemoteJob = async entry => { const before = window.__curJob;
+    tick(); await D.flush();
+    quiet++; try { await open0(entry); } finally { quiet--; }
+    if (!window.__curJob){ if (!photos.length){ added = new Map(); last = null; D.fresh(); } return; }   // didn't open
+    if (window.__curJob === before) return;   // kept the photos that were open
+    added = new Map(); D.fresh(); entryNow = entry; base = version(); last = sig(); loadedAt = Date.now();
+    const d = (await D.list()).find(x=>x.data.jobId === window.__curJob.id); if (!d) return;
+    const when = BakerDraft.when(d.at), J = window.__curJob;
+    if (d.data.base === base){ const orig = J; await bringBack(d);
+      BakerDraft.bar(`Brought back your unsaved changes from ${when}.`, [["Undo that", async()=>{ await D.clear(); if (window.__curJob === orig){ photos = []; openRemoteJob(entry); } }]], 15000); }
+    else { const b = BakerDraft.bar(`You have unsaved changes to this job from ${when}, but the job has been updated since.`, Object.assign([["Use my changes", ()=>{ if (window.__curJob === J) bringBack(d); }], ["Keep the updated job", ()=>d.remove()]], { keepOpen:true })); }
+  };
+  async function bringBack(d){
+    quiet++;
+    try {
+      const got = []; for (const [k,name,type] of d.data.files){ const b = await d.blob(k); if (b) got.push([k, new File([b], name, { type })]); }
+      const o = got.filter(x=>x[0][0]==="o").map(x=>x[1]), s = got.filter(x=>x[0][0]==="s").map(x=>x[1]);
+      if (o.length) await add0(o);
+      if (s.length) await add0(s);
+      if (d.data.jobId){ const keep = new Set(d.data.names); if (photos.some(q=>keep.has(q.name))) photos = photos.filter(q=>keep.has(q.name)); }
+      await add0([new File([d.data.json], "project.json", { type:"application/json" })]);
+      pendingProject = null;   // or adding one more photo later would put every photo back to this version
+      added = new Map(got); D.adopt(d);
+      if (photos.length){ cur = Math.max(0, Math.min(cur, photos.length-1)); selectPhoto(cur); }
+      refreshAll(); requestDraw();
+    } catch(e){ console.error(e); toast("Couldn't bring back that work."); }
+    finally { quiet--; $("busy").hidden = true; last = null; tick(); }
+  }
+  // opened without a job link: offer what was left unfinished
+  if (!new URLSearchParams(location.search).get("open")) (async function offer(){
+    const d = await D.last(); if (!d || real().length || window.__curJob) return;
+    BakerDraft.bar(`You have unfinished work on ${d.title} from ${BakerDraft.when(d.at)}.`, Object.assign([
+      ["Carry on", ()=>{ if (d.data.entry) openRemoteJob(d.data.entry); else bringBack(d); }],
+      ["Delete it", ()=>d.remove().then(offer)] ], { keepOpen:true }));
+  })();
+})();
 
 })();
 </script>

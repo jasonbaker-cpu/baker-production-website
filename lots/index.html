@@ -59,6 +59,7 @@ button:disabled{opacity:.4;cursor:default}
   </div>
 </aside>
 </main>
+<script src="/autosave.js"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -68,13 +69,31 @@ const ctlIds=['n','layout','drive','dw','front','area','street','orient','north'
 
 function setStep(t,h){ $('stepTxt').textContent=t; if(h!==undefined) $('help').textContent=h; }
 
+// ---------- auto-save (29 Dec 2026): the photo, corners and settings stay on this computer until Download ----------
+let photoFile=null, photoName='', logoFile=null;
+const D=(window.BakerDraft && !/[?&](img|c)=/.test(location.search))?BakerDraft('lots'):null;   // not on the nightly drone run
+function autosave(){ if(!D||!photoFile||!pts.length) return; D.blob('photo',photoFile); if(logoFile) D.blob('logo',logoFile);
+  D.save(()=>({ title:$('street').value||fname, data:{ name:photoName, logo:!!logoFile, pts, street, cuts:cuts&&[...cuts], lay:cuts&&cuts.lay, ctl:Object.fromEntries(ctlIds.map(i=>[i,$(i).type==='checkbox'?$(i).checked:$(i).value])) } })); }
+if(D) D.last().then(async d=>{ if(!d||img) return; const s=d.data, f=await d.blob('photo'), lg=s.logo?await d.blob('logo'):null; if(!f||img) return;
+  loadBlob(f,s.name,()=>{ pts=s.pts; street=s.street; cuts=s.cuts; if(cuts) cuts.lay=s.lay;
+    ctlIds.forEach(i=>{ if(i in s.ctl){ if($(i).type==='checkbox') $(i).checked=s.ctl[i]; else $(i).value=s.ctl[i]; } });
+    if(lg) setLogo(lg);
+    if(street>=0){ $('ctl').hidden=false; setStep('4. Set up the lots, then Download','Drag the blue dots to resize lots. Change anything on the right.'); }
+    else if(pts.length===4) setStep('3. Click the side that faces the street','Click on the block edge that runs along the street.');
+    else setStep('2. Click the 4 corners of the block','Click each corner of the block, going around it. You can drag a corner after placing it.');
+    D.adopt(d); draw(); autosave();
+    BakerDraft.bar('Brought back '+(d.title||'your last block')+' from '+BakerDraft.when(d.at)+'.',[['Start fresh',()=>D.clear().then(()=>location.reload())]],12000); });
+}).catch(e=>console.warn('autosave',e));
+function setLogo(f){ logoFile=f; const im=new Image(); im.onload=()=>{ logo=im; draw(); }; im.src=URL.createObjectURL(f); }
+
 // ---------- loading ----------
-async function loadBlob(blob,name){
+async function loadBlob(blob,name,then){
+  if(D && !then) D.clear(); photoFile=blob; photoName=name;
   fname=(name||'lots').replace(/\.[a-z0-9]+$/i,'');
   try{ const txt=new TextDecoder('latin1').decode(await blob.slice(0,200000).arrayBuffer());
     const m=txt.match(/(?:GimbalYawDegree|FlightYawDegree)="?\s*([-+]?\d+(?:\.\d+)?)/); yaw=m?parseFloat(m[1]):null; }catch(e){ yaw=null; }
   const url=URL.createObjectURL(blob); const im=new Image();
-  im.onload=()=>{ img=im; pts=[]; street=-1; cuts=null; $('dropMsg').hidden=true; cv.hidden=false; $('ctl').hidden=true; $('resetBtn').disabled=false;
+  im.onload=()=>{ img=im; pts=[]; street=-1; cuts=null; $('dropMsg').hidden=true; cv.hidden=false; $('ctl').hidden=true; $('resetBtn').disabled=false; if(then){ then(); return; }
     if(window.__auto){ const A=window.__auto; pts=A.c; street=A.e; if(A.yaw!==null) yaw=A.yaw; ['front','area','n','dw'].forEach(k=>{ if(A[k]) $(k).value=A[k]; }); if(A.drive) $('drive').value=A.drive;
       if(A.n) cuts=null; $('ctl').hidden=false; $('north').value=Math.round(-(yaw||0) + frame(1000).rot*180/Math.PI); setStep('4. Set up the lots, then Download','Pre-filled from the drone job. Drag the blue dots to resize lots.'); draw(); window.__lotsReady=true; return; }
     setStep('2. Click the 4 corners of the block','Click each corner of the block, going around it. You can drag a corner after placing it.'); draw(); };
@@ -84,8 +103,8 @@ $('openBtn').onclick=()=>$('fileIn').click();
 $('fileIn').onchange=e=>{ const f=e.target.files[0]; if(f) loadBlob(f,f.name); };
 $('stage').addEventListener('dragover',e=>e.preventDefault());
 $('stage').addEventListener('drop',e=>{ e.preventDefault(); const f=e.dataTransfer.files[0]; if(f) loadBlob(f,f.name); });
-$('resetBtn').onclick=()=>{ pts=[]; street=-1; cuts=null; $('ctl').hidden=true; setStep('2. Click the 4 corners of the block','Click each corner of the block, going around it.'); draw(); };
-$('logoIn').onchange=e=>{ const f=e.target.files[0]; if(!f) return; const im=new Image(); im.onload=()=>{ logo=im; draw(); }; im.src=URL.createObjectURL(f); };
+$('resetBtn').onclick=()=>{ if(D) D.clear(); pts=[]; street=-1; cuts=null; $('ctl').hidden=true; setStep('2. Click the 4 corners of the block','Click each corner of the block, going around it.'); draw(); };
+$('logoIn').onchange=e=>{ const f=e.target.files[0]; if(!f) return; setLogo(f); autosave(); };
 { const q=new URLSearchParams(location.search).get('img'); if(q) fetch(q).then(r=>r.ok?r.blob():Promise.reject()).then(b=>loadBlob(b,q.split('/').pop())).catch(()=>setStep('Couldn\'t load that photo — open it by hand.')); }
 { const u=new URLSearchParams(location.search); if(u.get('street')) $('street').value=u.get('street'); if(u.get('north')) window.__north=+u.get('north'); }
 // 2 Nov: auto mode for the nightly drone run — c=x1,y1,..x4,y4 (corners in photo px) e=street edge index, plus front/area/n/yaw/drive
@@ -228,12 +247,12 @@ cv.addEventListener('pointermove',e=>{ if(!drag) return; const p=evPt(e);
   const pl=view.pl, Q=view.Q, i=drag.i, lo=i?cuts[i-1]+.03:.03, hi=i<cuts.length-1?cuts[i+1]-.03:.97;
   let best=cuts[i],bd=1e9; for(let s=0;s<=200;s++){ const c=lo+(hi-lo)*s/200; const a=pl.lay==='stack'?Q(pl.lots[0][0],1-c):Q(c,0), b=pl.lay==='stack'?Q(pl.lots[0][1],1-c):Q(c,1); const d=segDist(p,a,b); if(d<bd){bd=d;best=c;} }
   const lay=cuts.lay; cuts[i]=best; cuts.lay=lay; draw(); });
-cv.addEventListener('pointerup',()=>{ drag=null; });
-ctlIds.forEach(id=>{ $(id).addEventListener('input',()=>{ if(id==='n'||id==='layout') cuts=null; if(id==='orient'&&yaw!==null) $('north').value=Math.round(-yaw + frame(1000).rot*180/Math.PI); draw(); }); });
-$('evenBtn').onclick=()=>{ cuts=null; draw(); };
+cv.addEventListener('pointerup',()=>{ drag=null; autosave(); });
+ctlIds.forEach(id=>{ $(id).addEventListener('input',()=>{ if(id==='n'||id==='layout') cuts=null; if(id==='orient'&&yaw!==null) $('north').value=Math.round(-yaw + frame(1000).rot*180/Math.PI); draw(); autosave(); }); });
+$('evenBtn').onclick=()=>{ cuts=null; draw(); autosave(); };
 addEventListener('resize',draw);
 $('dlBtn').onclick=()=>{ const c=document.createElement('canvas'); render(c.getContext('2d'),3000,false);
-  c.toBlob(b=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=`${($('street').value||fname).trim().replace(/\W+/g,'_')}_${$('n').value}_lots.jpg`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); },'image/jpeg',.92); draw(); };
+  c.toBlob(b=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=`${($('street').value||fname).trim().replace(/\W+/g,'_')}_${$('n').value}_lots.jpg`; a.click(); if(D) D.clear(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); },'image/jpeg',.92); draw(); };
 document.fonts && document.fonts.load('700 40px Poppins').then(draw);
 })();
 </script></body></html>
