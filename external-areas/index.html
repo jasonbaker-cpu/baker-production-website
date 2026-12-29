@@ -106,9 +106,11 @@
   <div id="offline" class="offline" style="display:none">No signal — you can still fill it in and press Send. It saves on this phone and sends by itself next time the page is open with signal.</div>
   <header>
     <h1>External Areas</h1>
-    <span class="to">Baker Production · v9</span>
+    <span class="to">Baker Production · v10</span>
   </header>
   <div id="dbxNag" class="card" style="display:none;border-color:#e0b100;background:#fffbea;margin-bottom:14px"></div>
+
+  <div id="draftBox" class="card" style="display:none;border-color:#e0b100;background:#fffbea;margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div id="draftText" style="font-size:15px"></div><button class="btn" id="draftClear" type="button" style="flex:none">Start fresh</button></div></div>
 
   <div class="section">
     <label class="lbl" for="addr">Property address</label>
@@ -164,6 +166,7 @@
 <div class="bar" id="bar" style="display:none"><div class="in">
   <div class="prog" id="prog"><i></i></div>
   <p class="status" id="status"></p>
+  <p class="hint" id="draftNote" style="margin:0 0 6px;text-align:center;display:none"></p>
   <button class="send" id="send" type="button" disabled>Send</button>
 </div></div>
 
@@ -252,9 +255,10 @@
       else $("#lockMsg").textContent = "That code didn't work.";
     } catch { $("#lockMsg").textContent = "Couldn't reach the server. Check your signal."; }
   };
-  function showApp(){
-    $("#app").style.display = "block"; $("#bar").style.display = "block";
+  async function showApp(){
     areas = [newArea("Alfresco")];
+    await restoreDraft();
+    $("#app").style.display = "block"; $("#bar").style.display = "block";
     renderAreas(); renderReqs(); renderVideoMode(); update(); loadPhone(); renderJobs(); loadJobs(); setTimeout(retryPending, 3000);
   }
 
@@ -284,7 +288,7 @@
       c.querySelector("input[type=file]").onchange = e => {
         const f = e.target.files && e.target.files[0]; if (!f) return;
         if (a.photoUrl) URL.revokeObjectURL(a.photoUrl);
-        a.photo = f; a.photoUrl = URL.createObjectURL(f); renderAreas(); update();
+        a.photo = f; a.photoUrl = URL.createObjectURL(f); a.key = keepMedia(f); renderAreas(); update();
       };
       const rm = c.querySelector('[data-act="rm"]'); if (rm) rm.onclick = () => { areas.splice(i, 1); renderAreas(); update(); };
       box.appendChild(c);
@@ -318,7 +322,7 @@
       c.querySelector("input[type=file]").onchange = e => {
         const f = e.target.files && e.target.files[0]; if (!f) return;
         if (r.photoUrl) URL.revokeObjectURL(r.photoUrl);
-        r.photo = f; r.photoUrl = URL.createObjectURL(f); renderReqs(); update();
+        r.photo = f; r.photoUrl = URL.createObjectURL(f); r.key = keepMedia(f); renderReqs(); update();
       };
       c.querySelector('[data-act="rm"]').onclick = () => { if (r.photoUrl) URL.revokeObjectURL(r.photoUrl); reqs.splice(i, 1); renderReqs(); update(); };
       box.appendChild(c);
@@ -334,8 +338,8 @@
   $("#vid").onchange = async e => {
     const files = [...(e.target.files || [])]; e.target.value = "";
     for (const f of files) {
-      const v = { id: ++uid, file: f, dur: null };
-      videos.push(v);
+      const v = { id: ++uid, file: f, dur: null, key: keepMedia(f) };
+      videos.push(v); saveDraft();
       try { v.dur = await probeDuration(f); } catch {}
     }
     renderVideos(); update();
@@ -448,7 +452,98 @@
     const t = messageText();
     $("#preview").textContent = t || "Add an address and at least one area or request.";
     $("#send").disabled = sending || !t;
+    saveDraft();
   }
+
+  // ---------- unsent form, saved as it's filled in ----------
+  // Words and sizes go to localStorage on every keystroke (instant, so closing the app straight after is safe).
+  // Photos and videos go to their own small database as soon as they're taken. Cleared once the job is queued to send.
+  const DRAFT = "ea_draft";
+  let draftReady = false, restored = null, clearArmed = false, mediaBusy = 0;
+  const mediaFailed = new Set();
+  const fromDb = new Set();   // files read back from the database: still in use by a send/Dropbox share, so only cleared next time the page opens
+  let ddbP = null;
+  function ddb(){
+    if (!ddbP) ddbP = new Promise((res, rej) => {
+      try { const r = indexedDB.open("baker-external-areas-draft", 1); r.onupgradeneeded = () => r.result.createObjectStore("media", { keyPath: "key" }); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); }
+    });
+    return ddbP;
+  }
+  async function mediaTx(fn){ const d = await ddb(); await new Promise((res, rej) => { const t = d.transaction("media", "readwrite"); fn(t.objectStore("media")); t.oncomplete = res; t.onerror = t.onabort = () => rej(t.error); }); }
+  async function mediaAll(){ const d = await ddb(); return await new Promise((res, rej) => { const q = d.transaction("media").objectStore("media").getAll(); q.onsuccess = () => res(q.result || []); q.onerror = () => rej(q.error); }); }
+  function draftKeys(){ return [...areas, ...reqs, ...videos].map(o => o.key).filter(Boolean); }
+  async function tidyMedia(){   // drop retaken/removed photos and videos
+    try { await mediaTx(st => { const q = st.getAllKeys(); q.onsuccess = () => { const live = new Set([...draftKeys(), ...fromDb]); q.result.forEach(k => { if (!live.has(k)) st.delete(k); }); }; }); } catch {}
+  }
+  function keepMedia(f){
+    const key = Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+    mediaBusy++;
+    mediaTx(st => st.put({ key, blob: f })).catch(() => mediaFailed.add(key)).finally(() => { mediaBusy--; if (!mediaBusy) tidyMedia(); draftNote(); });
+    return key;
+  }
+  function formEmpty(){
+    return !$("#addr").value.trim() && !videos.length && !reqs.length && areas.every(a => !a.label.trim() && !a.w.trim() && !a.l.trim() && !a.photo);
+  }
+  let textSaved = true;
+  function saveDraft(){
+    if (!draftReady) return;
+    try {
+      if (formEmpty()) { localStorage.removeItem(DRAFT); restored = null; }
+      else localStorage.setItem(DRAFT, JSON.stringify({ at: Date.now(), addr: $("#addr").value, shooter: curShooter,
+        areas: areas.map(a => ({ type: a.type, label: a.label, w: a.w, l: a.l, key: a.key })),
+        reqs: reqs.map(r => ({ who: r.who, note: r.note, key: r.key })),
+        videos: videos.map(v => ({ key: v.key, dur: v.dur, name: v.file.name, type: v.file.type })) }));
+      textSaved = true;
+    } catch { textSaved = false; }
+    draftNote();
+  }
+  function draftNote(){
+    const n = $("#draftNote"), box = $("#draftBox");
+    n.style.display = formEmpty() ? "none" : "block";
+    n.textContent = !textSaved ? "This phone won't save as you go — press Send before closing."
+      : mediaBusy ? "Saving on this phone…"
+      : draftKeys().some(k => mediaFailed.has(k)) ? "Measurements saved, but a photo or video didn't fit on this phone — press Send before closing."
+      : "Saved on this phone ✓ Not sent yet";
+    box.style.display = restored ? "block" : "none";
+    if (!restored) return;
+    const was = restored.addr.trim().replace(/,\s*(Australia|AU)$/, ""), moved = was && normAddr($("#addr").value) !== normAddr(restored.addr);
+    $("#draftText").innerHTML = (moved ? "<b>Check these measurements.</b> They were entered for " + esc(was) + "."
+      : "<b>Not sent yet:</b> " + esc(was || "no address") + ", from " + esc(when(restored.at)) + ".") +
+      (restored.lost ? " " + restored.lost + " photo or video couldn't be brought back, so please add it again." : "");
+    $("#draftClear").textContent = clearArmed ? "Tap again to clear" : "Start fresh";
+  }
+  async function restoreDraft(){
+    let d = null; try { d = JSON.parse(ls.get(DRAFT) || "null"); } catch {}
+    if (d) {
+      let media = null;   // never let a stuck phone database stop the page opening
+      try { media = await Promise.race([mediaAll(), new Promise((_, rej) => setTimeout(rej, 3000))]); } catch {}
+      const blobs = new Map((media || []).map(m => [m.key, m.blob]));
+      let lost = 0;
+      const attach = (o, key) => { if (!key) return o; const b = blobs.get(key); if (b) { fromDb.add(key); o.key = key; o.photo = b; o.photoUrl = URL.createObjectURL(b); } else lost++; return o; };
+      areas = (d.areas || []).map(x => attach({ ...newArea(x.type), label: x.label || "", w: x.w || "", l: x.l || "" }, x.key));
+      if (!areas.length) areas = [newArea("Alfresco")];
+      reqs = (d.reqs || []).map(x => attach({ ...newReq(), who: x.who || "Agent", note: x.note || "" }, x.key));
+      videos = (d.videos || []).filter(x => blobs.has(x.key) || (lost++, false))
+        .map(x => (fromDb.add(x.key), { id: ++uid, key: x.key, dur: x.dur, file: new File([blobs.get(x.key)], x.name || "video.mov", { type: x.type || "video/mp4" }) }));
+      $("#addr").value = d.addr || ""; curShooter = d.shooter || ""; jobsOpen = !(d.addr || "").trim();
+      restored = { addr: d.addr || "", at: d.at || Date.now(), lost };
+      draftReady = true;
+      if (media) tidyMedia();
+    } else { draftReady = true; tidyMedia(); }
+  }
+  async function dropDraftMedia(){ try { await mediaTx(st => draftKeys().forEach(k => { if (!fromDb.has(k)) st.delete(k); })); } catch {} }
+  function clearForm(){
+    [...areas, ...reqs].forEach(o => { if (o.photoUrl) URL.revokeObjectURL(o.photoUrl); });
+    areas = [newArea("Alfresco")]; reqs = []; videos = []; curShooter = ""; restored = null; clearArmed = false;
+    $("#addr").value = ""; $("#vid").value = ""; jobsOpen = true;
+    renderAreas(); renderReqs(); renderVideos(); renderJobs(); update(); tidyMedia();
+  }
+  $("#draftClear").onclick = () => {
+    if (sending) return;
+    if (clearArmed) { clearForm(); return; }
+    clearArmed = true; draftNote();
+    setTimeout(() => { clearArmed = false; draftNote(); }, 4000);
+  };
   $("#addr").oninput = () => { curShooter = ""; update(); if (jobs) renderJobs(); };
 
   // ---------- recent jobs ----------
@@ -773,13 +868,14 @@
       }
       rec = { id: Date.now() + "-" + Math.random().toString(36).slice(2, 6), addr, text, lines: allLines(), at: Date.now(),
         photos, videos: vlist, dbxFiles: dlist, dbxVideos: dlist.length, shooter: curShooter, sent: false, folderId: null };
-      try { await idbPut(rec); phoneOk = true; } catch { memJobs.set(rec.id, rec); vidNote += " This phone wouldn't save a copy (storage full?) — keep this page open until it says Sent."; }
+      try {
+        try { await idbPut(rec); }
+        catch { await dropDraftMedia(); await idbPut(rec); }   // short on space: free the as-you-go copies and try once more
+        phoneOk = true;
+      } catch { memJobs.set(rec.id, rec); vidNote += " This phone wouldn't save a copy (storage full?) — keep this page open until it says Sent."; }
 
       // the form is safe on the phone now — clear it for the next job
-      areas = [newArea("Alfresco")]; videos = []; renderVideos(); curShooter = "";
-      reqs.forEach(r => { if (r.photoUrl) URL.revokeObjectURL(r.photoUrl); }); reqs = []; renderReqs();
-      $("#addr").value = ""; $("#vid").value = "";
-      renderAreas(); jobsOpen = true; renderJobs(); loadPhone();
+      clearForm(); loadPhone();
       if (dlist.length) showDropbox(addr, dlist, rec);   // the videos don't depend on signal here — Dropbox handles them
 
       setProg(0.95);
