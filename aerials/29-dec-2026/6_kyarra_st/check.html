@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Check · 6 Kyarra St, Innaloo WA 6018</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>html,body{margin:0;height:100%;font:13px/1.35 system-ui,-apple-system,Segoe UI,sans-serif;background:#111;color:#eee}
+.w{display:grid;grid-template-columns:1fr 1.4fr;gap:6px;height:100%}@media(max-width:700px){.w{grid-template-columns:1fr;grid-auto-rows:300px}}
+.p{position:relative}.m{position:absolute;inset:0}.h{position:absolute;z-index:500;left:8px;top:8px;background:rgba(0,0,0,.72);padding:4px 9px;border-radius:5px;font-weight:600}
+.leaflet-tooltip.t{background:rgba(30,32,36,.9);color:#fff;border:0;font-weight:600;box-shadow:none;padding:2px 6px}.leaflet-tooltip.t:before{display:none}</style></head>
+<body><div class="w"><div class="p"><div id="b" class="m"></div><div class="h">Boundary · 728 m²</div></div><div class="p"><div id="a" class="m"></div><div class="h">Pinned places (18)</div></div></div>
+<script>const D={"lat": -31.893486, "lng": 115.797271, "poly": [[-31.893304387, 115.797177046], [-31.89330517, 115.797368419], [-31.893668008, 115.797366368], [-31.893667226, 115.797175008]], "places": [{"name": "Lake Gwelup", "lat": -31.87782, "lng": 115.79102, "d": "1.8 km"}, {"name": "Warwick Station", "lat": -31.84485, "lng": 115.79643, "d": "5.4 km"}, {"name": "Trigg Beach", "lat": -31.877346, "lng": 115.751583, "d": "4.7 km"}, {"name": "Karrinyup Shopping Centre", "lat": -31.87688, "lng": 115.77859, "d": "2.6 km"}, {"name": "Birralee Reserve", "lat": -31.89271, "lng": 115.79487, "d": "240 m"}, {"name": "Scarborough Beach", "lat": -31.89705, "lng": 115.75506, "d": "4.0 km"}, {"name": "St Dominic's Primary School", "lat": -31.89444, "lng": 115.790562, "d": "640 m"}, {"name": "City Beach", "lat": -31.929466, "lng": 115.75493, "d": "5.7 km"}, {"name": "Hale School", "lat": -31.9116, "lng": 115.78277, "d": "2.4 km"}, {"name": "Westfield Innaloo", "lat": -31.90095, "lng": 115.79942, "d": "860 m"}, {"name": "Herdsman Lake", "lat": -31.91942, "lng": 115.80461, "d": "3.0 km"}, {"name": "Newman College", "lat": -31.9235, "lng": 115.7885, "d": "3.4 km"}, {"name": "Perth CBD", "lat": -31.9535, "lng": 115.8565, "d": "8.7 km"}, {"name": "Stirling Station", "lat": -31.894558, "lng": 115.805087, "d": "750 m"}, {"name": "IKEA Perth", "lat": -31.89668, "lng": 115.80388, "d": "720 m"}, {"name": "Roselea Shopping Centre", "lat": -31.889375, "lng": 115.820734, "d": "2.3 km"}, {"name": "Northlands Plaza", "lat": -31.873538, "lng": 115.829764, "d": "3.8 km"}, {"name": "Osborne Park Hospital", "lat": -31.88695, "lng": 115.8038, "d": "950 m"}]};
+const T='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', O={maxZoom:21,maxNativeZoom:19,attribution:'Esri World Imagery'};
+const H=[D.lat,D.lng];
+const b=L.map('b',{zoomControl:false,attributionControl:false}); L.tileLayer(T,O).addTo(b);
+if(D.poly&&D.poly.length){const pg=L.polygon(D.poly,{color:'#ffd400',weight:3,fill:false}).addTo(b); b.fitBounds(pg.getBounds(),{padding:[40,40],maxZoom:20});}
+else{b.setView(H,19); L.marker(H).addTo(b).bindTooltip('No boundary (strata / pins only)',{permanent:true,className:'t'});}
+L.circleMarker(H,{radius:5,color:'#fff',weight:2,fillColor:'#e33',fillOpacity:1}).addTo(b);
+const a=L.map('a',{attributionControl:false}); L.tileLayer(T,O).addTo(a);
+L.circleMarker(H,{radius:8,color:'#fff',weight:3,fillColor:'#e33',fillOpacity:1}).addTo(a).bindTooltip('House',{permanent:true,direction:'top',className:'t'});
+const pts=[H]; D.places.forEach(q=>{pts.push([q.lat,q.lng]); L.polyline([H,[q.lat,q.lng]],{color:'#fff',weight:1.5,dashArray:'6 6',opacity:.7}).addTo(a);
+ L.circleMarker([q.lat,q.lng],{radius:6,color:'#fff',weight:2,fillColor:'#1f5fbf',fillOpacity:1}).addTo(a).bindTooltip(q.name+' · '+q.d,{permanent:true,direction:'right',className:'t'});});
+a.fitBounds(L.latLngBounds(pts),{paddingTopLeft:[40,50],paddingBottomRight:[230,40]});
+</script></body></html>

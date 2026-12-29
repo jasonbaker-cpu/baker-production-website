@@ -1,6 +1,45 @@
 {
  "days": [
   {
+   "id": "29-dec-2026",
+   "label": "Tue 29 Dec 2026",
+   "gallery": "29-dec-2026/",
+   "jobs": [
+    {
+     "slug": "6_kyarra_st",
+     "addr": "6 Kyarra St, Innaloo WA 6018",
+     "who": "Scott Ellwood \u00b7 Sellwood Realty",
+     "agency": "sellwood",
+     "full": false,
+     "fullPhotos": [
+      "DJI_20261229165839_0172_D_sq.jpg",
+      "DJI_20261229165829_0171_D_sq.jpg"
+     ],
+     "src": "29-dec-2026/6_kyarra_st/src/",
+     "map": "6_kyarra_st_places.json",
+     "project": "project.json",
+     "photos": [
+      "DJI_20261229165839_0172_D_sq.jpg",
+      "DJI_20261229165829_0171_D_sq.jpg",
+      "DJI_20261229165907_0173_D.jpg",
+      "DJI_20261229165922_0174_D.jpg",
+      "DJI_20261229165939_0175_D.jpg",
+      "DJI_20261229165954_0176_D.jpg",
+      "DJI_20261229170013_0177_D.jpg",
+      "DJI_20261229170024_0178_D.jpg",
+      "DJI_20261229170037_0179_D.jpg",
+      "DJI_20261229170056_0180_D.jpg",
+      "DJI_20261229170111_0181_D.jpg",
+      "DJI_20261229170205_0182_D.jpg"
+     ],
+     "notes": "Booking (Floor Plan or Drone - Drone): This property has development potential so birds eye view outlining land dimensions. Drone footage to focus on proximity to ocean & Perth CBD. Entry Notes: Owner will be at home once I confirm time. Land size: -. Title/plan: none supplied. Land size from the City of Stirling map (Lot 415, 728 m\u00b2). No side lengths printed: no title or plan supplied yet (asked for 29 Dec).",
+     "portrait": false,
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/29-12-2026/6 kyarra st, innaloo wa 6018, australia/Floorplan or Drone",
+     "lot": "728 m\u00b2"
+    }
+   ]
+  },
+  {
    "id": "24-dec-2026",
    "label": "Thu 24 Dec 2026",
    "gallery": "24-dec-2026/",

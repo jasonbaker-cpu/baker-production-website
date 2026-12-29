@@ -1,0 +1,163 @@
+{
+ "address": "6 Kyarra St, Innaloo WA 6018",
+ "lat": -31.893486,
+ "lng": 115.797271,
+ "pins": [
+  {
+   "name": "Perth CBD",
+   "cat": "landmark",
+   "lat": -31.9535,
+   "lng": 115.8565
+  },
+  {
+   "name": "Scarborough Beach",
+   "cat": "beach",
+   "lat": -31.89705,
+   "lng": 115.75506
+  },
+  {
+   "name": "Trigg Beach",
+   "cat": "beach",
+   "lat": -31.877346,
+   "lng": 115.751583
+  },
+  {
+   "name": "City Beach",
+   "cat": "beach",
+   "lat": -31.929466,
+   "lng": 115.75493
+  },
+  {
+   "name": "Stirling Station",
+   "cat": "train",
+   "lat": -31.894558,
+   "lng": 115.805087
+  },
+  {
+   "name": "Glendalough Station",
+   "cat": "train",
+   "lat": -31.915132,
+   "lng": 115.823189
+  },
+  {
+   "name": "Westfield Innaloo",
+   "cat": "shopping",
+   "lat": -31.90095,
+   "lng": 115.79942
+  },
+  {
+   "name": "Karrinyup Shopping Centre",
+   "cat": "shopping",
+   "lat": -31.87688,
+   "lng": 115.77859
+  },
+  {
+   "name": "IKEA Perth",
+   "cat": "shopping",
+   "lat": -31.89668,
+   "lng": 115.80388
+  },
+  {
+   "name": "Osborne Park Hospital",
+   "cat": "hospital",
+   "lat": -31.88695,
+   "lng": 115.8038
+  },
+  {
+   "name": "St Dominic's Primary School",
+   "cat": "school",
+   "lat": -31.89444,
+   "lng": 115.790562
+  },
+  {
+   "name": "Hale School",
+   "cat": "school",
+   "lat": -31.9116,
+   "lng": 115.78277
+  },
+  {
+   "name": "Newman College",
+   "cat": "school",
+   "lat": -31.9235,
+   "lng": 115.7885
+  },
+  {
+   "name": "St Mary's Anglican Girls' School",
+   "cat": "school",
+   "lat": -31.8768,
+   "lng": 115.767
+  },
+  {
+   "name": "Servite College",
+   "cat": "school",
+   "lat": -31.90283,
+   "lng": 115.83337
+  },
+  {
+   "name": "Lake Gwelup",
+   "cat": "lake",
+   "lat": -31.87782,
+   "lng": 115.79102
+  },
+  {
+   "name": "Herdsman Lake",
+   "cat": "lake",
+   "lat": -31.91942,
+   "lng": 115.80461
+  },
+  {
+   "name": "Jackadder Lake",
+   "cat": "lake",
+   "lat": -31.907341,
+   "lng": 115.793951
+  },
+  {
+   "name": "Birralee Reserve",
+   "cat": "park",
+   "lat": -31.89271,
+   "lng": 115.79487
+  },
+  {
+   "name": "Millett Park",
+   "cat": "park",
+   "lat": -31.89781,
+   "lng": 115.78888
+  },
+  {
+   "name": "Wembley Golf Course",
+   "cat": "golf",
+   "lat": -31.92736,
+   "lng": 115.78079
+  },
+  {
+   "name": "Lake Karrinyup Country Club",
+   "cat": "golf",
+   "lat": -31.86492,
+   "lng": 115.78669
+  },
+  {
+   "name": "Trigg Bushland Reserve",
+   "cat": "reserve",
+   "lat": -31.87911,
+   "lng": 115.75936
+  },
+  {
+   "name": "Northlands Plaza",
+   "cat": "shopping",
+   "lat": -31.873538,
+   "lng": 115.829764
+  },
+  {
+   "name": "Roselea Shopping Centre",
+   "cat": "shopping",
+   "lat": -31.889375,
+   "lng": 115.820734
+  },
+  {
+   "name": "Warwick Station",
+   "cat": "train",
+   "lat": -31.84485,
+   "lng": 115.79643
+  }
+ ]
+}
