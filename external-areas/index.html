@@ -498,8 +498,8 @@
     mediaTx(st => st.put({ key, blob: f })).catch(() => mediaFailed.add(key)).finally(() => { mediaBusy--; if (!mediaBusy) tidyMedia(); draftNote(); });
     return key;
   }
-  function formEmpty(){
-    return !$("#addr").value.trim() && !videos.length && !reqs.length && areas.every(a => !a.label.trim() && !a.w.trim() && !a.l.trim() && !a.photo);
+  function formEmpty(ignoreAddr){   // just picking an address isn't something waiting to be sent
+    return (ignoreAddr || !$("#addr").value.trim()) && !videos.length && !reqs.length && areas.every(a => !a.label.trim() && !a.w.trim() && !a.l.trim() && !a.photo);
   }
   let textSaved = true;
   function saveDraft(){
@@ -516,7 +516,7 @@
   }
   function draftNote(){
     const n = $("#draftNote"), box = $("#draftBox");
-    n.style.display = formEmpty() ? "none" : "block";
+    n.style.display = formEmpty(true) ? "none" : "block";
     n.textContent = !textSaved ? "This phone won't save as you go — press Send before closing."
       : mediaBusy ? "Saving on this phone…"
       : draftKeys().some(k => mediaFailed.has(k)) ? "Measurements saved, but a photo or video didn't fit on this phone — press Send before closing."
