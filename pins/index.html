@@ -802,7 +802,7 @@ function skylineOf(Yb, tx, w, H, line, h){
   const lam=1.2, P=new Int16Array(N*n); let D=sc.slice(0,n), E=new Float32Array(n);
   for (let c=1;c<N;c++){ for (let k=0;k<n;k++){ let b=D[k], a=k; for (let s=1;s<4;s++){ if (k-s>=0 && D[k-s]-lam*s>b){ b=D[k-s]-lam*s; a=k-s; } if (k+s<n && D[k+s]-lam*s>b){ b=D[k+s]-lam*s; a=k+s; } } P[c*n+k]=a; E[k]=b+sc[c*n+k]; } const t=D; D=E; E=t; }
   let k=0; for (let q=1;q<n;q++) if (D[q]>D[k]) k=q; const Yk=new Float32Array(N); let ev=0; for (let c=N-1;c>=0;c--){ Yk[c]=k+R0+L[c]; ev+=sm[c*n+k]; k=P[c*n+k]; } if (ev/N < 1.5) return null;
-  const out=new Float32Array(w); for (let x=0;x<w;x++){ const f=Math.max(0,Math.min(N-1.001,(x-2)/S)), c=f|0; out[x]=Yk[c]*(1-(f-c))+Yk[c+1]*(f-c); } return out;
+    const out=new Float32Array(w); for (let x=0;x<w;x++){ const f=Math.max(0,Math.min(N-1.001,(x-2)/S)), c=f|0; out[x]=Yk[c]*(1-(f-c))+Yk[c+1]*(f-c); } out.ev = ev/N; return out;
 }
 function skylineAbs(base, sky){ const w=base.width, h=base.height, l=x=>sky.m*x+sky.b, a=Math.min(l(0),l(w-1)), b=Math.max(l(0),l(w-1)), y0=Math.max(0,Math.floor(a-0.13*h)), y1=Math.min(h,Math.ceil(b+0.075*h)), H=y1-y0; if (H < 0.05*h) return null;
   const d=base.getContext('2d').getImageData(0,y0,w,H).data, n=w*H, Y=new Float32Array(n); for (let j=0;j<n;j++) Y[j]=0.299*d[j*4]+0.587*d[j*4+1]+0.114*d[j*4+2]; const B=gaussBlur(Y,w,H,1.2*w/3000+0.3), t=new Float32Array(n); for (let j=0;j<n;j++) t[j]=Math.abs(Y[j]-B[j]);
@@ -883,7 +883,7 @@ function finishImage0(base, p){
   if (p.skyLineUser && p.skyLineUser.length === 2 && p.skyOn !== false && !straightDown){
     const [[ax,ay],[bx,by]] = p.skyLineUser, sx = w/p.w, sy = h/p.h, m = (by-ay)/((bx-ax)||1);
     if (!sky) sky = analyseSky(px, w, h);
-    if (sky){ sky.m = m*sy/sx; sky.b = ay*sy - sky.m*ax*sx; p.skyForce = true; }
+    if (sky){ sky.am = sky.m; sky.ab = sky.b; sky.m = m*sy/sx; sky.b = ay*sy - sky.m*ax*sx; p.skyForce = true; }
   }
   p._sea = null; p._skl = null;
   // 2b. dehaze: distant ground just under the horizon goes milky grey into the sun — pull it back
@@ -904,7 +904,9 @@ function finishImage0(base, p){
       else sky = null; } }
   // 29 Dec 2026: ocean frames: snap to the real sea horizon seen in the camera photo (the drone's tilt can be a degree out, which painted sky over a strip of sea)
   if (sky && !p.skyKept){ const S = seaHorizon(base, sky); if (S){ sky.m = S.m; sky.b = S.b; p._sea = S.cols; p.skyWater = true; p.needsEditor = false; } }
-  if (sky && !p._sea && !(typeof prefs!=='undefined' && prefs.skyPlate==='S')){ try{ p._skl = skylineAbs(base, sky); }catch(e){ console.warn("skyline", e); }
+  if (sky && !p._sea && !(typeof prefs!=='undefined' && prefs.skyPlate==='S')){ try{ p._skl = skylineAbs(base, sky);
+      /* a saved horizon line can be far from the real one: also trace from the editor's own horizon and keep the clearly stronger skyline */
+      if (p.skyLineUser && sky.ab != null){ const A = { m:sky.am, b:sky.ab }, S2 = skylineAbs(base, A); if (S2 && S2.ev > (p._skl ? p._skl.ev : 0) + 1){ p._skl = S2; sky.m = A.m; sky.b = A.b; } } }catch(e){ console.warn("skyline", e); }
     /* when even the highest part of the traced skyline is well below the line, the line is floating in the sky: bring it down */
     if (p._skl){ const v=[]; for (let x=0;x<w;x+=8) v.push(p._skl[x]-(sky.m*x+sky.b)); v.sort((a,b)=>a-b); const q=v[(v.length*0.1)|0]; if (q > 0.006*h) sky.b += q; } }
   // Keep a good real sky (blue with proper clouds): the editors only swap washed-out or blown skies.
