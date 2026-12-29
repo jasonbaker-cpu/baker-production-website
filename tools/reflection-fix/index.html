@@ -135,6 +135,7 @@ summary{cursor:pointer;font-weight:600}
   <div id="cmpTag">BEFORE</div>
   <div id="busy"><span id="busyT">Working…</span><div class="bar"><i id="busyB"></i></div></div>
 </main>
+<script src="/autosave.js"></script>
 <script>
 (function () {
   'use strict';
@@ -152,10 +153,54 @@ summary{cursor:pointer;font-weight:600}
   function canvas(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
   function ctx(c) { return c.getContext('2d', { willReadFrequently: true }); }
 
+  // ------------------------------------------------------------ auto-save (29 Dec 2026)
+  // The photo, the painted marks and every fix so far are kept on this computer until the photo is saved as a JPG.
+  var Draft = window.BakerDraft ? BakerDraft('reflection-fix') : null, patchV = -1, patchB = null;
+  function changed(x, y, w, h) {   // pixels of the photo itself changed inside this box
+    var c = S.chg; S.pv++;
+    S.chg = c ? { x0: Math.min(c.x0, x), y0: Math.min(c.y0, y), x1: Math.max(c.x1, x + w), y1: Math.max(c.y1, y + h) } : { x0: x, y0: y, x1: x + w, y1: y + h };
+  }
+  function autosave() {
+    if (!Draft || !S.file) return;
+    if (!S.ops.length && !S.chg) { Draft.clear(); return; }
+    Draft.blob('photo', S.file);
+    Draft.save(function () {
+      var c = S.chg, v = S.pv, ops = S.ops.map(function (o) {
+        if (o.t !== 'bitmap') return o;
+        if (!o.url) o.url = o.canvas.toDataURL('image/png');
+        return { t: o.t, layer: o.layer, x: o.x, y: o.y, w: o.w, h: o.h, url: o.url };
+      });
+      var patch = !c ? Promise.resolve(null) : patchV === v && patchB ? Promise.resolve(patchB) : new Promise(function (res) {
+        var k = canvas(c.x1 - c.x0, c.y1 - c.y0); ctx(k).drawImage(S.P, -c.x0, -c.y0); k.toBlob(function (b) { patchV = v; patchB = b; res(b); }, 'image/png');
+      });
+      return patch.then(function (b) { return { title: S.name, data: { name: S.file.name, ops: ops, patch: b, chg: c } }; });
+    });
+  }
+  function bringBack(d) {
+    return d.blob('photo').then(function (f) {
+      if (!f || S.W) return;
+      return loadFile(new File([f], d.data.name || 'photo.jpg', { type: f.type })).then(function () {
+        if (!S.W) return;
+        var c = d.data.chg, jobs = [];
+        if (c && d.data.patch) jobs.push(createImageBitmap(d.data.patch).then(function (b) { ctx(S.P).drawImage(b, c.x0, c.y0); S.chg = c; S.pv++; }));
+        d.data.ops.forEach(function (o) {
+          if (o.t === 'bitmap') jobs.push(fetch(o.url).then(function (r) { return r.blob(); }).then(createImageBitmap).then(function (b) { o.canvas = canvas(o.w, o.h); ctx(o.canvas).drawImage(b, 0, 0); }));
+        });
+        return Promise.all(jobs).then(function () {
+          S.ops = d.data.ops; S.undo = S.ops.map(function () { return { kind: 'op' }; }); replay(); refreshButtons(); Draft.adopt(d); autosave();
+          BakerDraft.bar('Brought back ' + S.name + ' from ' + BakerDraft.when(d.at) + '.', [['Start fresh', function () { Draft.clear().then(function () { location.reload(); }); }]], 12000);
+        });
+      });
+    });
+  }
+  if (Draft) Draft.last().then(function (d) { if (d) return bringBack(d); }).catch(function (e) { console.warn('autosave', e); });
+
   // ------------------------------------------------------------ loading
   function loadFile(file) {
-    if (!file) return;
-    createImageBitmap(file, { imageOrientation: 'from-image' }).then(function (bmp) {
+    if (!file) return Promise.resolve();
+    return createImageBitmap(file, { imageOrientation: 'from-image' }).then(function (bmp) {
+      if (Draft) Draft.clear();
+      S.file = file; S.chg = null; S.pv = 0;
       S.name = (file.name || 'photo').replace(/\.[^.]+$/, '');
       S.W = bmp.width; S.H = bmp.height;
       S.P = canvas(S.W, S.H); ctx(S.P).drawImage(bmp, 0, 0);
@@ -268,6 +313,7 @@ summary{cursor:pointer;font-weight:600}
     var marks = S.ops.some(function (o) { return o.layer !== 'erase'; });
     $('fixBtn').disabled = !marks || S.busy; $('clearBtn').disabled = !S.ops.length || S.busy;
     $('undoBtn').disabled = !S.undo.length || S.busy;
+    if (!S.busy) autosave();
   }
 
   // ------------------------------------------------------------ tools UI
@@ -341,7 +387,7 @@ summary{cursor:pointer;font-weight:600}
       var r = S.size / 2 + 2;
       var bx = Math.max(0, Math.floor(d.x0 - r)), by = Math.max(0, Math.floor(d.y0 - r));
       var bw = Math.min(S.W, Math.ceil(d.x1 + r)) - bx, bh = Math.min(S.H, Math.ceil(d.y1 + r)) - by;
-      if (bw > 0 && bh > 0) { S.undo.push({ kind: 'photo', x: bx, y: by, data: ctx(S.snap).getImageData(bx, by, bw, bh), ops: S.ops.slice() }); trimUndo(); }
+      if (bw > 0 && bh > 0) { S.undo.push({ kind: 'photo', x: bx, y: by, data: ctx(S.snap).getImageData(bx, by, bw, bh), ops: S.ops.slice() }); trimUndo(); changed(bx, by, bw, bh); }
       S.snap = null; refreshButtons();
     }
   });
@@ -403,7 +449,7 @@ summary{cursor:pointer;font-weight:600}
     if (m.type === 'progress') busy(true, m.label, m.p);
     else if (m.type === 'done') {
       var id = new ImageData(new Uint8ClampedArray(m.img), m.w, m.h);
-      ctx(S.P).putImageData(id, m.x, m.y);
+      ctx(S.P).putImageData(id, m.x, m.y); changed(m.x, m.y, m.w, m.h);
       S.undo.push({ kind: 'photo', x: S.pendingFix.x, y: S.pendingFix.y, data: S.pendingFix.before, ops: S.pendingFix.ops }); trimUndo();
       S.ops = []; replay(); S.pendingFix = null; busy(false); refreshButtons();
       window.RFLastFix = Date.now();
@@ -431,7 +477,7 @@ summary{cursor:pointer;font-weight:600}
     if (S.pts && S.pts.length) { S.pts.pop(); if (!S.pts.length) S.pts = null; S.dirty = true; return; }
     var u = S.undo.pop(); if (!u) return;
     if (u.kind === 'op') { S.ops.pop(); replay(); }
-    else { ctx(S.P).putImageData(u.data, u.x, u.y); S.ops = u.ops; replay(); }
+    else { ctx(S.P).putImageData(u.data, u.x, u.y); if (S.chg) S.pv++; S.ops = u.ops; replay(); }
     refreshButtons();
   }
   $('undoBtn').onclick = undo;
@@ -444,7 +490,7 @@ summary{cursor:pointer;font-weight:600}
   $('saveBtn').onclick = function () {
     if (!S.P) return;
     S.P.toBlob(function (b) {
-      var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = S.name + '.jpg'; document.body.appendChild(a); a.click(); a.remove();
+      var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = S.name + '.jpg'; document.body.appendChild(a); a.click(); a.remove(); if (Draft) Draft.clear();   // saved: nothing left to lose
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
     }, 'image/jpeg', 0.95);
   };
