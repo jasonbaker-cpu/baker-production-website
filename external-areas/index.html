@@ -24,7 +24,8 @@
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
   .card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
   .card-title{font-weight:700}
-  .x{background:none;border:0;color:var(--muted);font-size:14px;padding:6px;cursor:pointer}
+  .x{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;padding:12px 8px;margin:-8px -6px -8px 0;cursor:pointer}
+  .busy{pointer-events:none;opacity:.55}
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
   .chip{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:7px 12px;font-size:14px;cursor:pointer;color:var(--ink)}
   .chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
@@ -111,7 +112,7 @@
   <div id="offline" class="offline" style="display:none">No signal — you can still fill it in and press Send. It saves on this phone and sends by itself next time the page is open with signal.</div>
   <header>
     <h1>External Areas</h1>
-    <span class="to">Baker Production · v12</span>
+    <span class="to">Baker Production · v13</span>
   </header>
   <div id="dbxNag" class="card" style="display:none;border-color:#e0b100;background:#fffbea;margin-bottom:14px"></div>
 
@@ -210,7 +211,7 @@
   let KEY = "";
   let areas = [], reqs = [], videos = [], sending = false, uid = 0, curShooter = "", dbxFiles = [];
   // Dropbox videos switch on only once the server says Dropbox is connected; until then the page works as before
-  let dbxOn = ls.get("ea_dbx") === "1";
+  let dbxOn = ls.get("ea_dbx") !== "0";   // until told otherwise: Dropbox is connected
   let jobs = null, jobsErr = "", showAll = false, showOthers = false, jobsOpen = true, sentList = [], jobsStale = false;
 
   // ---------- helpers ----------
@@ -229,15 +230,17 @@
     const r = await fetch(u, { redirect: "follow" });
     return await r.json();
   }
+  const live = new Set(); let hiddenAt = 0;
   // NB: no upload-progress listener — it forces a CORS preflight that Apps Script rejects.
-  function apiPost(body, onTick){
+  function apiPost(body, onTick, restartable){
     const started = Date.now();
     const t = onTick ? setInterval(() => onTick((Date.now() - started) / 1000), 500) : null;
-    const ctl = new AbortController(); const kill = setTimeout(() => ctl.abort(), 5 * 60 * 1000);
+    const ctl = new AbortController(); const kill = setTimeout(() => ctl.abort(), 3 * 60 * 1000);
+    if (restartable) live.add(ctl);
     return fetch(API, { method: "POST", body: JSON.stringify(body), redirect: "follow", signal: ctl.signal })
       .then(r => r.json())
       .catch(e => { throw new Error(e instanceof SyntaxError ? "bad_response" : "network"); })
-      .finally(() => { if (t) clearInterval(t); clearTimeout(kill); });
+      .finally(() => { if (t) clearInterval(t); clearTimeout(kill); live.delete(ctl); });
   }
 
   // ---------- lock ----------
@@ -270,8 +273,23 @@
 
   // ---------- areas ----------
   function newArea(type){ return { id: ++uid, type: type || "Alfresco", label: "", w: "", l: "", photo: null, photoUrl: null }; }
-  function areaName(a){ const lab = a.label.trim(); if (!lab) return a.type; if (/^\d+$/.test(lab)) return a.type + " " + lab; return a.type + " (" + lab + ")"; }
+  function areaName(a){
+    const n = baseName(a), same = areas.filter(x => baseName(x) === n);
+    return same.length > 1 && same.includes(a) ? n + " " + (same.indexOf(a) + 1) : n;
+  }
+  function baseName(a){ const lab = a.label.trim(); if (!lab) return a.type; if (/^\d+$/.test(lab)) return a.type + " " + lab; return a.type + " (" + lab + ")"; }
   function areaLine(a){ const w = a.w.trim(), l = a.l.trim(); if (!w && !l) return a.photo ? areaName(a) + ": no size entered (see photo)" : null; return areaName(a) + ": " + (w && l ? w + " x " + l : (w || l)); }
+  function titles(){ document.querySelectorAll("#areas .card").forEach((c, i) => { if (!areas[i]) return; c.querySelector(".card-title").textContent = areaName(areas[i]); const w = c.querySelector(".warn"), m = areaWarn(areas[i]); w.textContent = m; w.style.display = m ? "block" : "none"; }); }
+  // a nudge, never a block
+  function areaWarn(a){
+    const w = a.w.trim(), l = a.l.trim(), big = [w, l].find(v => /^\d+(\.\d+)?$/.test(v) && +v >= 60);
+    if (big) return big + " m looks too big. Is a decimal point missing?";
+    if (!w !== !l) return (w ? "Length" : "Width") + " is missing.";
+    if (!w && !l && a.label.trim() && !a.photo) return "No size or photo yet, so this area won't be sent.";
+    return "";
+  }
+  // removing something with content in it takes two taps
+  function armRemove(b, full, go){ b.onclick = () => { if (!full() || b.dataset.arm) { go(); return; } b.dataset.arm = "1"; b.textContent = "Tap again to remove"; setTimeout(() => { delete b.dataset.arm; b.textContent = "Remove"; }, 4000); }; }
   function renderAreas(){
     const box = $("#areas"); box.innerHTML = "";
     areas.forEach((a, i) => {
@@ -285,20 +303,22 @@
           <span class="times">×</span>
           <input type="text" data-f="l" placeholder="Length" value="${esc(a.l)}">
         </div>
+        <div class="hint warn" style="color:var(--warn);font-weight:600;display:none"></div>
         <div class="hint">Length can be text, e.g. (9.08 small side, 12.68 long side)</div>
         <div class="photo">${a.photoUrl ? `<img src="${a.photoUrl}" alt="">` : ""}
           <label class="filebtn">📷 ${a.photo ? "Retake photo" : "Photo of this area"}<input type="file" accept="image/*" data-f="photo"></label>
         </div>`;
       c.querySelectorAll(".chip").forEach(b => b.onclick = () => { a.type = b.dataset.type; renderAreas(); update(); });
-      c.querySelectorAll("input[type=text]").forEach(inp => inp.oninput = () => { a[inp.dataset.f] = inp.value; c.querySelector(".card-title").textContent = areaName(a); update(); });
+      c.querySelectorAll("input[type=text]").forEach(inp => inp.oninput = () => { a[inp.dataset.f] = inp.value; titles(); update(); });
       c.querySelector("input[type=file]").onchange = e => {
         const f = e.target.files && e.target.files[0]; if (!f) return;
         if (a.photoUrl) URL.revokeObjectURL(a.photoUrl);
         a.photo = f; a.photoUrl = URL.createObjectURL(f); a.key = keepMedia(f); renderAreas(); update();
       };
-      const rm = c.querySelector('[data-act="rm"]'); if (rm) rm.onclick = () => { areas.splice(i, 1); renderAreas(); update(); };
+      const rm = c.querySelector('[data-act="rm"]'); if (rm) armRemove(rm, () => a.w.trim() || a.l.trim() || a.label.trim() || a.photo, () => { if (a.photoUrl) URL.revokeObjectURL(a.photoUrl); areas.splice(areas.indexOf(a), 1); renderAreas(); update(); });
       box.appendChild(c);
     });
+    titles();
   }
   $("#addArea").onclick = () => {
     const last = areas[areas.length - 1];
@@ -330,7 +350,7 @@
         if (r.photoUrl) URL.revokeObjectURL(r.photoUrl);
         r.photo = f; r.photoUrl = URL.createObjectURL(f); r.key = keepMedia(f); renderReqs(); update();
       };
-      c.querySelector('[data-act="rm"]').onclick = () => { if (r.photoUrl) URL.revokeObjectURL(r.photoUrl); reqs.splice(i, 1); renderReqs(); update(); };
+      armRemove(c.querySelector('[data-act="rm"]'), () => r.note.trim() || r.photo, () => { if (r.photoUrl) URL.revokeObjectURL(r.photoUrl); reqs.splice(reqs.indexOf(r), 1); renderReqs(); update(); });
       box.appendChild(c);
     });
   }
@@ -397,7 +417,7 @@
       if (!dbxOn && v.file.size > COMPRESS_OVER) note += " · big — will be shrunk first (keep screen open)";
       return `<div class="vrow"><div>Video ${i + 1}<small>${esc(note)}</small></div><button class="x" type="button" data-i="${i}">Remove</button></div>`;
     }).join("");
-    $("#vidList").querySelectorAll("button").forEach(b => b.onclick = () => { videos.splice(+b.dataset.i, 1); renderVideos(); update(); });
+    $("#vidList").querySelectorAll("button").forEach(b => { const v = videos[+b.dataset.i]; armRemove(b, () => true, () => { videos.splice(videos.indexOf(v), 1); renderVideos(); update(); }); });
   }
   function probeDuration(f){
     return new Promise((res, rej) => {
@@ -439,7 +459,7 @@
       try { return await createImageBitmap(file, { imageOrientation: "from-image" }); } catch {}
       try { return await createImageBitmap(file); } catch {}
     }
-    return await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); });
+    return await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error("unreadable")); i.src = URL.createObjectURL(file); });
   }
   async function shrinkPhoto(img, maxDim, q){
     const s = Math.min(1, maxDim / Math.max(img.width, img.height));
@@ -469,6 +489,8 @@
     const t = messageText();
     $("#preview").textContent = t || "Add an address and at least one area or request.";
     $("#send").disabled = sending || !t;
+    $("#send").textContent = sending ? "Sending…" : t ? "Send" : formEmpty(true) ? "Send" : !$("#addr").value.trim() ? "Add the address to send" : "Add a size or photo to send";
+    if (!sending && !formEmpty(true) && doneMsg) { doneMsg = false; setStatus(""); }
     saveDraft();
   }
 
@@ -486,11 +508,20 @@
     });
     return ddbP;
   }
-  async function mediaTx(fn){ const d = await ddb(); await new Promise((res, rej) => { const t = d.transaction("media", "readwrite"); fn(t.objectStore("media")); t.oncomplete = res; t.onerror = t.onabort = () => rej(t.error); }); }
-  async function mediaAll(){ const d = await ddb(); return await new Promise((res, rej) => { const q = d.transaction("media").objectStore("media").getAll(); q.onsuccess = () => res(q.result || []); q.onerror = () => rej(q.error); }); }
+  async function mediaRun(mode, fn){
+    for (let go = 0; ; go++) {
+      try {
+        const d = await ddb();
+        return await new Promise((res, rej) => { const t = d.transaction("media", mode), q = fn(t.objectStore("media")); t.oncomplete = () => res(q && q.result); t.onerror = t.onabort = () => rej(t.error); });
+      } catch (e) { ddbP = null; if (go || (e && e.name === "QuotaExceededError")) throw e; }
+    }
+  }
+  async function mediaTx(fn){ await mediaRun("readwrite", fn); }
+  async function mediaAll(){ return (await mediaRun("readonly", st => st.getAll())) || []; }
   function draftKeys(){ return [...areas, ...reqs, ...videos].map(o => o.key).filter(Boolean); }
   async function tidyMedia(){   // drop retaken/removed photos and videos
-    try { await mediaTx(st => { const q = st.getAllKeys(); q.onsuccess = () => { const live = new Set([...draftKeys(), ...fromDb]); q.result.forEach(k => { if (!live.has(k)) st.delete(k); }); }; }); } catch {}
+    try { await mediaTx(st => { const q = st.getAllKeys(); q.onsuccess = () => { const live = new Set([...draftKeys(), ...fromDb]);
+      try { const d = JSON.parse(ls.get(DRAFT) || "null"); if (d) [...(d.areas || []), ...(d.reqs || []), ...(d.videos || [])].forEach(o => o.key && live.add(o.key)); } catch {} /* the page may be open twice */  q.result.forEach(k => { if (!live.has(k)) st.delete(k); }); }; }); } catch {}
   }
   function keepMedia(f){
     const key = Date.now() + "-" + Math.random().toString(36).slice(2, 8);
@@ -501,7 +532,7 @@
   function formEmpty(ignoreAddr){   // just picking an address isn't something waiting to be sent
     return (ignoreAddr || !$("#addr").value.trim()) && !videos.length && !reqs.length && areas.every(a => !a.label.trim() && !a.w.trim() && !a.l.trim() && !a.photo);
   }
-  let textSaved = true;
+  let textSaved = true, doneMsg = false;
   function saveDraft(){
     if (!draftReady) return;
     try {
@@ -657,7 +688,10 @@
     html += `<button type="button" class="linkbtn" id="jobsToggle">${showAll ? "Show floor plan jobs only" : "Show all jobs"}</button>` + ($("#addr").value.trim() ? ` &nbsp; <button type="button" class="linkbtn" id="jobsHide">Hide list ▴</button>` : "");
     if (jobsStale) html = `<div class="hint">Saved list from ${esc(when(jobsStale))} — no signal to refresh it.</div>` + html;
     box.innerHTML = html;
-    box.querySelectorAll(".job").forEach(b => b.onclick = () => { $("#addr").value = b.dataset.addr; curShooter = b.dataset.shooter || ""; jobsOpen = false; update(); renderJobs(); });
+    box.querySelectorAll(".job").forEach(b => b.onclick = () => {
+      const was = $("#addr").value.trim();
+      if (was && !formEmpty(true) && normAddr(was) !== normAddr(b.dataset.addr) && !restored) restored = { addr: was, at: Date.now(), lost: 0 };
+      $("#addr").value = b.dataset.addr; curShooter = b.dataset.shooter || ""; jobsOpen = false; update(); renderJobs(); });
     $("#jobsToggle").onclick = () => { showAll = !showAll; renderJobs(); };
     if ($("#othersBtn")) $("#othersBtn").onclick = () => { showOthers = !showOthers; renderJobs(); };
     if ($("#jobsHide")) $("#jobsHide").onclick = () => { jobsOpen = false; renderJobs(); };
@@ -690,6 +724,7 @@
     const d = sentList.find(s => s.url && s.url.indexOf(x.folderId) >= 0);
     return d ? d.videos : null;
   }
+  function handed(x){ return x.dbxSharedAt && Date.now() - Math.max(x.dbxSharedAt, x.sentAt || 0) < 30 * 60000; }
   async function tidyDbx(){
     let items = []; try { items = await idbAll(); } catch {}
     const nag = [];
@@ -701,7 +736,7 @@
     }
     const box = $("#dbxNag");
     if (!nag.length) { box.style.display = "none"; loadPhone(); return; }
-    box.innerHTML = nag.map((x, i) => `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;${i ? "margin-top:10px" : ""}"><div style="font-size:15px"><b>${esc(x.addr.replace(/,\s*(Australia|AU)$/, ""))}</b><br><small style="color:var(--muted)">${!x.sent ? "Measurements not sent yet — tap Send now and keep this page open" : (x.dbxSharedAt && Date.now() - x.dbxSharedAt < 30 * 60000 ? "Sent to Dropbox — waiting for it to finish uploading" : x.dbxFiles.length + " video" + (x.dbxFiles.length === 1 ? "" : "s") + " not in Dropbox yet")}</small></div>${x.sent ? `<button class="btn${x.dbxSharedAt && Date.now() - x.dbxSharedAt < 30 * 60000 ? "" : " pri"}" type="button" data-i="${i}">${x.dbxSharedAt && Date.now() - x.dbxSharedAt < 30 * 60000 ? "Share again" : "Save to Dropbox"}</button>` : `<button class="btn pri" type="button" data-i="${i}">Send now</button>`}</div>`).join("");
+    box.innerHTML = nag.map((x, i) => `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;${i ? "margin-top:10px" : ""}"><div style="font-size:15px"><b>${esc(x.addr.replace(/,\s*(Australia|AU)$/, ""))}</b><br><small style="color:var(--muted)">${!x.sent ? "Measurements not sent yet — tap Send now and keep this page open" : (handed(x) ? "Saved to Dropbox. Waiting for them to be picked up, up to 10 minutes" : x.dbxFiles.length + " video" + (x.dbxFiles.length === 1 ? "" : "s") + " not in Dropbox yet")}</small></div>${x.sent ? `<button class="btn${handed(x) ? "" : " pri"}" type="button" data-i="${i}">${handed(x) ? "Share again" : "Save to Dropbox"}</button>` : `<button class="btn pri" type="button" data-i="${i}">Send now</button>`}</div>`).join("");
     box.querySelectorAll("button").forEach(b => b.onclick = () => !nag[+b.dataset.i].sent ? sendNow(nag[+b.dataset.i], b) : showDropbox(nag[+b.dataset.i].addr, nag[+b.dataset.i].dbxFiles, nag[+b.dataset.i]));
     box.style.display = "block"; loadPhone();
   }
@@ -725,9 +760,18 @@
     });
     return idbP;
   }
-  async function idbAll(){ const d = await idb(); return await new Promise((res, rej) => { const q = d.transaction("sends").objectStore("sends").getAll(); q.onsuccess = () => res(q.result || []); q.onerror = () => rej(q.error); }); }
-  async function idbPut(v){ const d = await idb(); await new Promise((res, rej) => { const t = d.transaction("sends","readwrite"); t.objectStore("sends").put(v); t.oncomplete = res; t.onerror = () => rej(t.error); }); }
-  async function idbDel(id){ const d = await idb(); await new Promise((res, rej) => { const t = d.transaction("sends","readwrite"); t.objectStore("sends").delete(id); t.oncomplete = res; t.onerror = () => rej(t.error); }); }
+  // iPhones sometimes drop the storage connection while the app is in the background: reconnect and try once more
+  async function idbRun(mode, fn){
+    for (let go = 0; ; go++) {
+      try {
+        const d = await idb();
+        return await new Promise((res, rej) => { const t = d.transaction("sends", mode), q = fn(t.objectStore("sends")); t.oncomplete = () => res(q && q.result); t.onerror = t.onabort = () => rej(t.error); });
+      } catch (e) { idbP = null; if (go || (e && e.name === "QuotaExceededError")) throw e; }
+    }
+  }
+  async function idbAll(){ return (await idbRun("readonly", st => st.getAll())) || []; }
+  async function idbPut(v){ await idbRun("readwrite", st => st.put(v)); }
+  async function idbDel(id){ await idbRun("readwrite", st => st.delete(id)); }
   let phoneItems = []; const urls = [];
   function mkUrl(b){ const u = URL.createObjectURL(b); urls.push(u); return u; }
   async function loadPhone(){
@@ -775,7 +819,7 @@
   };
   $("#vClose").onclick = () => { $("#viewer").style.display = "none"; $("#vMedia").innerHTML = ""; };
   $("#vDel").onclick = async () => {
-    if (!vArmed) { vArmed = true; $("#vDel").textContent = "Tap again to delete"; return; }
+    if (!vArmed) { vArmed = true; $("#vDel").textContent = pending(vItem) ? "NOT SENT yet. Tap again to delete for good" : "Tap again to delete"; return; }
     try { await idbDel(vItem.id); $("#vClose").onclick(); loadPhone(); } catch { $("#vDel").textContent = "Couldn't delete"; }
   };
 
@@ -792,11 +836,19 @@
     if (left) return "measurements sent · " + left + " video" + (left === 1 ? "" : "s") + " still to upload";
     return x.dbxVideos ? "sent · " + x.dbxVideos + " video" + (x.dbxVideos === 1 ? "" : "s") + (x.dbxDone ? " in Dropbox ✓" : " via Dropbox") : "sent";
   }
-  const busy = new Set();
+  const busy = new Map();
   async function deliver(x, say, textOnly){
-    if (busy.has(x.id)) throw new Error("already sending");
-    busy.add(x.id);
-    try { await deliver_(x, say, textOnly); } finally { busy.delete(x.id); }
+    const now = busy.get(x.id);
+    if (now) {
+      if (say) say("Already sending, one moment…");
+      const same = await now;   // same job, maybe an older copy of the record: take over what it learned
+      if (same !== x) Object.assign(x, same);
+      if (textOnly || !pending(x)) return;
+      return deliver(x, say, textOnly);
+    }
+    const run = deliver_(x, say, textOnly).then(() => x);
+    busy.set(x.id, run); run.catch(() => {});
+    try { await run; } finally { busy.delete(x.id); }
   }
   async function deliver_(x, say, textOnly){
     say = say || (() => {});
@@ -804,9 +856,9 @@
       say("Sending measurements and photos…");
       const body = { k: KEY, id: x.id, videoCount: vids(x).length, dbxVideos: x.dbxVideos || 0, shooter: x.shooter || "", addr: x.addr, text: x.text, lines: x.lines || x.text.split("\n").slice(1),
         photos: await Promise.all(x.photos.map(async p => ({ label: p.label, name: p.name, b64: await blobToB64(p.blob) }))) };
-      const r = await apiPost(body, sec => say("Sending measurements and photos… " + Math.round(sec) + "s"));
+      const r = await apiPost(body, sec => say("Sending measurements and photos… " + Math.round(sec) + "s"), true);
       if (!r.ok) throw new Error(r.error === "bad_key" ? "The team code is wrong — reopen the page." : (r.error || "Server error"));
-      x.sent = true; x.folderId = r.folderId; x.emailed = r.emailed;
+      x.sent = true; x.sentAt = Date.now(); x.folderId = r.folderId; x.emailed = r.emailed;
       await save(x);
     }
     if (textOnly) return;
@@ -884,11 +936,23 @@
   }
   window.addEventListener("online", () => retryPending());
   setInterval(retryPending, 60000);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) { retryPending(); loadJobs(); } });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { hiddenAt = Date.now(); return; }
+    if (hiddenAt && Date.now() - hiddenAt > 5000) live.forEach(c => c.abort());
+    setTimeout(retryPending, 300); loadJobs();
+  });
 
+  let sendAnyway = false;
   $("#send").onclick = async () => {
     const text = messageText(); if (!text || sending) return;
-    sending = true; update(); setStatus("Getting ready…"); setProg(0);
+    const forgot = areas.filter(a => a.label.trim() && !areaLine(a));
+    if (forgot.length && !sendAnyway) {
+      sendAnyway = true; setStatus(forgot.map(areaName).join(", ") + (forgot.length === 1 ? " has" : " have") + " no size or photo and won't be sent. Press Send again to send the rest.", "warn");
+      setTimeout(() => { sendAnyway = false; }, 8000); return;
+    }
+    sendAnyway = false;
+    sending = true; doneMsg = false; $(".wrap").classList.add("busy"); if (document.activeElement) document.activeElement.blur();
+    update(); setStatus("Getting ready…"); setProg(0);
     let vidNote = "", rec = null, phoneOk = false;
     try {
       const addr = $("#addr").value.trim();
@@ -896,16 +960,21 @@
       const withPhotos = listed.filter(a => a.photo);
 
       setStatus(withPhotos.length ? "Preparing photos…" : "Preparing…");
-      const photos = [];
+      const photos = [], many = withPhotos.length + reqLive().filter(r => r.photo).length > 15;   // emails have a 25 MB limit
+      const shrink = async (f, what) => {
+        let b = null; try { b = await shrinkPhoto(await loadImage(f), many ? 1100 : 1600, many ? .7 : .78); } catch {}
+        if (!b) { const e = new Error("The photo for " + what + " can't be read. Retake it or remove it, then press Send again."); e.plain = true; throw e; }
+        return b;
+      };
       for (const a of withPhotos) {
-        const blob = await shrinkPhoto(await loadImage(a.photo), 1600, .78);
+        const blob = await shrink(a.photo, areaName(a));
         photos.push({ label: areaName(a), name: slug(addr) + "-" + areaName(a).replace(/[^A-Za-z0-9]+/g, "-") + ".jpg", blob });
       }
       const rq = reqLive();
       for (let i = 0; i < rq.length; i++) {
         if (!rq[i].photo) continue;
         setStatus("Preparing photos…");
-        const blob = await shrinkPhoto(await loadImage(rq[i].photo), 1600, .78);
+        const blob = await shrink(rq[i].photo, "request " + (i + 1));
         photos.push({ label: reqLabel(rq[i], i), name: slug(addr) + "-request-" + (i + 1) + ".jpg", blob });
       }
 
@@ -935,7 +1004,7 @@
       } catch { memJobs.set(rec.id, rec); vidNote += " This phone wouldn't save a copy (storage full?) — keep this page open until it says Sent."; }
 
       // the form is safe on the phone now — clear it for the next job
-      clearForm(); loadPhone();
+      clearForm(); loadPhone(); $(".wrap").classList.remove("busy");
       if (dlist.length) showDropbox(addr, dlist, rec);   // the videos don't depend on signal here — Dropbox handles them
 
       setProg(0.95);
@@ -944,12 +1013,14 @@
       setStatus((rec.emailed === false ? "Saved to Drive but the email failed" : "Sent and saved to Google Drive") + (vidNote ? "." + vidNote : ""), vidNote || rec.emailed === false ? "warn" : "ok");
       loadJobs();
     } catch (e) {
-      if (!rec) { setStatus("Something went wrong before anything was saved: " + ((e && e.message) || "unknown"), "bad"); }
+      if (!rec && e && e.plain) setStatus(e.message, "bad");
+      else if (!rec) { setStatus("Something went wrong, nothing was sent and your entries are still here: " + ((e && e.message) || "unknown"), "bad"); }
       else if (phoneOk) {
         setStatus((rec.sent ? "Measurements sent ✓ but not every video finished." : (navigator.onLine ? "Couldn't send yet — saved on this phone." : "No signal right now — saved on this phone.")) + " It keeps trying every minute while this page is open, and next time you open it.", "warn");
       } else setStatus("Not sent yet, and this phone wouldn't save a copy — keep this page open, it keeps trying every minute.", "bad");
     } finally {
-      sending = false; setTimeout(() => setProg(null), 1500); update(); loadPhone();
+      sending = false; doneMsg = !!rec; $(".wrap").classList.remove("busy"); setTimeout(() => setProg(null), 1500); update(); loadPhone();
+      setTimeout(retryPending, 2000);
     }
   };
 
@@ -963,6 +1034,7 @@
   netState();
   if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/external-areas/sw.js", { scope: "/external-areas/" }).catch(() => {}); }
 
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch {}   // ask the phone not to clear saved jobs
   boot();
 })();
 </script>
