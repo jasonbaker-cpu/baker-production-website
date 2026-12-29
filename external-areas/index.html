@@ -67,6 +67,11 @@
   .job.sent .badge{background:var(--ok);color:#fff}
   .job.wait .badge{background:#e8b84a;color:#3b2a00}
   .job.sent small,.job.wait small{padding-right:92px}
+  .past{margin:10px 0 0;border-color:#b9dcc6;background:#eef6f0}
+  .past.wait{border-color:#ecd9a0;background:#fff8e6}
+  .past pre{white-space:pre-wrap;font:inherit;font-size:16px;margin:0}
+  .past .pics{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .past .pics img{width:64px;height:64px;object-fit:cover;border-radius:8px}
   .linkbtn{background:none;border:0;padding:6px 0;color:var(--accent);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
   .viewer{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;z-index:11;overflow:auto}
   .vsheet{background:#fff;max-width:560px;margin:30px auto;border-radius:16px;padding:16px}
@@ -106,7 +111,7 @@
   <div id="offline" class="offline" style="display:none">No signal — you can still fill it in and press Send. It saves on this phone and sends by itself next time the page is open with signal.</div>
   <header>
     <h1>External Areas</h1>
-    <span class="to">Baker Production · v11</span>
+    <span class="to">Baker Production · v12</span>
   </header>
   <div id="dbxNag" class="card" style="display:none;border-color:#e0b100;background:#fffbea;margin-bottom:14px"></div>
 
@@ -116,6 +121,7 @@
     <label class="lbl" for="addr">Property address</label>
     <input type="text" id="addr" placeholder="8 Daviesia Cor, Dayton WA 6055" autocomplete="off">
     <div class="jobs" id="jobs"><div class="hint">Loading recent jobs…</div></div>
+    <div id="past"></div>
   </div>
 
   <div class="section">
@@ -555,7 +561,7 @@
     clearArmed = true; draftNote();
     setTimeout(() => { clearArmed = false; draftNote(); }, 4000);
   };
-  $("#addr").oninput = () => { curShooter = ""; update(); if (jobs) renderJobs(); };
+  $("#addr").oninput = () => { curShooter = ""; update(); if (jobs) renderJobs(); else renderPast(); };
 
   // ---------- recent jobs ----------
   // a practice job, shown on the listed Perth dates only — "TEST" addresses only email admin@
@@ -584,7 +590,37 @@
     if (diff === 0) return "Today"; if (diff === 1) return "Yesterday";
     return x.toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "short" });
   }
+  // what was already entered for the address in the box, sent or not
+  const pastUrls = [];
+  function renderPast(){
+    const box = $("#past"), key = normAddr($("#addr").value);
+    pastUrls.splice(0).forEach(u => URL.revokeObjectURL(u)); box.innerHTML = "";
+    if (!key) return;
+    const mine = (phoneItems || []).filter(x => normAddr(x.addr) === key);
+    const elsewhere = sentList.filter(d => normAddr(d.addr) === key && !mine.some(x => x.folderId && String(d.url || "").indexOf(x.folderId) >= 0));
+    mine.forEach(x => {
+      const c = document.createElement("div"); c.className = "card past" + (x.sent ? "" : " wait");
+      const nv = vids(x).length + (x.dbxVideos || (x.dbxFiles || []).length);
+      const lines = x.lines && x.lines.length ? x.lines : String(x.text || "").split("\n").slice(1);
+      c.innerHTML = `<div class="card-top" style="margin-bottom:6px"><span class="card-title">${x.sent ? "Already sent ✓" : "Not sent yet"}</span><small style="color:var(--muted)">${esc(when(x.at))}</small></div>
+        <pre>${esc(lines.join("\n"))}</pre>
+        ${x.photos.length ? `<div class="pics">${x.photos.map(p => { const u = URL.createObjectURL(p.blob); pastUrls.push(u); return `<img src="${u}" alt="${esc(p.label)}">`; }).join("")}</div>` : ""}
+        ${nv ? `<div class="hint">${nv} video${nv === 1 ? "" : "s"}</div>` : ""}
+        <div class="row" style="margin-top:10px">${x.sent ? "" : '<button class="btn pri" type="button" data-act="send">Send now</button>'}<button class="btn" type="button" data-act="open">Open</button></div>`;
+      c.querySelector('[data-act="open"]').onclick = () => openViewer(x);
+      const sb = c.querySelector('[data-act="send"]'); if (sb) sb.onclick = () => sendNow(x, sb);
+      box.appendChild(c);
+    });
+    elsewhere.forEach(d => {
+      const c = document.createElement("div"); c.className = "card past";
+      c.innerHTML = `<div class="card-top" style="margin-bottom:6px"><span class="card-title">Already sent ✓</span><small style="color:var(--muted)">${esc(when(d.at))}</small></div><a class="linkbtn" target="_blank" rel="noopener">See the measurements in Google Drive</a>`;
+      if (/^https:\/\//.test(d.url || "")) c.querySelector("a").href = d.url;
+      box.appendChild(c);
+    });
+    if (box.children.length) box.insertAdjacentHTML("beforeend", '<div class="hint">Anything you add below goes as a new, extra message.</div>');
+  }
   function renderJobs(){
+    renderPast();
     const box = $("#jobs");
     if (jobs === null) { box.innerHTML = `<div class="hint">${esc(jobsErr || "Loading recent jobs…")}</div>`; return; }
     if (!jobsOpen) {
@@ -703,7 +739,7 @@
     renderPhone();
   }
   function renderPhone(){
-    if (jobs) renderJobs();
+    if (jobs) renderJobs(); else renderPast();
     const box = $("#phoneList");
     urls.splice(0).forEach(u => URL.revokeObjectURL(u));
     if (phoneItems === null) { box.textContent = "This browser won't let the page save on the phone (private browsing?)."; return; }
