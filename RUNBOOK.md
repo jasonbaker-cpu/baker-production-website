@@ -535,3 +535,10 @@ mkday.py refuses any area whose areaSource doesn't name a plan/title or council 
 - clean_lot removed a neighbour's car (0178) and a non-person (0171): look at the sheets, use `keep`.
 - City of Stirling map: see council_maps.json.
 - **Scott Ellwood (Sellwood Realty) = pin on the house only (Jason, 30 Dec 2026).** No CBD, beach or other place pins, even when his booking mentions them (frame the shots that way, don't label them). `agent_prefs.json` applies it from the day file's `who`; prep_day prints "house pin only". The "every aerial carries place pins" rule does not apply to these jobs. Boundary and lot size on the top-downs stay. Add other agents' standing preferences to that file.
+
+## 31 Dec 2026 (Wed 30 Dec shoot: 9/296 The Strand, Dianella)
+- Flat inland skyline: skysolve can lock on a wrong yaw (0185 was 6 deg off). Reset yaw to FlightYaw (GimbalYaw was ~10 deg wrong on this Mavic 3 flight) and let tiesolve refine it. Shots matched to z17 satellite, z20 was blank.
+- Villa in a strata row: find the unit from the ground photos (patio roof, fence colour, cooler box), then triangulate a roof object from 4 obliques for the exact house point, and set `housepin` per photo.
+- False pale-blue hill beside the CBD (0184): the editor keeps a strip of the camera's old sky next to tall towers. `hz` does NOT fix it. `fixsky_strand.py` recolours that strip in the lvl/ photo to match the new sky's bright horizon; run it AFTER the last prep_day (prep_day rewrites lvl/). Check by stretching the contrast of the horizon strip.
+- Globs like `*0184*` also match the time in DJI names (184652): use `*_0184_*`.
+- skysolve.py / tiesolve.py on this branch are still hard-coded for Kyarra: change slug, satellite and start cams.

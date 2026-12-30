@@ -1,0 +1,238 @@
+{
+ "label": "Wed 30 Dec 2026",
+ "jobs": [
+  {
+   "slug": "9_296_the_strand",
+   "addr": "9/296 The Strand, Dianella WA 6059",
+   "who": "Daniella Sparta · Professionals TWT",
+   "agency": "flags-p",
+   "photos": "batch/9_296_the_strand/jpg",
+   "map": "batch/9_296_the_strand/9_296_the_strand_places.json",
+   "lga": "STIRLING, CITY OF",
+   "noArea": "unit in a strata complex, no strata plan supplied and the cadastre only shows the whole complex",
+   "cpNone": "no strata plan supplied",
+   "storeys": 1,
+   "nadirSplit": 1,
+   "noAutoLevel": true,
+   "levels": {
+    "_0184_": 0.32,
+    "_0185_": -0.04,
+    "_0186_": 0.24,
+    "_0187_": -0.11,
+    "_0188_": -0.41,
+    "_0189_": -0.45,
+    "_0190_": 0.18,
+    "_0191_": 0.06
+   },
+   "streetRot": {
+    "9_296_the_strand__nadir": 180,
+    "9_296_the_strand__nadir2": 90
+   },
+   "steps": {
+    "_0184_": {
+     "ticks": [
+      "Perth CBD",
+      "Mount Lawley Golf Club",
+      "Australian Islamic College"
+     ],
+     "tip": {
+      "Perth CBD": [
+       594,
+       316
+      ],
+      "Mount Lawley Golf Club": [
+       870,
+       471
+      ],
+      "Australian Islamic College": [
+       1780,
+       586
+      ]
+     },
+     "housepin": [
+      1535,
+      1743
+     ]
+    },
+    "_0185_": {
+     "ticks": [
+      "Perth CBD",
+      "St Peter's Primary School",
+      "Mount Lawley Golf Club"
+     ],
+     "tip": {
+      "Perth CBD": [
+       1852,
+       324
+      ],
+      "St Peter's Primary School": [
+       712,
+       517
+      ],
+      "Mount Lawley Golf Club": [
+       2029,
+       473
+      ]
+     },
+     "housepin": [
+      1505,
+      1748
+     ]
+    },
+    "_0186_": {
+     "ticks": [
+      "R A Cook Reserve",
+      "Chisholm Catholic College",
+      "Meltham Station"
+     ],
+     "tip": {
+      "R A Cook Reserve": [
+       869,
+       586
+      ],
+      "Chisholm Catholic College": [
+       1370,
+       436
+      ],
+      "Meltham Station": [
+       2009,
+       409
+      ]
+     },
+     "housepin": [
+      1499,
+      1814
+     ]
+    },
+    "_0187_": {
+     "ticks": [
+      "Galleria Shopping Centre",
+      "Infant Jesus School",
+      "R A Cook Reserve"
+     ],
+     "tip": {
+      "Galleria Shopping Centre": [
+       1583,
+       456
+      ],
+      "Infant Jesus School": [
+       463,
+       575
+      ],
+      "R A Cook Reserve": [
+       2563,
+       603
+      ]
+     },
+     "housepin": [
+      1528,
+      1764
+     ]
+    },
+    "_0188_": {
+     "ticks": [
+      "Coventry Village",
+      "Infant Jesus School",
+      "Noranda Shopping Village"
+     ],
+     "tip": {
+      "Coventry Village": [
+       2596,
+       504
+      ],
+      "Infant Jesus School": [
+       1820,
+       538
+      ],
+      "Noranda Shopping Village": [
+       942,
+       401
+      ]
+     },
+     "housepin": [
+      1459,
+      1736
+     ]
+    },
+    "_0189_": {
+     "ticks": [
+      "Dianella Open Space",
+      "The Square Mirrabooka",
+      "Noranda Shopping Village"
+     ],
+     "tip": {
+      "Dianella Open Space": [
+       642,
+       475
+      ],
+      "The Square Mirrabooka": [
+       282,
+       360
+      ],
+      "Noranda Shopping Village": [
+       2733,
+       404
+      ]
+     },
+     "housepin": [
+      1504,
+      1715
+     ]
+    },
+    "_0190_": {
+     "ticks": [
+      "Dianella Plaza",
+      "Our Lady's Assumption School",
+      "The Square Mirrabooka"
+     ],
+     "tip": {
+      "Dianella Plaza": [
+       710,
+       545
+      ],
+      "Our Lady's Assumption School": [
+       404,
+       602
+      ],
+      "The Square Mirrabooka": [
+       2086,
+       375
+      ]
+     },
+     "housepin": [
+      1483,
+      1686
+     ]
+    },
+    "_0191_": {
+     "ticks": [
+      "Dianella Plaza",
+      "Our Lady's Assumption School",
+      "Carmel School"
+     ],
+     "tip": {
+      "Dianella Plaza": [
+       2170,
+       550
+      ],
+      "Our Lady's Assumption School": [
+       1871,
+       581
+      ],
+      "Carmel School": [
+       1308,
+       465
+      ]
+     },
+     "housepin": [
+      1496,
+      1717
+     ]
+    }
+   },
+   "notes": "Booking (Tonomo): aerial photos. No places, boundary or land size asked for. No strata plan supplied, so no boundary or land size drawn. House pin on the middle villa of the row beside the park, matched to the ground photos.",
+   "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/30-12-2026/9-296 The Strand, Dianella WA 6059, Australia/Aerial - Drone Photography",
+   "docs": []
+  }
+ ]
+}
