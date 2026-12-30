@@ -75,15 +75,15 @@
     /* white ceilings and walls with a tint, judged on the edit alone */
     if (m.kind === "INT") { var wa = [], wh = []; T.forEach(function (t) { if (t.L > 76 && t.clip < 0.3 && t.y < gy * 0.4 && hyp(t.a, t.b) < 24) { wa.push(t.a); wh.push(t.b); } }); if (wa.length > 25) { var ta = md(wa, 0), tb = md(wh, 0), tn = ta > 5 ? "pink" : ta < -5 ? "green" : tb < -5 ? "blue" : tb > 13 ? "yellow" : ""; if (tn) out.push({ kind: "tint", n: 60, box: null, tint: tn }); } }
     if (lean) { var z = lean.filter(function (q) { return q && q.sure >= 1.3; }), off = z.filter(function (q) { return Math.abs(q.deg) >= 0.7 && Math.abs(q.deg) < 4.8; });
-      var L0 = lean[0], L2 = lean[2], conv = L0 && L2 && L0.sure >= 1.2 && L2.sure >= 1.2 && L0.deg * L2.deg < 0 && Math.min(Math.abs(L0.deg), Math.abs(L2.deg)) >= 0.7, same = off.length >= 2 && z.every(function (q) { return q.deg * off[0].deg > 0 && Math.abs(q.deg) >= 0.5; });
+      var L0 = lean[0], L2 = lean[2], conv = L0 && L2 && L0.sure >= (Math.abs(L0.deg) > 4.8 ? 2 : 1.2) && L2.sure >= (Math.abs(L2.deg) > 4.8 ? 2 : 1.2) && L0.deg * L2.deg < 0 && Math.min(Math.abs(L0.deg), Math.abs(L2.deg)) >= 0.7, same = off.length >= 2 && z.every(function (q) { return q.deg * off[0].deg > 0 && Math.abs(q.deg) >= 0.5; });
       if (conv || same) { var use = conv && !same ? [L0, L2] : z; out.push({ kind: "lean", n: 40, box: null, deg: use.reduce(function (s, q) { return s + Math.abs(q.deg); }, 0) / use.length, conv: conv }); } }
     out.forEach(function (o) {
       o.from = o.rL != null ? name(o.rL, o.ra, o.rb) : null; o.now = name(o.L || 0, o.a || 0, o.b || 0); o.t = words(o);
       /* fix = clear fault. Not fix = look at it, no marks lost. Colour is never a fix (Jason, 31 Dec 2026) */
-      o.fix = o.kind === "sharp" ? o.n >= (inside || !hasRaw ? 30 : 50) : o.kind === "leaves" ? o.share > 0.7 : o.kind === "neon" ? o.n >= 15 : o.kind === "dark" ? o.n >= 25 : o.kind === "allsharp" ? true : o.kind === "lean" ? o.deg >= 0.9 : o.kind === "viewblown" ? o.n >= 14 : false;
+      o.fix = o.kind === "sharp" ? o.n >= (inside || !hasRaw ? 30 : 50) : o.kind === "leaves" ? o.share > 0.7 : o.kind === "neon" ? o.n >= 15 : o.kind === "dark" ? hasRaw && o.n >= 25 : /* without the raw a black sofa looks like a crushed shadow */ o.kind === "allsharp" ? true : o.kind === "lean" ? o.deg >= 0.9 : o.kind === "viewblown" ? o.n >= 14 : false;
       o.cost = !o.fix ? 0 : o.kind === "sharp" ? (o.n >= 80 ? 1 : 0.5) : o.kind === "viewblown" || o.kind === "allsharp" ? 1 : 0.5; });
     if (out.some(function (o) { return o.kind === "leaves"; })) out = out.filter(function (o) { return o.kind !== "sharp" || o.fd < 6; });
-    out.forEach(function (o) { if (!o.fix && (o.kind === "sharp" || o.kind === "leaves")) o.t = "May be too sharp. Zoom in to 100% and compare."; if (!o.fix && o.kind === "dark") o.t = "Very dark here. Lighten it if detail is lost."; });
+    out.forEach(function (o) { if (!o.fix && (o.kind === "sharp" || o.kind === "leaves")) o.t = "May be too sharp. Zoom in to 100% and compare."; if (!o.fix && o.kind === "dark") o.t = hasRaw ? "Very dark here. Lighten it if detail is lost." : "Very dark here. If it is a black sofa or bench, leave it. If detail is lost, lighten it."; });
     out = out.filter(function (o) { return o.kind !== "added" || o.from !== o.now; });
     /* same fault in several places: keep the two biggest boxes, count it once */
     var seen = {}; out.sort(function (a, b) { return (b.fix - a.fix) || (b.cost - a.cost) || (b.n - a.n); });
