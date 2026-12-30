@@ -820,7 +820,6 @@ function skylineOf(Yb, tx, w, H, line, h, low){
 /* 30 Dec 2026: far hills that fade into haze. The trace above drops to the plain as soon as the ridge gets too faint, which cut the hills off like a cliff.
    Where it drops suddenly beside a soft, flat ridge, the ridge is followed on through the haze (wide average, so noise cancels) and, once it is really gone, eased down to the plain. */
 function fadeRidge(Yk, I, T, L, N, n, R0, base, h){
-  const w0=window.__ridgeNm||'';
   const K=c=>Yk[c]-R0-L[c], drop=Math.max(5,0.0045*h), W=12, J=new Float32Array(N*n); let any=false; const weak=new Uint8Array(N);
   for (let k=0;k<n;k++){ let a=0; for (let c=-W;c<=W;c++) a+=I[Math.max(0,Math.min(N-1,c))*n+k]; for (let c=0;c<N;c++){ J[c*n+k]=a/(2*W+1); a+=I[Math.min(N-1,c+W+1)*n+k]-I[Math.max(0,c-W)*n+k]; } }
   const m=(c,a,b)=>{ let v=0,q=0; for (let k=Math.max(0,a);k<Math.min(n,b);k++){ v+=J[c*n+k]; q++; } return q?v/q:0; }, e=(c,k)=>{ const u=m(c,k-7,k-1), l=m(c,k+2,k+8), g=m(c,k-16,k-10)-u; return u-l-Math.max(0,g); };
@@ -830,7 +829,7 @@ function fadeRidge(Yk, I, T, L, N, n, R0, base, h){
     let y=Yk[at(i-4)], sl=0, run=[], j=i-3, seen=0; const path=[];
     for (;j<N;j++){ const q=at(j), low=Yk[q]; if (j > i+20 && low <= y+2) break; let bk=0, bv=-1e9; for (let s=-1.5;s<=1.5;s+=0.5){ const k=Math.round(y+s-R0-L[q]); const v=e(q,k)-0.25*Math.abs(s); if (v>bv){ bv=v; bk=s; } }
       run.push(bv); if (run.length>40) run.shift(); const r=run.reduce((a,b)=>a+b,0)/run.length; if (run.length>=30 && r < 0.7) break; y=Math.min(low, y+Math.max(-0.4,Math.min(0.6,bk*0.35))); path.push(y); seen++; }
-    if (window.__ridgeDbg) console.log('DBG ridge', w0, dir, 'c', c, 'D', D.toFixed(1), 'es', es.toFixed(1), 'followed', seen, 'of', N-i); if (seen < 50) continue; any=true;
+    if (seen < 50) continue; any=true;
     for (let t=0;t<path.length;t++){ const q=at(i-3+t); if (path[t] < Yk[q]){ Yk[q]=path[t]; weak[q]=1; } }
     for (let q=Math.max(0,i-60);q<i;q++) weak[at(q)]=1;
     for (;j<N;j++){ const q=at(j); y+=0.12; if (y >= Yk[q]) break; Yk[q]=y; weak[q]=1; }   /* gone: ease down */
@@ -867,7 +866,6 @@ function cleanOldSky(cv, base, sky, p){
       const uu=Math.max(0,Math.min(NB-1.001,x/w*NB-0.5)), kk=uu|0, RR=refs[Math.min(hit,H-1)], ra=RR[kk], rb=RR[Math.min(NB-1,kk+1)]; if (ra>=0 && rb>=0 && Math.abs(ra*(1-uu+kk)+rb*(uu-kk)-r) >= 7) drift++;
       const stop=soft[g] ? Math.min(hit,Math.floor(SK[x])-2) : hit;
       todo.push([x,stop,D]); }
-    if (window.__ridgeDbg) console.log('DBG drift', p.name, drift, todo.length);
     /* only under cloud: in a clear sky the row average is right, and city towers are left alone */
     if (drift > 0.12*todo.length) for (const [x,stop,D] of todo) for (let y=0;y<stop;y++){ const v=Math.max(0,Math.min(1,(14-D[y])/6)); if (v > K[y*w+x]) K[y*w+x]=v; } }
   const Kb=gaussBlur(K,w,H,(SK?0.5:1.2)*w/3000+0.3);
