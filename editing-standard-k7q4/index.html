@@ -121,6 +121,8 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
 @media (max-width:760px){.scform{grid-template-columns:minmax(0,1fr)}.scform .scdrop{min-height:170px}nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:10px 16px}nav a{flex:none}}@media (max-width:520px){.ba.three{grid-template-columns:1fr}}
 .callout.std{margin-top:40px}.std h2{margin:0 0 10px}
 .std p{margin:0 0 10px}.std h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin:16px 0 6px;opacity:.75}.std ol{margin:0;padding-left:24px}.std li{margin:6px 0}.std .lock{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:13px;padding:5px 10px;border-radius:999px}.std .end{margin:16px 0 0;padding-top:12px;border-top:1px solid rgba(128,128,128,.3)}
+.scr-cmp{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:12px}.scr-cmp img{width:100%;border-radius:10px;display:block;cursor:zoom-in}
+.grid.four{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
 </style>
 </head>
 <body>
@@ -157,20 +159,19 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
 
   <section id="selfcheck">
   <h2>Web checker</h2>
-  <p class="sub lead">Step 6 of every job. Drop in the finished photos and get a report in a minute or two: a score, which photos to fix and why, and any duplicates.</p>
+  <p class="sub lead">Step 6 of every job. Drop in the finished photos and get a report in a minute or two: which photos to fix and why, and any duplicates. It works for white, dark and colourful houses, because it checks the whites and blacks in each house.</p>
   <div class="card sc">
     <div class="scform">
       <div class="scleft">
         <label class="lbl" for="scJob">Job address</label>
         <input id="scJob" type="text" placeholder="Street and suburb" autocomplete="off">
-        <label class="opt"><input id="scEmpty" type="checkbox"><span><b>Empty house</b>No furniture, mostly white rooms</span></label>
         <label class="opt"><input id="scTwi" type="checkbox"><span><b>Twilight shoot</b>House lights on. Leave off for day jobs</span></label>
       </div>
-      <div id="scDrop" class="scdrop" role="button" tabindex="0" aria-label="Choose photos to check"><b>Drop the whole job here</b><span>or tap to choose the finished JPGs</span><span>Add the matching .ARW raws to check colour too</span><em>Photos stay on your computer. Nothing is uploaded.</em></div>
+      <div id="scDrop" class="scdrop" role="button" tabindex="0" aria-label="Choose photos to check"><b>Drop the whole job here</b><span>or tap to choose the finished JPGs</span><span>Add the matching .ARW raws to see your colours beside the raw</span><em>Photos stay on your computer. Nothing is uploaded.</em></div>
     </div>
     <input id="scInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
     <div id="scOut" aria-live="polite"></div>
-    <p class="schelp"><b>Fix every photo it flags,</b> or tell us why the flag is wrong. The checker is a second look. It can't see everything, so a high score does not replace your eyes and the reference photos.</p>
+    <p class="schelp"><b>Fix every photo it flags,</b> or tell us why the flag is wrong. The checker is a second look. It can't tell if a colour is wrong, so compare each room with its raw. A high score does not replace your eyes and the reference photos.</p>
   </div>
   </section>
 
@@ -218,6 +219,7 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
   <p class="sub lead">The mistakes we send back most often. Tap a photo to see it larger.</p>
   <div class="ex trio"><div class="ba three"><figure><img loading="lazy" src="img/sop/dull.jpg" alt="Too dull"><figcaption class="no">Too dull</figcaption></figure><figure><img loading="lazy" src="img/sop/right.jpg" alt="Right brightness"><figcaption class="yes">Right</figcaption></figure><figure><img loading="lazy" src="img/sop/blown.jpg" alt="Too bright"><figcaption class="no">Too bright</figcaption></figure></div><div class="t"><h3>Brightness: in between</h3><p class="why">Left, the whites look grey. Right, the walls and benchtop lose their detail. The middle one is what we want. The left and right photos were made as a demonstration.</p></div></div>
   <div class="grid wide">
+    <div class="ex"><div class="ba"><figure><img loading="lazy" src="img/sop/bath-before.jpg" alt="Wrong: White bathroom, not grey"><figcaption class="no">Wrong</figcaption></figure><figure><img loading="lazy" src="img/sop/bath-after.jpg" alt="Right: White bathroom, not grey"><figcaption class="yes">Right</figcaption></figure></div><div class="t"><h3>White bathroom, not grey</h3><p class="why">The first edit left the tiles, walls and vanity grey. The new edit is clean white, and you can still see the tile lines.</p></div></div>
     <div class="ex"><div class="ba"><figure><img loading="lazy" src="img/sop/whites-before.jpg" alt="Wrong: Clean whites, real wall colour"><figcaption class="no">Wrong</figcaption></figure><figure><img loading="lazy" src="img/sop/whites-after.jpg" alt="Right: Clean whites, real wall colour"><figcaption class="yes">Right</figcaption></figure></div><div class="t"><h3>Clean whites, real wall colour</h3><p class="why">The ceiling and robe doors are white, so they should look white. The walls really are grey, so they stay grey.</p></div></div>
     <div class="ex"><div class="ba"><figure><img loading="lazy" src="img/sop/colour-before.jpg" alt="Wrong: Taupe, not pink"><figcaption class="no">Wrong</figcaption></figure><figure><img loading="lazy" src="img/sop/colour-after.jpg" alt="Right: Taupe, not pink"><figcaption class="yes">Right</figcaption></figure></div><div class="t"><h3>Taupe, not pink</h3><p class="why">The vanity turned pink in the edit. Check single items against the raw, next to something white.</p></div></div>
     <div class="ex"><div class="ba"><figure><img loading="lazy" src="img/sop/timber-before.jpg" alt="Wrong: Timber floor not red"><figcaption class="no">Wrong</figcaption></figure><figure><img loading="lazy" src="img/sop/timber-after.jpg" alt="Right: Timber floor not red"><figcaption class="yes">Real floor (raw)</figcaption></figure></div><div class="t"><h3>Timber floor not red</h3><p class="why">The edit pushed the floor to dark red. The raw shows it is orange-brown. Match the floor colour only, not the bright walls in the raw.</p></div></div>
@@ -229,34 +231,57 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
   <div class="grid">
     <div class="ex"><img loading="lazy" src="img/sop/look-kitchen.jpg" alt="Main reference, Kitchen"><div class="t"><span class="tag good">Main reference</span><div class="meta">Kitchen</div><p class="why">Whites clean, benchtop still shows detail.</p></div></div>
     <div class="ex"><img loading="lazy" src="img/sop/look-kitchen-2.jpg" alt="Main reference, Kitchen"><div class="t"><span class="tag good">Main reference</span><div class="meta">Kitchen</div><p class="why">Same brightness and colour as the photo before it.</p></div></div>
-    <div class="ex"><img loading="lazy" src="img/sop/look-living.jpg" alt="Main reference, Living"><div class="t"><span class="tag good">Main reference</span><div class="meta">Living</div><p class="why">Bright room, dark furniture still has detail.</p></div></div>
+    <div class="ex"><img loading="lazy" src="img/sop/look-living-room.jpg" alt="Main reference, Living"><div class="t"><span class="tag good">Main reference</span><div class="meta">Living</div><p class="why">Not too bright. Red chairs keep their deep colour, and the garden shows through the windows.</p></div></div>
     <div class="ex"><img loading="lazy" src="img/sop/look-bedroom.jpg" alt="Main reference, Bedroom"><div class="t"><span class="tag good">Main reference</span><div class="meta">Bedroom</div><p class="why">Real colours in the bed and rug. Nothing pushed.</p></div></div>
     <div class="ex"><img loading="lazy" src="img/sop/look-bathroom.jpg" alt="Main reference, Bathroom"><div class="t"><span class="tag good">Main reference</span><div class="meta">Bathroom</div><p class="why">White room, bright but not blown.</p></div></div>
     <div class="ex"><img loading="lazy" src="img/sop/look-ensuite.jpg" alt="Main reference, Bathroom"><div class="t"><span class="tag good">Main reference</span><div class="meta">Bathroom</div><p class="why">Clean tiles with no colour tint.</p></div></div>
     <div class="ex"><img loading="lazy" src="img/sop/look-garden.jpg" alt="Main reference, Garden"><div class="t"><span class="tag good">Main reference</span><div class="meta">Garden</div><p class="why">Natural greens, soft sky, real shadows.</p></div></div>
   </div>
 
-  <h3 class="h3">18 more photos to match</h3>
+  <h3 class="h3">Every house is different</h3>
+  <p class="sub lead">Keep each house's own colours and brightness. Do not make a timber house look like a white one. Match the type of house you are editing.</p>
+  <h3 class="h3">House with dark timber floors</h3>
+  <p class="sub lead">Strong floor colour, clean white ceilings. These rooms look darker than a white house, and that is right.</p>
+  <div class="grid four">
+    <div class="ex"><img loading="lazy" src="img/sop/house-timber-dining.jpg" alt="Dining"><div class="t"><span class="tag good">Match this</span><div class="meta">Dining</div><p class="why">Floor stays deep brown with the grain showing. Pale table stays pale.</p></div></div>
+    <div class="ex"><img loading="lazy" src="img/sop/house-timber-kitchen.jpg" alt="Kitchen and dining"><div class="t"><span class="tag good">Match this</span><div class="meta">Kitchen and dining</div><p class="why">Ceiling clean white, tan wall and cabinets keep their colour.</p></div></div>
+    <div class="ex"><img loading="lazy" src="img/sop/house-timber-entry.jpg" alt="Entry"><div class="t"><span class="tag good">Match this</span><div class="meta">Entry</div><p class="why">Tan wall stays tan. White art and lamps stay white.</p></div></div>
+    <div class="ex"><img loading="lazy" src="img/sop/house-timber-bedroom.jpg" alt="Bedroom"><div class="t"><span class="tag good">Match this</span><div class="meta">Bedroom</div><p class="why">Warm white walls, clear window view, white bedding with detail.</p></div></div>
+  </div>
+  <h3 class="h3">White, empty house</h3>
+  <p class="sub lead">Very bright, and that is right too. You can still see every edge, door and cabinet line.</p>
+  <div class="grid four">
+    <div class="ex"><img loading="lazy" src="img/sop/house-white-kitchen.jpg" alt="Kitchen"><div class="t"><span class="tag good">Match this</span><div class="meta">Kitchen</div><p class="why">White on white with every line showing. Splashback stays grey.</p></div></div>
+    <div class="ex"><img loading="lazy" src="img/sop/house-white-living.jpg" alt="Kitchen and living"><div class="t"><span class="tag good">Match this</span><div class="meta">Kitchen and living</div><p class="why">Pale timber floor stays brown, not pink or bleached.</p></div></div>
+    <div class="ex"><img loading="lazy" src="img/sop/house-white-bath.jpg" alt="Bathroom"><div class="t"><span class="tag good">Match this</span><div class="meta">Bathroom</div><p class="why">Warm timber, beige tiles, clean white bath.</p></div></div>
+    <div class="ex"><img loading="lazy" src="img/sop/house-white-ensuite.jpg" alt="Bathroom"><div class="t"><span class="tag good">Match this</span><div class="meta">Bathroom</div><p class="why">Black frames really black. Soft light, no glare.</p></div></div>
+  </div>
+  <h3 class="h3">House with grey walls</h3>
+  <p class="sub lead">The walls really are grey, so keep them grey. The ceilings, doors and trims are white.</p>
+  <div class="grid four">
+    <div class="ex"><img loading="lazy" src="img/sop/house-grey-kitchen.jpg" alt="Kitchen"><div class="t"><span class="tag good">Match this</span><div class="meta">Kitchen</div><p class="why">Black tiles keep their shine and detail. Timber natural.</p></div></div>
+    <div class="ex"><img loading="lazy" src="img/sop/house-grey-island.jpg" alt="Kitchen"><div class="t"><span class="tag good">Match this</span><div class="meta">Kitchen</div><p class="why">Grey walls beside a white door: both are true.</p></div></div>
+    <div class="ex"><img loading="lazy" src="img/sop/house-grey-dining.jpg" alt="Dining"><div class="t"><span class="tag good">Match this</span><div class="meta">Dining</div><p class="why">Timber table is golden, not orange. Floor tiles neutral.</p></div></div>
+    <div class="ex"><img loading="lazy" src="img/sop/house-grey-front.jpg" alt="Front"><div class="t"><span class="tag good">Match this</span><div class="meta">Front</div><p class="why">Soft sky, natural greens, roof its real grey.</p></div></div>
+  </div>
+
+  <h3 class="h3">14 more photos to match</h3>
   <p class="sub lead">Other houses and room types. Each one was checked against its raw.</p>
   <div class="grid" id="refGrid">
-    <div class="ex"><img loading="lazy" src="img/ref/01.jpg" alt="Reference 1, Front"><div class="t"><span class="tag good">Match this</span><div class="meta">1 &middot; Front</div><p class="why">Pale sky with a few soft clouds. White render stays white, lawn natural, verticals straight.</p></div></div>
-    <div class="ex"><img loading="lazy" src="img/ref/02.jpg" alt="Reference 2, Front"><div class="t"><span class="tag good">Match this</span><div class="meta">2 &middot; Front</div><p class="why">Three-quarter front. Same sky and colour as photo 1.</p></div></div>
-    <div class="ex"><img loading="lazy" src="img/ref/03.jpg" alt="Reference 3, Alfresco"><div class="t"><span class="tag good">Match this</span><div class="meta">3 &middot; Alfresco</div><p class="why">Shadows kept. Limestone and paving their real colour. No HDR look.</p></div></div>
-    <div class="ex"><img loading="lazy" src="img/ref/04.jpg" alt="Reference 4, Living"><div class="t"><span class="tag good">Match this</span><div class="meta">4 &middot; Living</div><p class="why">Bright but not hazy. Cream walls stay cream, carpet keeps its grey, tables stay black.</p></div></div>
-    <div class="ex"><img loading="lazy" src="img/ref/05.jpg" alt="Reference 5, Living"><div class="t"><span class="tag good">Match this</span><div class="meta">5 &middot; Living</div><p class="why">Window view pulled and natural. Soft shadows under the sofas kept. TV stays black.</p></div></div>
-    <div class="ex"><img loading="lazy" src="img/ref/06.jpg" alt="Reference 6, Living"><div class="t"><span class="tag good">Match this</span><div class="meta">6 &middot; Living</div><p class="why">Wall colour true, timber floor depth kept, real blacks in the cushions.</p></div></div>
-    <div class="ex"><img loading="lazy" src="img/ref/07.jpg" alt="Reference 7, Living to kitchen"><div class="t"><span class="tag good">Match this</span><div class="meta">7 &middot; Living to kitchen</div><p class="why">Deep room even from front to back. Feature wall and stone fireplace true to colour.</p></div></div>
-    <div class="ex"><img loading="lazy" src="img/ref/08.jpg" alt="Reference 8, Living"><div class="t"><span class="tag good">Match this</span><div class="meta">8 &middot; Living</div><p class="why">Timber floor keeps its warm brown. Not bleached, not orange.</p></div></div>
-    <div class="ex"><img loading="lazy" src="img/ref/09.jpg" alt="Reference 9, Kitchen"><div class="t"><span class="tag good">Match this</span><div class="meta">9 &middot; Kitchen</div><p class="why">Dark cabinets stay dark. Cream walls stay cream. White benchtop clean.</p></div></div>
-    <div class="ex"><img loading="lazy" src="img/ref/10.jpg" alt="Reference 10, Kitchen"><div class="t"><span class="tag good">Match this</span><div class="meta">10 &middot; Kitchen</div><p class="why">Steel appliances neutral, not blue. Window view natural.</p></div></div>
-    <div class="ex"><img loading="lazy" src="img/ref/11.jpg" alt="Reference 11, Kitchen"><div class="t"><span class="tag good">Match this</span><div class="meta">11 &middot; Kitchen</div><p class="why">White kitchen bright without glare. Pendants and stools stay black.</p></div></div>
-    <div class="ex"><img loading="lazy" src="img/ref/12.jpg" alt="Reference 12, Dining"><div class="t"><span class="tag good">Match this</span><div class="meta">12 &middot; Dining</div><p class="why">Timber table true. Same brightness and colour as the kitchen photos.</p></div></div>
-    <div class="ex"><img loading="lazy" src="img/ref/13.jpg" alt="Reference 13, Main bedroom"><div class="t"><span class="tag good">Match this</span><div class="meta">13 &middot; Main bedroom</div><p class="why">Green bedhead keeps its colour. Lamps warm. Cream walls stay cream.</p></div></div>
-    <div class="ex"><img loading="lazy" src="img/ref/14.jpg" alt="Reference 14, Bedroom"><div class="t"><span class="tag good">Match this</span><div class="meta">14 &middot; Bedroom</div><p class="why">Window view pulled, curtains true navy, timber bed rich not orange.</p></div></div>
-    <div class="ex"><img loading="lazy" src="img/ref/15.jpg" alt="Reference 15, Bedroom"><div class="t"><span class="tag good">Match this</span><div class="meta">15 &middot; Bedroom</div><p class="why">Carpet true beige. Shutters crisp. Bedspread colour accurate.</p></div></div>
-    <div class="ex"><img loading="lazy" src="img/ref/16.jpg" alt="Reference 16, Kids room"><div class="t"><span class="tag good">Match this</span><div class="meta">16 &middot; Kids room</div><p class="why">Bright and clean with the colour in the decor kept.</p></div></div>
-    <div class="ex"><img loading="lazy" src="img/ref/17.jpg" alt="Reference 17, Bathroom"><div class="t"><span class="tag good">Match this</span><div class="meta">17 &middot; Bathroom</div><p class="why">Tiles and pattern true. Whites bright but with detail.</p></div></div>
-    <div class="ex"><img loading="lazy" src="img/ref/18.jpg" alt="Reference 18, Ensuite"><div class="t"><span class="tag good">Match this</span><div class="meta">18 &middot; Ensuite</div><p class="why">White bathroom bright but not blown. Grey wall stays grey.</p></div></div>
+    <div class="ex"><img loading="lazy" src="img/ref/04.jpg" alt="Reference 1, Living"><div class="t"><span class="tag good">Match this</span><div class="meta">1 &middot; Living</div><p class="why">Bright but not hazy. Cream walls stay cream, carpet keeps its grey, tables stay black.</p></div></div>
+    <div class="ex"><img loading="lazy" src="img/ref/05.jpg" alt="Reference 2, Living"><div class="t"><span class="tag good">Match this</span><div class="meta">2 &middot; Living</div><p class="why">Window view pulled and natural. Soft shadows under the sofas kept. TV stays black.</p></div></div>
+    <div class="ex"><img loading="lazy" src="img/ref/06.jpg" alt="Reference 3, Living"><div class="t"><span class="tag good">Match this</span><div class="meta">3 &middot; Living</div><p class="why">Wall colour true, timber floor depth kept, real blacks in the cushions.</p></div></div>
+    <div class="ex"><img loading="lazy" src="img/ref/07.jpg" alt="Reference 4, Living to kitchen"><div class="t"><span class="tag good">Match this</span><div class="meta">4 &middot; Living to kitchen</div><p class="why">Deep room even from front to back. Feature wall and stone fireplace true to colour.</p></div></div>
+    <div class="ex"><img loading="lazy" src="img/ref/08.jpg" alt="Reference 5, Living"><div class="t"><span class="tag good">Match this</span><div class="meta">5 &middot; Living</div><p class="why">Timber floor keeps its warm brown. Not bleached, not orange.</p></div></div>
+    <div class="ex"><img loading="lazy" src="img/ref/09.jpg" alt="Reference 6, Kitchen"><div class="t"><span class="tag good">Match this</span><div class="meta">6 &middot; Kitchen</div><p class="why">Dark cabinets stay dark. Cream walls stay cream. White benchtop clean.</p></div></div>
+    <div class="ex"><img loading="lazy" src="img/ref/11.jpg" alt="Reference 7, Kitchen"><div class="t"><span class="tag good">Match this</span><div class="meta">7 &middot; Kitchen</div><p class="why">White kitchen bright without glare. Pendants and stools stay black.</p></div></div>
+    <div class="ex"><img loading="lazy" src="img/ref/12.jpg" alt="Reference 8, Dining"><div class="t"><span class="tag good">Match this</span><div class="meta">8 &middot; Dining</div><p class="why">Timber table true. Same brightness and colour as the kitchen photos.</p></div></div>
+    <div class="ex"><img loading="lazy" src="img/ref/13.jpg" alt="Reference 9, Main bedroom"><div class="t"><span class="tag good">Match this</span><div class="meta">9 &middot; Main bedroom</div><p class="why">Green bedhead keeps its colour. Lamps warm. Cream walls stay cream.</p></div></div>
+    <div class="ex"><img loading="lazy" src="img/ref/14.jpg" alt="Reference 10, Bedroom"><div class="t"><span class="tag good">Match this</span><div class="meta">10 &middot; Bedroom</div><p class="why">Window view pulled, curtains true navy, timber bed rich not orange.</p></div></div>
+    <div class="ex"><img loading="lazy" src="img/ref/15.jpg" alt="Reference 11, Bedroom"><div class="t"><span class="tag good">Match this</span><div class="meta">11 &middot; Bedroom</div><p class="why">Carpet true beige. Shutters crisp. Bedspread colour accurate.</p></div></div>
+    <div class="ex"><img loading="lazy" src="img/ref/16.jpg" alt="Reference 12, Kids room"><div class="t"><span class="tag good">Match this</span><div class="meta">12 &middot; Kids room</div><p class="why">Bright and clean with the colour in the decor kept.</p></div></div>
+    <div class="ex"><img loading="lazy" src="img/ref/17.jpg" alt="Reference 13, Bathroom"><div class="t"><span class="tag good">Match this</span><div class="meta">13 &middot; Bathroom</div><p class="why">Tiles and pattern true. Whites bright but with detail.</p></div></div>
+    <div class="ex"><img loading="lazy" src="img/ref/18.jpg" alt="Reference 14, Ensuite"><div class="t"><span class="tag good">Match this</span><div class="meta">14 &middot; Ensuite</div><p class="why">White bathroom bright but not blown. Grey wall stays grey.</p></div></div>
   </div>
 
   <h2 id="tools">Editor tools</h2>
@@ -340,8 +365,8 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
 </div>
 <div id="lb"><img alt=""></div>
 
-<script src="data.js?v=17"></script>
-<script src="selfcheck.js?v=24" defer></script>
+<script src="data.js?v=18"></script>
+<script src="selfcheck.js?v=25" defer></script>
 <script>
 (function(){
   var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})};
@@ -367,7 +392,7 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
       '<div class="notes">'+(r.notes||[]).map(function(n){return '<div class="note"><img loading="lazy" src="'+esc(n.img)+'" alt="'+esc(n.file)+'"><p><span class="tag '+n.kind+'">'+(n.kind=="good"?"Good":"Fix")+'</span> <span class="meta">'+esc(n.file)+'</span><br>'+esc(n.text)+'</p></div>'}).join("")+'</div>'+
       ((r.drop&&r.drop.length)?'<div class="drop"><b>Don\'t deliver (duplicates):</b> '+r.drop.map(esc).join(", ")+'</div>':'')+'</details>'}).join("");
   var lb=document.getElementById("lb"),li=lb.querySelector("img");
-  document.addEventListener("click",function(ev){var t=ev.target;if(t.tagName=="IMG"&&t.closest(".ex,.rev .note")){li.src=t.src;lb.classList.add("on")}});
+  document.addEventListener("click",function(ev){var t=ev.target;if(t.tagName=="IMG"&&t.closest(".ex,.rev .note,.scr-cmp")){li.src=t.src;lb.classList.add("on")}});
   lb.addEventListener("click",function(){lb.classList.remove("on")});
   document.addEventListener("keydown",function(ev){if(ev.key=="Escape")lb.classList.remove("on")});
 })();
