@@ -1,0 +1,94 @@
+/* Turns the measurements from photo-engine.js into numbered problem areas. Every limit is in LIM. */
+(function (root) {
+  "use strict";
+  var LIM = { sharpRatio: 4.2, sharpFd: 3.2, crunchFd: 9.5, crunchRatio: 1.9, turn: 4.5, fadeC: 0.66, neon: 70, fade: 8, dark: 18, minTiles: 5, minSharp: 12, minColour: 4, minDark: 9, minQuality: 11 };
+  function hyp(a, b) { return Math.sqrt(a * a + b * b); }
+  function groups(T, gx, gy, key, min, loose) { /* connected tiles with the same key */
+    var seen = new Uint8Array(T.length), out = [];
+    for (var i = 0; i < T.length; i++) { if (seen[i] || !key[i]) continue; var st = [i], g = []; seen[i] = 1;
+      while (st.length) { var q = st.pop(), t = T[q]; g.push(q); for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) { var x = t.x + dx, y = t.y + dy, p = y * gx + x; if (x < 0 || y < 0 || x >= gx || y >= gy || seen[p] || key[p] !== key[i]) continue; seen[p] = 1; st.push(p); } }
+      if (g.length >= min) out.push({ k: key[i], t: g }); }
+    return out; }
+  function box(T, g) { var xs = g.map(function (i) { return T[i].x; }).sort(function (a, b) { return a - b; }), ys = g.map(function (i) { return T[i].y; }).sort(function (a, b) { return a - b; }), c = Math.floor(g.length * 0.06), e = g.length - 1 - c; return [xs[c], ys[c], xs[e] + 1, ys[e] + 1]; }
+  function mean(T, g, k) { var s = 0; g.forEach(function (i) { s += T[i][k]; }); return s / g.length; }
+  function hue(a, b) { var h = Math.atan2(b, a) * 57.2958; return h < 0 ? h + 360 : h; }
+  function name(L, a, b) { var C = hyp(a, b), h = hue(a, b); if (C < 5) return L < 25 ? "black" : L < 45 ? "charcoal" : L < 78 ? "grey" : "white"; if (h < 20 || h >= 345) return L > 55 ? "pink" : "red"; if (h < 42) return C > 28 ? "red" : "red-brown"; if (h < 78) return C > 38 && L > 45 ? "orange" : L > 65 ? "warm beige" : "warm brown"; if (h < 105) return L > 70 && C < 22 ? "cream" : "tan"; if (h < 190) return "green"; if (h < 285) return "blue"; return "purple"; }
+  function words(o) {
+    /* bracketed camera shots can have their own colour cast, so colour is always a question, never a fault */
+    var was = o.from ? " The camera shot looks " + o.from + " here, but its colour can be off." : "", white = " Check it next to something white.";
+    switch (o.kind) {
+      case "sharp": return "Too sharp and gritty. Make it smoother.";
+      case "allsharp": return "Whole photo too sharp. Take off the extra sharpening and clarity.";
+      case "tint": return "Whites look " + o.tint + ". Check them next to something you know is white.";
+      case "leaves": return "Leaves too sharp and crunchy. Make them softer.";
+      case "added": return "May have extra colour: it looks " + o.now + "." + was + white;
+      case "pink": return "May be too pink." + was + white;
+      case "orange": return "May be too red or orange." + was + white;
+      case "faded": return "Colour may be washed out." + was + white;
+      case "pale": return "May be too pale. Compare how dark it is in the camera shot.";
+      case "neon": return "Green too strong. Tone it down.";
+      case "dark": return "Too dark, almost black. Lighten it until detail shows.";
+      case "vieworange": return "View outside may be too orange. Make it natural.";
+      case "viewdark": return "View outside may be too dark. Lighten it a little.";
+      case "viewblown": return "Window blown out to pure white. Bring the brightness down.";
+      case "lean": return o.conv ? "Walls lean in or out by about " + o.deg.toFixed(1) + " degrees. Make them straight." : "Photo leans by about " + o.deg.toFixed(1) + " degrees. Make the walls straight.";
+    } return ""; }
+  function judge(m, lean) {
+    var T = m.T, gx = m.gx, gy = m.gy, out = [], n = T.length, i;
+    var q = m.reg ? m.reg.n * m.reg.share : 0, hasRaw = q >= LIM.minQuality, inside = hasRaw ? (m.neutral || 0) > 0.25 : m.kind === "INT";
+    var win = new Uint8Array(n); if (hasRaw) for (i = 0; i < n; i++) { var t = T[i]; if (t.rL != null && (t.rclip > 0.12 || t.rL > 93)) win[i] = 1; }
+    var near = new Uint8Array(n); for (i = 0; i < n; i++) for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) { var x = T[i].x + dx, y = T[i].y + dy; if (x >= 0 && y >= 0 && x < gx && y < gy && win[y * gx + x]) near[i] = 1; }
+    /* what this photo does overall to colour and brightness, so only the odd areas out are marked */
+    var sa = [], sb = [], ss = [], sl = []; if (hasRaw) T.forEach(function (t, i) { if (t.rL == null || near[i] || t.L < 12 || t.L > 90 || t.rL < 10 || t.rL > 90) return; var R = hyp(t.ra, t.rb); if (R < 12) { sa.push(t.a - t.ra); sb.push(t.b - t.rb); } if (R > 10) ss.push(hyp(t.a, t.b) / R); sl.push(t.L - t.rL); });
+    function md(a, d, min) { if (a.length < (min || 15)) return d; a.sort(function (x, y) { return x - y; }); return a[a.length >> 1]; }
+    var ga = inside ? 0 : md(sa, 0), gb = inside ? 0 : md(sb, 0), gs = Math.max(0.85, Math.min(1.35, md(ss, 1))), gl = Math.max(-3, Math.min(6, md(sl, 0)));
+    /* rule from the studio: yellow lamps and window light can tint the camera shot. If white or grey things nearby carry the same tint, take it off first */
+    var dr = [], cn = []; if (hasRaw) T.forEach(function (t) { if (t.rL != null && t.rclip < 0.05 && t.clip < 0.05 && hyp(t.a, t.b) < 5 && t.L > 25 && t.rL > 15 && t.rL < 97) cn.push(t); });
+    T.forEach(function (t, i) { var w = 0.15, x = 0, y = 0; if (inside) cn.forEach(function (c) { var d = (c.x - t.x) * (c.x - t.x) + (c.y - t.y) * (c.y - t.y); if (d > 64 || Math.abs(c.L - t.L) > 60) return; var k = Math.exp(-d / 14); w += k; x += k * (c.ra - c.a); y += k * (c.rb - c.b); }); dr[i] = [x / w, y / w]; });
+    var ks = [], kc = [], kd = [], kw = [];
+    for (i = 0; i < n; i++) { t = T[i]; ks[i] = kc[i] = kd[i] = kw[i] = 0; var has = hasRaw && t.rL != null;
+      if (has) { var sr = t.fd / Math.max(0.35, t.rd); if (sr > LIM.sharpRatio && t.fd > LIM.sharpFd && !win[i]) ks[i] = "sharp"; }
+      if (t.fd > LIM.crunchFd && (!has || t.fd / Math.max(0.35, t.rd) > LIM.crunchRatio)) ks[i] = ks[i] || "sharp";
+      if (has && (!near[i] || (!win[i] && t.rclip < 0.01 && t.rL < 75)) && t.L > 10 && t.L < 90 && t.rL > 8 && t.rL < 90 && t.clip < 0.05) {
+        var a1 = t.a - ga, b1 = t.b - gb, ra = t.ra - dr[i][0], rb = t.rb - dr[i][1], C = hyp(a1, b1), R = hyp(ra, rb), hr = hue(ra, rb), hf = hue(a1, b1), dh = ((hf - hr + 540) % 360) - 180, mc = Math.min(C, R), turn = 2 * mc * Math.sin(Math.abs(dh) / 114.6), cool = hr > 185 && hr < 345, dark = t.rL < 62;
+        if (!cool) {
+          if (R < 6 && hyp(t.ra, t.rb) < 7 && C > 7 && dark && hyp(a1 - ra, b1 - rb) > 6 && (inside || t.rL > 25)) kc[i] = "added";
+          else if (mc > 8 && Math.min(turn, 2 * Math.min(C, hyp(t.ra, t.rb)) * Math.sin(Math.abs(((hf - hue(t.ra, t.rb) + 540) % 360) - 180) / 114.6)) > LIM.turn && Math.abs(dh) > (mc > 24 ? 8 : 13)) kc[i] = dh < 0 ? (hf < 60 || hf > 330 ? "pink" : "orange") : (hr < 60 ? "orange" : 0);
+          else if (R > 17 && t.rL < 72 && C / R < gs * LIM.fadeC) kc[i] = "faded";
+          else if (R > 9 && dark && t.L - t.rL > LIM.fade + gl && C / R < gs * 0.95) kc[i] = "pale"; else if (inside && R > 5 && t.rL < 38 && t.L - t.rL > 11 + gl) kc[i] = "pale"; }
+        if (!kc[i] && hf > 95 && hf < 160 && C > LIM.neon && C > R * 1.25) kc[i] = "neon"; }
+      if (t.L < LIM.dark && t.p10 < 7 && (!has || t.rL - t.L > 5)) kd[i] = "dark";
+    }
+    /* what you see through the windows: the raw is burnt out there, so judge the edit on its own */
+    var W = [], wo = [], wb = [], wd = []; if (inside && hasRaw) T.forEach(function (t, i) { if (t.rL == null || t.y < 3 || !(t.rclip > 0.3 || t.rL > 95)) return; W.push(i); var C = hyp(t.a, t.b), h = hue(t.a, t.b); if (C > 14 && h > 30 && h < 82) wo.push(i); if (t.clip > 0.5) wb.push(i); if (t.L < 45) wd.push(i); });
+    function add(kind, g, f) { out.push(Object.assign({ kind: kind, box: box(T, g.t), n: g.t.length, L: mean(T, g.t, "L"), a: mean(T, g.t, "a"), b: mean(T, g.t, "b") }, f || {})); }
+    groups(T, gx, gy, ks, LIM.minSharp).forEach(function (g) { add(g.k, g, { fd: mean(T, g.t, "fd"), rd: hasRaw ? mean(T, g.t, "rd") : 0 }); });
+    groups(T, gx, gy, kc, LIM.minColour).forEach(function (g) { add(g.k, g, { rL: mean(T, g.t, "rL"), ra: mean(T, g.t, "ra"), rb: mean(T, g.t, "rb") }); });
+    groups(T, gx, gy, kd, LIM.minDark).forEach(function (g) { add("dark", g); });
+    if (wo.length >= 9 && wo.length > W.length * 0.18) add("vieworange", { t: wo });
+    if (wb.length >= 8 && wb.length > W.length * 0.35) add("viewblown", { t: wb });
+    if (wd.length >= 9 && wd.length > W.length * 0.25) add("viewdark", { t: wd });
+    if (!inside) { var lv = [], gn = 0, tot = 0; T.forEach(function (t, i) { var C = hyp(t.a, t.b), h = hue(t.a, t.b); if (t.clip > 0.1) return; tot++; if (C > 12 && h > 85 && h < 150 && t.L > 12) gn++; if (t.fd > 6) lv.push(i); });
+      var sh = tot ? lv.length / tot : 0; if (gn >= 60 && sh > 0.36) { add("leaves", { t: lv }); out[out.length - 1].share = sh; } }
+    /* the whole photo pushed too sharp, judged on the photo as one (real sets measure 1.5 to 3.5) */
+    if (hasRaw && !inside) { var sr0 = []; T.forEach(function (t) { if (t.rd > 0.6 && t.fd > 1.2 && t.clip < 0.05) sr0.push(t.fd / t.rd); }); if (sr0.length > 40 && md(sr0, 0) >= 4) out.push({ kind: "allsharp", n: 60, box: null }); }
+    /* white ceilings and walls with a tint, judged on the edit alone */
+    if (m.kind === "INT") { var wa = [], wh = []; T.forEach(function (t) { if (t.L > 76 && t.clip < 0.3 && t.y < gy * 0.4 && hyp(t.a, t.b) < 24) { wa.push(t.a); wh.push(t.b); } }); if (wa.length > 25) { var ta = md(wa, 0), tb = md(wh, 0), tn = ta > 5 ? "pink" : ta < -5 ? "green" : tb < -5 ? "blue" : tb > 13 ? "yellow" : ""; if (tn) out.push({ kind: "tint", n: 60, box: null, tint: tn }); } }
+    if (lean) { var z = lean.filter(function (q) { return q && q.sure >= 1.3; }), off = z.filter(function (q) { return Math.abs(q.deg) >= 0.7 && Math.abs(q.deg) < 4.8; });
+      var L0 = lean[0], L2 = lean[2], conv = L0 && L2 && L0.sure >= 1.2 && L2.sure >= 1.2 && L0.deg * L2.deg < 0 && Math.min(Math.abs(L0.deg), Math.abs(L2.deg)) >= 0.7, same = off.length >= 2 && z.every(function (q) { return q.deg * off[0].deg > 0 && Math.abs(q.deg) >= 0.5; });
+      if (conv || same) { var use = conv && !same ? [L0, L2] : z; out.push({ kind: "lean", n: 40, box: null, deg: use.reduce(function (s, q) { return s + Math.abs(q.deg); }, 0) / use.length, conv: conv }); } }
+    out.forEach(function (o) {
+      o.from = o.rL != null ? name(o.rL, o.ra, o.rb) : null; o.now = name(o.L || 0, o.a || 0, o.b || 0); o.t = words(o);
+      /* fix = clear fault. Not fix = look at it, no marks lost. Colour is never a fix (Jason, 31 Dec 2026) */
+      o.fix = o.kind === "sharp" ? o.n >= (inside || !hasRaw ? 30 : 50) : o.kind === "leaves" ? o.share > 0.7 : o.kind === "neon" ? o.n >= 15 : o.kind === "dark" ? o.n >= 25 : o.kind === "allsharp" ? true : o.kind === "lean" ? o.deg >= 0.9 : o.kind === "viewblown" ? o.n >= 14 : false;
+      o.cost = !o.fix ? 0 : o.kind === "sharp" ? (o.n >= 80 ? 1 : 0.5) : o.kind === "viewblown" || o.kind === "allsharp" ? 1 : 0.5; });
+    if (out.some(function (o) { return o.kind === "leaves"; })) out = out.filter(function (o) { return o.kind !== "sharp" || o.fd < 6; });
+    out.forEach(function (o) { if (!o.fix && (o.kind === "sharp" || o.kind === "leaves")) o.t = "May be too sharp. Zoom in to 100% and compare."; if (!o.fix && o.kind === "dark") o.t = "Very dark here. Lighten it if detail is lost."; });
+    out = out.filter(function (o) { return o.kind !== "added" || o.from !== o.now; });
+    /* same fault in several places: keep the two biggest boxes, count it once */
+    var seen = {}; out.sort(function (a, b) { return (b.fix - a.fix) || (b.cost - a.cost) || (b.n - a.n); });
+    out = out.filter(function (o) { var s = seen[o.kind] = (seen[o.kind] || 0) + 1; if (s > 1) { o.cost = 0; o.again = true; } return s <= 2; }).slice(0, 6);
+    return { marks: out, inside: inside, q: q, hasRaw: hasRaw, cost: Math.min(3.5, out.reduce(function (a, o) { return a + o.cost; }, 0)) };
+  }
+  root.PhotoJudge = { judge: judge, LIM: LIM, name: name };
+})(typeof self !== "undefined" ? self : globalThis);
