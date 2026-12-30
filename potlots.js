@@ -4,6 +4,8 @@ const { chromium } = require('playwright'); const fs = require('fs');
   const jobs = JSON.parse(fs.readFileSync(process.argv[2])); const b = await chromium.launch();
   for (const j of jobs) {
     const pg = await (await b.newContext({ viewport: { width: 1400, height: 950 } })).newPage();
+  // 30 Dec (Jason: "blur is too strong"): same softness as the editor's top-downs, 0.28% of the frame width (the /lots page itself uses OW/110)
+  await pg.route(u => u.pathname === '/lots/', async r => { const x = await r.fetch(); const b = await x.text(); if (!b.includes('Math.round(OW/110)')) throw new Error('lots page blur changed: check potlots.js'); await r.fulfill({ response: x, body: b.replace('Math.round(OW/110)', '(OW*.0028).toFixed(1)') }); });
     try {
       await pg.goto('http://127.0.0.1:8766' + j.url, { waitUntil: 'load' });
       await pg.waitForFunction(() => window.__lotsReady === true, null, { timeout: 60000 });
