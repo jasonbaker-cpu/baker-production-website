@@ -1,10 +1,11 @@
 /* Baker Production web checker: runs entirely in the browser. Photos and raws are never uploaded.
+   v19 (31 Dec 2026): pick a property and its raws are already there, saved overnight by workers/raws in the Studio repo.
    v17 (30 Dec 2026): lines every finished photo up with its camera raw, compares them area by area and numbers the problem areas.
    The area checks live in checker/ (engine = measuring, judge = limits and words, raw = reading the .ARW, lean = straight walls).
    Red numbers are clear faults and lower the score. Amber "look at this" boxes never lower it.
    Day photos only for now. The whole-photo checks below (whites, blown areas, blacks, sky, sizes) are from v16. */
 (function () {
-  var VER = "v18 · 31 Dec 2026"; /* bump on every rule change */
+  var VER = "v19 · 31 Dec 2026"; /* bump on every rule change */
   /* v16 (30 Dec 2026): every house is judged by its own whites, blacks and clipping, not by average brightness or colour.
      Average brightness depends on what is in the room: a white empty house and a dark timber house can both be right.
      Tested on 10 real jobs (285 finals) plus copies made 0.35 stop darker, 0.35 and 0.6 stop brighter, and with lifted blacks.
@@ -40,7 +41,7 @@
 
   /* ---- area checks against the raw, done in background workers ---- */
   var BASE = (document.currentScript && document.currentScript.src || "").replace(/[^\/]*$/, "") || "", pool = [], wait = {}, nid = 0, hint = null, hintQ = 0;
-  function worker() { var free = pool.filter(function (p) { return !p.busy; })[0]; if (free) return free; var w = { w: new Worker(BASE + "checker/worker.js?v=8"), busy: false }; w.w.onmessage = function (e) { var f = wait[e.data.id]; delete wait[e.data.id]; w.busy = false; if (f) f(e.data); }; w.w.onerror = function () { w.busy = false; Object.keys(wait).forEach(function (k) { if (wait[k].owner === w) { var f = wait[k]; delete wait[k]; f({ error: "The area check could not start in this browser" }); } }); }; pool.push(w); return w; }
+  function worker() { var free = pool.filter(function (p) { return !p.busy; })[0]; if (free) return free; var w = { w: new Worker(BASE + "checker/worker.js?v=9"), busy: false }; w.w.onmessage = function (e) { var f = wait[e.data.id]; delete wait[e.data.id]; w.busy = false; if (f) f(e.data); }; w.w.onerror = function () { w.busy = false; Object.keys(wait).forEach(function (k) { if (wait[k].owner === w) { var f = wait[k]; delete wait[k]; f({ error: "The area check could not start in this browser" }); } }); }; pool.push(w); return w; }
   function areas(im, W, H, kind, rawFiles, more) {
     return new Promise(function (ok) {
       var c = document.createElement("canvas"); c.width = W; c.height = H; var x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0); var px = x.getImageData(0, 0, W, H).data.buffer; c.width = c.height = 1;
@@ -156,8 +157,34 @@
   }
 
   var numOf = function (n) { var m = n.replace(/\.[^.]+$/, "").match(/(\d{4,6})(?!.*\d{4})/); return m ? m[1] : null; };
+  /* ---- saved raws: type the access code once, pick the property, drop in only the finished photos ---- */
+  var API = window.__scApi || "https://baker-raws.jasonbaker.workers.dev", box = $("scPick"), sel = $("scProp"), codeEl = $("scCode"), pmsg = $("scPickMsg"), saved = null, token = null, WHOLE = $("scDropS") && $("scDropS").textContent;
+  var keep = function (t) { token = t; try { t ? localStorage.setItem("sc-token", t) : localStorage.removeItem("sc-token"); } catch (e) { } };
+  var api = function (path, opt) { opt = opt || {}; if (token) opt.headers = Object.assign({ Authorization: "Bearer " + token }, opt.headers); return fetch(API + path, opt).then(function (r) { return r.json().then(function (j) { if (!r.ok) { var e = new Error(j.error || "Try again."); e.status = r.status; throw e; } return j; }); }); };
+  var dayName = function (d) { return new Date(d + "T12:00:00").toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long" }); };
+  function askCode(m) { keep(null); saved = null; $("scCodeRow").hidden = false; $("scPropRow").hidden = true; pmsg.textContent = m || ""; }
+  function loadJobs() {
+    return api("/jobs").then(function (r) {
+      $("scCodeRow").hidden = true; $("scPropRow").hidden = false; var last = "", h = '<option value="">Pick the property</option>';
+      r.jobs.forEach(function (j) { if (j.day !== last) { h += (last ? "</optgroup>" : "") + '<optgroup label="Shot ' + esc(dayName(j.day)) + '">'; last = j.day; } h += '<option value="' + esc(j.id) + '">' + esc(j.address) + (j.ready < j.total ? " (still loading, " + j.ready + " of " + j.total + ")" : "") + "</option>"; });
+      sel.innerHTML = h + (last ? "</optgroup>" : ""); pmsg.textContent = r.jobs.length ? "" : "No raws saved yet. Drop the raw folder in with the photos.";
+    }).catch(function (e) { if (e.status === 401) askCode(token ? "Type the access code again." : ""); else pmsg.textContent = "The property list did not load. Drop the raw folder in with the photos instead."; });
+  }
+  if (box && window.DecompressionStream) {
+    try { token = localStorage.getItem("sc-token"); } catch (e) { }
+    api("/health").then(function (h) { if (!h.ready) return; box.hidden = false; return token ? loadJobs() : askCode(); }).catch(function () { }); /* not set up or offline: the page works as before */
+    $("scCodeForm").addEventListener("submit", function (ev) { ev.preventDefault(); pmsg.textContent = "Checking the code."; keep(null); api("/login", { method: "POST", body: JSON.stringify({ code: codeEl.value }) }).then(function (r) { keep(r.token); codeEl.value = ""; pmsg.textContent = ""; return loadJobs(); }).catch(function (e) { pmsg.textContent = e.status ? e.message : "No connection. Try again."; }); });
+    sel.addEventListener("change", function () {
+      var id = sel.value; saved = null; $("scDropT").textContent = id ? "Drop the finished photos here" : "Drop the whole job here"; $("scDropS").textContent = id ? "Only the finished JPGs. The raws are already loaded" : WHOLE; jobEl.value = id ? sel.options[sel.selectedIndex].text.replace(/ \(still loading.*/, "") : ""; pmsg.textContent = ""; if (!id) return;
+      saved = { id: id, wait: api("/jobs/" + id).then(function (r) { var m = {}; r.raws.forEach(function (x) { m[+x.n] = { url: API + "/raw/" + id + "/" + x.n, token: token, light: x.light }; }); if (sel.value === id) pmsg.textContent = r.raws.length + " raws ready. Now drop in only the finished photos."; return m; }).catch(function (e) { if (e.status === 401) askCode("Type the access code again."); else if (sel.value === id) pmsg.textContent = "The raws did not load. Pick the property again."; return null; }) };
+    });
+  }
   function run(files) {
-    var raws = {}; Array.prototype.forEach.call(files, function (f) { if (/\.arw$/i.test(f.name)) { var k = numOf(f.name); if (k) raws[+k] = f; } });
+    var list = Array.prototype.slice.call(files); /* the file box empties itself, so keep our own list */
+    if (saved) saved.wait.then(function (m) { if (m) check(list, m); else out.innerHTML = '<p class="vd"><b>The saved raws did not load.</b> Pick the property again, or drop the raw folder in with the photos.</p>'; }); else check(list, {});
+  }
+  function check(files, ready) {
+    var raws = Object.assign({}, ready); Array.prototype.forEach.call(files, function (f) { if (/\.arw$/i.test(f.name)) { var k = numOf(f.name); if (k) raws[+k] = f; } });
     var all = Array.prototype.filter.call(files, function (f) { return /\.(jpe?g|png|webp)$/i.test(f.name) && f.name.charAt(0) !== "."; });
     files = all.filter(function (f) { return !/_(declutter|original)/i.test(f.name); }); /* Baker's own copies */
     if (!files.length) { if (all.length || Object.keys(raws).length) out.innerHTML = '<p class="vd"><b>No finished photos found.</b> Add the finished JPGs together with the raws.</p>'; return; }

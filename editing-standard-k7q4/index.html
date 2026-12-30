@@ -63,7 +63,7 @@ nav a{font-size:13.5px;font-weight:600;text-decoration:none;color:var(--ink);bac
 .rev .note p{margin:6px 0 0;font-size:14px}
 .rev .drop{margin-top:12px;font-size:13.5px;color:var(--muted)}
 .rev .drop b{color:var(--ink)}
-.sc input[type=text]{font:inherit;font-size:16px;width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--sunk);color:var(--ink);margin:4px 0 12px}
+.sc input[type=text],.sc input[type=password]{font:inherit;font-size:16px;width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--sunk);color:var(--ink);margin:4px 0 12px}
 .scdrop{border:2px dashed var(--line);border-radius:16px;padding:28px 16px;text-align:center;cursor:pointer;display:flex;flex-direction:column;gap:4px;background:var(--sunk)}
 .scdrop span{color:var(--muted);font-size:13.5px}
 .scdrop.over{border-color:var(--accent);background:transparent}
@@ -129,6 +129,7 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
 .scr ol.scmarks{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}.scmarks li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}.scmarks i{font-style:normal;font-weight:700;font-size:13px;flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#E5003C;color:#fff}.scmarks .look i{background:#F5A300;color:#1a1a1a}
 .scr .ok{color:var(--good);font-weight:600;margin:10px 0 0}.linkbtn{font:inherit;font-weight:600;font-size:14px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 16px;margin-top:10px;cursor:pointer}
 @media (max-width:640px){.scpics{grid-template-columns:minmax(0,1fr)}}@media print{.scp{break-inside:avoid}}
+.scpick{margin-bottom:14px}.scpick[hidden],.scpick [hidden]{display:none}.scrow{display:flex;gap:8px;align-items:center}.scrow input[type=password]{flex:1;min-width:0;margin:4px 0}.scrow .btn{margin:0;border:0;font-family:inherit;cursor:pointer}.scpick select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);min-height:44px}.scpick .meta{margin:6px 0 0;min-height:1.4em}
 .grid.four{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
 </style>
 </head>
@@ -170,12 +171,17 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
   <div class="card sc">
     <div class="scform">
       <div class="scleft">
+        <div id="scPick" class="scpick" hidden>
+          <form id="scCodeForm"><div id="scCodeRow" hidden><label class="lbl" for="scCode">Access code</label><div class="scrow"><input id="scCode" type="password" autocomplete="current-password" placeholder="From Baker"><button class="btn">Open</button></div></div></form>
+          <div id="scPropRow" hidden><label class="lbl" for="scProp">Property</label><select id="scProp"></select></div>
+          <p id="scPickMsg" class="meta" role="status"></p>
+        </div>
         <label class="lbl" for="scJob">Job address</label>
         <input id="scJob" type="text" placeholder="Street and suburb" autocomplete="off">
         <button type="button" class="linkbtn" id="scDir">Choose a whole folder</button>
         <label class="opt"><input id="scTwi" type="checkbox"><span><b>Twilight photos in this set</b>Not fully checked yet. Leave off for day jobs</span></label>
       </div>
-      <div id="scDrop" class="scdrop" role="button" tabindex="0" aria-label="Choose photos to check"><b>Drop the whole job here</b><span>The finished JPGs and the whole raw folder (.ARW, every bracket), together</span><span>or tap to choose files</span><em>Photos stay on your computer. Nothing is uploaded.</em></div>
+      <div id="scDrop" class="scdrop" role="button" tabindex="0" aria-label="Choose photos to check"><b id="scDropT">Drop the whole job here</b><span id="scDropS">The finished JPGs and the whole raw folder (.ARW, every bracket), together</span><span>or tap to choose files</span><em>Photos stay on your computer. Nothing is uploaded.</em></div>
     </div>
     <input id="scDirIn" type="file" webkitdirectory multiple hidden>
     <input id="scInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
@@ -374,7 +380,7 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
 <div id="lb"><img alt=""></div>
 
 <script src="data.js?v=19"></script>
-<script src="selfcheck.js?v=30" defer></script>
+<script src="selfcheck.js?v=31" defer></script>
 <script>
 (function(){
   var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})};
