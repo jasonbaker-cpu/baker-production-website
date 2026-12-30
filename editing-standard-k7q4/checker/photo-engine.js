@@ -114,5 +114,5 @@
     }
     out.T = T; return out;
   }
-  root.PhotoEngine = { measure: measure, register: register, resize: resize, blur: blur, med: med, lab: lab, LIN: LIN };
+  root.PhotoEngine = { measure: measure, register: register, warp: warp, resize: resize, blur: blur, med: med, lab: lab, LIN: LIN };
 })(typeof self !== "undefined" ? self : globalThis);
