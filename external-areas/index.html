@@ -115,7 +115,7 @@
   <div id="offline" class="offline" style="display:none">No signal — you can still fill it in and press Send. It saves on this phone and sends by itself next time the page is open with signal.</div>
   <header>
     <h1>External Areas</h1>
-    <span class="to">Baker Production · v14</span>
+    <span class="to">Baker Production · v15</span>
   </header>
   <div id="dbxNag" class="card" style="display:none;border-color:#e0b100;background:#fffbea;margin-bottom:14px"></div>
 
@@ -727,7 +727,7 @@
     const d = sentList.find(s => s.url && s.url.indexOf(x.folderId) >= 0);
     return d ? d.videos : null;
   }
-  function handed(x){ return x.dbxSharedAt && Date.now() - Math.max(x.dbxSharedAt, x.sentAt || 0) < 30 * 60000; }
+  function handed(x){ return x.dbxSharedAt && Date.now() - Math.max(x.dbxSharedAt, x.sentAt || 0) < 90 * 60000; }
   async function tidyDbx(){
     let items = []; try { items = await idbAll(); } catch {}
     const nag = [];
@@ -739,7 +739,7 @@
     }
     const box = $("#dbxNag");
     if (!nag.length) { box.style.display = "none"; loadPhone(); return; }
-    box.innerHTML = nag.map((x, i) => `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;${i ? "margin-top:10px" : ""}"><div style="font-size:15px"><b>${esc(x.addr.replace(/,\s*(Australia|AU)$/, ""))}</b><br><small style="color:var(--muted)">${!x.sent ? "Measurements not sent yet — tap Send now and keep this page open" : (handed(x) ? "Saved to Dropbox. Waiting for them to be picked up, up to 10 minutes" : x.dbxFiles.length + " video" + (x.dbxFiles.length === 1 ? "" : "s") + " not in Dropbox yet")}</small></div>${x.sent ? `<button class="btn${handed(x) ? "" : " pri"}" type="button" data-i="${i}">${handed(x) ? "Share again" : "Save to Dropbox"}</button>` : `<button class="btn pri" type="button" data-i="${i}">Send now</button>`}</div>`).join("");
+    box.innerHTML = nag.map((x, i) => `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;${i ? "margin-top:10px" : ""}"><div style="font-size:15px"><b>${esc(x.addr.replace(/,\s*(Australia|AU)$/, ""))}</b><br><small style="color:var(--muted)">${!x.sent ? "Measurements not sent yet — tap Send now and keep this page open" : (handed(x) ? "Saved to Dropbox. Waiting for the hourly check to pick them up" : x.dbxFiles.length + " video" + (x.dbxFiles.length === 1 ? "" : "s") + " not in Dropbox yet")}</small></div>${x.sent ? `<button class="btn${handed(x) ? "" : " pri"}" type="button" data-i="${i}">${handed(x) ? "Share again" : "Save to Dropbox"}</button>` : `<button class="btn pri" type="button" data-i="${i}">Send now</button>`}</div>`).join("");
     box.querySelectorAll("button").forEach(b => b.onclick = () => !nag[+b.dataset.i].sent ? sendNow(nag[+b.dataset.i], b) : showDropbox(nag[+b.dataset.i].addr, nag[+b.dataset.i].dbxFiles, nag[+b.dataset.i]));
     box.style.display = "block"; loadPhone();
   }
