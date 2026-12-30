@@ -1,11 +1,12 @@
 /* Baker Production web checker: runs entirely in the browser. Photos and raws are never uploaded.
+   v20 (31 Dec 2026): checks on a picked property are also sent to Baker, for the team page /photo-checks in Studio.
    v19 (31 Dec 2026): pick a property and its raws are already there, saved overnight by workers/raws in the Studio repo.
    v17 (30 Dec 2026): lines every finished photo up with its camera raw, compares them area by area and numbers the problem areas.
    The area checks live in checker/ (engine = measuring, judge = limits and words, raw = reading the .ARW, lean = straight walls).
    Red numbers are clear faults and lower the score. Amber "look at this" boxes never lower it.
    Day photos only for now. The whole-photo checks below (whites, blown areas, blacks, sky, sizes) are from v16. */
 (function () {
-  var VER = "v19 · 31 Dec 2026"; /* bump on every rule change */
+  var VER = "v20 · 31 Dec 2026"; /* bump on every rule change */
   /* v16 (30 Dec 2026): every house is judged by its own whites, blacks and clipping, not by average brightness or colour.
      Average brightness depends on what is in the room: a white empty house and a dark timber house can both be right.
      Tested on 10 real jobs (285 finals) plus copies made 0.35 stop darker, 0.35 and 0.6 stop brighter, and with lifted blacks.
@@ -158,7 +159,7 @@
 
   var numOf = function (n) { var m = n.replace(/\.[^.]+$/, "").match(/(\d{4,6})(?!.*\d{4})/); return m ? m[1] : null; };
   /* ---- saved raws: type the access code once, pick the property, drop in only the finished photos ---- */
-  var API = window.__scApi || "https://baker-raws.jasonbaker.workers.dev", box = $("scPick"), sel = $("scProp"), codeEl = $("scCode"), pmsg = $("scPickMsg"), saved = null, token = null, WHOLE = $("scDropS") && $("scDropS").textContent;
+  var API = window.__scApi || "https://baker-raws.jasonbaker.workers.dev", box = $("scPick"), sel = $("scProp"), codeEl = $("scCode"), pmsg = $("scPickMsg"), saved = null, token = null, KEEPS = $("scDropE") && $("scDropE").textContent, WHOLE = $("scDropS") && $("scDropS").textContent;
   var keep = function (t) { token = t; try { t ? localStorage.setItem("sc-token", t) : localStorage.removeItem("sc-token"); } catch (e) { } };
   var api = function (path, opt) { opt = opt || {}; if (token) opt.headers = Object.assign({ Authorization: "Bearer " + token }, opt.headers); return fetch(API + path, opt).then(function (r) { return r.json().then(function (j) { if (!r.ok) { var e = new Error(j.error || "Try again."); e.status = r.status; throw e; } return j; }); }); };
   var dayName = function (d) { return new Date(d + "T12:00:00").toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long" }); };
@@ -175,15 +176,24 @@
     api("/health").then(function (h) { if (!h.ready) return; box.hidden = false; return token ? loadJobs() : askCode(); }).catch(function () { }); /* not set up or offline: the page works as before */
     $("scCodeForm").addEventListener("submit", function (ev) { ev.preventDefault(); pmsg.textContent = "Checking the code."; keep(null); api("/login", { method: "POST", body: JSON.stringify({ code: codeEl.value }) }).then(function (r) { keep(r.token); codeEl.value = ""; pmsg.textContent = ""; return loadJobs(); }).catch(function (e) { pmsg.textContent = e.status ? e.message : "No connection. Try again."; }); });
     sel.addEventListener("change", function () {
-      var id = sel.value; saved = null; $("scDropT").textContent = id ? "Drop the finished photos here" : "Drop the whole job here"; $("scDropS").textContent = id ? "Only the finished JPGs. The raws are already loaded" : WHOLE; jobEl.value = id ? sel.options[sel.selectedIndex].text.replace(/ \(still loading.*/, "") : ""; pmsg.textContent = ""; if (!id) return;
+      var id = sel.value; saved = null; $("scDropT").textContent = id ? "Drop the finished photos here" : "Drop the whole job here"; if ($("scDropE")) $("scDropE").textContent = id ? "Baker gets the score and small copies of any marked photos. The full photos stay on your computer." : KEEPS; $("scDropS").textContent = id ? "Only the finished JPGs. The raws are already loaded" : WHOLE; jobEl.value = id ? sel.options[sel.selectedIndex].text.replace(/ \(still loading.*/, "") : ""; pmsg.textContent = ""; if (!id) return;
       saved = { id: id, wait: api("/jobs/" + id).then(function (r) { var m = {}; r.raws.forEach(function (x) { m[+x.n] = { url: API + "/raw/" + id + "/" + x.n, token: token, light: x.light }; }); if (sel.value === id) pmsg.textContent = r.raws.length + " raws ready. Now drop in only the finished photos."; return m; }).catch(function (e) { if (e.status === 401) askCode("Type the access code again."); else if (sel.value === id) pmsg.textContent = "The raws did not load. Pick the property again."; return null; }) };
     });
   }
+  /* a picked property: send the score, the notes and the small numbered copies to Baker, so the team sees them too */
+  function send(id, d) {
+    var el = $("scSent"), tell = function (t) { if (el && el.isConnected) el.textContent = t; };
+    return api("/results/" + id, { method: "POST", body: JSON.stringify(d.result) }).then(function (r) {
+      return d.pics.reduce(function (p, x) { return p.then(function () { return fetch(x.url).then(function (b) { return b.blob(); }).then(function (b) { return api("/results/" + id + "/" + r.run + "/" + x.name, { method: "PUT", body: b }); }); }); }, Promise.resolve());
+    }).then(function () { tell("Sent to Baker Production: the score, the notes and the numbered copies."); }, function (e) {
+      el && el.isConnected && (el.innerHTML = '<span></span> <button type="button" class="linkbtn">Try again</button>', el.firstChild.textContent = e.status === 401 ? "Not sent to Baker. Type the access code again at the top, then run the checker again." : "Not sent to Baker.", el.lastChild.hidden = e.status === 401, el.lastChild.onclick = function () { tell("Sending the result to Baker."); send(id, d); }); });
+  }
   function run(files) {
     var list = Array.prototype.slice.call(files); /* the file box empties itself, so keep our own list */
-    if (saved) saved.wait.then(function (m) { if (m) check(list, m); else out.innerHTML = '<p class="vd"><b>The saved raws did not load.</b> Pick the property again, or drop the raw folder in with the photos.</p>'; }); else check(list, {});
+    var sid = saved && saved.id; if (saved) saved.wait.then(function (m) { if (m) check(list, m, sid); else out.innerHTML = '<p class="vd"><b>The saved raws did not load.</b> Pick the property again, or drop the raw folder in with the photos.</p>'; }); else check(list, {}, null);
   }
-  function check(files, ready) {
+  function check(files, ready, sid) {
+    var STAY = sid ? "Baker gets the score and small copies of any marked photos." : "They stay on your computer.";
     var raws = Object.assign({}, ready); Array.prototype.forEach.call(files, function (f) { if (/\.arw$/i.test(f.name)) { var k = numOf(f.name); if (k) raws[+k] = f; } });
     var all = Array.prototype.filter.call(files, function (f) { return /\.(jpe?g|png|webp)$/i.test(f.name) && f.name.charAt(0) !== "."; });
     files = all.filter(function (f) { return !/_(declutter|original)/i.test(f.name); }); /* Baker's own copies */
@@ -195,19 +205,19 @@
     var res = [], bad = [], i = 0, done = 0, lanes = Math.min(files.length, (navigator.deviceMemory || 8) < 8 ? 1 : Math.max(1, Math.min(3, (navigator.hardwareConcurrency || 2) - 1)));
     hint = null; hintQ = 0;
     var say = function (t) { out.innerHTML = '<p class="meta" role="status">' + t + '</p><div class="scbar"><i style="width:' + Math.round(done / files.length * 100) + '%"></i></div>'; };
-    say("Checking " + files.length + " photos. They stay on your computer.");
+    say("Checking " + files.length + " photos. " + STAY);
     var one = function (k) { return analyse(files[k], near(files[k]), rest(files[k])).then(function (r) { res[k] = r; r.src = k; }, function () { bad.push(files[k].name); }); };
-    var lane = function () { if (i >= files.length) return Promise.resolve(); var k = i++; return one(k).then(function () { done++; say("Checked " + done + " of " + files.length + ". They stay on your computer."); return lane(); }); };
+    var lane = function () { if (i >= files.length) return Promise.resolve(); var k = i++; return one(k).then(function () { done++; say("Checked " + done + " of " + files.length + ". " + STAY); return lane(); }); };
     var ls = []; for (var q = 0; q < lanes; q++) ls.push(lane());
     Promise.all(ls).then(function () {
       /* plain rooms are hard to line up with the raw. Try those again with what the other photos taught us about the lens. */
       var again = hint ? res.filter(function (r) { return r && r.hasRaw && r.cmp && !r.cmp.error && r.cmp.q < 20; }).map(function (r) { return r.src; }) : [];
       return again.reduce(function (p, k) { return p.then(function () { say("Second look at " + esc(files[k].name)); return one(k); }); }, Promise.resolve());
-    }).then(function () { report(res.filter(Boolean), bad); }).catch(function (e) { out.innerHTML = '<p class="vd"><b>The checker stopped.</b> Reload the page and try again with fewer photos. (' + esc(e && e.message || e) + ')</p>'; });
+    }).then(function () { report(res.filter(Boolean), bad, sid); }).catch(function (e) { out.innerHTML = '<p class="vd"><b>The checker stopped.</b> Reload the page and try again with fewer photos. (' + esc(e && e.message || e) + ')</p>'; });
   }
 
   var SHORT = { sharp: "Too sharp and gritty", leaves: "Leaves too sharp", added: "Extra colour", pink: "Pink tint", orange: "Red or orange tint", faded: "Washed out colour", pale: "Pale dark things", neon: "Green too strong", dark: "Too dark", viewblown: "Window blown out", vieworange: "Orange window view", viewdark: "Dark window view", lean: "Walls not straight", strip: "Thin strip on an edge", allsharp: "Whole photo too sharp", tint: "Whites have a tint", sky: "Sky too strong", clip: "Blown out", grey: "Whites look grey", crunch: "Over-sharpened" };
-  function report(rs, bad) {
+  function report(rs, bad, sid) {
     var med = function (a) { a = a.slice().sort(function (x, y) { return x - y; }); return a.length ? a[a.length >> 1] : null; };
     rs.forEach(function (r) { r.f = flags(r); r.marks = r.cmp && r.cmp.judge ? r.cmp.judge.marks : []; r.lined = !!(r.cmp && r.cmp.raw);
       if (r.marks.some(function (m) { return m.fix && (m.kind === "sharp" || m.kind === "leaves"); })) r.f = r.f.filter(function (x) { return x.k !== "crunch"; });
@@ -249,7 +259,7 @@
     var row = function (r) {
       var li = r.marks.map(function (m) { return '<li class="' + (m.fix ? "fix" : "look") + '"><i>' + m.no + "</i><span>" + (m.fix ? "" : "Look: ") + esc(m.t) + "</span></li>"; }).join("") + r.f.filter(function (x) { return x.m; }).map(function (x) { return '<li class="fix"><i>!</i><span>' + esc(x.t) + "</span></li>"; }).join("");
       return '<article class="scp"><header><b>' + esc(base(r)) + '</b><span class="score ' + (r.score >= 9 ? "s-hi" : r.score >= 7.5 ? "s-mid" : "s-lo") + '">' + r.score + '/10</span></header><div class="scpics' + (r.cmp && r.cmp.raw ? "" : " solo") + '"><figure><img src="' + (r.cmp && r.cmp.pic || r.thumb) + '" alt="' + esc(base(r)) + ', your edit with numbered areas"><figcaption>Your edit</figcaption></figure>' + (r.cmp && r.cmp.raw ? '<figure><img src="' + r.cmp.raw + '" alt="' + esc(base(r)) + ', camera shot"><figcaption>' + (r.cmp.bright ? "Camera shot, brighter frame" : "Camera shot") + '</figcaption></figure>' : "") + '</div>' + (li ? '<ol class="scmarks">' + li + "</ol>" : '<p class="ok">Nothing to change.</p>') + "</article>"; };
-    var html = '<div class="scr" id="scReport"><div class="scr-head"><div><div class="job">' + esc(job) + '</div><div class="meta">Web checker ' + VER + ' · ' + esc(when) + ' · ' + ph.length + ' photos</div></div><span class="score big ' + cls + '">' + (full ? score + "/10" : "Not finished") + '</span></div><p class="vd"><b>' + verdict + '.</b></p>' +
+    var html = '<div class="scr" id="scReport"><div class="scr-head"><div><div class="job">' + esc(job) + '</div><div class="meta">Web checker ' + VER + ' · ' + esc(when) + ' · ' + ph.length + ' photos</div>' + (sid ? '<div class="meta" id="scSent" role="status">Sending the result to Baker.</div>' : "") + '</div><span class="score big ' + cls + '">' + (full ? score + "/10" : "Not finished") + '</span></div><p class="vd"><b>' + verdict + '.</b></p>' +
       (noRaw.length ? '<p class="scwarn"><b>' + (lined.length ? noRaw.length + " photos have no raw." : "No raws added.") + '</b> Without the raw, the checker cannot see a wrong colour, a gritty carpet or a dark corner. Drop the raw folder in together with the photos and run it again.</p>' : "") +
       '<div class="scr-stats"><div><b>' + toFix.length + '</b><span>Photos to fix</span></div><div><b>' + toLook.length + '</b><span>Photos to look at</span></div><div><b>' + (ph.length - toFix.length - toLook.length) + '</b><span>Nothing found</span></div><div><b>' + lined.length + " of " + ph.length + '</b><span>Compared with the raw</span></div></div>';
     if (setFails.length) html += '<h4>Fix on the whole set</h4><ul>' + setFails.map(function (s) { return "<li><b>" + esc(s) + "</b></li>"; }).join("") + "</ul>";
@@ -265,6 +275,11 @@
       ph.map(function (r) { return "<tr" + (r.bad ? ' class="flag"' : "") + "><td>" + esc(r.name) + "</td><td>" + r.score + "</td><td>" + (r.kind === "INT" ? "Inside" : "Outside") + "</td><td>" + (r.white == null ? "–" : r.white) + "</td><td>" + r.clip.toFixed(1) + "%</td><td>" + (!r.hasRaw ? "No raw" : !r.lined ? "By eye" : r.cmp.q > 40 ? "Good" : "Rough") + "</td><td>" + r.W + "×" + r.H + "</td></tr>"; }).join("") + "</tbody></table></details>" +
       '<p class="meta" style="margin-top:12px">The checker is a second pair of eyes, not the last word. If a red number is wrong, tell us the photo number and why.</p><div class="scr-btns"><button type="button" id="scCopy">Copy report text</button><button type="button" id="scPrint">Print or save PDF</button></div></div>';
     out.innerHTML = html;
+    if (sid) {
+      var safe = function (r) { return base(r).replace(/[^\w-]/g, "_").slice(0, 60); }, pics = [];
+      ph.forEach(function (r) { if (!(r.bad || r.look.length)) return; var e = r.cmp && r.cmp.pic || r.thumb; if (e) pics.push({ name: safe(r) + ".edit.jpg", url: e }); if (r.cmp && r.cmp.raw) pics.push({ name: safe(r) + ".raw.jpg", url: r.cmp.raw }); });
+      send(sid, { pics: pics, result: { version: VER.split(" ")[0], score: full ? score : null, full: full, set: setFails.map(function (t) { return { fix: true, t: t }; }).concat(setIssues.map(function (t) { return { fix: false, t: t }; })), photos: ph.map(function (r) { return { name: safe(r), inside: r.kind === "INT", score: r.score, compared: !!r.lined, marks: r.marks.map(function (m) { return { no: m.no, fix: !!m.fix, k: m.kind, t: m.t }; }).concat(r.maj.map(function (x) { return { no: null, fix: true, k: x.k, t: x.t }; })) }; }) } });
+    }
     var ln = function (r) { return "- " + base(r) + " (" + r.score + "/10): " + r.fix.map(function (m) { return m.t; }).concat(r.maj.map(function (m) { return m.t; })).join(" "); };
     var txt = "BAKER WEB CHECKER " + VER + ": " + job + "\n" + when + ", " + ph.length + " photos, " + lined.length + " compared with the raw\n" + (full ? "Score " + score + "/10. " : "Not finished: " + noRaw.length + " photos have no raw. ") + verdict + ".\n" + (setFails.length ? "\nWHOLE SET:\n- " + setFails.join("\n- ") + "\n" : "") + (setIssues.length ? "\nCHECK THESE TOO:\n- " + setIssues.join("\n- ") + "\n" : "") + "\nPHOTOS TO FIX:\n" + (toFix.length ? toFix.map(ln).join("\n") : "- None") + (toLook.length ? "\n\nPHOTOS TO LOOK AT:\n" + toLook.map(function (r) { return "- " + base(r) + ": " + r.look.map(function (m) { return m.t; }).join(" "); }).join("\n") : "");
     $("scCopy").onclick = function () {
