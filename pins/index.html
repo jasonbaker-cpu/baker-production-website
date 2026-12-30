@@ -182,7 +182,11 @@ input[type=color]{width:30px;height:26px;border:1px solid var(--line);border-rad
 #chkBox iframe{flex:1;border:0;width:100%;background:#222}
 #chkBox.min{height:auto;width:180px}#chkBox.min iframe{display:none}
 #chkBox .chkNotes{padding:8px 10px;font-size:12.5px;line-height:1.35;background:#3a2f00;color:#ffe9a8;border-bottom:1px solid rgba(255,255,255,.15);max-height:120px;overflow:auto}
-#chkBox.min .chkNotes{display:block}
+#chkBox.min .chkNotes{display:block}#chkBox.min{width:240px}#chkBox.min .chkTab,#chkBox.min #chkBig{display:none}
+body.cropping #chkBox,body.cropping .navbtn,body.cropping .stage .zoom,body.cropping #beforeBtn,body.cropping .navcount{display:none}
+#hint{pointer-events:none}body.cropping #hint{top:auto;bottom:12px}
+@media (max-width:760px){.main{grid-template-rows:auto auto auto}#chkBox{width:min(360px,calc(100% - 20px));right:10px;height:260px}#chkBox.min .chkNotes{max-height:38px}}
+.toast .btn{margin-left:12px;padding:3px 12px}
 
 #chkBox .chkHead .chkTab{opacity:.6}#chkBox .chkHead .chkTab.on{opacity:1;background:#f0b429;color:#111;border-color:#f0b429}
 </style>
@@ -1843,8 +1847,9 @@ const SNAP_KEYS = ["pins","shapes","texts","cam","anchors","finishOn","skyOn","s
 function snapshotOf(p){ const o={}; SNAP_KEYS.forEach(k=>o[k]=p[k]); return JSON.stringify(o); }
 function commit(){ const p=P(); if(!p) return; p.undo.push(snapshotOf(p)); if(p.undo.length>120) p.undo.shift(); p.redo.length=0; updateUndo(); }
 function restore(p, s){ const o=JSON.parse(s); SNAP_KEYS.forEach(k=>p[k]=o[k]); if ((p.straight||0)!==(p._straightBuilt||0)) buildStraightBase(p); syncErase(p); ensureFinish(p); }
-function undo(){ const p=P(); if (p && tool==="erase" && erStrokes.length){ erStrokes.pop(); updateEraseBar(); requestDraw(); return; } if(!p||!p.undo.length) return; p.redo.push(snapshotOf(p)); restore(p,p.undo.pop()); sel=null; refreshAll(); }
-function redo(){ const p=P(); if(!p||!p.redo.length) return; p.undo.push(snapshotOf(p)); restore(p,p.redo.pop()); sel=null; refreshAll(); }
+function undo(){ const p=P(); if (p && tool==="erase" && erStrokes.length){ erStrokes.pop(); updateEraseBar(); requestDraw(); return; } if(!p||!p.undo.length) return; const now=snapshotOf(p); while (p.undo.length && p.undo[p.undo.length-1]===now) p.undo.pop(); if (!p.undo.length){ updateUndo(); return; }   /* 30 Dec: steps that changed nothing are skipped */
+  p.redo.push(now); restore(p,p.undo.pop()); p._blur=null; sel=null; refreshAll(); }
+function redo(){ const p=P(); if(!p||!p.redo.length) return; p.undo.push(snapshotOf(p)); restore(p,p.redo.pop()); p._blur=null; sel=null; refreshAll(); }
 function updateUndo(){ const p=P(); $("undoBtn").disabled=!p||!(p.undo.length||erStrokes.length); $("redoBtn").disabled=!p||!p.redo.length; }
 
 // ================= Remove brush (22 Dec 2026, Jason: "easily brush and delete stuff ... like cars") =================
@@ -2439,7 +2444,7 @@ let hzDraft = null;
 function setTool(t){ if (t!=="horizon") hzDraft = null; if (t!=="poly") lotsPending = false;
   if (t!=="erase"){ erStrokes=[]; erCur=null; if (tool==="erase") hover=null; } else { armed=null; if (t!==tool && !erBusy) eraseWorker(0).postMessage({ type:"load" }); }
   if (draft && t!==draft.type) cancelDraft();
-  tool=t; document.querySelectorAll(".tool[data-tool]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.tool===t));
+  tool=t; document.body.classList.toggle("cropping", t==="crop"); document.querySelectorAll(".tool[data-tool]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.tool===t));
   cv.style.cursor = t==="select" ? "default" : t==="erase" ? "none" : "crosshair"; setHint(); updateEraseBar(); updateUndo(); requestDraw();
 }
 function setHint(){
@@ -2458,7 +2463,7 @@ function setHint(){
   const msg = { select:"Drag pins to adjust. Pick places on the Pins tab.", pin:"Click a spot to drop a custom pin.",
     erase:"Paint over the car and its shadow, then press Delete. Do as many as you like in one go.",
     poly: lotsPending && !(draft && draft.pts.length>=4) ? "Click the 4 corners of the block." : draft ? "Click each corner. Click the first point (or Finish) to close." : "Click each corner of the lot.",
-    line: draft ? "Click to add points. Double-click or Finish to end." : "Click to start an open line.", text:"Click where the label should go." }[tool];
+    line: draft ? "Click to add points. Double-click or Finish to end." : "Click to start an open line.", text:"Click where the label should go.", crop: matchMedia("(pointer:coarse)").matches ? "Drag the box or its corners. Tap the arrow when you're done." : "Drag the box or its corners. Press Enter when you're done." }[tool];
   h.textContent = msg;
 }
 document.querySelectorAll(".tool[data-tool]").forEach(b=>b.addEventListener("click",()=>{ if (b.dataset.tool==="crop") startCrop(); else setTool(b.dataset.tool); if (typeof refreshPhotoTab==="function" && P()) refreshPhotoTab(); }));
@@ -2473,9 +2478,12 @@ const bb = $("beforeBtn");
 const beforeOn = ()=>{ showBefore=true; requestDraw(); }, beforeOff = ()=>{ if(showBefore){ showBefore=false; requestDraw(); } };
 bb.addEventListener("pointerdown", beforeOn); bb.addEventListener("pointerup", beforeOff); bb.addEventListener("pointerleave", beforeOff);
 document.addEventListener("keydown", e=>{
-  const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
-  if ((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==="z" && !typing){ e.preventDefault(); e.shiftKey?redo():undo(); return; }
-  if (typing) return;
+  const ae = document.activeElement, cmd = e.metaKey||e.ctrlKey, inText = ae.tagName==="TEXTAREA" || (ae.tagName==="INPUT" && !/^(range|checkbox|radio|color|button|file)$/.test(ae.type));   /* 30 Dec: sliders and ticks no longer switch the shortcuts off */
+  if (cmd && e.key.toLowerCase()==="s"){ e.preventDefault(); if (inText) ae.blur(); if (window.__curJob && $("busy").hidden) saveOnline(); return; }
+  if (cmd && !inText && (e.key.toLowerCase()==="z" || e.key.toLowerCase()==="y")){ e.preventDefault(); e.shiftKey||e.key.toLowerCase()==="y"?redo():undo(); return; }
+  if (inText || ae.tagName==="SELECT" || cmd || e.altKey) return;   /* 30 Dec: Cmd+C, Cmd+P and the like belong to the browser */
+  if (e.code==="Space" && ae.type==="checkbox") return;
+  if (tool==="crop" && (e.key==="Enter"||e.key==="Escape")){ e.preventDefault(); setTool("select"); refreshPhotoTab(); return; }
   if (e.code==="Space"){ spaceDown=true; cv.style.cursor="grab"; e.preventDefault(); return; }
   const k=e.key.toLowerCase();
   if (k==="v") setTool("select"); else if (k==="p") setTool("pin"); else if (k==="b") setTool("poly"); else if (k==="l") setTool("line"); else if (k==="t") setTool("text"); else if (k==="c") startCrop(); else if (k==="e") setTool("erase"); else if (k==="s") startLots(); else if (k==="f" && !e.metaKey && !e.ctrlKey){ const p=P(), sh=p && lotsShape(p); if (sh) flipDrive(p,sh); } else if (tool==="erase" && (k===","||k===".")) setEraseSize((prefs.eraseSize||18)*(k==="."?1.18:.85)); else if (k==="h") toggleHide();
@@ -2511,7 +2519,7 @@ function refreshAll(){ refreshStrip(); refreshPinsTab(); refreshBoundaryTab(); r
 function slider(id, label, min, max, step, val, fmt, onInput, onStart){
   const r = el(`<div class="row"><label class="lbl" for="${id}">${label}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><span class="val">${fmt(val)}</span></div>`);
   const i = r.querySelector("input");
-  i.addEventListener("pointerdown", ()=>onStart && onStart()); i.addEventListener("keydown", ()=>onStart && onStart());
+  i.addEventListener("pointerdown", ()=>onStart && onStart()); i.addEventListener("keydown", e=>{ if (!e.repeat && /^(Arrow|Page|Home|End)/.test(e.key) && onStart) onStart(); });
   i.addEventListener("input", ()=>{ r.querySelector(".val").textContent = fmt(+i.value); onInput(+i.value); });
   return r;
 }
@@ -2823,7 +2831,7 @@ function refreshPhotoTab(){
       sa.appendChild(mb); }
     const rb = el(`<div class="row"><button class="btn">Reset</button><button class="btn">Copy to all photos</button></div>`);
     rb.children[0].onclick=()=>{ commit(); p.adj=Object.assign({}, ADJ0); p.brightSet=true; p._blur=null; refreshPhotoTab(); refreshStrip(); requestDraw(); };
-    rb.children[1].onclick=()=>{ photos.forEach(q=>{ if (q!==p && !q.sample && !q.editorPhoto && !q.extraEdited){ q.adj=Object.assign({}, p.adj); q.brightSet=true; q.finishOn=p.finishOn; q._blur=null; if (q.finishOn) ensureFinish(q); } }); toast(`Copied colour + finish to ${photos.length-1} other photo${photos.length===2?"":"s"}`); refreshStrip(); };
+    rb.children[1].onclick=()=>{ photos.forEach(q=>{ if (q!==p && !q.sample && !q.editorPhoto && !q.extraEdited){ q.undo.push(snapshotOf(q)); q.redo.length=0; q.adj=Object.assign({}, p.adj); q.brightSet=true; q.finishOn=p.finishOn; q._blur=null; if (q.finishOn) ensureFinish(q); } }); toast(`Copied colour + finish to ${photos.length-1} other photo${photos.length===2?"":"s"}`); refreshStrip(); };
     sa.appendChild(rb); box.appendChild(sa);
     { const sc = el(`<section class="sec"><h2><span>Crop</span></h2></section>`);   /* 4 Nov (Jason): a button for cropping */
       sc.appendChild(el(`<p class="note">Choose a shape, then drag the box on the photo. Drag the corners to resize. Export uses this crop.</p>`));
@@ -2943,7 +2951,12 @@ function finishNext(){ _finT = null;
   if (!next) return;
   _finQ.delete(next); ensureFinish(next, true); _finT = setTimeout(finishNext, 600); }
 function selectPhoto(i){ if (draft) cancelDraft(); erStrokes=[]; erCur=null; armed=null; cur=i; sel=null; $("sampleTag").hidden = !(P()&&P().sample); ensureFinish(P()); refreshAll(); fit(); }
-function removePhoto(i){ photos.splice(i,1); if (!photos.length){ cur=-1; refreshAll(); return; } selectPhoto(Math.min(cur>i?cur-1:cur, photos.length-1)); }
+function removePhoto(i){ const [p]=photos.splice(i,1);
+  if (!photos.length){ cur=-1; refreshAll(); } else selectPhoto(Math.min(cur>i?cur-1:cur, photos.length-1));
+  if (!p || p.sample) return;
+  toast(`Removed photo ${i+1}.`, 10000);   /* 30 Dec: one slip on the × no longer loses the work on a photo */
+  const b=el(`<button class="btn">Put it back</button>`); document.querySelector(".toast").appendChild(b);
+  b.onclick=()=>{ b.closest(".toast").remove(); const at=Math.min(i,photos.length); photos.splice(at,0,p); selectPhoto(at); }; }
 
 // ================= import =================
 async function decodeToWorking(file){
@@ -3405,8 +3418,8 @@ function showCheckMap(entry){
   const docsHtml = docs.length ? `<div class="chkNotes chkDocs"><b>Documents:</b> ${docs.join(" · ")}</div>` : "";
   box.innerHTML = (notes ? `<div class="chkNotes"><b>Booking notes — follow these:</b> ${esc(notes)}</div>` : "") + docsHtml + `<div class="chkHead"><b>Map &amp; boundary</b><span><button class="btn ghost chkTab on" data-v="b" title="Show the lot boundary">Boundary</button><button class="btn ghost chkTab" data-v="a" title="Show every pinned place">Map</button><button class="btn ghost" id="chkBig" title="Bigger">&#x2922;</button><button class="btn ghost" id="chkMin" title="Hide">&#x2013;</button></span></div><iframe src="${url}" title="Map and boundary"></iframe>`;
   ($("stage") || document.body).appendChild(box);
-  let small = false; try { small = localStorage.getItem("chkMin") === "1"; } catch(e){}
-  const set = () => { box.classList.toggle("min", small); try { localStorage.setItem("chkMin", small ? "1" : "0"); } catch(e){} };
+  let small = false; try { const v = localStorage.getItem("chkMin"); small = v === "1" || (v === null && innerWidth <= 1100); } catch(e){}
+  const set = () => { box.classList.toggle("min", small); box.querySelector("#chkMin").textContent = small ? "+" : "−"; try { localStorage.setItem("chkMin", small ? "1" : "0"); } catch(e){} };
   box.querySelector("#chkMin").onclick = () => { small = !small; set(); };
   box.querySelector("#chkBig").onclick = () => { box.classList.toggle("big"); setTimeout(() => show(view), 50); };
   set();
@@ -3624,7 +3637,6 @@ window.__bae.editorMap = () => photos.map(q => [q.name, q.editorPhoto || ""]);
 const _erSaved = new Set();
 async function saveOnline(){
   const J = window.__curJob; if (!J){ toast("Open the job from Previous days first."); return; }
-  try { commit && commit(); } catch(e){}
   $("busy").hidden = false; $("busy").textContent = "Saving online…";
   try{
     const who = (()=>{ try { return localStorage.getItem("bae_who") || ""; } catch(e){ return ""; } })(), at = new Date();
