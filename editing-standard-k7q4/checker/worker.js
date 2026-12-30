@@ -1,5 +1,5 @@
 /* Does the heavy work away from the page, so the page never freezes. Nothing leaves the computer. */
-importScripts("photo-engine.js?v=1", "photo-raw.js?v=1", "photo-lean.js?v=1", "photo-judge.js?v=1");
+importScripts("photo-engine.js?v=5", "photo-raw.js?v=5", "photo-lean.js?v=5", "photo-judge.js?v=5");
 function shrink(px, W, H) { /* exact area average, so the limits mean the same on every computer */
   var w = W >= H ? 1200 : Math.round(1200 * W / H), h = W >= H ? Math.round(1200 * H / W) : 1200, d = new Uint8Array(w * h * 3), sx = W / w, sy = H / h, row = new Float32Array(w * 3), line = new Float32Array(w * 3), x, y, k, j;
   for (y = 0; y < h; y++) { row.fill(0); var a = y * sy, b = a + sy, j1 = Math.min(H, Math.ceil(b - 1e-6));
