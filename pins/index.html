@@ -1241,6 +1241,7 @@ const NAME_ICON = [[/golf/i,"golf"],[/\bzoo\b|wildlife|sanctuary|reptile|animal 
 function iconForPlace(name, cat){ for (const [re, ic] of NAME_ICON) if (re.test(name||"")) return ic; return CAT_ICON[cat] || "star"; }
 const _icoImg = {};
 function iconImg(name){ const src = ICON_BMP[name]; if (!src) return null; let im = _icoImg[name]; if (!im){ im = _icoImg[name] = new Image(); im.onload = ()=>{ if (typeof requestDraw === "function") requestDraw(); }; im.src = src; } return im.complete && im.naturalWidth ? im : null; }
+for (const k in ICON_BMP) iconImg(k);   // 30 Dec: load every pin icon up front, or the first save of a photo could draw a star instead
 function roundRect(c,x,y,w,h,r){ r=Math.min(r,w/2,h/2); c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
 function drawIcon(c, name, cx, cy, size, R){ if (R){ const im = iconImg(name); if (im){ const d = 2*R*.86; c.drawImage(im, cx-d/2, cy-d/2, d, d); return; } } const f = ICONS[name] || ICONS.star; c.save(); c.translate(cx,cy); c.scale(size,size); c.fillStyle="#fff"; c.strokeStyle="#fff"; f(c); c.restore(); }
 
