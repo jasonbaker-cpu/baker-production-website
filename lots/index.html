@@ -38,11 +38,11 @@ button:disabled{opacity:.4;cursor:default}
   <p class="hint" id="help">Open the top-down. Then click the 4 corners of the block, then click the side that faces the street.</p>
   <div id="ctl" hidden>
     <h2>Lots</h2>
-    <div class="row"><label>Number of lots<input type="number" id="n" min="2" max="10" value="4"></label>
+    <div class="row"><label>Number of lots<input type="number" id="n" min="2" max="20" value="4"></label>
     <label>Layout<select id="layout"><option value="stack">Front to back</option><option value="side">Side by side</option></select></label></div>
-    <div class="row"><label>Driveway<select id="drive"><option value="b">One side</option><option value="a">Other side</option><option value="none">None</option></select></label>
+    <div class="row"><label>Driveway<select id="drive"><option value="b">One side</option><option value="a">Other side</option><option value="f">Street side</option><option value="k">Back</option><option value="m">Middle, lots both sides</option><option value="none">None</option></select></label>
     <label>Driveway width (m)<input type="number" id="dw" value="4" step="0.5"></label></div>
-    <button id="flipBtn" title="Flip the driveway to the other side (F)">⇄ Flip driveway to the other side</button>
+    <button id="flipBtn" title="Move the driveway to the next side (F)">⟳ Flip driveway to the next side</button>
     <div class="row"><label>Frontage (m)<input type="number" id="front" value="30" step="0.1"></label>
     <label>Total block (m²)<input type="number" id="area" placeholder="optional"></label></div>
     <p class="hint">Drag the lines between lots on the picture to resize them.</p>
@@ -125,17 +125,19 @@ function shoelace(p){ let s=0; for(let i=0;i<p.length;i++){ const a=p[i],b=p[(i+
 
 // layout: returns {lots:[[u0,u1,v0,v1]...], drive:[u0,u1,v0,v1]|null}
 function plan(){
-  const n=Math.max(2,Math.min(10,+$('n').value||4)), lay=$('layout').value, dr=$('drive').value;
-  const fr=Math.max(1,+$('front').value||30), dwf=dr==='none'||lay==='side'?0:Math.min(.45,(+$('dw').value||0)/fr);
-  if(!cuts||cuts.length!==n-1||cuts.lay!==lay){ cuts=[]; for(let i=1;i<n;i++) cuts.push(i/n); cuts.lay=lay; }
-  const ua=dr==='a'?dwf:0, ub=dr==='b'?1-dwf:1;
-  const edges=[0,...cuts,1], lots=[];
-  for(let i=0;i<n;i++){
-    if(lay==='stack'){ const v1=1-edges[i], v0=1-edges[i+1]; lots.push([ua,ub,v0,v1]); }   // lot 1 at the street
-    else lots.push([edges[i],edges[i+1],0,1]);
-  }
-  const drive=dwf>0?(dr==='a'?[0,dwf,0,1]:[1-dwf,1,0,1]):null;
-  return {lots,drive,n,lay};
+  const n=Math.max(2,Math.min(20,+$('n').value||4)), lay=$('layout').value, stack=lay==='stack', dv=$('drive').value, dr=dv==='m'||(stack?'ab':'fk').includes(dv)?dv:'none';
+  const fr=Math.max(1,+$('front').value||30), {A,B,C,D}=order(), deep=(+$('area').value||0)/fr || fr*(Math.hypot(...sub(D,A))+Math.hypot(...sub(C,B)))/2/(Math.hypot(...sub(B,A))||1);
+  const dwf=dr==='none'?0:Math.min(.45,(+$('dw').value||0)/(stack?fr:deep));
+  // 30 Dec 2026 (Jason): driveway on any side, or up the middle with lots both sides. t runs across the driveway (0 = the 'a' side, or the street), c along the lots (0 = street, or left)
+  const n1=dr==='m'?Math.ceil(n/2):n, strip=!dwf?null:dr==='m'?[.5-dwf/2,.5+dwf/2]:dr==='a'||dr==='f'?[0,dwf]:[1-dwf,1];
+  const bands=dr==='m'&&strip?[{a:0,b:strip[0],i0:0,n:n1},{a:strip[1],b:1,i0:n1-1,n:n-n1,back:true}]:[{a:strip&&!strip[0]?dwf:0,b:strip&&strip[0]?1-dwf:1,i0:0,n}];
+  const want=bands.reduce((s,b)=>s+b.n-1,0), key=lay+bands.length;
+  if(!cuts||cuts.length!==want||(cuts.lay!==key&&cuts.lay!==lay)){ cuts=bands.flatMap(b=>[...Array(b.n-1)].map((_,i)=>(i+1)/b.n)); } cuts.lay=key;
+  const rect=(t0,t1,c0,c1)=>stack?[t0,t1,1-c1,1-c0]:[c0,c1,1-t1,1-t0], lots=[];
+  bands.forEach(b=>{ const E=[0,...cuts.slice(b.i0,b.i0+b.n-1),1], row=[]; for(let i=0;i<b.n;i++) row.push(rect(b.a,b.b,E[i],E[i+1])); lots.push(...(b.back?row.reverse():row)); });   // lot 1 at the street
+  const segs=cuts.map((c,i)=>{ const b=bands.find(b=>i>=b.i0&&i<b.i0+b.n-1), at=c=>{ const r=rect(b.a,b.b,c,c); return stack?[[r[0],r[2]],[r[1],r[2]]]:[[r[0],r[2]],[r[0],r[3]]]; }; return {at,lo:i>b.i0?cuts[i-1]:0,hi:i<b.i0+b.n-2?cuts[i+1]:1}; });
+  const drive=strip?rect(strip[0],strip[1],0,1):null, edges=strip?strip.filter(t=>t>0&&t<1).map(t=>{ const r=rect(t,t,0,1); return [[r[0],r[2]],[r[1],r[3]]]; }):[];
+  return {lots,drive,edges,segs,n,lay};
 }
 
 // output transform: image px -> output px
@@ -174,8 +176,8 @@ function render(g,W,interactive){
   const k=OW/3000, glass=$('look').value==='glass', FONT='Montserrat, sans-serif';
   const line=(a,b)=>{ g.beginPath(); g.moveTo(...Q(...a)); g.lineTo(...Q(...b)); g.stroke(); };
   g.save(); g.strokeStyle='#fff'; g.lineJoin='miter'; g.shadowColor='rgba(0,0,0,.35)'; g.shadowBlur=6*k; g.lineWidth=Math.max(1.5,(glass?5:10)*k);
-  cuts.forEach(c=>{ const l=pl.lots[0]; pl.lay==='stack'?line([l[0],1-c],[l[1],1-c]):line([c,0],[c,1]); });
-  if(pl.drive){ const u=pl.drive[0]>0?pl.drive[0]:pl.drive[1]; if(!glass) g.setLineDash([28*k,20*k]); line([u,0],[u,1]); g.setLineDash([]); }
+  pl.segs.forEach((s,i)=>line(...s.at(cuts[i])));
+  if(!glass) g.setLineDash([28*k,20*k]); pl.edges.forEach(e=>line(...e)); g.setLineDash([]);
   g.lineWidth=Math.max(1.5,(glass?5:6)*k); g.beginPath(); outer.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p)); g.closePath(); g.stroke(); g.restore();
   // labels
   const total=+$('area').value||0, full=shoelace(outer), wide=(t,size,wt)=>{ g.font=`${wt} ${size}px ${FONT}`; return g.measureText(t).width; };
@@ -192,10 +194,10 @@ function render(g,W,interactive){
   // one label size for every lot, shrunk until it fits the smallest one
   const labs=pl.lots.map((l,i)=>{ const P=[Q(l[0],l[2]),Q(l[1],l[2]),Q(l[1],l[3]),Q(l[0],l[3])], xs=P.map(p=>p[0]), ys=P.map(p=>p[1]), a=$('showArea').checked&&total?[[`≈ ${Math.round(shoelace(P)/full*total)} m²`,.72]]:[];
     return {c:mul(add(add(P[0],P[1]),add(P[2],P[3])),.25), w:Math.max(...xs)-Math.min(...xs), h:Math.max(...ys)-Math.min(...ys), ls:(glass?[[`Potential Lot ${i+1}`,1]]:[['Potential',1],[`Lot ${i+1}`,1]]).concat(a)}; });
-  let size=(glass?46:54)*k; labs.forEach(o=>{ const em=Math.max(...o.ls.map(t=>wide(t[0],100*t[1],600)/100))+(glass?2:0), eh=glass?(o.ls.length>1?3.3:2.5):o.ls.reduce((a,t)=>a+t[1]*1.2,0); size=Math.min(size,o.w*.88/em,o.h*.8/eh); });
-  size=Math.max(size,OW/130); labs.forEach(o=>label(o.ls,o.c,size,0,glass));
-  if(pl.drive){ const d=pl.drive, a=Q((d[0]+d[1])/2,0), b=Q((d[0]+d[1])/2,1); let ang=Math.atan2(b[1]-a[1],b[0]-a[0]); if(ang>Math.PI/2) ang-=Math.PI; if(ang<=-Math.PI/2+.01) ang+=Math.PI;
-    const w=Math.hypot(...sub(Q(d[0],.5),Q(d[1],.5))), t='Common Property', em=wide(t,100,600)/100+(glass?2:0); label([[t,1]],mul(add(a,b),.5),Math.max(OW/300,Math.min((glass?34:38)*k,size*.8,w*(glass?.32:.5),Math.hypot(...sub(a,b))*.85/em)),ang,glass); }
+  const fits=[(glass?46:54)*k,(glass?46:54)*k]; labs.forEach(o=>{ const em=Math.max(...o.ls.map(t=>wide(t[0],100*t[1],600)/100))+(glass?2:0), eh=glass?(o.ls.length>1?3.3:2.5):o.ls.reduce((a,t)=>a+t[1]*1.2,0); fits[0]=Math.min(fits[0],o.w*.88/em,o.h*.8/eh); fits[1]=Math.min(fits[1],o.h*.88/em,o.w*.8/eh); });
+  const turn=fits[1]>fits[0]*1.35, size=Math.max(fits[turn?1:0],OW/130); labs.forEach(o=>label(o.ls,o.c,size,turn?-Math.PI/2:0,glass));   // long thin lots read better sideways
+  if(pl.drive){ const d=pl.drive, up=pl.lay==='stack', um=(d[0]+d[1])/2, vm=(d[2]+d[3])/2, a=up?Q(um,0):Q(0,vm), b=up?Q(um,1):Q(1,vm); let ang=Math.atan2(b[1]-a[1],b[0]-a[0]); if(ang>Math.PI/2) ang-=Math.PI; if(ang<=-Math.PI/2+.01) ang+=Math.PI;
+    const w=Math.hypot(...(up?sub(Q(d[0],.5),Q(d[1],.5)):sub(Q(.5,d[2]),Q(.5,d[3])))), t='Common Property', em=wide(t,100,600)/100+(glass?2:0); label([[t,1]],mul(add(a,b),.5),Math.max(OW/300,Math.min((glass?34:38)*k,size*.8,w*(glass?.32:.5),Math.hypot(...sub(a,b))*.85/em)),ang,glass); }
   const st=$('street').value.trim().toUpperCase();
   if(st){ const f=mul(add(Q(0,1),Q(1,1)),.5); const right=$('orient').value==='right';
     const p=right?[f[0]+(OW-f[0])*.5, f[1]]:[f[0], f[1]+(OH-f[1])*.5]; text(st,p,OW/24,700,right?Math.PI/2:0); }
@@ -210,18 +212,21 @@ function render(g,W,interactive){
   if(interactive){ view={Q,pl,W:OW,H:OH}; // divider handles
     g.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--hl')||'#0a7cff';
     divs(pl).forEach(d=>{ const p=mul(add(d.a,d.b),.5); g.beginPath(); g.arc(p[0],p[1],Math.max(6,OW/150),0,7); g.fill(); });
-    flip=null; if(pl.drive){ // one-tap flip button on the street at the mouth of the driveway (screen only, not in the download)
-      const u=(pl.drive[0]+pl.drive[1])/2, a=Q(u,1), b=Q(u,.9), l=Math.hypot(...sub(a,b))||1, d=mul(sub(a,b),1/l), w=132, h=30, off=Math.abs(d[0])*w/2+Math.abs(d[1])*h/2+14, lim=(v,m,max)=>Math.max(m,Math.min(max-m,v));
+    flip=null; if(pl.drive){ // one-tap flip button beside the street edge; it stays put so you can keep tapping (screen only, not in the download)
+      const u=.9, a=Q(u,1), b=Q(u,.9), l=Math.hypot(...sub(a,b))||1, d=mul(sub(a,b),1/l), w=132, h=30, off=Math.abs(d[0])*w/2+Math.abs(d[1])*h/2+14, lim=(v,m,max)=>Math.max(m,Math.min(max-m,v));
       flip={x:lim(a[0]+d[0]*off,w/2+4,OW),y:lim(a[1]+d[1]*off,h/2+4,OH),w,h}; const x=flip.x-w/2;
       g.beginPath(); g.roundRect(x,flip.y-h/2,w,h,h/2); g.fill(); g.lineWidth=1.6; g.strokeStyle='#fff'; g.stroke(); g.fillStyle='#fff'; g.font='600 13px Inter, system-ui'; g.textAlign='center'; g.textBaseline='middle'; g.fillText('⇄ Flip driveway',flip.x,flip.y); }
     $('flipBtn').hidden=!pl.drive; }
 }
 let flip=null; const onFlip=p=>flip && Math.abs(p[0]-flip.x)<=flip.w/2 && Math.abs(p[1]-flip.y)<=flip.h/2;
-function flipDrive(){ if($('drive').value==='none') return; $('drive').value=$('drive').value==='a'?'b':'a'; draw(); autosave(); }
+let wasDrive='b'; function setDrive(v){ $('drive').value=v; if('ab'.includes(v)) $('layout').value='stack'; if('fk'.includes(v)) $('layout').value='side'; }
+function flipDrive(){ const d=$('drive').value; if(d==='none') return; setDrive({a:'k',k:'b',b:'f',f:'a',m:'a'}[d]); draw(); autosave(); }
+$('drive').addEventListener('input',()=>setDrive($('drive').value));
+$('layout').addEventListener('input',()=>{ const d=$('drive').value, side=$('layout').value==='side'; if(side&&'ab'.includes(d)){ wasDrive=d; $('drive').value='none'; } if(!side&&(d==='none'||'fk'.includes(d))) $('drive').value=wasDrive; });
 $('flipBtn').onclick=flipDrive;
 addEventListener('keydown',e=>{ if(e.key.toLowerCase()==='f' && !e.metaKey && !e.ctrlKey && street>=0 && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) flipDrive(); });
 function divs(pl){ const Q=view?view.Q:null; if(!Q) return []; const out=[];
-  cuts.forEach((c,i)=>{ if(pl.lay==='stack'){ const v=1-c, l=pl.lots[0]; out.push({i,a:Q(l[0],v),b:Q(l[1],v)}); } else out.push({i,a:Q(c,0),b:Q(c,1)}); }); return out; }
+pl.segs.forEach((s,i)=>{ const [a,b]=s.at(cuts[i]); out.push({i,a:Q(...a),b:Q(...b)}); }); return out; }
 
 // ---------- drawing / interaction ----------
 function fitScale(){ const st=$('stage').getBoundingClientRect(); return Math.min(1,(st.width-0)/img.width, (Math.max(420,innerHeight-120))/img.height); }
@@ -255,8 +260,8 @@ cv.addEventListener('pointerdown',e=>{
 });
 cv.addEventListener('pointermove',e=>{ if(!drag){ cv.style.cursor=street>=0&&onFlip(evPt(e))?'pointer':''; return; } const p=evPt(e);
   if(drag.type==='corner'){ const k=fitScale(); pts[drag.i]=[p[0]/k,p[1]/k]; draw(); return; }
-  const pl=view.pl, Q=view.Q, i=drag.i, lo=i?cuts[i-1]+.03:.03, hi=i<cuts.length-1?cuts[i+1]-.03:.97;
-  let best=cuts[i],bd=1e9; for(let s=0;s<=200;s++){ const c=lo+(hi-lo)*s/200; const a=pl.lay==='stack'?Q(pl.lots[0][0],1-c):Q(c,0), b=pl.lay==='stack'?Q(pl.lots[0][1],1-c):Q(c,1); const d=segDist(p,a,b); if(d<bd){bd=d;best=c;} }
+  const pl=view.pl, Q=view.Q, i=drag.i, seg=pl.segs[i], gap=Math.min(.03,.3/pl.n), lo=seg.lo+gap, hi=seg.hi-gap;
+  let best=cuts[i],bd=1e9; for(let s=0;s<=200;s++){ const c=lo+(hi-lo)*s/200; const e=seg.at(c), d=segDist(p,Q(...e[0]),Q(...e[1])); if(d<bd){bd=d;best=c;} }
   const lay=cuts.lay; cuts[i]=best; cuts.lay=lay; draw(); });
 cv.addEventListener('pointerup',()=>{ drag=null; autosave(); });
 ctlIds.forEach(id=>{ $(id).addEventListener('input',()=>{ if(id==='n'||id==='layout') cuts=null; if(id==='orient'&&yaw!==null) $('north').value=Math.round(-yaw + frame(1000).rot*180/Math.PI); draw(); autosave(); }); });
