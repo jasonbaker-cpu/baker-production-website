@@ -677,12 +677,14 @@ function refMatch(cv, sky, p){
   const w = cv.width, h = cv.height, ctx = cv.getContext('2d'), id = ctx.getImageData(0,0,w,h), px = id.data;
   const top = p && p.cam && typeof p.cam.pitch==='number' && p.cam.pitch < -65;
   const line = (sky && !top) ? (x => sky.m*x + sky.b) : null, band = 0.015*h, st = Math.max(1, Math.round(w/700));
+  const paleBand = () => { if (!line) return false; let n=0, c=0; for (let y=0; y<h; y+=st) for (let x=0; x<w; x+=st){ const d=(y-line(x))/h; if (d < 0.02 || d > 0.1) continue; const i=(y*w+x)*4, r=px[i], g=px[i+1], b=px[i+2]; n++; if (0.299*r+0.587*g+0.114*b > 165 && Math.max(r,g,b)-Math.min(r,g,b) < 38) c++; } if (p) p._pale = n ? +(c/n).toFixed(2) : 0; return n > 0 && c/n > 0.45; };   /* grey sea or a river under cloud is not a roof */
+  const greySea = paleBand();
   const Ls = []; let wr=0, wg=0, wb=0, wn=0, ch=0, cn=0; const SB = 24, sr = new Float64Array(SB*4);
   for (let y=0; y<h; y+=st) for (let x=0; x<w; x+=st){ const i=(y*w+x)*4, r=px[i], g=px[i+1], b=px[i+2], L=0.299*r+0.587*g+0.114*b;
     if (line){ const hz=line(x); if (y < hz - band){ const t=Math.max(0,Math.min(SB-1,(y/Math.max(hz,1)*SB)|0)); sr[t*4]+=r; sr[t*4+1]+=g; sr[t*4+2]+=b; sr[t*4+3]++; continue; } if (y < hz + 3*band) continue; }
     if (p && p._sea && L > 238 && Math.max(r,g,b)-Math.min(r,g,b) < 30) continue;   /* sun glare on the sea says nothing about white roofs */
     Ls.push(L); ch += Math.hypot(r-L, g-L, b-L); cn++;
-    const mx=Math.max(r,g,b), mn=Math.min(r,g,b); if (L>165 && L<250 && mx-mn<40){ const kw = mx-mn < 14 ? 1 : 0.35; wr+=r*kw; wg+=g*kw; wb+=b*kw; wn+=kw; } }
+    const mx=Math.max(r,g,b), mn=Math.min(r,g,b); if (L>165 && L<250 && mx-mn<40 && !(greySea && y < line(x) + 0.24*h)){ const kw = mx-mn < 14 ? 1 : 0.35; wr+=r*kw; wg+=g*kw; wb+=b*kw; wn+=kw; } }
   if (Ls.length < 400) return;
   Ls.sort((a,b)=>a-b); const Q = REF.qp.map(q => Ls[Math.floor(q*(Ls.length-1))]);
   // white balance (only if enough near-white surfaces), gentle
@@ -713,7 +715,7 @@ function refMatch(cv, sky, p){
     const Y0 = 0.299*r+0.587*g+0.114*b, a = nb*Math.min(1,(cb-2)/8)*Math.max(0,Math.min(1,(75-cb)/35))*Math.max(0,Math.min(1,(Y0-45)/50)); if (a <= 0) continue;
     const r2=r+a*(Y0-r), b2=b+a*(Y0-b), mid=(r2+b2)/2; let g2=g+a*(Y0-g); if (g2 > mid) g2 -= 0.8*Math.min(1,a/nb)*(g2-mid);   /* no green left behind on grey roofs */ px[i]=r2; px[i+1]=g2; px[i+2]=b2; }
   /* 30 Dec 2026: white roofs match across a job. The typical tint of the pale roofs is measured and those surfaces alone are moved to the reference's clean, slightly warm white. */
-  if ((T.roofWB ?? 1) > 0){ const A=[], B=[], sz=(p && p._sea) ? 0.24 : 0.02;   /* ocean photos: only well below the shoreline, so surf and glare are left alone */ for (let y=0; y<h; y+=st) for (let x=0; x<w; x+=st){ if (line && y < line(x) + (sz+0.01)*h) continue; const i=(y*w+x)*4, r=px[i], g=px[i+1], b=px[i+2], Y0=0.299*r+0.587*g+0.114*b; if (Y0 < 205 || Math.max(r,g,b)-Math.min(r,g,b) > 17) continue; A.push(r-Y0); B.push(b-Y0); }
+  if ((T.roofWB ?? 1) > 0){ const A=[], B=[], sz=(p && (p._sea || greySea)) ? 0.24 : 0.02;   /* ocean photos: only well below the shoreline, so surf and glare are left alone */ for (let y=0; y<h; y+=st) for (let x=0; x<w; x+=st){ if (line && y < line(x) + (sz+0.01)*h) continue; const i=(y*w+x)*4, r=px[i], g=px[i+1], b=px[i+2], Y0=0.299*r+0.587*g+0.114*b; if (Y0 < 205 || Math.max(r,g,b)-Math.min(r,g,b) > 17) continue; A.push(r-Y0); B.push(b-Y0); }
     if (A.length > 0.002*Ls.length){ A.sort((a,b)=>a-b); B.sort((a,b)=>a-b); const cp=v=>Math.max(-8,Math.min(8,v)), dr=cp(1.2-A[A.length>>1]), db=cp(-2.5-B[B.length>>1]), dg=-(0.299*dr+0.114*db)/0.587; if (p) p._roofWB=[dr,db];
       for (let y=0; y<h; y++) for (let x=0; x<w; x++){ if (line && y < line(x) + (sz-0.01)*h) continue; const i=(y*w+x)*4, r=px[i], g=px[i+1], b=px[i+2], Y0=0.299*r+0.587*g+0.114*b; if (Y0 <= 165) continue; const fz=line ? Math.min(1,(y-line(x)-(sz-0.01)*h)/(0.04*h)) : 1; const c0=Math.max(r,g,b)-Math.min(r,g,b); if (c0 >= 38) continue; const a=fz*Math.min(1,(Y0-165)/35)*Math.min(1,(38-c0)/16); px[i]=r+a*dr; px[i+1]=g+a*dg; px[i+2]=b+a*db; } } }
   /* 29 Dec 2026: far distance like the reference: not blue-black. When the land under the horizon is darker or bluer than the reference's, it is lifted and neutralised, fading out toward the foreground. */
