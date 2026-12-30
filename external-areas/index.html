@@ -99,6 +99,11 @@
   textarea{width:100%;font:inherit;font-size:17px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:84px;resize:vertical}
   textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
   .req{border-left:4px solid #e0a100}
+  .guidebtn{display:block;width:100%;min-height:44px;margin-bottom:14px;text-align:center}
+  .guide{position:fixed;inset:0;background:#fff;z-index:60;display:none;flex-direction:column}
+  .guide .top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;border-bottom:1px solid var(--line)}
+  .guide iframe{flex:1;width:100%;border:0;min-height:0}
+  .guide p{padding:0 14px}
 </style>
 </head>
 <body>
@@ -109,14 +114,16 @@
   <input type="password" id="code" autocomplete="off" placeholder="Team code">
   <p class="status bad" id="lockMsg"></p>
   <button class="btn pri" id="unlock" type="button" style="width:100%">Open</button>
+  <button class="btn guidebtn" data-guide type="button" style="margin-top:10px">📱 Phone setup guide</button>
 </div>
 
 <div class="wrap" id="app" style="display:none">
   <div id="offline" class="offline" style="display:none">No signal — you can still fill it in and press Send. It saves on this phone and sends by itself next time the page is open with signal.</div>
   <header>
     <h1>External Areas</h1>
-    <span class="to">Baker Production · v15</span>
+    <span class="to">Baker Production · v16</span>
   </header>
+  <button class="btn guidebtn" data-guide type="button">📱 Phone setup guide</button>
   <div id="dbxNag" class="card" style="display:none;border-color:#e0b100;background:#fffbea;margin-bottom:14px"></div>
 
   <div id="draftBox" class="card" style="display:none;border-color:#e0b100;background:#fffbea;margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div id="draftText" style="font-size:15px"></div><button class="btn" id="draftClear" type="button" style="flex:none">Start fresh</button></div></div>
@@ -164,6 +171,12 @@
     <label class="lbl">Saved on this phone (kept for 7 days)</label>
     <div id="phoneList" class="recent">Nothing yet.</div>
   </div>
+</div>
+
+<div class="guide" id="guide" role="dialog" aria-modal="true" aria-label="Phone setup guide">
+  <div class="top"><b>Phone setup guide</b><button class="btn" id="guideClose" type="button">Close</button></div>
+  <p class="status" id="guideMsg"></p>
+  <iframe id="guideFrame" title="Phone setup guide"></iframe>
 </div>
 
 <div class="viewer" id="viewer"><div class="vsheet">
@@ -820,6 +833,41 @@
       $("#vSend").style.display = "none"; loadPhone(); loadJobs();
     } catch (e) { $("#vMsg").className = "status bad"; $("#vMsg").textContent = "Didn't go through — it'll keep trying on its own when signal is better."; $("#vSend").disabled = false; }
   };
+  // The setup guide, on top of the page so nothing being typed is lost. It is loaded as text (not by address)
+  // so the saved copy also opens with no signal.
+  const GUIDE = "/shooting-standard-m3x8/external-areas-setup/";
+  let guideBack = null;
+  const hideGuide = () => { $("#guide").style.display = "none"; document.body.style.overflow = ""; if (guideBack) guideBack.focus(); guideBack = null; };
+  const closeGuide = () => { if (history.state && history.state.guide) history.back(); else hideGuide(); };
+  async function openGuide(btn) {
+    if (guideBack) return;
+    guideBack = btn;
+    $("#guide").style.display = "flex"; document.body.style.overflow = "hidden"; $("#guideClose").focus();
+    history.pushState({ guide: 1 }, "");                 // the phone's Back button closes it
+    const f = $("#guideFrame"), msg = $("#guideMsg");
+    if (f.dataset.ok) return;
+    msg.textContent = "Loading…"; msg.style.display = "";
+    try {
+      const res = await fetch(GUIDE);
+      if (!res.ok) throw new Error(res.status);
+      const html = (await res.text()).replace(/src="(?!\/|https?:)/g, 'src="' + GUIDE).replace(/<a class="back"[^>]*>.*?<\/a>/, "");
+      f.onload = () => {
+        const d = f.contentDocument; if (!d) return;
+        d.addEventListener("click", e => {               // jump links would otherwise leave the saved copy
+          const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+          e.preventDefault(); const t = d.getElementById(a.getAttribute("href").slice(1)); if (t) t.scrollIntoView();
+        });
+        d.addEventListener("keydown", e => { if (e.key === "Escape") closeGuide(); });
+      };
+      f.srcdoc = html; f.dataset.ok = "1"; msg.style.display = "none";
+    } catch (e) { msg.textContent = "Couldn't load the guide. Get some signal, then close this and open it again."; }
+  }
+  document.querySelectorAll("[data-guide]").forEach(b => b.onclick = () => openGuide(b));
+  $("#guideClose").onclick = closeGuide;
+  window.addEventListener("popstate", () => { if (guideBack) hideGuide(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && guideBack) closeGuide(); });
+  if (history.state && history.state.guide) history.replaceState(null, "");   // reopened while the guide was up
+
   $("#vClose").onclick = () => { $("#viewer").style.display = "none"; $("#vMedia").innerHTML = ""; };
   $("#vDel").onclick = async () => {
     if (!vArmed) { vArmed = true; $("#vDel").textContent = pending(vItem) ? "NOT SENT yet. Tap again to delete for good" : "Tap again to delete"; return; }
