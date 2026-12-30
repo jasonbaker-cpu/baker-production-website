@@ -2,6 +2,7 @@
 <title>Baker Lots</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&family=Inter:wght@400;500;600&display=swap">
 <style>
+@font-face{font-family:"Montserrat";src:url(/fonts/montserrat-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--bg:#f4f4f2;--panel:#fff;--ink:#1b1b1b;--muted:#6b6b6b;--line:#e3e3df;--accent:#111;--hl:#0a7cff}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111;--panel:#1c1c1c;--ink:#f2f2f2;--muted:#a3a3a3;--line:#2e2e2e;--accent:#f2f2f2}}
 *{box-sizing:border-box}
@@ -47,14 +48,15 @@ button:disabled{opacity:.4;cursor:default}
     <p class="hint">Drag the lines between lots on the picture to resize them.</p>
     <button id="evenBtn">Make lots equal</button>
     <h2>Look</h2>
+    <label>Design<select id="look"><option value="white">White</option><option value="glass">Glass labels</option></select></label>
     <label>Street name<input type="text" id="street" placeholder="ALBANY HIGHWAY"></label>
     <div class="row"><label>Street on<select id="orient"><option value="right">Right</option><option value="bottom">Bottom</option></select></label>
     <label>North arrow (°)<input type="number" id="north" value="0" step="1"></label></div>
     <label>Extra line (e.g. zoning)<input type="text" id="note" placeholder="Zoned R25/60"></label>
     <label class="chk"><input type="checkbox" id="square"> Square up the block</label>
-    <label class="chk"><input type="checkbox" id="blur"> Blur around the block</label>
+    <label class="chk"><input type="checkbox" id="blur" checked> Blur around the block</label>
     <label class="chk"><input type="checkbox" id="showArea"> Show approx lot sizes</label>
-    <label class="chk"><input type="checkbox" id="disc" checked> "Illustration only" line</label>
+    <label class="chk"><input type="checkbox" id="disc" checked> "Guide only, not approved" lines</label>
     <label>Agency logo (PNG, optional)<input type="file" id="logoIn" accept="image/*"></label>
     <div class="btns"><button class="primary" id="dlBtn">Download JPG</button></div>
   </div>
@@ -66,7 +68,7 @@ button:disabled{opacity:.4;cursor:default}
 const $=id=>document.getElementById(id);
 const cv=$('cv'), ctx=cv.getContext('2d');
 let img=null, yaw=null, pts=[], street=-1, logo=null, cuts=null, drag=null, view=null, fname='lots';
-const ctlIds=['n','layout','drive','dw','front','area','street','orient','north','note','square','blur','showArea','disc'];
+const ctlIds=['n','layout','drive','dw','front','area','street','orient','north','note','square','blur','showArea','disc','look'];
 
 function setStep(t,h){ $('stepTxt').textContent=t; if(h!==undefined) $('help').textContent=h; }
 
@@ -164,39 +166,36 @@ function render(g,W,interactive){
   const drawImg=()=>{ g.save(); g.setTransform(F.k*F.c,F.k*F.s,-F.k*F.s,F.k*F.c,-F.ox*F.k,-F.oy*F.k); g.drawImage(img,0,0); g.restore(); };
   g.fillStyle='#202020'; g.fillRect(0,0,OW,OH); g.save(); g.filter=`blur(${Math.round(OW/40)}px)`; g.drawImage(img,-OW*.05,-OH*.05,OW*1.1,OH*1.1); g.restore();
   const outer=[Q(0,0),Q(1,0),Q(1,1),Q(0,1)];
-  if($('blur').checked){ g.save(); g.filter=`blur(${Math.round(OW/110)}px)`; drawImg(); g.restore();
+  // same softness as the editor's top-downs, 0.28% of the width (it was Math.round(OW/110); the nightly potlots.js looks for that text)
+  if($('blur').checked){ g.save(); g.filter=`blur(${(OW*.0028).toFixed(1)}px)`; drawImg(); g.restore();
     g.save(); g.beginPath(); outer.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p)); g.closePath(); g.clip(); drawImg(); g.restore(); }
   else drawImg();
-  // lines
-  const lw=Math.max(2.5,OW/240); g.lineJoin='miter'; g.strokeStyle='#fff'; g.lineWidth=lw;
-  const poly=(u0,u1,v0,v1)=>{ g.beginPath(); [[u0,v0],[u1,v0],[u1,v1],[u0,v1]].forEach(([u,v],i)=>{ const p=Q(u,v); i?g.lineTo(...p):g.moveTo(...p); }); g.closePath(); g.stroke(); };
-  // lots: corners on the driveway side get a small splay (V notches), like the agency diagrams
-  const pxm=Math.hypot(...sub(Q(0,1),Q(1,1)))/Math.max(1,+$('front').value||30), depthM=(Math.hypot(...sub(Q(0,0),Q(0,1)))+Math.hypot(...sub(Q(1,0),Q(1,1))))/2/pxm;
-  const cutM=Math.min(2,(+$('dw').value||4)*0.4), cu=cutM/Math.max(1,+$('front').value||30), cv=cutM/Math.max(1,depthM);
-  const dside=pl.drive?($('drive').value==='a'?'a':'b'):null;
-  const lotPoly=l=>{ const [u0,u1,v0,v1]=l, C=[[u0,v0],[u1,v0],[u1,v1],[u0,v1]], ue=dside==='a'?u0:u1, out=[];
-    C.forEach((c,i)=>{ const cut=dside && pl.lay==='stack' && Math.abs(c[0]-ue)<1e-9 && !(c[1]<1e-9);
-      if(!cut){ out.push(c); return; } const p=C[(i+3)%4], n=C[(i+1)%4];
-      const tp=Math.abs(p[0]-c[0])>1e-9?cu/Math.abs(p[0]-c[0]):cv/Math.abs(p[1]-c[1]), tn=Math.abs(n[0]-c[0])>1e-9?cu/Math.abs(n[0]-c[0]):cv/Math.abs(n[1]-c[1]);
-      out.push([c[0]+(p[0]-c[0])*Math.min(.45,tp), c[1]+(p[1]-c[1])*Math.min(.45,tp)], [c[0]+(n[0]-c[0])*Math.min(.45,tn), c[1]+(n[1]-c[1])*Math.min(.45,tn)]); });
-    return out; };
-  const strokeUV=(L,close)=>{ g.beginPath(); L.forEach(([u,v],i)=>{ const p=Q(u,v); i?g.lineTo(...p):g.moveTo(...p); }); if(close) g.closePath(); g.stroke(); };
-  g.shadowColor='rgba(0,0,0,.35)'; g.shadowBlur=lw;
-  strokeUV([[0,0],[1,0],[1,1],[0,1]],true); pl.lots.forEach(l=>strokeUV(lotPoly(l),true)); if(pl.drive && pl.lay!=='stack') poly(...pl.drive);
-  g.shadowBlur=0;
+  // lines (30 Dec 2026, Jason: two designs, same as the aerial editor. Sizes are for a 3000 px wide picture)
+  const k=OW/3000, glass=$('look').value==='glass', FONT='Montserrat, sans-serif';
+  const line=(a,b)=>{ g.beginPath(); g.moveTo(...Q(...a)); g.lineTo(...Q(...b)); g.stroke(); };
+  g.save(); g.strokeStyle='#fff'; g.lineJoin='miter'; g.shadowColor='rgba(0,0,0,.35)'; g.shadowBlur=6*k; g.lineWidth=Math.max(1.5,(glass?5:10)*k);
+  cuts.forEach(c=>{ const l=pl.lots[0]; pl.lay==='stack'?line([l[0],1-c],[l[1],1-c]):line([c,0],[c,1]); });
+  if(pl.drive){ const u=pl.drive[0]>0?pl.drive[0]:pl.drive[1]; if(!glass) g.setLineDash([28*k,20*k]); line([u,0],[u,1]); g.setLineDash([]); }
+  g.lineWidth=Math.max(1.5,(glass?5:6)*k); g.beginPath(); outer.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p)); g.closePath(); g.stroke(); g.restore();
   // labels
-  const total=+$('area').value||0, full=shoelace(outer);
-  // dark=true: black letters with a white outline (lot names, like the sample); otherwise white with a soft shadow
-  const text=(t,p,size,weight,angle,dark)=>{ g.save(); g.translate(p[0],p[1]); if(angle) g.rotate(angle); g.font=`${weight} ${size}px Poppins, sans-serif`; g.textAlign='center'; g.textBaseline='middle'; g.lineJoin='round';
-    if(dark){ g.lineWidth=Math.max(3,size/7); g.strokeStyle='#fff'; g.shadowColor='rgba(0,0,0,.35)'; g.shadowBlur=size/10; g.strokeText(t,0,0); g.shadowBlur=0; g.fillStyle='#111'; g.fillText(t,0,0); }
-    else { g.shadowColor='rgba(0,0,0,.75)'; g.shadowBlur=size/5; g.lineWidth=Math.max(1.5,size/16); g.strokeStyle='rgba(0,0,0,.55)'; g.strokeText(t,0,0); g.shadowBlur=size/8; g.fillStyle='#fff'; g.fillText(t,0,0); }
-    g.restore(); };
-  const fit=(u0,u1,v0,v1)=>{ const a=Q(u0,v0),b=Q(u1,v1); const c=Q(u0,v1), d=Q(u1,v0); const w=Math.min(Math.hypot(...sub(a,c)),Math.hypot(...sub(a,d))); return w; };
-  pl.lots.forEach((l,i)=>{ const c=mul(add(Q(l[0],l[2]),Q(l[1],l[3])),.5); const boxW=Math.min(Math.hypot(...sub(Q(l[0],l[2]),Q(l[1],l[2]))),Math.hypot(...sub(Q(l[0],l[2]),Q(l[0],l[3]))));
-    const size=Math.max(14,Math.min(OW/22, boxW/3.1)); text(`Lot ${i+1}`,c,size,500,0,true);
-    if($('showArea').checked && total){ const a=shoelace([Q(l[0],l[2]),Q(l[1],l[2]),Q(l[1],l[3]),Q(l[0],l[3])])/full*total; text(`≈ ${Math.round(a)} m²`,[c[0],c[1]+size*0.9],size*0.42,500,0,true); } });
-  if(pl.drive){ const d=pl.drive, a=Q((d[0]+d[1])/2,0), b=Q((d[0]+d[1])/2,1); let ang=Math.atan2(b[1]-a[1],b[0]-a[0]); if(ang>Math.PI/2) ang-=Math.PI; if(ang<-Math.PI/2) ang+=Math.PI;
-    const w=Math.hypot(...sub(Q(d[0],.5),Q(d[1],.5))); text('Driveway',mul(add(a,b),.5),Math.max(12,Math.min(OW/45,w*.55)),500,ang); }
+  const total=+$('area').value||0, full=shoelace(outer), wide=(t,size,wt)=>{ g.font=`${wt} ${size}px ${FONT}`; return g.measureText(t).width; };
+  let soft=null; const frost=()=>{ if(soft) return soft; let w=OW,h=OH,src=document.createElement('canvas'); src.width=OW; src.height=OH; src.getContext('2d').drawImage(g.canvas,0,0);
+    while(w>140){ w=Math.max(100,Math.round(w/2)); h=Math.max(1,Math.round(w*OH/OW)); const t=document.createElement('canvas'); t.width=w; t.height=h; const x=t.getContext('2d'); x.imageSmoothingQuality='high'; x.drawImage(src,0,0,w,h); src=t; } return soft=src; };
+  const label=(ls,p,size,angle,pill,weight)=>{ const wt=weight||(pill?600:500); g.save(); g.translate(p[0],p[1]); if(angle) g.rotate(angle);
+    if(pill){ const w=Math.max(...ls.map(t=>wide(t[0],size*t[1],wt)))+size*2, h=size*(ls.length>1?3.3:2.5), box=()=>{ g.beginPath(); g.roundRect(-w/2,-h/2,w,h,Math.min(h/2,size*1.35)); };
+      g.save(); box(); g.clip(); if(angle) g.rotate(-angle); g.translate(-p[0],-p[1]); g.imageSmoothingQuality='high'; g.drawImage(frost(),0,0,OW,OH); g.restore();
+      box(); g.fillStyle='rgba(255,255,255,.62)'; g.fill(); g.lineWidth=Math.max(1,3*k); g.strokeStyle='rgba(255,255,255,.9)'; g.stroke(); g.fillStyle='#15191d'; }
+    else { g.fillStyle='#fff'; g.shadowColor='rgba(0,0,0,.8)'; g.shadowBlur=size*.3; }
+    g.textAlign='center'; g.textBaseline='middle'; let y=-ls.reduce((a,t)=>a+t[1]*1.2,0)/2*size;
+    ls.forEach(t=>{ y+=t[1]*.6*size; g.font=`${wt} ${size*t[1]}px ${FONT}`; g.fillText(t[0],0,y); if(!pill) g.fillText(t[0],0,y); y+=t[1]*.6*size; }); g.restore(); };
+  const text=(t,p,size,weight,angle)=>label([[t,1]],p,size,angle,false,weight);
+  // one label size for every lot, shrunk until it fits the smallest one
+  const labs=pl.lots.map((l,i)=>{ const P=[Q(l[0],l[2]),Q(l[1],l[2]),Q(l[1],l[3]),Q(l[0],l[3])], xs=P.map(p=>p[0]), ys=P.map(p=>p[1]), a=$('showArea').checked&&total?[[`≈ ${Math.round(shoelace(P)/full*total)} m²`,.72]]:[];
+    return {c:mul(add(add(P[0],P[1]),add(P[2],P[3])),.25), w:Math.max(...xs)-Math.min(...xs), h:Math.max(...ys)-Math.min(...ys), ls:(glass?[[`Potential Lot ${i+1}`,1]]:[['Potential',1],[`Lot ${i+1}`,1]]).concat(a)}; });
+  let size=(glass?46:54)*k; labs.forEach(o=>{ const em=Math.max(...o.ls.map(t=>wide(t[0],100*t[1],600)/100))+(glass?2:0), eh=glass?(o.ls.length>1?3.3:2.5):o.ls.reduce((a,t)=>a+t[1]*1.2,0); size=Math.min(size,o.w*.88/em,o.h*.8/eh); });
+  size=Math.max(size,OW/130); labs.forEach(o=>label(o.ls,o.c,size,0,glass));
+  if(pl.drive){ const d=pl.drive, a=Q((d[0]+d[1])/2,0), b=Q((d[0]+d[1])/2,1); let ang=Math.atan2(b[1]-a[1],b[0]-a[0]); if(ang>Math.PI/2) ang-=Math.PI; if(ang<=-Math.PI/2+.01) ang+=Math.PI;
+    const w=Math.hypot(...sub(Q(d[0],.5),Q(d[1],.5))), t='Common Property', em=wide(t,100,600)/100+(glass?2:0); label([[t,1]],mul(add(a,b),.5),Math.max(OW/300,Math.min((glass?34:38)*k,size*.8,w*(glass?.32:.5),Math.hypot(...sub(a,b))*.85/em)),ang,glass); }
   const st=$('street').value.trim().toUpperCase();
   if(st){ const f=mul(add(Q(0,1),Q(1,1)),.5); const right=$('orient').value==='right';
     const p=right?[f[0]+(OW-f[0])*.5, f[1]]:[f[0], f[1]+(OH-f[1])*.5]; text(st,p,OW/24,700,right?Math.PI/2:0); }
@@ -206,7 +205,8 @@ function render(g,W,interactive){
     g.fillStyle='#f4f4f4'; g.beginPath(); g.moveTo(0,-r*.72); g.lineTo(r*.42,r*.55); g.lineTo(0,r*.25); g.closePath(); g.fill();
     g.fillStyle='#9a9a9a'; g.beginPath(); g.moveTo(0,-r*.72); g.lineTo(-r*.42,r*.55); g.lineTo(0,r*.25); g.closePath(); g.fill(); g.restore(); }
   if(logo){ const lw2=OW*.18, lh=lw2*logo.height/logo.width; g.globalAlpha=.92; g.drawImage(logo,OW-lw2-OW*.025,OH-lh-OW*.03,lw2,lh); g.globalAlpha=1; }
-  if($('disc').checked){ g.font=`500 ${Math.round(OW/95)}px Poppins, sans-serif`; g.textAlign='center'; g.textBaseline='bottom'; g.lineWidth=3; g.strokeStyle='rgba(0,0,0,.7)'; g.strokeText('Above diagram is for illustration purposes only and should not be relied upon',OW/2,OH-OW*.012); g.fillStyle='#eee'; g.fillText('Above diagram is for illustration purposes only and should not be relied upon',OW/2,OH-OW*.012); }
+  if($('disc').checked){ const f=33*k; g.save(); g.font=`600 ${f}px ${FONT}`; g.textAlign='center'; g.textBaseline='bottom'; g.shadowColor='rgba(0,0,0,.8)'; g.shadowBlur=f*.4; g.fillStyle='#fff';
+    ['Concept drawing to use as a guide. Lot lines are indicative and nothing here has been approved.','Any subdivision would need consent from the council and the WAPC.'].forEach((t,i)=>{ for(let n=0;n<2;n++) g.fillText(t,OW/2,OH-(44+(1-i)*46)*k); }); g.restore(); }
   if(interactive){ view={Q,pl,W:OW,H:OH}; // divider handles
     g.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--hl')||'#0a7cff';
     divs(pl).forEach(d=>{ const p=mul(add(d.a,d.b),.5); g.beginPath(); g.arc(p[0],p[1],Math.max(6,OW/150),0,7); g.fill(); });
@@ -264,6 +264,6 @@ $('evenBtn').onclick=()=>{ cuts=null; draw(); autosave(); };
 addEventListener('resize',draw);
 $('dlBtn').onclick=()=>{ const c=document.createElement('canvas'); render(c.getContext('2d'),3000,false);
   c.toBlob(b=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=`${($('street').value||fname).trim().replace(/\W+/g,'_')}_${$('n').value}_lots.jpg`; a.click(); if(D) D.clear(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); },'image/jpeg',.92); draw(); };
-document.fonts && document.fonts.load('700 40px Poppins').then(draw);
+document.fonts && Promise.all(['500','600','700'].map(w=>document.fonts.load(w+' 40px Montserrat'))).then(draw,draw);
 })();
 </script></body></html>
