@@ -615,7 +615,7 @@ function normaliseLook(px, w, h){
   // levels after gamma: nudge the 5th/95th percentiles halfway to the finals'
   const g = v => 255*Math.pow(v/255, gm), lo = g(s.lo), hi = g(s.hi);
   const lo2 = lo + (LOOK.lo-lo)*TT.lvlAmt, hi2 = hi + (LOOK.hi-hi)*TT.lvlAmt, a = (hi2-lo2)/Math.max(20,hi-lo), b0 = lo2 - a*lo;
-  const T = new Float32Array(256), SK = TT.curve||0; for (let v=0; v<256; v++){ let o = cl(a*g(v)+b0, 0, 255); if (SK){ const S = 127.5-127.5*Math.cos(Math.PI*o/255); o = o + SK*(S-o); } T[v] = o; }
+  const T = new Float32Array(256), SK = TT.curve||0; for (let v=0; v<256; v++){ let o = cl(a*g(v)+b0, 0, 400); if (o > 222) o = 222 + 33*Math.tanh((o-222)/33);   /* 30 Dec 2026: soft top keeps roof detail */ if (SK){ const S = 127.5-127.5*Math.cos(Math.PI*o/255); o = o + SK*(S-o); } T[v] = o; }
   for (let i=0;i<px.length;i+=4){
     const r = T[cl(px[i]*kr,0,255)|0], gg = T[px[i+1]], b = T[cl(px[i+2]*kb,0,255)|0];
     const Y = .299*r+.587*gg+.114*b;
@@ -677,12 +677,14 @@ function refMatch(cv, sky, p){
   const w = cv.width, h = cv.height, ctx = cv.getContext('2d'), id = ctx.getImageData(0,0,w,h), px = id.data;
   const top = p && p.cam && typeof p.cam.pitch==='number' && p.cam.pitch < -65;
   const line = (sky && !top) ? (x => sky.m*x + sky.b) : null, band = 0.015*h, st = Math.max(1, Math.round(w/700));
+  const paleBand = () => { if (!line) return false; let n=0, c=0; for (let y=0; y<h; y+=st) for (let x=0; x<w; x+=st){ const d=(y-line(x))/h; if (d < 0.02 || d > 0.1) continue; const i=(y*w+x)*4, r=px[i], g=px[i+1], b=px[i+2]; n++; if (0.299*r+0.587*g+0.114*b > 165 && Math.max(r,g,b)-Math.min(r,g,b) < 38) c++; } if (p) p._pale = n ? +(c/n).toFixed(2) : 0; return n > 0 && c/n > 0.45; };   /* grey sea or a river under cloud is not a roof */
+  const greySea = paleBand();
   const Ls = []; let wr=0, wg=0, wb=0, wn=0, ch=0, cn=0; const SB = 24, sr = new Float64Array(SB*4);
   for (let y=0; y<h; y+=st) for (let x=0; x<w; x+=st){ const i=(y*w+x)*4, r=px[i], g=px[i+1], b=px[i+2], L=0.299*r+0.587*g+0.114*b;
     if (line){ const hz=line(x); if (y < hz - band){ const t=Math.max(0,Math.min(SB-1,(y/Math.max(hz,1)*SB)|0)); sr[t*4]+=r; sr[t*4+1]+=g; sr[t*4+2]+=b; sr[t*4+3]++; continue; } if (y < hz + 3*band) continue; }
     if (p && p._sea && L > 238 && Math.max(r,g,b)-Math.min(r,g,b) < 30) continue;   /* sun glare on the sea says nothing about white roofs */
     Ls.push(L); ch += Math.hypot(r-L, g-L, b-L); cn++;
-    const mx=Math.max(r,g,b), mn=Math.min(r,g,b); if (L>165 && L<250 && mx-mn<40){ const kw = mx-mn < 14 ? 1 : 0.35; wr+=r*kw; wg+=g*kw; wb+=b*kw; wn+=kw; } }
+    const mx=Math.max(r,g,b), mn=Math.min(r,g,b); if (L>165 && L<250 && mx-mn<40 && !(greySea && y < line(x) + 0.24*h)){ const kw = mx-mn < 14 ? 1 : 0.35; wr+=r*kw; wg+=g*kw; wb+=b*kw; wn+=kw; } }
   if (Ls.length < 400) return;
   Ls.sort((a,b)=>a-b); const Q = REF.qp.map(q => Ls[Math.floor(q*(Ls.length-1))]);
   // white balance (only if enough near-white surfaces), gentle
@@ -698,12 +700,13 @@ function refMatch(cv, sky, p){
   const sa = T.refSky ?? 0.85, shift = new Float32Array(SB*4);
   for (let t=0; t<SB; t++){ const n=sr[t*4+3]; if (!n) continue; const u=t/(SB-1)*2, k0=Math.min(1,u|0), f=u-k0, R=REF.sky[k0], R2=REF.sky[k0+1];
     for (let c=0;c<3;c++) shift[t*4+c] = sa*((R[c]*(1-f)+R2[c]*f) - sr[t*4+c]/n); shift[t*4+3] = (0.299*sr[t*4]+0.587*sr[t*4+1]+0.114*sr[t*4+2])/n; }
+  for (let t=1; t<SB; t++) if (!sr[t*4+3]) for (let c=0;c<4;c++) shift[t*4+c] = shift[t*4-4+c];
   for (let y=0; y<h; y++) for (let x=0; x<w; x++){ const i=(y*w+x)*4; let r=px[i], g=px[i+1], b=px[i+2];
     let lw = 1, hz = 0; if (line){ hz=line(x); const d=(y-hz)/band; lw = d<=-1 ? 0 : d>=1 ? 1 : 0.5+0.5*d; }
     let R=r, Gg=g, B=b;
     if (lw > 0){ const r1=r*G[0], g1=g*G[1], b1=b*G[2], L=0.299*r1+0.587*g1+0.114*b1, L2=curve[Math.min(255,Math.max(0,L|0))], sc = L>1 ? L2/L : 1;
       R = L2 + kc*(r1*sc-L2); Gg = L2 + kc*(g1*sc-L2); B = L2 + kc*(b1*sc-L2); }
-    if (lw < 1){ const t=Math.max(0,Math.min(SB-1,(y/Math.max(hz,1)*SB)|0)); const Lp=0.299*r+0.587*g+0.114*b, sim=Math.max(0, 1-Math.abs(Lp-shift[t*4+3])/45) * (t>=SB-2 ? 0.5 : 1), sr_=r+sim*shift[t*4], sg_=g+sim*shift[t*4+1], sb_=b+sim*shift[t*4+2];   /* trees/roofs poking above the line are left alone */
+    if (lw < 1){ /* 30 Dec 2026: blended between bands, so no hard pale stripe shows above the horizon */ const tf=Math.max(0,Math.min(SB-1.001, y/Math.max(hz,1)*SB-0.5)), t=(tf|0)*4, u=tf-(tf|0), v=1-u, e=Math.max(0,Math.min(1,(tf-(SB-6))/5)); const Lp=0.299*r+0.587*g+0.114*b, sim=Math.max(0, 1-Math.abs(Lp-(shift[t+3]*v+shift[t+7]*u))/45) * (1-0.5*e*e*(3-2*e)), sr_=r+sim*(shift[t]*v+shift[t+4]*u), sg_=g+sim*(shift[t+1]*v+shift[t+5]*u), sb_=b+sim*(shift[t+2]*v+shift[t+6]*u);   /* trees/roofs poking above the line are left alone */
       R = R*lw + sr_*(1-lw); Gg = Gg*lw + sg_*(1-lw); B = B*lw + sb_*(1-lw); }
     px[i]=R; px[i+1]=Gg; px[i+2]=B; }
   /* 29 Dec 2026: clean white and grey roofs. Pale surfaces on land that picked up a blue cast from the sky are eased back to neutral; pools, sea and strong blues are left alone. */
@@ -711,6 +714,10 @@ function refMatch(cv, sky, p){
   if (nb > 0 && !(p && p.skyWater)) for (let y=0; y<h; y++) for (let x=0; x<w; x++){ if (line && y < line(x) + 0.02*h) continue; const i=(y*w+x)*4, r=px[i], g=px[i+1], b=px[i+2], cb = b-r; if (cb <= 2 || g < r - 6 || g > b + 2) continue;
     const Y0 = 0.299*r+0.587*g+0.114*b, a = nb*Math.min(1,(cb-2)/8)*Math.max(0,Math.min(1,(75-cb)/35))*Math.max(0,Math.min(1,(Y0-45)/50)); if (a <= 0) continue;
     const r2=r+a*(Y0-r), b2=b+a*(Y0-b), mid=(r2+b2)/2; let g2=g+a*(Y0-g); if (g2 > mid) g2 -= 0.8*Math.min(1,a/nb)*(g2-mid);   /* no green left behind on grey roofs */ px[i]=r2; px[i+1]=g2; px[i+2]=b2; }
+  /* 30 Dec 2026: white roofs match across a job. The typical tint of the pale roofs is measured and those surfaces alone are moved to the reference's clean, slightly warm white. */
+  if ((T.roofWB ?? 1) > 0){ const A=[], B=[], sz=(p && (p._sea || greySea)) ? 0.24 : 0.02;   /* ocean photos: only well below the shoreline, so surf and glare are left alone */ for (let y=0; y<h; y+=st) for (let x=0; x<w; x+=st){ if (line && y < line(x) + (sz+0.01)*h) continue; const i=(y*w+x)*4, r=px[i], g=px[i+1], b=px[i+2], Y0=0.299*r+0.587*g+0.114*b; if (Y0 < 205 || Math.max(r,g,b)-Math.min(r,g,b) > 17) continue; A.push(r-Y0); B.push(b-Y0); }
+    if (A.length > 0.002*Ls.length){ A.sort((a,b)=>a-b); B.sort((a,b)=>a-b); const cp=v=>Math.max(-8,Math.min(8,v)), dr=cp(1.2-A[A.length>>1]), db=cp(-2.5-B[B.length>>1]), dg=-(0.299*dr+0.114*db)/0.587; if (p) p._roofWB=[dr,db];
+      for (let y=0; y<h; y++) for (let x=0; x<w; x++){ if (line && y < line(x) + (sz-0.01)*h) continue; const i=(y*w+x)*4, r=px[i], g=px[i+1], b=px[i+2], Y0=0.299*r+0.587*g+0.114*b; if (Y0 <= 165) continue; const fz=line ? Math.min(1,(y-line(x)-(sz-0.01)*h)/(0.04*h)) : 1; const c0=Math.max(r,g,b)-Math.min(r,g,b); if (c0 >= 38) continue; const a=fz*Math.min(1,(Y0-165)/35)*Math.min(1,(38-c0)/16); px[i]=r+a*dr; px[i+1]=g+a*dg; px[i+2]=b+a*db; } } }
   /* 29 Dec 2026: far distance like the reference: not blue-black. When the land under the horizon is darker or bluer than the reference's, it is lifted and neutralised, fading out toward the foreground. */
   if (line && !(p && p._sea) && (T.farFix ?? 1) > 0){ const span=0.3*h, SL=[], SB2=[]; const wf=d=>d<0?0:Math.pow(1-d,0.9);
     for (let y=0; y<h; y+=st) for (let x=0; x<w; x+=st){ const d=(y-line(x)-0.012*h)/(0.11*h); if (d<0||d>1) continue; const i=(y*w+x)*4, r=px[i], g=px[i+1], b=px[i+2], L=0.299*r+0.587*g+0.114*b; SL.push(L); if (L < 130 && b-r < 60) SB2.push(b-r); }
@@ -813,12 +820,16 @@ function cleanOldSky(cv, base, sky, p){
   if (!sky || (p && p.skyKept) || (typeof prefs!=='undefined' && prefs.skyPlate==='S')) return;
   const w=cv.width, h=cv.height, ctx=cv.getContext('2d'), line=x=>sky.m*x+sky.b, lo=Math.min(line(0),line(w-1)), hi=Math.max(line(0),line(w-1)), y0=Math.max(0,Math.floor(lo-0.13*h)), ext=(p&&p._sea)?0:0.062*h, y1=Math.min(h,Math.ceil(hi+ext+0.002*h)); if (y1-y0 < 8) return;   /* ext: the line can sit a little above the real horizon */
   const H=y1-y0, o=ctx.getImageData(0,y0,w,H), q=o.data, R=base.getContext('2d').getImageData(0,y0,w,H).data, n=w*H, Y=new Float32Array(n); for (let j=0;j<n;j++) Y[j]=0.299*R[j*4]+0.587*R[j*4+1]+0.114*R[j*4+2];
-  const Yb=gaussBlur(Y,w,H,1.2*w/3000+0.3), t=new Float32Array(n); for (let j=0;j<n;j++) t[j]=Math.abs(Y[j]-Yb[j]); const tx=gaussBlur(t,w,H,1.5*w/3000+0.3), K=new Float32Array(n), NB=12, tgt=[], sea=p&&p._sea, run=new Float32Array(NB).fill(-1), SK=(p&&p._sea)?null:(p&&p._skl ? p._skl.map(v=>v-y0) : null), DR=0.25*2000/h; let last=null;
-  for (let y=0;y<H;y++){ const ref=new Float32Array(NB); for (let k=0;k<NB;k++){ const v=[]; for (let x=(k-1)*w/NB|0;x<(k+2)*w/NB;x+=9){ if (x<0||x>=w||(SK ? y >= SK[x]-2 : y+y0>line(x))) continue; const j=y*w+x; if (tx[j]<2.2 && R[j*4+2] >= R[j*4]-(Y[j] > 200 ? 35 : 6)) v.push(Yb[j]); } v.sort((a,b)=>a-b); const rv=v.length>8 ? v[(v.length*0.75)|0] : -1; if (rv>=0) run[k] = run[k]<0 ? rv : Math.max(run[k]-DR, rv); ref[k]=run[k]; }   /* sky brightness is carried down from above, so a row full of hills is never taken for sky */
+  const Yb=gaussBlur(Y,w,H,1.2*w/3000+0.3), t=new Float32Array(n); for (let j=0;j<n;j++) t[j]=Math.abs(Y[j]-Yb[j]); const tx=gaussBlur(t,w,H,1.5*w/3000+0.3), K=new Float32Array(n), NB=12, tgt=[], sea=p&&p._sea, run=new Float32Array(NB).fill(-1), SK=(p&&p._sea)?null:(p&&p._skl ? p._skl.map(v=>v-y0) : null), DR=0.25*2000/h, refs=[]; let last=null;
+  for (let y=0;y<H;y++){ const ref=new Float32Array(NB); for (let k=0;k<NB;k++){ const v=[]; for (let x=(k-1)*w/NB|0;x<(k+2)*w/NB;x+=9){ if (x<0||x>=w||(SK ? y >= SK[x]-2 : y+y0>line(x))) continue; const j=y*w+x; if (tx[j]<2.2 && R[j*4+2] >= R[j*4]-(Y[j] > 200 ? 35 : 6)) v.push(Yb[j]); } v.sort((a,b)=>a-b); const rv=v.length>8 ? v[(v.length*0.75)|0] : -1; if (rv>=0) run[k] = run[k]<0 ? rv : Math.max(run[k]-DR, rv); ref[k]=run[k]; } refs.push(ref);   /* sky brightness is carried down from above, so a row full of hills is never taken for sky */
     const c=[[],[],[]]; for (let x=0;x<w;x++){ if (SK ? y+y0 > Math.max(line(x),SK[x]+y0+0.04*h) : y+y0 > line(x)) continue; const under = SK && y >= SK[x]-1; const u=Math.max(0,Math.min(NB-1.001,x/w*NB-0.5)), k=u|0, f=u-k, a=ref[k], b=ref[Math.min(NB-1,k+1)]; if (a<0||b<0) continue; const j=y*w+x, d=a*(1-f)+b*f-Yb[j];
       K[j]=Math.max(0,Math.min(1,(13-d)/6))*Math.max(0,Math.min(1,(3.2-tx[j])/1.2))*(R[j*4+2] >= R[j*4]-(Y[j] > 200 ? 35 : 6) ? 1 : 0); if (sea && sea[x]) K[j]=1; if (under) K[j] *= Math.max(0,Math.min(1,(4-d)/1.5))*Math.max(0,Math.min(1,(2-tx[j])/0.8)); if (K[j]>0.8 && x%5===0) for (let z=0;z<3;z++) c[z].push(q[j*4+z]); }
     if (c[0].length > 0.04*w/5){ const m=c.map(v=>{ v.sort((a,b)=>a-b); return v[v.length>>1]; }); last = last ? last.map((v,z)=>Math.max(v-DR*0.6, v+0.25*(m[z]-v))) : m; } tgt.push(last); }
-  const Kb=gaussBlur(K,w,H,1.2*w/3000+0.3);
+  /* 30 Dec 2026: rim of old, darker sky around towers and along the hills. The texture test above skips it, so each column is walked down through the camera photo's own sky to the first solid thing. */
+  if (SK && refs){ const Yf=gaussBlur(Y,w,H,0.6*w/3000+0.15), hill=new Float32Array(w), RW=Math.round(0.06*w); for (let x=0;x<w;x+=16){ const v=[]; for (let t=-RW;t<=RW;t+=8) v.push(SK[Math.min(w-1,Math.max(0,x+t))]); v.sort((a,b)=>a-b); for (let t=x;t<Math.min(w,x+16);t++) hill[t]=v[v.length>>1]; }   /* the hills' own line under the towers: nothing below it is touched */
+    for (let x=0;x<w;x++){ const u=Math.max(0,Math.min(NB-1.001,x/w*NB-0.5)), k=u|0, f=u-k; let hit=0, cr=null; const yE=Math.min(H-1, Math.round(hill[x]-0.001*h)), xa=Math.max(0,x-1), xb=Math.min(w-1,x+1);
+      for (let y=0;y<yE;y++){ const R0=refs[y], a=R0[k], b=R0[Math.min(NB-1,k+1)]; if (a<0||b<0) continue; const j=y*w+x, d=Math.abs(a*(1-f)+b*f-Yf[j]); const cb=(R[(y*w+xa)*4+2]+R[j*4+2]+R[(y*w+xb)*4+2]-R[(y*w+xa)*4]-R[j*4]-R[(y*w+xb)*4])/3, off=cr!==null && Math.abs(cb-cr) > 14; if (!off && d<8) cr = cr===null ? cb : cr+0.1*(cb-cr); if (d > 14 || off) { if (++hit > 1) break; } else hit=0; if (!off) K[j]=Math.max(K[j], Math.max(0,Math.min(1,(13-d)/6))); } } }
+  const Kb=gaussBlur(K,w,H,(SK?0.5:1.2)*w/3000+0.3);
   for (let y=0;y<H;y++){ const T=tgt[y]; if (!T) continue; const fd=Math.min(1,y/(0.03*h)); for (let x=0;x<w;x++){ const j=y*w+x, i=j*4; if (Kb[j]<=0.02) continue; const e=Math.abs((q[i+2]-q[i])-(T[2]-T[0])) + Math.max(0,((T[0]+T[1]+T[2])-(q[i]+q[i+1]+q[i+2]))/3), a=Math.min(1,Kb[j])*fd*Math.max(0,Math.min(1,(e-7)/12)); if (a<=0) continue;
     q[i]+=a*(T[0]-q[i]); q[i+1]+=a*(T[1]-q[i+1]); q[i+2]+=a*(T[2]-q[i+2]); } }
   ctx.putImageData(o,0,y0);
@@ -833,9 +844,20 @@ function softGlare(cv, base, sky, p){
     for (let z=0;z<3;z++){ const v=R[i+z]/255, t=Math.min(255,259*Math.pow(v,0.88)); if (t < q[i+z] || v > 0.93) q[i+z]+=m*(t-q[i+z]); } } }
   ctx.putImageData(id,0,0); p._glare = true;
 }
+/* 30 Dec 2026: ribs and ridges on white roofs. The tone curve squeezes the brightest surfaces, so on pale land surfaces only, the camera photo's own small-scale detail is put back to its original strength. Never on edges, sky or water. */
+function roofDetail(cv, base, sky, p){
+  const T = Object.assign({}, TUNE, window.__TUNE||{}), kd = T.roofDet ?? 1.35; if (!kd) return; const sz=(p && p._sea) ? 0.24 : 0.03;
+  const w=cv.width, h=cv.height, ctx=cv.getContext('2d'), id=ctx.getImageData(0,0,w,h), q=id.data, R=base.getContext('2d').getImageData(0,0,w,h).data, n=w*h, A=new Float32Array(n), B=new Float32Array(n), s=5*w/3000;
+  for (let j=0,i=0;j<n;j++,i+=4){ A[j]=0.299*q[i]+0.587*q[i+1]+0.114*q[i+2]; B[j]=0.299*R[i]+0.587*R[i+1]+0.114*R[i+2]; }
+  const M=new Float32Array(n), Am=new Float32Array(n), Bm=new Float32Array(n); for (let j=0;j<n;j++){ const m=Math.max(0,Math.min(1,(A[j]-190)/22)); M[j]=m; Am[j]=A[j]*m; Bm[j]=B[j]*m; }   /* averages are taken over the pale surface only, so roof edges get no bright rim */
+  const Mb=gaussBlur(M,w,h,s), Ab=gaussBlur(Am,w,h,s), Bb=gaussBlur(Bm,w,h,s); for (let j=0;j<n;j++){ const m=Math.max(0.02,Mb[j]); Ab[j]/=m; Bb[j]/=m; }
+  for (let y=0;y<h;y++) for (let x=0;x<w;x++){ if (sky && y < sky.m*x+sky.b+sz*h) continue; const j=y*w+x, wt=M[j]*Math.max(0,Math.min(1,(Mb[j]-0.35)/0.4)); if (wt<=0) continue;
+    const dr=(B[j]-Bb[j])*kd, dq=A[j]-Ab[j]; if (dr*dq < 0 && Math.abs(dq) > 3) continue; const ex=Math.abs(dr)-Math.abs(dq); if (ex<=0) continue; const m=wt*Math.sign(dr)*Math.min(ex,9)*Math.max(0,Math.min(1,(26-Math.abs(B[j]-Bb[j]))/10)), i=j*4; q[i]+=m; q[i+1]+=m; q[i+2]+=m; }
+  ctx.putImageData(id,0,0);
+}
 function finishImage(base, p){   /* 11 Nov: per-photo look override saved in the project (p.tune), e.g. cool grey-roof estates */
   const prevT = window.__TUNE; if (p && p.tune) window.__TUNE = Object.assign({}, prevT||{}, p.tune);
-  try { const r = finishImage0(base, p); try{ refMatch(r.canvas, r.sky, p); }catch(e){ console.warn("refMatch", e); } try{ cleanOldSky(r.canvas, base, r.sky, p); softGlare(r.canvas, base, r.sky, p); }catch(e){ console.warn("skyFix", e); } try{ softDetail(r.canvas, r.sky); }catch(e){ console.warn("softDetail", e); } return r; } finally { window.__TUNE = prevT; } }
+  try { const r = finishImage0(base, p); try{ refMatch(r.canvas, r.sky, p); }catch(e){ console.warn("refMatch", e); } try{ cleanOldSky(r.canvas, base, r.sky, p); softGlare(r.canvas, base, r.sky, p); }catch(e){ console.warn("skyFix", e); } try{ softDetail(r.canvas, r.sky); roofDetail(r.canvas, base, r.sky, p); }catch(e){ console.warn("softDetail", e); } return r; } finally { window.__TUNE = prevT; } }
 function finishImage0(base, p){
   { const pk = (typeof prefs!=="undefined" && prefs.skyPlate) || "C"; if (typeof SKYP_CACHE!=="undefined" && SKYP_CACHE[pk]) SKYP = SKYP_CACHE[pk]; }
   const w = base.width, h = base.height;
@@ -1488,15 +1510,20 @@ function textMetrics(c, t, p){
 const ADJ0 = { exp:0, con:0, hl:0, sh:0, warm:0, tint:0, sat:0, bright:0, even:0, land:0, sea:0, sky:0 };
 function adjActive(a){ return a && Object.keys(ADJ0).some(k=>a[k]); }
 // Photo-only adjustments: applied to the picture underneath; pins, boundaries and text are drawn on top afterwards, untouched.
-function adjustedCanvas(src, a){
+/* where the land's own highlight curve starts: at the horizon, or below the shoreline in ocean photos so sun glare stays bright */
+function landAt(p, c){ const f = hzAt(p, c), o = p._sea ? 0.22*c.height : 0; return f ? (x => f(x) + o) : null; }
+function adjustedCanvas(src, a, hzL, rL){
   const w=src.width, h=src.height, c=document.createElement("canvas"); c.width=w; c.height=h; const x=c.getContext("2d"); x.drawImage(src,0,0);
   const id=x.getImageData(0,0,w,h), d=id.data, cl=v=>v<0?0:v>255?255:v;
   const ex=Math.pow(2,a.exp/100), con=1+a.con/100, hl=a.hl/100, sh=a.sh/100, sat=1+a.sat/100;
   const T=new Float32Array(256);
   for (let v=0;v<256;v++){ let t=v/255; t=Math.min(1,t*ex); t=0.5+(t-0.5)*con; t=Math.max(0,Math.min(1,t));
     const wh=t*t*(3-2*t); t = t + sh*(1-wh)*t*(1-t)*1.6 + hl*wh*t*(1-t)*1.6; T[v]=cl(t*255); }
+  /* 30 Dec 2026: white roofs keep their ribs. On land the contrast boost fades out through the highlights instead of clipping everything above 243 to pure white. */
+  const TL=new Float32Array(256);
+  for (let v=0;v<256;v++){ let t=v/255; t=Math.min(1,t*ex); const u=Math.max(0,Math.min(1,(t-0.70)/0.28)), f=con>1?1-u*u*(3-2*u):1; t=0.5+(t-0.5)*(1+(con-1)*f); t=Math.max(0,Math.min(1,t)); const wh=t*t*(3-2*t); t = t + sh*(1-wh)*t*(1-t)*1.6 + hl*wh*t*(1-t)*1.6; TL[v]=Math.max(v&&TL[v-1],cl(t*255)); }
   const wr=1+a.warm/400, wb=1-a.warm/400, tg=1-a.tint/400;
-  for (let i=0;i<d.length;i+=4){ let r=T[d[i]]*wr, g=T[d[i+1]]*tg, b=T[d[i+2]]*wb; const Y=.299*r+.587*g+.114*b; d[i]=cl(Y+(r-Y)*sat); d[i+1]=cl(Y+(g-Y)*sat); d[i+2]=cl(Y+(b-Y)*sat); }
+  for (let i=0;i<d.length;i+=4){ const lf=hzL ? Math.max(0,Math.min(1,(((i>>2)/w|0)-hzL((i>>2)%w))/((rL||0.01)*h))) : 1, lg=1-lf; let r=(T[d[i]]*lg+TL[d[i]]*lf)*wr, g=(T[d[i+1]]*lg+TL[d[i+1]]*lf)*tg, b=(T[d[i+2]]*lg+TL[d[i+2]]*lf)*wb; const Y=.299*r+.587*g+.114*b; d[i]=cl(Y+(r-Y)*sat); d[i+1]=cl(Y+(g-Y)*sat); d[i+2]=cl(Y+(b-Y)*sat); }
   if (a.even || a.land || a.sea || a.sky){   /* 5 Nov (Jason): automatic masks for LAND / SEA / SKY — land evened out (no bright or dark patches), each zone brightened or darkened on its own */
     x.putImageData(id,0,0);
     const mw=Math.max(24,Math.round(w/12)), mh=Math.max(16,Math.round(h/12)), N=mw*mh;
@@ -1553,7 +1580,7 @@ function photoImage0(p, before){
   const src = (!before && p.finishOn && p.fin) ? p.fin : p.base;
   if (before || !adjActive(p.adj)) return src;
   const key = JSON.stringify(p.adj) + (window.__showMask?"M":"") + (src===p.fin ? "f"+(p.finKey||"") : "b");
-  if (!p._adj || p._adjKey !== key){ p._adj = adjustedCanvas(src, p.adj); p._adjKey = key; }
+  if (!p._adj || p._adjKey !== key){ p._adj = adjustedCanvas(src, p.adj, landAt(p, src), p._sea ? 0.05 : 0.01); p._adjKey = key; }
   return p._adj;
 }
 // ---- 25 Nov 2026 (Jason): "every frame in a job matches" — Lab helpers, ground stats, Reinhard transfer below the horizon
@@ -1581,8 +1608,9 @@ function matchedCanvas(src, p, M){ const w=src.width, h=src.height, c=document.c
   const cl = v => v < 0 ? 0 : v > 255 ? 255 : v;
   for (let y=0;y<h;y++){ for (let xx=0; xx<w; xx++){ let wgt = k; if (hz){ const t = (y - hz(xx))/rampH; if (t <= 0) continue; if (t < 1) wgt *= t*t*(3-2*t); }
       const i=(y*w+xx)*4, l = rgb2lab(d[i],d[i+1],d[i+2]);
-      const L2 = (l[0]-M.src.m[0])*(M.tgt.sd[0]/M.src.sd[0]) + M.tgt.m[0], A2 = (l[1]-M.src.m[1])*(M.tgt.sd[1]/M.src.sd[1]) + M.tgt.m[1], B2 = (l[2]-M.src.m[2])*(M.tgt.sd[2]/M.src.sd[2]) + M.tgt.m[2];
-      const o = lab2rgb(l[0]+(L2-l[0])*wgt, l[1]+(A2-l[1])*wgt, l[2]+(B2-l[2])*wgt); d[i]=cl(o[0]); d[i+1]=cl(o[1]); d[i+2]=cl(o[2]); } }
+      const L2 = (l[0]-M.src.m[0])*(M.tgt.sd[0]/M.src.sd[0]) + M.tgt.m[0], A2 = (l[1]-M.src.m[1])*(M.tgt.sd[1]/M.src.sd[1]) + M.tgt.m[1], B2 = (l[2]-M.src.m[2])*(M.tgt.sd[2]/M.src.sd[2]) + M.tgt.m[2]; const pw = Math.max(0,Math.min(1,(l[0]-78)/8))*Math.max(0,Math.min(1,(10-Math.hypot(l[1],l[2]))/5));   /* 30 Dec 2026: white roofs are already neutral in every photo, so matching the job must not tint them */
+      let Ln = l[0]+(L2-l[0])*wgt; if (Ln > 90 && !(p._sea && hz && y < hz(xx) + 0.24*h)) Ln = 90 + 8*Math.tanh((Ln-90)/8);   /* 30 Dec 2026: soft top, no clipped roofs */
+      const o = lab2rgb(Ln, l[1]+(A2-l[1])*wgt*(1-pw), l[2]+(B2-l[2])*wgt*(1-pw)); d[i]=cl(o[0]); d[i+1]=cl(o[1]); d[i+2]=cl(o[2]); } }
   x.putImageData(id,0,0); return c; }
 function blurredCopy(img, w, h, amt, sigma){
   if (sigma){ try{ const pad=Math.ceil(sigma*3), c=document.createElement("canvas"); c.width=w; c.height=h; const x=c.getContext("2d");
