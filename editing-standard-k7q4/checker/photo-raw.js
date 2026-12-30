@@ -50,5 +50,14 @@
     var fl = t0[0x112] ? v.getUint16(t0[0x112].e, true) : 1; if (fl === 8 || fl === 6) { var rot = new Uint16Array(out.length); for (y = 0; y < outH; y++) for (x = 0; x < outW; x++) { var nx = fl === 6 ? outH - 1 - y : y, ny = fl === 6 ? x : outW - 1 - x; for (k = 0; k < 3; k++) rot[(ny * outH + nx) * 3 + k] = out[(y * outW + x) * 3 + k]; } return { w: outH, h: outW, d: rot, model: model }; }
     return { w: outW, h: outH, d: out, model: model };
   }
-  root.PhotoRaw = { read: read };
+  /* a raw that Baker already shrunk to 1200 px overnight (see workers/raws/src/pack.js in the Studio repo): same picture, 5 times smaller file */
+  async function unpack(buf) {
+    var v = new DataView(buf), n = v.getUint32(4, true); if (v.getUint32(0) !== 0x42525731) throw new Error("saved raw is damaged");
+    var h = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 8, n))), b = new Uint8Array(await new Response(new Blob([new Uint8Array(buf, 8 + n)]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()), c = b.length >> 1, w3 = h.w * 3, q = new Int32Array(c), d = new Uint16Array(c);
+    if (c !== h.w * h.h * 3) throw new Error("saved raw is damaged");
+    for (var i = 0; i < c; i++) { var z = b[i] | b[c + i] << 8, x = i % w3 >= 3, y = i >= w3, a = x ? q[i - 3] : 0, u = y ? q[i - w3] : 0, k = x && y ? q[i - w3 - 3] : 0, p = a + u - k, pa = Math.abs(p - a), pb = Math.abs(p - u), pc = Math.abs(p - k);
+      q[i] = (z & 1 ? -(z + 1) / 2 : z / 2) + (pa <= pb && pa <= pc ? a : pb <= pc ? u : k); d[i] = Math.round(q[i] * q[i] / 16769025 * 65535); }
+    return { w: h.w, h: h.h, d: d, model: h.model };
+  }
+  root.PhotoRaw = { read: read, unpack: unpack };
 })(typeof self !== "undefined" ? self : globalThis);
