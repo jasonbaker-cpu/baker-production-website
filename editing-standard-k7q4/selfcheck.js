@@ -40,7 +40,7 @@
 
   /* ---- area checks against the raw, done in background workers ---- */
   var BASE = (document.currentScript && document.currentScript.src || "").replace(/[^\/]*$/, "") || "", pool = [], wait = {}, nid = 0, hint = null, hintQ = 0;
-  function worker() { var free = pool.filter(function (p) { return !p.busy; })[0]; if (free) return free; var w = { w: new Worker(BASE + "checker/worker.js?v=5"), busy: false }; w.w.onmessage = function (e) { var f = wait[e.data.id]; delete wait[e.data.id]; w.busy = false; if (f) f(e.data); }; w.w.onerror = function () { w.busy = false; Object.keys(wait).forEach(function (k) { if (wait[k].owner === w) { var f = wait[k]; delete wait[k]; f({ error: "The area check could not start in this browser" }); } }); }; pool.push(w); return w; }
+  function worker() { var free = pool.filter(function (p) { return !p.busy; })[0]; if (free) return free; var w = { w: new Worker(BASE + "checker/worker.js?v=6"), busy: false }; w.w.onmessage = function (e) { var f = wait[e.data.id]; delete wait[e.data.id]; w.busy = false; if (f) f(e.data); }; w.w.onerror = function () { w.busy = false; Object.keys(wait).forEach(function (k) { if (wait[k].owner === w) { var f = wait[k]; delete wait[k]; f({ error: "The area check could not start in this browser" }); } }); }; pool.push(w); return w; }
   function areas(im, W, H, kind, rawFiles) {
     return new Promise(function (ok) {
       var c = document.createElement("canvas"); c.width = W; c.height = H; var x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0); var px = x.getImageData(0, 0, W, H).data.buffer; c.width = c.height = 1;

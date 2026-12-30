@@ -80,7 +80,7 @@
     out.forEach(function (o) {
       o.from = o.rL != null ? name(o.rL, o.ra, o.rb) : null; o.now = name(o.L || 0, o.a || 0, o.b || 0); o.t = words(o);
       /* fix = clear fault. Not fix = look at it, no marks lost. Colour is never a fix (Jason, 31 Dec 2026) */
-      o.fix = o.kind === "sharp" ? o.n >= (inside || !hasRaw ? 30 : 40) : o.kind === "leaves" ? o.share > 0.45 : o.kind === "neon" ? o.n >= 15 : o.kind === "dark" ? o.n >= 25 : o.kind === "allsharp" ? true : o.kind === "lean" ? o.deg >= 0.9 : o.kind === "viewblown" ? o.n >= 14 : false;
+      o.fix = o.kind === "sharp" ? o.n >= (inside || !hasRaw ? 30 : 50) : o.kind === "leaves" ? o.share > 0.7 : o.kind === "neon" ? o.n >= 15 : o.kind === "dark" ? o.n >= 25 : o.kind === "allsharp" ? true : o.kind === "lean" ? o.deg >= 0.9 : o.kind === "viewblown" ? o.n >= 14 : false;
       o.cost = !o.fix ? 0 : o.kind === "sharp" ? (o.n >= 80 ? 1 : 0.5) : o.kind === "viewblown" || o.kind === "allsharp" ? 1 : 0.5; });
     if (out.some(function (o) { return o.kind === "leaves"; })) out = out.filter(function (o) { return o.kind !== "sharp" || o.fd < 6; });
     out.forEach(function (o) { if (!o.fix && (o.kind === "sharp" || o.kind === "leaves")) o.t = "May be too sharp. Zoom in to 100% and compare."; if (!o.fix && o.kind === "dark") o.t = "Very dark here. Lighten it if detail is lost."; });
