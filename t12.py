@@ -96,7 +96,7 @@ async def main():
         html=open(SP+'aerial-editor.html').read()
         html=html.replace('62*s*(sh.lensScale||1)','62*s*(sh.lensScale||window.__LENSSCALE||1)')
         html=html.replace('if (best){ /* stays centred; only shrinks to fit */','if (best){ if (window.__AREAROOMY){ t.x=best[0]; t.y=best[1]; }   /* 17 Dec 2026: L-shaped lot (7/60 Villena) - centroid falls in the notch, day-file areaRoomy puts the m2 in the roomiest spot */')   # 17 Dec 2026: day-file 'lensScale' shrinks side-length labels (55 Deller: two short frontage edges overlapped)
-        if 'setTip:' not in html: html=html.replace('window.__bae = {','window.__bae = { setTip:(n,x,y)=>{ const p=P(); const q=p&&p.pins.find(q=>q.name===n); if(!q) return false; q.ex=x; q.ey=y; q.moved=true; tidySides(p); refreshAll(); return true; },',1)   # 30 Dec: exact pin tips (steps.<photo>.tip)
+        if 'setTip:' not in html: html=html.replace('window.__bae = {','window.__bae = { finished:async()=>{ const p=P(); if(!p) return null; await waitFinished(p); return photoImage(p,false).toDataURL("image/jpeg",0.95); }, setTip:(n,x,y)=>{ const p=P(); const q=p&&p.pins.find(q=>q.name===n); if(!q) return false; q.ex=x; q.ey=y; q.moved=true; tidySides(p); refreshAll(); return true; },',1)   # 30 Dec: exact pin tips (steps.<photo>.tip)
         open(SP+'e2e/page.html','w').write('<!doctype html><html><head><meta charset=utf-8><style>'+ff+'html,body{margin:0}[hidden]{display:none!important}.toast{pointer-events:none!important}</style></head><body>'+html+'</body></html>')
         await pg.goto('http://127.0.0.1:8765/e2e/page.html')
         await pg.evaluate("Promise.all([document.fonts.load('400 40px \"Source Sans 3\"'),document.fonts.load('400 40px \"Open Sans\"'),document.fonts.load('700 40px \"Open Sans\"')])"); await pg.wait_for_timeout(800)
@@ -204,6 +204,9 @@ async def main():
                         except Exception as e: print('  lens order check failed', e)
                     await pg.wait_for_timeout(500)
                     await apply_job_look(pg, job, ph)   # 25 Nov: top-down gets the same ground look as the job's aerials
+                    # 30 Dec 2026 (Jason: "the base image doesnt seem edited"): keep the finished top-down with no lines, text or blur - potlots.py draws the lots on it
+                    _fin = await pg.evaluate("window.__bae.finished ? window.__bae.finished() : null")
+                    if _fin: os.makedirs(OUT+'lotbase',exist_ok=True); open(OUT+'lotbase/'+os.path.basename(ph),'wb').write(base64.b64decode(_fin.split(',')[1])); print('  lot base', os.path.basename(ph))
                     report[ph]=await pg.evaluate("window.__bae.photo()")
                     os.makedirs(OUT+job.get('slug','x'),exist_ok=True); fn=OUT+job.get('slug','x')+'/'+os.path.basename(ph).rsplit('.',1)[0]+'.jpg'; await export(pg, job.get('slug','x')+'/'+os.path.basename(ph).rsplit('.',1)[0]+'.jpg')
                     if ok and ok.get('crop'): report[ph]['cropbox']=ok['crop']

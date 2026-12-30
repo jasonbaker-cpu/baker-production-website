@@ -65,7 +65,11 @@ for day in idx['days']:
         dx, dy = q[:, 0].mean()-mx, q[:, 1].mean()-my
         a_right = (pa[0]-mx)*(-dy) + (pa[1]-my)*dx > 0
         drive = 'a' if (side == 'right') == bool(a_right) else 'b'
-        prm = {'img': f"/aerials/{day['id']}/{slug}/src/{top}", 'street': ' '.join(parts), 'c': ','.join(f'{v:.1f}' for v in q.ravel()), 'e': e,
+        # 30 Dec 2026 (Jason): lots go on the EDITED top-down, never the raw one. t12.py saves it (no lines/text/blur) in e2e/lotbase
+        fb = 'e2e/lotbase/' + top
+        if not os.path.exists(fb): print(slug, 'SKIP potential lots: no edited top-down in', fb, '- rerun the __nadir job (runjobs.py) first'); continue
+        tmp = f"{d}/src/_lotbase_{top}"; Image.open(fb).convert('RGB').resize(Image.open(f"{d}/src/{top}").size, Image.LANCZOS).save(tmp, quality=95)
+        prm = {'img': f"/aerials/{day['id']}/{slug}/src/_lotbase_{top}", 'street': ' '.join(parts), 'c': ','.join(f'{v:.1f}' for v in q.ravel()), 'e': e,
                'drive': drive,
                'front': f'{front:.2f}', 'area': f'{area:.0f}', 'n': n}
         if yaw is not None: prm['yaw'] = f'{yaw:.2f}'
@@ -74,7 +78,9 @@ for day in idx['days']:
 if not todo: print('no qualifying jobs'); sys.exit()
 json.dump(todo, open('e2e/potlots_jobs.json', 'w'))
 subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'potlots.js'), 'e2e/potlots_jobs.json'])
+import glob
 for t in todo:
+    for x in glob.glob(f"{A}/{t['day']}/{t['slug']}/src/_lotbase_*"): os.remove(x)   # never published
     if not os.path.exists(t['out']): continue
     n = os.path.basename(t['out']); d = os.path.dirname(t['out'])
     im = Image.open(t['out']); th = im.copy(); th.thumbnail((720, 720)); os.makedirs(d + '/t', exist_ok=True); th.save(f"{d}/t/{n}", quality=78, optimize=True)
