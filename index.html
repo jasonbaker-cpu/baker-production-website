@@ -980,6 +980,7 @@
 .work-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .work-tile{position:relative;display:block;overflow:hidden;aspect-ratio:3/2;background:#e8e4df;color:#fff}
 .work-tile.big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.work-grid.three{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
 .work-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s var(--ease-confident)}
 .work-tile:hover img{transform:scale(1.035)}
 .work-tile span{position:absolute;left:0;right:0;bottom:0;padding:36px 16px 12px;font-size:13px;font-weight:600;background:linear-gradient(0deg,rgba(0,0,0,.62),transparent)}
@@ -992,7 +993,7 @@
 .sv-media{display:block;position:relative;overflow:hidden;aspect-ratio:3/2;background:#efece7}
 .sv-card.wide .sv-media{aspect-ratio:16/9}
 .sv-media img,.sv-media video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s var(--ease-confident)}
-.sv-media.plan{background:#f6f4f0}
+.sv-media.plan{background:#fff;box-shadow:inset 0 0 0 1px #e8e4df}
 .sv-media.plan img{object-fit:contain;padding:14px}
 .sv-card:hover .sv-media:not(.plan) img{transform:scale(1.035)}
 .sv-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:18px}
@@ -1033,6 +1034,8 @@
 @media (max-width:1180px){
   .work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .work-tile.big{grid-row:auto;aspect-ratio:3/2}
+  .work-grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .work-grid.three .work-tile:first-child{grid-column:span 2}
   .sv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sv-card.wide{grid-column:span 1}
   .sv-card.wide .sv-media{aspect-ratio:3/2}
@@ -1062,6 +1065,7 @@
   .work-head,.rv-head{display:block;margin-bottom:26px}
   .work-head .h-link,.rv-head .h-link{display:inline-block;margin-top:16px;padding:4px 0}
   .work-grid{gap:8px;margin:0 -16px}
+  .work-grid.three{margin-top:8px}
   .work-tile.big{grid-column:span 2}
   .work-tile span{font-size:12px;padding:28px 10px 8px}
   .sv{padding:72px 24px 64px}
@@ -1177,11 +1181,16 @@
         <a href="/gallery" class="h-link">See the full gallery</a>
       </div>
       <div class="work-grid">
-        <a href="/gallery" class="work-tile big"><img src="img/gal-prop-burswood-4-thumb.webp" srcset="img/gal-prop-burswood-4-thumb-640.webp 640w, img/gal-prop-burswood-4-thumb-960.webp 960w, img/gal-prop-burswood-4-thumb.webp 1200w" sizes="(max-width:768px) 100vw, 50vw" width="1200" height="800" alt="Kitchen and dining in Burswood, photographed by Baker Production" loading="lazy"><span>Kitchen and dining, Burswood</span></a>
+        <a href="/gallery" class="work-tile big"><img src="img/gal-prop-burswood-8-thumb.webp" srcset="img/gal-prop-burswood-8-thumb-640.webp 640w, img/gal-prop-burswood-8-thumb-960.webp 960w, img/gal-prop-burswood-8-thumb.webp 1200w" sizes="(max-width:768px) 100vw, 50vw" width="1200" height="800" alt="Living, dining and kitchen in Burswood, photographed by Baker Production" loading="lazy"><span>Living, dining and kitchen, Burswood</span></a>
         <a href="/gallery" class="work-tile"><img src="img/gal-n-subiaco-1-thumb.webp" srcset="img/gal-n-subiaco-1-thumb-640.webp 640w, img/gal-n-subiaco-1-thumb-960.webp 960w, img/gal-n-subiaco-1-thumb.webp 1200w" sizes="(max-width:768px) 50vw, 25vw" width="1200" height="800" alt="Living room in Subiaco, photographed by Baker Production" loading="lazy"><span>Living room, Subiaco</span></a>
         <a href="/gallery" class="work-tile"><img src="img/gal-aer-burswood-city-thumb.webp" srcset="img/gal-aer-burswood-city-thumb-640.webp 640w, img/gal-aer-burswood-city-thumb-960.webp 960w, img/gal-aer-burswood-city-thumb.webp 1200w" sizes="(max-width:768px) 50vw, 25vw" width="1200" height="800" alt="Drone photo at dusk in Burswood, photographed by Baker Production" loading="lazy"><span>Drone photo at dusk, Burswood</span></a>
         <a href="/gallery" class="work-tile"><img src="img/gal-twi-the-vines-pool-1-thumb.webp" srcset="img/gal-twi-the-vines-pool-1-thumb-640.webp 640w, img/gal-twi-the-vines-pool-1-thumb-960.webp 960w, img/gal-twi-the-vines-pool-1-thumb.webp 1200w" sizes="(max-width:768px) 50vw, 25vw" width="1200" height="800" alt="Pool at dusk in The Vines, photographed by Baker Production" loading="lazy"><span>Pool at dusk, The Vines</span></a>
         <a href="/gallery" class="work-tile"><img src="img/gal-prop-west-perth-1-thumb.webp" srcset="img/gal-prop-west-perth-1-thumb-640.webp 640w, img/gal-prop-west-perth-1-thumb-960.webp 960w, img/gal-prop-west-perth-1-thumb.webp 1200w" sizes="(max-width:768px) 50vw, 25vw" width="1200" height="800" alt="Loft kitchen in West Perth, photographed by Baker Production" loading="lazy"><span>Loft kitchen, West Perth</span></a>
+      </div>
+      <div class="work-grid three">
+        <a href="/gallery" class="work-tile"><img src="img/service-floorplans.webp" width="1200" height="800" alt="Living and dining in Padbury, photographed by Baker Production" loading="lazy"><span>Living and dining, Padbury</span></a>
+        <a href="/gallery" class="work-tile"><img src="img/gal-prop-madeley-1-thumb.webp" srcset="img/gal-prop-madeley-1-thumb-640.webp 640w, img/gal-prop-madeley-1-thumb-960.webp 960w, img/gal-prop-madeley-1-thumb.webp 1200w" sizes="(max-width:768px) 50vw, 33vw" width="1200" height="800" alt="Alfresco in Madeley, photographed by Baker Production" loading="lazy"><span>Alfresco, Madeley</span></a>
+        <a href="/gallery" class="work-tile"><img src="img/gal-prop-wembley-downs-2-thumb.webp" srcset="img/gal-prop-wembley-downs-2-thumb-640.webp 640w, img/gal-prop-wembley-downs-2-thumb-960.webp 960w, img/gal-prop-wembley-downs-2-thumb.webp 1200w" sizes="(max-width:768px) 50vw, 33vw" width="1200" height="800" alt="Living room in Wembley Downs, photographed by Baker Production" loading="lazy"><span>Living room, Wembley Downs</span></a>
       </div>
     </div>
   </section>
@@ -1195,9 +1204,9 @@
       </div>
       <div class="sv-grid">
         <a href="/real-estate-photography-perth" class="sv-card wide">
-          <span class="sv-media"><img src="img/gal-prop-wembley-downs-3-thumb.webp" srcset="img/gal-prop-wembley-downs-3-thumb-640.webp 640w, img/gal-prop-wembley-downs-3-thumb-960.webp 960w, img/gal-prop-wembley-downs-3-thumb.webp 1200w" sizes="(max-width:768px) 100vw, 50vw" width="1200" height="800" alt="Photography example by Baker Production" loading="lazy"></span>
+          <span class="sv-media"><img src="img/service-photography.webp" width="1200" height="800" alt="Front of a home in Bull Creek, photographed by Baker Production" loading="lazy"></span>
           <div class="sv-row"><h3 class="sv-name">Photography</h3><span class="sv-from">from $159</span></div>
-          <p class="sv-text">Wide interiors and clean exteriors, every image edited and back the next day.</p>
+          <p class="sv-text">Photos that stop the scroll, inside and out, every image edited and back the next day.</p>
         </a>
         <a href="/real-estate-videography-perth" class="sv-card wide">
           <span class="sv-media"><video data-src="vid/burswood-loop.mp4" poster="img/gal-vid-burswood-poster-960.webp" muted loop playsinline preload="none" aria-label="Baker Production property video, 45/153 Burswood Road, Burswood"></video></span>
@@ -1210,7 +1219,7 @@
           <p class="sv-text">The block, the street and what is nearby, labelled.</p>
         </a>
         <a href="/floor-plans-perth" class="sv-card">
-          <span class="sv-media plan"><img src="img/gal-fp-bassendean-thumb.webp" srcset="img/gal-fp-bassendean-thumb-640.webp 640w, img/gal-fp-bassendean-thumb-960.webp 960w, img/gal-fp-bassendean-thumb.webp 1200w" sizes="(max-width:768px) 50vw, 25vw" width="1200" height="724" alt="Floor plans example by Baker Production" loading="lazy"></span>
+          <span class="sv-media plan"><img src="img/gal-fp-ellenbrook-thumb.webp" srcset="img/gal-fp-ellenbrook-thumb-640.webp 640w, img/gal-fp-ellenbrook-thumb-960.webp 960w, img/gal-fp-ellenbrook-thumb.webp 1200w" sizes="(max-width:768px) 50vw, 25vw" width="1200" height="800" alt="Floor plan and site plan of a home in Ellenbrook, drawn by Baker Production" loading="lazy"></span>
           <div class="sv-row"><h3 class="sv-name">Floor plans</h3><span class="sv-from">from $159</span></div>
           <p class="sv-text">Measured on site, with a 360&deg; interior tour included.</p>
         </a>
