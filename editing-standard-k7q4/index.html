@@ -392,7 +392,7 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
       '<div class="notes">'+(r.notes||[]).map(function(n){return '<div class="note"><img loading="lazy" src="'+esc(n.img)+'" alt="'+esc(n.file)+'"><p><span class="tag '+n.kind+'">'+(n.kind=="good"?"Good":"Fix")+'</span> <span class="meta">'+esc(n.file)+'</span><br>'+esc(n.text)+'</p></div>'}).join("")+'</div>'+
       ((r.drop&&r.drop.length)?'<div class="drop"><b>Don\'t deliver (duplicates):</b> '+r.drop.map(esc).join(", ")+'</div>':'')+'</details>'}).join("");
   var lb=document.getElementById("lb"),li=lb.querySelector("img");
-  document.addEventListener("click",function(ev){var t=ev.target;if(t.tagName=="IMG"&&t.closest(".ex,.rev .note")){li.src=t.src;lb.classList.add("on")}});
+  document.addEventListener("click",function(ev){var t=ev.target;if(t.tagName=="IMG"&&t.closest(".ex,.rev .note,.scr-cmp")){li.src=t.src;lb.classList.add("on")}});
   lb.addEventListener("click",function(){lb.classList.remove("on")});
   document.addEventListener("keydown",function(ev){if(ev.key=="Escape")lb.classList.remove("on")});
 })();
