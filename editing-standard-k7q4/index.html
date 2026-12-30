@@ -122,6 +122,13 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
 .callout.std{margin-top:40px}.std h2{margin:0 0 10px}
 .std p{margin:0 0 10px}.std h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin:16px 0 6px;opacity:.75}.std ol{margin:0;padding-left:24px}.std li{margin:6px 0}.std .lock{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:13px;padding:5px 10px;border-radius:999px}.std .end{margin:16px 0 0;padding-top:12px;border-top:1px solid rgba(128,128,128,.3)}
 .scr-cmp{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:12px}.scr-cmp img{width:100%;border-radius:10px;display:block;cursor:zoom-in}
+.scbar{height:8px;border-radius:9px;background:var(--sunk);overflow:hidden;margin-top:8px}.scbar i{display:block;height:100%;background:var(--accent)}
+.scwarn{background:var(--sunk);border-radius:12px;padding:12px 14px;margin:0 0 12px}.score.big{font-size:20px}
+.scp{border-top:1px solid var(--line);padding:16px 0}.scp header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;border:0;padding:0}.scp header b{font-family:var(--display);font-size:16px}
+.scpics{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px;align-items:start}.scpics.solo{grid-template-columns:minmax(0,1fr)}.scpics figure{margin:0}.scpics img{width:100%;border-radius:10px;display:block;cursor:zoom-in}.scpics figcaption{font-size:12.5px;color:var(--muted);margin-top:4px}
+.scr ol.scmarks{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}.scmarks li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}.scmarks i{font-style:normal;font-weight:700;font-size:13px;flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#E5003C;color:#fff}.scmarks .look i{background:#F5A300;color:#1a1a1a}
+.scr .ok{color:var(--good);font-weight:600;margin:10px 0 0}.linkbtn{font:inherit;font-weight:600;font-size:14px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 16px;margin-top:10px;cursor:pointer}
+@media (max-width:640px){.scpics{grid-template-columns:minmax(0,1fr)}}@media print{.scp{break-inside:avoid}}
 .grid.four{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
 </style>
 </head>
@@ -159,19 +166,21 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
 
   <section id="selfcheck">
   <h2>Web checker</h2>
-  <p class="sub lead">Step 6 of every job. Drop in the finished photos and get a report in a minute or two: which photos to fix and why, and any duplicates. It works for white, dark and colourful houses, because it checks the whites and blacks in each house.</p>
+  <p class="sub lead">Step 6 of every day job. Drop in the finished photos and the raws. The checker compares them area by area, then numbers what to fix on each photo and shows the camera shot beside it.</p>
   <div class="card sc">
     <div class="scform">
       <div class="scleft">
         <label class="lbl" for="scJob">Job address</label>
         <input id="scJob" type="text" placeholder="Street and suburb" autocomplete="off">
-        <label class="opt"><input id="scTwi" type="checkbox"><span><b>Twilight shoot</b>House lights on. Leave off for day jobs</span></label>
+        <button type="button" class="linkbtn" id="scDir">Choose a whole folder</button>
+        <label class="opt"><input id="scTwi" type="checkbox"><span><b>Twilight photos in this set</b>Not fully checked yet. Leave off for day jobs</span></label>
       </div>
-      <div id="scDrop" class="scdrop" role="button" tabindex="0" aria-label="Choose photos to check"><b>Drop the whole job here</b><span>or tap to choose the finished JPGs</span><span>Add the matching .ARW raws to see your colours beside the raw</span><em>Photos stay on your computer. Nothing is uploaded.</em></div>
+      <div id="scDrop" class="scdrop" role="button" tabindex="0" aria-label="Choose photos to check"><b>Drop the whole job here</b><span>The finished JPGs and the raw folder (.ARW), together</span><span>or tap to choose files</span><em>Photos stay on your computer. Nothing is uploaded.</em></div>
     </div>
+    <input id="scDirIn" type="file" webkitdirectory multiple hidden>
     <input id="scInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
     <div id="scOut" aria-live="polite"></div>
-    <p class="schelp"><b>Fix every photo it flags,</b> or tell us why the flag is wrong. The checker is a second look. It can't tell if a colour is wrong, so compare each room with its raw. A high score does not replace your eyes and the reference photos.</p>
+    <p class="schelp"><b>Fix every red number,</b> or tell us why it is wrong. Look at the amber ones and decide. 9 or more with every raw added means ready to upload. A good score does not replace your eyes: the checker cannot see sky cut lines, halos, or small things such as one cushion every time. Day photos only for now. It works best on a computer. A job of 30 photos takes a few minutes.</p>
   </div>
   </section>
 
@@ -366,7 +375,7 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
 <div id="lb"><img alt=""></div>
 
 <script src="data.js?v=18"></script>
-<script src="selfcheck.js?v=25" defer></script>
+<script src="selfcheck.js?v=26" defer></script>
 <script>
 (function(){
   var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})};
