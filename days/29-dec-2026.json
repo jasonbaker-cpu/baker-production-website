@@ -51,10 +51,6 @@
     "6_kyarra_st__nadir": 0,
     "6_kyarra_st__nadir2": 0
    },
-   "must": [
-    "Perth CBD",
-    "Scarborough Beach"
-   ],
    "notes": "Booking (Floor Plan or Drone - Drone): This property has development potential so birds eye view outlining land dimensions. Drone footage to focus on proximity to ocean & Perth CBD. Entry Notes: Owner will be at home once I confirm time. Land size: -. Title/plan: none supplied. Land size from the City of Stirling map (Lot 415, 728 m²). No side lengths printed: no title or plan supplied yet (asked for 29 Dec).",
    "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/29-12-2026/6 kyarra st, innaloo wa 6018, australia/Floorplan or Drone",
    "docs": [],
@@ -275,7 +271,11 @@
       ]
      }
     }
-   }
+   },
+   "housePinOnly": true,
+   "potLots": 3,
+   "driveSide": "right",
+   "front": 18.1
   }
  ]
 }

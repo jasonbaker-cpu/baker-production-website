@@ -9,6 +9,8 @@ const { chromium } = require('playwright'); const fs = require('fs');
       await pg.waitForFunction(() => window.__lotsReady === true, null, { timeout: 60000 });
       await pg.evaluate(() => document.fonts && document.fonts.load('700 40px Poppins')).catch(() => {});
       await pg.waitForTimeout(800);
+      await pg.evaluate(() => { const b = document.getElementById('blur'); if (!b) return; if (b.type === 'checkbox') b.checked = true; b.dispatchEvent(new Event('input', { bubbles: true })); b.dispatchEvent(new Event('change', { bubbles: true })); });   // 30 Dec (Jason): blur around the property, same as the top-downs
+      await pg.waitForTimeout(800);
       const data = await pg.evaluate(() => window.__lotsExport());
       fs.writeFileSync(j.out, Buffer.from(data.split(',')[1], 'base64')); console.log('ok', j.out);
     } catch (e) { console.log('fail', j.out, e.message.split('\n')[0]); }

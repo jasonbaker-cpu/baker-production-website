@@ -86,6 +86,8 @@ for j in D['jobs']:
     nad = [f for f in ph if pitch(f) < -75]
     base = {'map': j['map'], 'agency': j.get('agency', 'grey')}
     if j.get('must'): base['must'] = j['must']
+    _pf = next((v for k, v in (json.load(open('agent_prefs.json')) if os.path.exists('agent_prefs.json') else {}).items() if not k.startswith('_') and k in str(j.get('who', '')).lower()), {})   # 30 Dec: standing preferences per agent
+    if j.get('housePinOnly', _pf.get('housePinOnly')): base['houseOnly'] = 1; base.pop('must', None); print('house pin only:', j['slug'])
     # 25 Nov (Jason): apartment pins need the storey count, or the pin lands on the facade. Flag any unit-type job without it.
     import re as _rs
     if not j.get('storeys') and not j.get('roofH') and (re.search(r'^\s*\d+\s*/', j.get('addr','')) or _rs.search(r'apartment|unit complex|storey|level \d|penthouse', (j.get('notes') or ''), _rs.I)):
