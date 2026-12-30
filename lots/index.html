@@ -41,6 +41,7 @@ button:disabled{opacity:.4;cursor:default}
     <label>Layout<select id="layout"><option value="stack">Front to back</option><option value="side">Side by side</option></select></label></div>
     <div class="row"><label>Driveway<select id="drive"><option value="b">One side</option><option value="a">Other side</option><option value="none">None</option></select></label>
     <label>Driveway width (m)<input type="number" id="dw" value="4" step="0.5"></label></div>
+    <button id="flipBtn" title="Flip the driveway to the other side (F)">⇄ Flip driveway to the other side</button>
     <div class="row"><label>Frontage (m)<input type="number" id="front" value="30" step="0.1"></label>
     <label>Total block (m²)<input type="number" id="area" placeholder="optional"></label></div>
     <p class="hint">Drag the lines between lots on the picture to resize them.</p>
@@ -208,8 +209,17 @@ function render(g,W,interactive){
   if($('disc').checked){ g.font=`500 ${Math.round(OW/95)}px Poppins, sans-serif`; g.textAlign='center'; g.textBaseline='bottom'; g.lineWidth=3; g.strokeStyle='rgba(0,0,0,.7)'; g.strokeText('Above diagram is for illustration purposes only and should not be relied upon',OW/2,OH-OW*.012); g.fillStyle='#eee'; g.fillText('Above diagram is for illustration purposes only and should not be relied upon',OW/2,OH-OW*.012); }
   if(interactive){ view={Q,pl,W:OW,H:OH}; // divider handles
     g.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--hl')||'#0a7cff';
-    divs(pl).forEach(d=>{ const p=mul(add(d.a,d.b),.5); g.beginPath(); g.arc(p[0],p[1],Math.max(6,OW/150),0,7); g.fill(); }); }
+    divs(pl).forEach(d=>{ const p=mul(add(d.a,d.b),.5); g.beginPath(); g.arc(p[0],p[1],Math.max(6,OW/150),0,7); g.fill(); });
+    flip=null; if(pl.drive){ // one-tap flip button on the street at the mouth of the driveway (screen only, not in the download)
+      const u=(pl.drive[0]+pl.drive[1])/2, a=Q(u,1), b=Q(u,.9), l=Math.hypot(...sub(a,b))||1, d=mul(sub(a,b),1/l), w=132, h=30, off=Math.abs(d[0])*w/2+Math.abs(d[1])*h/2+14, lim=(v,m,max)=>Math.max(m,Math.min(max-m,v));
+      flip={x:lim(a[0]+d[0]*off,w/2+4,OW),y:lim(a[1]+d[1]*off,h/2+4,OH),w,h}; const x=flip.x-w/2;
+      g.beginPath(); g.roundRect(x,flip.y-h/2,w,h,h/2); g.fill(); g.lineWidth=1.6; g.strokeStyle='#fff'; g.stroke(); g.fillStyle='#fff'; g.font='600 13px Inter, system-ui'; g.textAlign='center'; g.textBaseline='middle'; g.fillText('⇄ Flip driveway',flip.x,flip.y); }
+    $('flipBtn').hidden=!pl.drive; }
 }
+let flip=null; const onFlip=p=>flip && Math.abs(p[0]-flip.x)<=flip.w/2 && Math.abs(p[1]-flip.y)<=flip.h/2;
+function flipDrive(){ if($('drive').value==='none') return; $('drive').value=$('drive').value==='a'?'b':'a'; draw(); autosave(); }
+$('flipBtn').onclick=flipDrive;
+addEventListener('keydown',e=>{ if(e.key.toLowerCase()==='f' && !e.metaKey && !e.ctrlKey && street>=0 && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) flipDrive(); });
 function divs(pl){ const Q=view?view.Q:null; if(!Q) return []; const out=[];
   cuts.forEach((c,i)=>{ if(pl.lay==='stack'){ const v=1-c, l=pl.lots[0]; out.push({i,a:Q(l[0],v),b:Q(l[1],v)}); } else out.push({i,a:Q(c,0),b:Q(c,1)}); }); return out; }
 
@@ -239,10 +249,11 @@ cv.addEventListener('pointerdown',e=>{
     let best=-1,bd=1e9; for(let i=0;i<4;i++){ const d=segDist(ip,pts[i],pts[(i+1)%4]); if(d<bd){bd=d;best=i;} }
     street=best; cuts=null; if(window.__north!==undefined) $('north').value=window.__north; else if(yaw!==null) $('north').value=Math.round(-yaw + frame(1000).rot*180/Math.PI);
     $('ctl').hidden=false; setStep('4. Set up the lots, then Download','Drag the blue dots to resize lots. Change anything on the right.'); draw(); return; }
+  if(onFlip(p)){ flipDrive(); return; }
   const pl=view.pl; let best=null,bd=1e9; divs(pl).forEach(d=>{ const dd=segDist(p,d.a,d.b); if(dd<bd){bd=dd;best=d;} });
   if(best && bd<Math.max(14,view.W/90)){ drag={type:'div',i:best.i}; cv.setPointerCapture(e.pointerId); }
 });
-cv.addEventListener('pointermove',e=>{ if(!drag) return; const p=evPt(e);
+cv.addEventListener('pointermove',e=>{ if(!drag){ cv.style.cursor=street>=0&&onFlip(evPt(e))?'pointer':''; return; } const p=evPt(e);
   if(drag.type==='corner'){ const k=fitScale(); pts[drag.i]=[p[0]/k,p[1]/k]; draw(); return; }
   const pl=view.pl, Q=view.Q, i=drag.i, lo=i?cuts[i-1]+.03:.03, hi=i<cuts.length-1?cuts[i+1]-.03:.97;
   let best=cuts[i],bd=1e9; for(let s=0;s<=200;s++){ const c=lo+(hi-lo)*s/200; const a=pl.lay==='stack'?Q(pl.lots[0][0],1-c):Q(c,0), b=pl.lay==='stack'?Q(pl.lots[0][1],1-c):Q(c,1); const d=segDist(p,a,b); if(d<bd){bd=d;best=c;} }

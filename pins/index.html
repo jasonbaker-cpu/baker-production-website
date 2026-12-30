@@ -1957,6 +1957,19 @@ function dragCut(p, sh, h, pt){ const G=splitGeom(p,sh), S=G.S, k=S.cuts[h.i], t
   const lo=(S.cuts[h.i-1]||[0,0]), hi=(S.cuts[h.i+1]||[1,1]), g=.05, lim=(v,tt)=>Math.max(G.at(lo,tt)+g,Math.min(G.at(hi,tt)-g,v)); let v0=G.at(k,t0), v1=G.at(k,t1);
   if (h.end===-1){ const d=best-G.at(k,t); if (lim(v0+d,t0)!==v0+d || lim(v1+d,t1)!==v1+d) return; v0+=d; v1+=d; } else if (h.end===0) v0=lim(best,t0); else v1=lim(best,t1);
   const m=(v1-v0)/((t1-t0)||1); S.cuts[h.i]=[v0-m*t0, v0+m*(1-t0)]; }
+/* 30 Dec 2026 (Jason): flip the driveway in one tap: the button on the photo, the one in the panel, or F. Screen only, never exported. */
+function flipDrive(p, sh){ const S=sh && splitOf(sh); if (!S) return; if (S.layout==="side"){ toast("The driveway shows when the lots run front to back"); return; }
+  commit(); S.drive = S.drive==="right" ? "left" : "right"; lastSplit={ job:window.__curJob&&window.__curJob.id, S };
+  refreshBoundaryTab(); requestDraw(); if (S.sizes && (S.areas||[]).some(Boolean)) toast("Driveway flipped. Check the lot sizes you typed in."); }
+const lotsShape = p => p.shapes.find(x=>sel&&sel.kind==="shape"&&x.id===sel.id&&splitOf(x)) || p.shapes.find(x=>splitOf(x));
+function flipPill(p, sh){   // sits on the street, at the mouth of the driveway
+  if (!splitOf(sh) || tool!=="select" || armed || hideGfx || showBefore) return null; const G=splitGeom(p,sh); if (!G.dwf) return null;
+  const k=1/view.s, u=G.dr==="left"?G.dwf/2:1-G.dwf/2, a=G.M(u,0), b=G.M(u,.1), l=dist(a,b)||1, w=132*k, h=30*k, d=[(a[0]-b[0])/l,(a[1]-b[1])/l], off=Math.abs(d[0])*w/2+Math.abs(d[1])*h/2+16*k;
+  const lim=(v,m,max)=>Math.max(m,Math.min(max-m,v)), x=lim(a[0]+d[0]*off,w/2+4*k,p.w), y=lim(a[1]+d[1]*off,h/2+4*k,p.h); return { x, y, w, h, k }; }
+function drawFlipPill(p, sh){ const b=flipPill(p,sh); if (!b) return; const {x,y,w,h,k}=b; ctx.save(); ctx.shadowColor="rgba(0,0,0,.45)"; ctx.shadowBlur=8; ctx.fillStyle="#1f9dff"; ctx.beginPath(); ctx.roundRect(x-w/2,y-h/2,w,h,h/2); ctx.fill(); ctx.shadowBlur=0; ctx.lineWidth=1.6*k; ctx.strokeStyle="#fff"; ctx.stroke();
+  ctx.lineCap=ctx.lineJoin="round"; ctx.lineWidth=2*k; ctx.beginPath(); [[-1,-4],[1,4]].forEach(([g,dy])=>{ const cx=x-w/2+21*k, Y=y+dy*k; ctx.moveTo(cx-7*k,Y); ctx.lineTo(cx+7*k,Y); ctx.moveTo(cx+g*3.5*k,Y-3.5*k); ctx.lineTo(cx+g*7*k,Y); ctx.lineTo(cx+g*3.5*k,Y+3.5*k); }); ctx.stroke();
+  ctx.fillStyle="#fff"; ctx.font=`600 ${13*k}px system-ui`; ctx.textAlign="left"; ctx.textBaseline="middle"; ctx.fillText("Flip driveway",x-w/2+36*k,y); ctx.restore(); }
+const flipHit = (p, pt) => p.shapes.find(sh=>{ const b=flipPill(p,sh); return b && Math.abs(pt[0]-b.x)<=b.w/2 && Math.abs(pt[1]-b.y)<=b.h/2; });
 const evenCuts = n => [...Array(n-1)].map((_,i)=>[(i+1)/n,(i+1)/n]);
 function startSplit(p, sh){ commit(); const a=lotArea(p,sh), L=lastSplit && lastSplit.job===(window.__curJob&&window.__curJob.id) ? lastSplit.S : null;
   if (sh.split) sh.split.on=true; else { const n=L ? L.n : a ? Math.max(2,Math.min(4,Math.floor(a/350))) : 2;   // same rule as the nightly potential-lots image
@@ -1974,7 +1987,9 @@ function splitSection(p, sh){
   const nr=el(`<div class="row"><label class="lbl">Lots</label><button class="btn icon" aria-label="Fewer lots">−</button><b id="lotsN" style="min-width:20px;text-align:center">${S.n}</b><button class="btn icon" aria-label="More lots">+</button><button class="btn">Make equal</button></div>`), nb=nr.querySelectorAll("button");
   nb[0].disabled=S.n<=2; nb[1].disabled=S.n>=10; nb[0].onclick=redo(()=>setN(S.n-1)); nb[1].onclick=redo(()=>setN(S.n+1)); nb[2].onclick=redo(()=>setN(S.n)); box.appendChild(nr);
   box.appendChild(seg("Layout",[["stack","Front to back"],["side","Side by side"]],S.layout,v=>{ S.layout=v; S.cuts=evenCuts(S.n); }));
-  if (G.stack){ box.appendChild(seg("Driveway",[["left","Left"],["right","Right"],["none","None"]],S.drive,v=>{ S.drive=v; }));
+  if (G.stack){ const up=Math.abs(G.A[0]-G.B[0])<=Math.abs(G.A[1]-G.B[1]);   // street down the side of the photo: the two sides are top and bottom
+    if (S.drive!=="none"){ const fb=el(`<div class="row"><button class="btn wide" id="lotsFlip" title="Flip the driveway to the other side (F)">⇄ Flip driveway to the other side</button></div>`); fb.firstChild.onclick=()=>flipDrive(p,sh); box.appendChild(fb); }
+    box.appendChild(seg("Driveway",[["left",up?"Top":"Left"],["right",up?"Bottom":"Right"],["none","None"]],S.drive,v=>{ S.drive=v; }));
     if (S.drive!=="none"){ const r=el(`<div class="row"><label class="lbl" for="lotsDw">Drive width</label><input type="number" id="lotsDw" min="2" max="12" step="0.5"><span class="val" style="width:auto">m</span></div>`), i=r.querySelector("input"); i.value=S.dw; i.onchange=()=>redo(()=>{ S.dw=Math.max(1,Math.min(20,+i.value||4)); })(); box.appendChild(r);
       const f=el(`<div class="row"><label class="lbl" for="lotsFr">Frontage</label><input type="number" id="lotsFr" min="5" step="0.1"><span class="val" style="width:auto">m</span></div>`), j=f.querySelector("input"); j.value=+G.front.toFixed(1); j.onchange=()=>redo(()=>{ S.front=+j.value>0?+j.value:0; })(); box.appendChild(f); } }
   const st=el(`<button class="btn" style="align-self:flex-start">Street is on another side</button>`); st.onclick=redo(()=>{ S.e=((S.e||0)+1)%4; S.front=0; }); box.appendChild(st);
@@ -1984,7 +1999,7 @@ function splitSection(p, sh){
   LL.forEach((o,i)=>{ const a=el(`<input type="text" aria-label="Name of lot ${i+1}">`), b=el(`<input type="text" aria-label="Size of lot ${i+1}">`); a.value=lotName(S,i); b.value=S.areas[i]||""; b.placeholder=o.m2?`≈ ${o.m2}m²`:"m²"; a.onchange=redo(()=>{ S.names[i]=a.value.trim(); }); b.onchange=redo(()=>{ S.areas[i]=b.value.replace(/\s*(m2|m²|sqm)\s*$/i,"").trim(); if (S.areas[i]) S.sizes=true; }); g.append(a,b); });
   box.appendChild(g);
   const cr=el(`<div class="row"><label class="lbl">Lot lines</label><input type="color"></div>`), ci=cr.querySelector("input"); ci.value=S.color||"#FFFFFF"; ci.onpointerdown=()=>commit(); ci.oninput=()=>{ S.color=ci.value; requestDraw(); }; box.appendChild(cr);
-  box.appendChild(el(`<p class="note">Drag the blue dots on the photo to move a line, or an end dot to tilt it. Sizes with ≈ are worked out from the picture: type the plan's figure if there is one. Export saves two photos, one with the lots and one without.</p>`));
+  box.appendChild(el(`<p class="note">Drag the blue dots on the photo to move a line, or an end dot to tilt it. Press F or the blue button on the photo to flip the driveway. Sizes with ≈ are worked out from the picture: type the plan's figure if there is one. Export saves two photos, one with the lots and one without.</p>`));
   const rm=el(`<button class="btn" style="align-self:flex-start;color:var(--danger)">Remove lots</button>`); rm.onclick=()=>{ commit(); sh.split=null; refreshBoundaryTab(); requestDraw(); }; box.appendChild(rm);
   return box;
 }
@@ -2056,6 +2071,7 @@ function draw(){
     }
   }
   if (sel && sel.kind==="text"){ const t = p.texts.find(x=>x.id===sel.id); if (t){ const m=textMetrics(ctx,t,p); const pad=5*k; ctx.save(); ctx.strokeStyle="#f2b33d"; ctx.lineWidth=1.5*k; ctx.setLineDash([5*k,4*k]); ctx.strokeRect(m.x-pad,m.y-pad,m.bw+pad*2,m.bh+pad*2); ctx.restore(); } }
+  p.shapes.forEach(sh=>drawFlipPill(p,sh));
   // anchors the editor clicked
   p.anchors.forEach(a=>{ const q = toWork(p,[a.ox,a.oy]); ctx.save(); ctx.strokeStyle="#3fd0ff"; ctx.lineWidth=2*k; ctx.beginPath(); ctx.arc(q[0],q[1],10*k,0,7); ctx.moveTo(q[0]-16*k,q[1]); ctx.lineTo(q[0]+16*k,q[1]); ctx.moveTo(q[0],q[1]-16*k); ctx.lineTo(q[0],q[1]+16*k); ctx.stroke(); ctx.restore(); });
   if (draft && draft.pts.length){
@@ -2183,7 +2199,7 @@ function addHousePin(){
 // ================= pointer interaction =================
 let drag = null; const pointers = new Map(); let pinch = null; let spaceDown = false;
 function hitTest(pt){
-  const p=P(); const k=1/view.s; const tol=8*k;
+  const p=P(); const k=1/view.s; const tol=8*k; const fl=flipHit(p,pt); if (fl) return {kind:"flip", shape:fl};
   if (sel && sel.kind==="shape"){ const sh=p.shapes.find(x=>x.id===sel.id); if (sh){ const hs=splitHandles(p,sh).find(h=>dist(pt,h.at)<tol+6*k); if (hs) return {kind:"cut", shape:sh, h:hs}; for(let i=0;i<sh.pts.length;i++) if (dist(pt,sh.pts[i])<tol+8*k) return {kind:"vtx", shape:sh, i}; } }
   for (let i=p.pins.length-1;i>=0;i--) if (pinHit(p, p.pins[i], pt, 2*k)) return { kind:"pin", pin:p.pins[i] };
   for (let i=p.texts.length-1;i>=0;i--){ const t=p.texts[i]; const m=textMetrics(ctx,t,p); if (pt[0]>=m.x-4*k && pt[0]<=m.x+m.bw+4*k && pt[1]>=m.y-4*k && pt[1]<=m.y+m.bh+4*k) return {kind:"text", text:t}; }
@@ -2245,6 +2261,7 @@ cv.addEventListener("pointerdown", e=>{
   const h = hitTest(pt);
   if (!h){ sel=null; drag={type:"pan", last:toScr(e)}; refreshPanel(); requestDraw(); return; }
   if (h.kind==="pin"){ sel={kind:"pin", id:h.pin.id}; drag={type:"pin", pin:h.pin, last:pt, committed:false}; }
+  else if (h.kind==="flip"){ drag={type:"flip", shape:h.shape}; return; }   // flips on release, so a pinch never sets it off
   else if (h.kind==="cut"){ drag={type:"cut", shape:h.shape, h:h.h, committed:false}; }
   else if (h.kind==="vtx"){ sel={kind:"shape", id:h.shape.id, vtx:h.i}; drag={type:"vtx", shape:h.shape, i:h.i, committed:false}; }
   else if (h.kind==="text"){ sel={kind:"text", id:h.text.id}; drag={type:"text", text:h.text, last:pt, committed:false}; }
@@ -2261,6 +2278,7 @@ cv.addEventListener("pointermove", e=>{
   if (drag && drag.type==="erase"){ if (erCur){ const l=erCur.p[erCur.p.length-1]; if (dist(l,pt)>erCur.r*.12) erCur.p.push(pt); } return; }
   if (!drag){ updateCursor(pt); return; }
   if (drag.type==="pan"){ userMoved=true; const s=toScr(e); view.tx+=s[0]-drag.last[0]; view.ty+=s[1]-drag.last[1]; drag.last=s; requestDraw(); return; }
+  if (drag.type==="flip") return;
   if (!drag.committed){ commit(); drag.committed=true; }
   if (drag.type==="pin"){ drag.pin.ex+=pt[0]-drag.last[0]; drag.pin.ey+=pt[1]-drag.last[1]; drag.pin.moved=true; drag.last=pt; }
   else if (drag.type==="cut") dragCut(P(), drag.shape, drag.h, pt);
@@ -2273,7 +2291,7 @@ cv.addEventListener("pointermove", e=>{
   else if (drag.type==="text"){ drag.text.x+=pt[0]-drag.last[0]; drag.text.y+=pt[1]-drag.last[1]; drag.text.moved=true; drag.last=pt; }
   requestDraw();
 });
-function endPointer(e){ pointers.delete(e.pointerId); if (pointers.size<2) pinch=null; if (erCur){ erStrokes.push(erCur); erCur=null; updateEraseBar(); updateUndo(); requestDraw(); } if (drag && drag.committed){ if (drag.type==="vtx"||drag.type==="move"||drag.type==="cut") refreshBoundaryTab(); refreshLayers(); } drag=null; }
+function endPointer(e){ if (drag && drag.type==="flip"){ const sh=drag.shape; drag=null; if (e.type==="pointerup" && flipHit(P(),toImg(e))===sh) flipDrive(P(),sh); } pointers.delete(e.pointerId); if (pointers.size<2) pinch=null; if (erCur){ erStrokes.push(erCur); erCur=null; updateEraseBar(); updateUndo(); requestDraw(); } if (drag && drag.committed){ if (drag.type==="vtx"||drag.type==="move"||drag.type==="cut") refreshBoundaryTab(); refreshLayers(); } drag=null; }
 cv.addEventListener("pointerup", endPointer); cv.addEventListener("pointercancel", endPointer);
 cv.addEventListener("pointerleave", ()=>{ if(draft || tool==="erase"){ hover=null; requestDraw(); } });
 cv.addEventListener("dblclick", e=>{
@@ -2289,7 +2307,7 @@ function updateCursor(pt){
   if (spaceDown){ cv.style.cursor="grab"; return; }
   if (tool==="erase"){ cv.style.cursor="none"; return; }
   if (armed || tool!=="select"){ cv.style.cursor="crosshair"; return; }
-  const h=hitTest(pt); cv.style.cursor = !h ? "grab" : h.kind==="cut" ? "move" : h.kind==="vtx" ? "pointer" : "move";
+  const h=hitTest(pt); cv.style.cursor = !h ? "grab" : h.kind==="cut" ? "move" : h.kind==="vtx" || h.kind==="flip" ? "pointer" : "move";
 }
 function finishDraft(){
   if (!draft) return;
@@ -2355,7 +2373,7 @@ document.addEventListener("keydown", e=>{
   if (typing) return;
   if (e.code==="Space"){ spaceDown=true; cv.style.cursor="grab"; e.preventDefault(); return; }
   const k=e.key.toLowerCase();
-  if (k==="v") setTool("select"); else if (k==="p") setTool("pin"); else if (k==="b") setTool("poly"); else if (k==="l") setTool("line"); else if (k==="t") setTool("text"); else if (k==="c") startCrop(); else if (k==="e") setTool("erase"); else if (k==="s") startLots(); else if (tool==="erase" && (k===","||k===".")) setEraseSize((prefs.eraseSize||18)*(k==="."?1.18:.85)); else if (k==="h") toggleHide();
+  if (k==="v") setTool("select"); else if (k==="p") setTool("pin"); else if (k==="b") setTool("poly"); else if (k==="l") setTool("line"); else if (k==="t") setTool("text"); else if (k==="c") startCrop(); else if (k==="e") setTool("erase"); else if (k==="s") startLots(); else if (k==="f" && !e.metaKey && !e.ctrlKey){ const p=P(), sh=p && lotsShape(p); if (sh) flipDrive(p,sh); } else if (tool==="erase" && (k===","||k===".")) setEraseSize((prefs.eraseSize||18)*(k==="."?1.18:.85)); else if (k==="h") toggleHide();
   else if (k==="\\"){ beforeOn(); }
   else if (tool==="erase" && (e.key==="Enter"||e.key==="Backspace"||e.key==="Delete")){ eraseGo(); e.preventDefault(); }
   else if (tool==="erase" && e.key==="Escape"){ if (erStrokes.length){ erStrokes=[]; updateEraseBar(); updateUndo(); requestDraw(); } else setTool("select"); }
