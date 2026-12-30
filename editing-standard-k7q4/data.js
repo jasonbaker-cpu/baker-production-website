@@ -2,7 +2,7 @@
    To add an example: copy one line in GOOD, BAD or BEFORE_AFTER and change it.
    Put new images in the img/ folder next to this file (webp or jpg, ~1600px wide). */
 
-window.UPDATED = "30 Dec 2026 (Version 3)";
+window.UPDATED = "31 Dec 2026 (Version 4)";
 
 
 /* EDITOR TOOLS: links the editors use every day. */
