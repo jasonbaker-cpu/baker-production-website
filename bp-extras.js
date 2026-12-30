@@ -32,8 +32,8 @@
   var css = document.createElement('style');
   css.textContent =
     '.bp-xmas{position:fixed;top:0;left:0;right:0;height:' + H + 'px;z-index:1001;display:flex;align-items:center;justify-content:center;gap:10px;' +
-    'background:#b8955a;color:#fff;font:600 12px/1.2 inherit;letter-spacing:1.2px;text-transform:uppercase;text-align:center;padding:0 16px}' +
-    '.bp-xmas a{color:#fff;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}' +
+    'background:#b8955a;color:#111;font-family:inherit;font-size:13px;font-weight:600;line-height:1.2;letter-spacing:1.2px;text-transform:uppercase;text-align:center;padding:0 16px}' +
+    '.bp-xmas a{color:#111;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}' +
     '.navbar{top:' + H + 'px!important}' +
     '.mobile-menu{top:' + H + 'px!important}' +
     '@media(max-width:600px){.bp-xmas{font-size:10.5px;letter-spacing:.6px}.bp-xmas .bp-x-hide{display:none}}';
