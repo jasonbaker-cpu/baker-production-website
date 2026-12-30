@@ -1286,6 +1286,9 @@
 .lp-strip { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); }
 .lp-strip img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; background: #eee; }
 .lp-strip figure { margin: 0; }
+.lp-strip-3 { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px 12px; }
+.lp-strip-3 img { aspect-ratio: 3/2; height: auto; }
+@media (max-width: 768px) { .lp-strip-3 { grid-template-columns: minmax(0,1fr); } }
 .lp-strip figcaption { font-size: 12px; color: var(--color-text-light); margin-top: 8px; letter-spacing: .3px; }
 
 /* suburb chips */
