@@ -175,7 +175,7 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
         <button type="button" class="linkbtn" id="scDir">Choose a whole folder</button>
         <label class="opt"><input id="scTwi" type="checkbox"><span><b>Twilight photos in this set</b>Not fully checked yet. Leave off for day jobs</span></label>
       </div>
-      <div id="scDrop" class="scdrop" role="button" tabindex="0" aria-label="Choose photos to check"><b>Drop the whole job here</b><span>The finished JPGs and the raw folder (.ARW), together</span><span>or tap to choose files</span><em>Photos stay on your computer. Nothing is uploaded.</em></div>
+      <div id="scDrop" class="scdrop" role="button" tabindex="0" aria-label="Choose photos to check"><b>Drop the whole job here</b><span>The finished JPGs and the whole raw folder (.ARW, every bracket), together</span><span>or tap to choose files</span><em>Photos stay on your computer. Nothing is uploaded.</em></div>
     </div>
     <input id="scDirIn" type="file" webkitdirectory multiple hidden>
     <input id="scInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
@@ -374,7 +374,7 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
 <div id="lb"><img alt=""></div>
 
 <script src="data.js?v=19"></script>
-<script src="selfcheck.js?v=28" defer></script>
+<script src="selfcheck.js?v=29" defer></script>
 <script>
 (function(){
   var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})};
