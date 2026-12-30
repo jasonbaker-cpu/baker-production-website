@@ -1,6 +1,42 @@
 {
  "days": [
   {
+   "id": "30-dec-2026",
+   "label": "Wed 30 Dec 2026",
+   "gallery": "30-dec-2026/",
+   "jobs": [
+    {
+     "slug": "9_296_the_strand",
+     "addr": "9/296 The Strand, Dianella WA 6059",
+     "who": "Daniella Sparta \u00b7 Professionals TWT",
+     "agency": "flags-p",
+     "full": false,
+     "fullPhotos": [
+      "DJI_20261230184617_0183_D_r180.jpg",
+      "DJI_20261230184617_0183_D_r90.jpg"
+     ],
+     "src": "30-dec-2026/9_296_the_strand/src/",
+     "map": "9_296_the_strand_places.json",
+     "project": "project.json",
+     "photos": [
+      "DJI_20261230184617_0183_D_r180.jpg",
+      "DJI_20261230184617_0183_D_r90.jpg",
+      "DJI_20261230184639_0184_D.jpg",
+      "DJI_20261230184652_0185_D.jpg",
+      "DJI_20261230184714_0186_D.jpg",
+      "DJI_20261230184733_0187_D.jpg",
+      "DJI_20261230184751_0188_D.jpg",
+      "DJI_20261230184804_0189_D.jpg",
+      "DJI_20261230184820_0190_D.jpg",
+      "DJI_20261230184834_0191_D.jpg"
+     ],
+     "notes": "Booking (Tonomo): aerial photos. No places, boundary or land size asked for. No strata plan supplied, so no boundary or land size drawn. House pin on the middle villa of the row beside the park, matched to the ground photos.",
+     "portrait": false,
+     "rawPath": "/Baker Production team folder/Baker Production Media/Raw Files/Jason Baker/30-12-2026/9-296 The Strand, Dianella WA 6059, Australia/Aerial - Drone Photography"
+    }
+   ]
+  },
+  {
    "id": "29-dec-2026",
    "label": "Tue 29 Dec 2026",
    "gallery": "29-dec-2026/",
