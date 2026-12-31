@@ -37,11 +37,11 @@
     for (i = 0; i < n; i++) { var m = i; for (j = i + 1; j < n; j++) if (Math.abs(A[j][i]) > Math.abs(A[m][i])) m = j; var t = A[i]; A[i] = A[m]; A[m] = t; t = bx[i]; bx[i] = bx[m]; bx[m] = t; t = by[i]; by[i] = by[m]; by[m] = t; if (Math.abs(A[i][i]) < 1e-12) return null;
       for (j = 0; j < n; j++) if (j !== i) { var f = A[j][i] / A[i][i]; for (k = i; k < n; k++) A[j][k] -= f * A[i][k]; bx[j] -= f * bx[i]; by[j] -= f * by[i]; } }
     return { n: n, x: bx.map(function (v, q) { return v / A[q][q]; }), y: by.map(function (v, q) { return v / A[q][q]; }) }; }
-  function ap(M, x, y) { var b = basis(x, y, M.n), u = 0, v = 0; for (var i = 0; i < M.n; i++) { u += M.x[i] * b[i]; v += M.y[i] * b[i]; } return [u, v]; }
-  function match(A, B, w, h, M, gx, gy, ps, sr) { /* M maps unit coords of A to unit coords of B; returns [x,y,X,Y,score] */
+  function ap(M, x, y) { if (M.pre) { var z = ap(M.pre, x, y); return ap(M.base, z[0], z[1]); } var b = basis(x, y, M.n), u = 0, v = 0; for (var i = 0; i < M.n; i++) { u += M.x[i] * b[i]; v += M.y[i] * b[i]; } return [u, v]; }
+  function match(A, B, w, h, M, gx, gy, ps, sr, at) { /* M maps unit coords of A to unit coords of B; returns [x,y,X,Y,score] */
     var out = [], hp = ps >> 1, N = ps * ps, pa = new Float32Array(N);
-    for (var j = 0; j < gy; j++) for (var i = 0; i < gx; i++) {
-      var cx = Math.round((i + 0.5) / gx * w), cy = Math.round((j + 0.5) / gy * h); cx = Math.min(w - hp - 1, Math.max(hp, cx)); cy = Math.min(h - hp - 1, Math.max(hp, cy));
+    for (var j = 0; j < (at ? 1 : gy); j++) for (var i = 0; i < (at ? at.length : gx); i++) {
+      var cx = at ? Math.round(at[i][0] * w) : Math.round((i + 0.5) / gx * w), cy = at ? Math.round(at[i][1] * h) : Math.round((j + 0.5) / gy * h); cx = Math.min(w - hp - 1, Math.max(hp, cx)); cy = Math.min(h - hp - 1, Math.max(hp, cy));
       var s = 0, s2 = 0, k = 0, x, y; for (y = -hp; y <= hp; y++) for (x = -hp; x <= hp; x++) { var v = A[(cy + y) * w + cx + x]; pa[k++] = v; s += v; s2 += v * v; }
       var ma = s / N, sa = Math.sqrt(Math.max(0, s2 / N - ma * ma)); if (sa < 2.5) continue;
       var q = ap(M, (cx + 0.5) / w - 0.5, (cy + 0.5) / h - 0.5), ox = Math.round((q[0] + 0.5) * w - 0.5), oy = Math.round((q[1] + 0.5) * h - 0.5), best = -2, bx = 0, by = 0;
@@ -54,7 +54,29 @@
     if (!M) { var bestN = -1, rnd = 7; for (var it = 0; it < 400; it++) { var s = []; for (var k = 0; k < 4; k++) { rnd = (rnd * 16807) % 2147483647; s.push(pts[rnd % pts.length]); } var m = lsq(s, 3); if (!m) continue; var sc = Math.abs(m.x[1] * m.y[2] - m.x[2] * m.y[1]); if (sc < 0.55 || sc > 1.3) continue; var c = 0; pts.forEach(function (p) { if (e(m, p) < tol * 2) c++; }); if (c > bestN) { bestN = c; M = m; } } if (!M) return null; }
     var inl = pts; for (var r = 0; r < 6; r++) { inl = pts.filter(function (p) { return e(M, p) < tol * (r < 2 ? 2 : 1); }); var nn = inl.length > n * 3 ? n : inl.length > 20 ? 6 : 3; if (inl.length < 6) return null; M = lsq(inl, nn) || M; }
     return { M: M, inl: inl, share: inl.length / pts.length }; }
-  function toneRaw(L) { return L; }
+  /* corners of the photo (door frames, cornices, switches), for plain rooms where a regular grid lands on bare wall */
+  function corners(A, w, h, max) {
+    var n = w * h, xx = new Float32Array(n), yy = new Float32Array(n), xy = new Float32Array(n), i, x, y;
+    for (y = 1; y < h - 1; y++) for (x = 1; x < w - 1; x++) { i = y * w + x; var u = (A[i + 1] - A[i - 1]) / 2, v = (A[i + w] - A[i - w]) / 2, m = Math.sqrt(u * u + v * v), k = m > 6 ? 6 / m : 1; u *= k; v *= k; xx[i] = u * u; yy[i] = v * v; xy[i] = u * v; }
+    xx = blur(xx, w, h, 4); yy = blur(yy, w, h, 4); xy = blur(xy, w, h, 4); var c = [];
+    for (y = 13; y < h - 13; y += 2) for (x = 13; x < w - 13; x += 2) { i = y * w + x; var tr = (xx[i] + yy[i]) / 2, s = tr - Math.sqrt(Math.max(0, (xx[i] - yy[i]) * (xx[i] - yy[i]) / 4 + xy[i] * xy[i])); if (s > 0.02) c.push([x, y, s]); }
+    c.sort(function (p, q) { return q[2] - p[2]; }); var out = [], cell = {};
+    for (i = 0; i < c.length && out.length < max; i++) { var q = c[i], id = ((q[0] / w * 8) | 0) + "," + ((q[1] / h * 6) | 0); if ((cell[id] || 0) >= 5 || out.some(function (o) { return Math.abs(o[0] - q[0]) + Math.abs(o[1] - q[1]) < 12; })) continue; cell[id] = (cell[id] || 0) + 1; out.push(q); }
+    return out.map(function (q) { return [q[0] / w, q[1] / h]; }); }
+  /* where a point of the raw sits before the lens: the lens map run backwards */
+  function back(M, X, Y) { var x = X, y = Y; for (var i = 0; i < 12; i++) { var q = ap(M, x, y); x -= (q[0] - X) * 0.9; y -= (q[1] - Y) * 0.9; } return [x, y]; }
+  /* the lens is the same all job, so take it from a photo that lined up well (hint) and only solve how this photo was straightened and cropped */
+  function plain(FL, RL, w, h, hint) {
+    var W2 = 300, H2 = Math.round(300 * h / w), a = resize(FL, w, h, 1, W2, H2), b = resize(RL, w, h, 1, W2, H2), W3 = 600, H3 = Math.round(600 * h / w), a3 = resize(FL, w, h, 1, W3, H3), b3 = resize(RL, w, h, 1, W3, H3), at = corners(a3, W3, H3, 90), lens = hint && hint.pre ? hint.base : hint;
+    if (at.length < 14 || !lens) return null;
+    var inLens = function (ps) { return ps.map(function (p) { var q = back(lens, p[2], p[3]); return [p[0], p[1], q[0], q[1], p[4]]; }); };
+    var p1 = match(a, b, W2, H2, lens, 0, 0, 27, 34, at); if (p1.length < 12) return null; var r1 = robust(inLens(p1), 3, 0.012); if (!r1 || r1.inl.length < 10) return null;
+    var p2 = match(a3, b3, W3, H3, { pre: r1.M, base: lens }, 0, 0, 25, 12, at); if (p2.length < 14) return null; var r2 = robust(inLens(p2), 6, 0.005, r1.M); if (!r2 || r2.inl.length < 14) return null;
+    var p3 = match(a3, b3, W3, H3, { pre: r2.M, base: lens }, 0, 0, 19, 5, at), r3 = p3.length >= 14 && robust(inLens(p3), 6, 0.0035, r2.M); if (!r3 || r3.inl.length < 14 || r3.share < 0.5) return null;
+    /* the matched corners must cover the room, not one door */
+    var xs = r3.inl.map(function (p) { return p[0]; }), ys = r3.inl.map(function (p) { return p[1]; }); if (Math.max.apply(null, xs) - Math.min.apply(null, xs) < 0.5 || Math.max.apply(null, ys) - Math.min.apply(null, ys) < 0.4) return null;
+    var M = { pre: r3.M, base: lens }, q = ap(M, -0.5, -0.5), q2 = ap(M, 0.5, 0.5); if (Math.abs(q[0] + 0.5) > 0.25 || Math.abs(q[1] + 0.5) > 0.25 || Math.abs(q2[0] - 0.5) > 0.25 || Math.abs(q2[1] - 0.5) > 0.25) return null;
+    return { M: M, n: r3.inl.length, share: r3.share, plain: true }; }
   function register(FL, RL, w, h, hint) { /* luminance planes, same size, 0-100 */
     var W2 = 200, H2 = Math.round(200 * h / w), a = resize(FL, w, h, 1, W2, H2), b = resize(RL, w, h, 1, W2, H2), I = { n: 3, x: [0, 1, 0], y: [0, 0, 1] };
     var r1; if (hint) { var ph = match(a, b, W2, H2, hint, 18, 12, 27, 10); r1 = ph.length > 8 && robust(ph, 3, 0.02, hint); if (!r1) return null; }
@@ -83,7 +105,11 @@
       /* gentle shadow lift so dark raws still line up */
       var ys = []; for (i = 0; i < m; i += 97) ys.push(0.2126 * rf[i * 3] + 0.7152 * rf[i * 3 + 1] + 0.0722 * rf[i * 3 + 2]); var my = Math.max(0.002, med(ys)), ge = Math.min(24, 0.25 / my);
       for (i = 0; i < m; i++) { var Y = (0.2126 * rf[i * 3] + 0.7152 * rf[i * 3 + 1] + 0.0722 * rf[i * 3 + 2]) * ge; rL[i] = 116 * fl(Math.min(1, Y / (1 + Y) * 1.6)) - 16; }
-      var same = resize(rL, R.w, R.h, 1, w, h); reg = register(fL, same, w, h, null); if (hint && (!reg || reg.share < 0.5 || reg.n < 40)) { var rh = register(fL, same, w, h, hint); if (rh && (!reg || rh.n * rh.share > reg.n * reg.share)) reg = rh; }
+      var same = resize(rL, R.w, R.h, 1, w, h); reg = register(fL, same, w, h, null); 
+      /* hint: how one or more other photos of the job lined up. Inside and outside can be shot at a different zoom, so try each. */
+      var better = function (t) { if (t && (!reg || t.n * t.share > reg.n * reg.share)) reg = t; }, hs = hint ? [].concat(hint) : [];
+      hs.forEach(function (one) { if (!reg || reg.share < 0.5 || reg.n < 40) better(register(fL, same, w, h, one)); });
+      hs.forEach(function (one) { if (!reg || reg.n * reg.share < 14) better(plain(fL, same, w, h, one)); });
       if (reg) { rw = warp(rf, R.w, R.h, 3, reg.M, w, h); ok = rw.ok; }
     }
     var out = { w: w, h: h, gx: gx, gy: gy, ts: ts, fLab: fLab, fl3: fl3, reg: reg, rw: rw };
@@ -114,5 +140,5 @@
     }
     out.T = T; return out;
   }
-  root.PhotoEngine = { measure: measure, register: register, warp: warp, resize: resize, blur: blur, med: med, lab: lab, LIN: LIN };
+  root.PhotoEngine = { measure: measure, register: register, plain: plain, warp: warp, resize: resize, blur: blur, med: med, lab: lab, LIN: LIN };
 })(typeof self !== "undefined" ? self : globalThis);
