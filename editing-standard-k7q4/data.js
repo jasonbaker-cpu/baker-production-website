@@ -8,8 +8,7 @@ window.UPDATED = "31 Dec 2026 (Version 4)";
 /* EDITOR TOOLS: links the editors use every day. */
 window.EDITOR_TOOLS = [
   { title: "Baker Aerial Editor (drone pins, boundaries, top-downs)", url: "https://www.bakerproduction.com/pins/", note: "Upload your finished drone photos here and press Send to Baker. Pins and lot lines go on automatically. Keep the original DJI file names." },
-  { title: "Drone hand-back guide (step by step)", url: "https://www.bakerproduction.com/pins/guide/", note: "How to hand back drone jobs: sky, colour and horizon only. No pins, text, logos or crops from you." },
-  { title: "Twilight skies: Perth dusk picks", url: "https://www.dropbox.com/scl/fo/kgzj8n98zt88pgv72t5re/AP6keDaxyRoggOF3DMujKJc?rlkey=rdeglkgv259msx2f3rxq3i4ka&dl=0", note: "Use these on twilight fronts. Soft, natural sunset look. No purple skies. Use a different sky per job." }
+  { title: "Drone hand-back guide (step by step)", url: "https://www.bakerproduction.com/pins/guide/", note: "How to hand back drone jobs: sky, colour and horizon only. No pins, text, logos or crops from you." }
 ];
 
 window.REFERENCE_LINKS = []; /* cleared 27 Nov 2026: Version 1 uses only the 18 reference photos in index.html */
@@ -67,17 +66,14 @@ window.PREMIUM_CLEAN = [ /* Jellis Craig reference photos (hotlinked, not copied
 window.PREMIUM_GOLDEN = [ /* Jellis Craig reference photos (hotlinked, not copied), Premium Golden, added 1 Dec 2026 */
   { img: "https://images.listonce.com.au/custom/l/listings/131-canterbury-road-middle-park-vic-3206/290/01949290_img_05.jpg", job: "131 Canterbury Rd, Middle Park", file: "Kitchen", why: "Warm timber + marble like Burswood. Timber smooth, marble crisp." },
   { img: "https://images.listonce.com.au/custom/l/listings/131-canterbury-road-middle-park-vic-3206/290/01949290_img_09.jpg", job: "131 Canterbury Rd, Middle Park", file: "Living", why: "Dark wall and sofa still show detail. Lamps glowing." },
-  { img: "https://images.listonce.com.au/custom/l/listings/28-oamaru-street-northcote-vic-3070/176/02000176_img_03.jpg", job: "28 Oamaru St, Northcote", file: "Front at dusk", why: "Natural sunset sky. Lights glowing inside." },
   { img: "https://images.listonce.com.au/custom/l/listings/28-oamaru-street-northcote-vic-3070/176/02000176_img_06.jpg", job: "28 Oamaru St, Northcote", file: "Living", why: "Soft warm-neutral light. Creamy, calm, low contrast." },
   { img: "https://images.listonce.com.au/custom/l/listings/28-oamaru-street-northcote-vic-3070/176/02000176_img_12.jpg", job: "28 Oamaru St, Northcote", file: "Lounge", why: "Warm light falls off gently. Detail kept everywhere." },
   { img: "https://images.listonce.com.au/custom/l/listings/28-oamaru-street-northcote-vic-3070/176/02000176_img_14.jpg", job: "28 Oamaru St, Northcote", file: "Bedroom", why: "Warm cream whites, soft glow, nothing heavy." },
   { img: "https://images.listonce.com.au/custom/l/listings/9-mills-street-albert-park-vic-3206/964/01992964_img_06.jpg", job: "9 Mills St, Albert Park", file: "Kitchen", why: "Dark kitchen still shows detail. Pendants glowing." },
   { img: "https://images.listonce.com.au/custom/l/listings/9-mills-street-albert-park-vic-3206/964/01992964_img_10.jpg", job: "9 Mills St, Albert Park", file: "Bathroom", why: "Wall light glowing warm. Rich colour, not saturated." },
-  { img: "https://images.listonce.com.au/custom/l/listings/9-mills-street-albert-park-vic-3206/964/01992964_img_15.jpg", job: "9 Mills St, Albert Park", file: "Courtyard at dusk", why: "Warm interior light through the glass. Rich greens." },
   { img: "https://images.listonce.com.au/custom/l/listings/58-pender-street-thornbury-vic-3071/976/02004976_img_03.jpg", job: "58 Pender St, Thornbury", file: "Living", why: "Golden sun through timber doors. Warm but detailed." },
   { img: "https://images.listonce.com.au/custom/l/listings/58-pender-street-thornbury-vic-3071/976/02004976_img_05.jpg", job: "58 Pender St, Thornbury", file: "Dining", why: "Doors open to the garden. Warm light, rich greens." },
   { img: "https://images.listonce.com.au/custom/l/listings/71a-wheatley-road-mckinnon-vic-3204/130/02005130_img_03.jpg", job: "71A Wheatley Rd, McKinnon", file: "Kitchen", why: "Dark kitchen with LED glow. Shadows still show detail." },
-  { img: "https://images.listonce.com.au/custom/l/listings/439-clarke-street-northcote-vic-3070/105/01912105_img_09.jpg", job: "439 Clarke St, Northcote", file: "Pool at dusk", why: "Interior lights glowing. Natural dusk." },
   { img: "https://images.listonce.com.au/custom/l/listings/292-cotham-road-kew-vic-3101/819/01115819_img_04.jpg", job: "292 Cotham Rd, Kew", file: "Living", why: "Rich warm heritage. Chandelier and lamps glowing." },
   { img: "https://images.listonce.com.au/custom/l/listings/292-cotham-road-kew-vic-3101/819/01115819_img_06.jpg", job: "292 Cotham Rd, Kew", file: "Billiard room", why: "Warm timber, chandelier on, rich colour." },
   { img: "https://images.listonce.com.au/custom/l/listings/86-pigdon-street-carlton-north-vic-3054/293/01275293_img_09.jpg", job: "86 Pigdon St, Carlton North", file: "Living", why: "Warm timber stair, pendants glowing, moody but detailed." },
@@ -112,7 +108,7 @@ window.PREMIUM_GOLDEN_LINKS = [
   { title: "Full listing: 131 Canterbury Rd, Middle Park", url: "https://www.jelliscraig.com.au/property-details-131-canterbury-road-middle-park/1949290", note: "Timber, stone and marble like Burswood." },
   { title: "Full listing: 28 Oamaru St, Northcote", url: "https://www.jelliscraig.com.au/property-details-28-oamaru-street-northcote/2000176", note: "Top of the range. Warm, soft, glowing." },
   { title: "Full listing: 9 Mills St, Albert Park", url: "https://www.jelliscraig.com.au/property-details-9-mills-street-albert-park/1992964", note: "Lamps glowing, rich colour, open shadows." },
-  { title: "Full listing: 63 Dundas Pl, Albert Park", url: "https://www.jelliscraig.com.au/property-details-63-dundas-place-albert-park/1990049", note: "Soft sun inside, dusk courtyard." },
+  { title: "Full listing: 63 Dundas Pl, Albert Park", url: "https://www.jelliscraig.com.au/property-details-63-dundas-place-albert-park/1990049", note: "Soft sun inside." },
   { title: "Full listing: 58 Pender St, Thornbury", url: "https://www.jelliscraig.com.au/property-details-58-pender-street-thornbury/2004976", note: "Golden sun, timber doors, garden." },
   { title: "Full listing: 71A Wheatley Rd, McKinnon", url: "https://www.jelliscraig.com.au/property-details-71a-wheatley-road-mckinnon/2005130", note: "LED and lamp glow, dark kitchen with detail." },
   { title: "Full listing: 292 Cotham Rd, Kew", url: "https://www.jelliscraig.com.au/property-details-292-cotham-road-kew/1115819", note: "Rich warm heritage, chandeliers glowing." },
