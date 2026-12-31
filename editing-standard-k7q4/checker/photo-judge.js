@@ -1,7 +1,7 @@
 /* Turns the measurements from photo-engine.js into numbered problem areas. Every limit is in LIM. */
 (function (root) {
   "use strict";
-  var LIM = { sharpRatio: 4.2, sharpFd: 3.2, crunchFd: 9.5, crunchRatio: 1.9, turn: 4.5, fadeC: 0.66, neon: 70, fade: 8, dark: 18, minTiles: 5, minSharp: 12, minColour: 4, minDark: 9, minQuality: 11, floorFd: 1.6, floorRatio: 3.4, floorLook: 3.9, floorFix: 4.1, minFloor: 30, bigFloor: 100 };
+  var LIM = { sharpRatio: 4.2, sharpFd: 3.2, crunchFd: 9.5, crunchRatio: 1.9, turn: 4.5, fadeC: 0.66, neon: 70, fade: 8, dark: 18, minTiles: 5, minSharp: 12, minColour: 4, minDark: 9, minQuality: 11, floorFd: 1.6, floorRatio: 3.4, floorLook: 3.9, floorFix: 4.1, minFloor: 30, bigFloor: 100, leafLook: 2.3, leafFix: 2.4, leafBad: 3.2 };
   function hyp(a, b) { return Math.sqrt(a * a + b * b); }
   function groups(T, gx, gy, key, min, loose) { /* connected tiles with the same key */
     var seen = new Uint8Array(T.length), out = [];
@@ -36,6 +36,9 @@
   function judge(m, lean) {
     var T = m.T, gx = m.gx, gy = m.gy, out = [], n = T.length, i;
     var q = m.reg ? m.reg.n * m.reg.share : 0, hasRaw = q >= LIM.minQuality, inside = hasRaw ? (m.neutral || 0) > 0.25 : m.kind === "INT";
+    /* outside, lifting deep shade makes ordinary paving and leaves look crisper on its own, so compare at the same brightness
+       (9/296 job, 31 Dec 2026: shaded paving was marked and the editors softened the trees for nothing) */
+    var crisp = function (t) { return t.fd / Math.max(0.35, t.rd * (inside ? 1 : Math.max(1, (t.L + 16) / (t.rL + 16)))); };
     var win = new Uint8Array(n); if (hasRaw) for (i = 0; i < n; i++) { var t = T[i]; if (t.rL != null && (t.rclip > 0.12 || t.rL > 93)) win[i] = 1; }
     var near = new Uint8Array(n); for (i = 0; i < n; i++) for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) { var x = T[i].x + dx, y = T[i].y + dy; if (x >= 0 && y >= 0 && x < gx && y < gy && win[y * gx + x]) near[i] = 1; }
     /* what this photo does overall to colour and brightness, so only the odd areas out are marked */
@@ -47,8 +50,8 @@
     T.forEach(function (t, i) { var w = 0.15, x = 0, y = 0; if (inside) cn.forEach(function (c) { var d = (c.x - t.x) * (c.x - t.x) + (c.y - t.y) * (c.y - t.y); if (d > 64 || Math.abs(c.L - t.L) > 60) return; var k = Math.exp(-d / 14); w += k; x += k * (c.ra - c.a); y += k * (c.rb - c.b); }); dr[i] = [x / w, y / w]; });
     var ks = [], kc = [], kd = [], kw = [];
     for (i = 0; i < n; i++) { t = T[i]; ks[i] = kc[i] = kd[i] = kw[i] = 0; var has = hasRaw && t.rL != null;
-      if (has) { var sr = t.fd / Math.max(0.35, t.rd); if (sr > LIM.sharpRatio && t.fd > LIM.sharpFd && !win[i]) ks[i] = "sharp"; }
-      if (t.fd > LIM.crunchFd && (!has || t.fd / Math.max(0.35, t.rd) > LIM.crunchRatio)) ks[i] = ks[i] || "sharp";
+      if (has) { var sr = crisp(t); if (sr > LIM.sharpRatio && t.fd > LIM.sharpFd && !win[i]) ks[i] = "sharp"; }
+      if (t.fd > LIM.crunchFd && (!has || crisp(t) > LIM.crunchRatio)) ks[i] = ks[i] || "sharp";
       if (has && (!near[i] || (!win[i] && t.rclip < 0.01 && t.rL < 75)) && t.L > 10 && t.L < 90 && t.rL > 8 && t.rL < 90 && t.clip < 0.05) {
         var a1 = t.a - ga, b1 = t.b - gb, ra = t.ra - dr[i][0], rb = t.rb - dr[i][1], C = hyp(a1, b1), R = hyp(ra, rb), hr = hue(ra, rb), hf = hue(a1, b1), dh = ((hf - hr + 540) % 360) - 180, mc = Math.min(C, R), turn = 2 * mc * Math.sin(Math.abs(dh) / 114.6), cool = hr > 185 && hr < 345, dark = t.rL < 62;
         if (!cool) {
@@ -62,7 +65,7 @@
     /* what you see through the windows: the raw is burnt out there, so judge the edit on its own */
     var W = [], wo = [], wb = [], wd = []; if (inside && hasRaw) T.forEach(function (t, i) { if (t.rL == null || t.y < 3 || !(t.rclip > 0.3 || t.rL > 95)) return; W.push(i); var C = hyp(t.a, t.b), h = hue(t.a, t.b); if (C > 14 && h > 30 && h < 82) wo.push(i); if (t.clip > 0.5) wb.push(i); if (t.L < 45) wd.push(i); });
     function add(kind, g, f) { out.push(Object.assign({ kind: kind, box: box(T, g.t), n: g.t.length, L: mean(T, g.t, "L"), a: mean(T, g.t, "a"), b: mean(T, g.t, "b") }, f || {})); }
-    groups(T, gx, gy, ks, LIM.minSharp).forEach(function (g) { add(g.k, g, { fd: mean(T, g.t, "fd"), rd: hasRaw ? mean(T, g.t, "rd") : 0 }); });
+    groups(T, gx, gy, ks, LIM.minSharp).forEach(function (g) { add(g.k, g, { fd: mean(T, g.t, "fd"), rd: hasRaw ? mean(T, g.t, "rd") : 0, x: hasRaw ? md(g.t.filter(function (i) { return T[i].rd != null; }).map(function (i) { return crisp(T[i]); }), 0, 1) : 0 }); });
     /* smooth floors (tiles, timber, vinyl) never reach the grit limit above, so a big floor is judged on how much crisper it is than the camera shot */
     if (inside && hasRaw && !out.some(function (o) { return o.n >= 30; })) { var kf = T.map(function (t, i) { return t.rd != null && t.y >= gy * 0.4 && t.fd > LIM.floorFd && t.fd / Math.max(0.35, t.rd) > LIM.floorRatio && !win[i] && !(t.rclip > 0.12) ? "floor" : 0; }), fg = groups(T, gx, gy, kf, 12), ft = [].concat.apply([], fg.map(function (g) { return g.t; })), fr = md(ft.map(function (i) { return T[i].fd / Math.max(0.35, T[i].rd); }), 0);
       if (ft.length >= LIM.minFloor && fr >= LIM.floorLook) { out = []; fg.sort(function (x, y) { return y.t.length - x.t.length; }); add("sharp", { t: fg.length > 1 && fg[1].t.length > fg[0].t.length * 0.5 ? fg[0].t : ft }, { floor: ft.length, fr: fr }); } }
@@ -71,10 +74,11 @@
     if (wo.length >= 9 && wo.length > W.length * 0.18) add("vieworange", { t: wo });
     if (wb.length >= 8 && wb.length > W.length * 0.35) add("viewblown", { t: wb });
     if (wd.length >= 9 && wd.length > W.length * 0.25) add("viewdark", { t: wd });
-    if (!inside) { var lv = [], gn = 0, tot = 0; T.forEach(function (t, i) { var C = hyp(t.a, t.b), h = hue(t.a, t.b); if (t.clip > 0.1) return; tot++; if (C > 12 && h > 85 && h < 150 && t.L > 12) gn++; if (t.fd > 6) lv.push(i); });
-      var sh = tot ? lv.length / tot : 0; if (gn >= 60 && sh > 0.36) { add("leaves", { t: lv }); out[out.length - 1].share = sh; } }
+    if (!inside) { var lv = [], lr = [], gn = 0, tot = 0; T.forEach(function (t, i) { var C = hyp(t.a, t.b), h = hue(t.a, t.b); if (t.clip > 0.1) return; tot++; if (C > 12 && h > 85 && h < 150 && t.L > 12) gn++; if (t.fd > 6) lv.push(i); if (hasRaw && t.rL != null && t.rclip < 0.02 && t.rL < 96 && C > 12 && h > 85 && h < 150 && t.fd > 4) lr.push(crisp(t)); });
+      var sh = tot ? lv.length / tot : 0, lx = md(lr, 0); /* leaves are busy by nature: with the raw there, only mark them when the edit made them crisper */
+      if (gn >= 60 && sh > 0.36 && (!lx || lx >= LIM.leafLook)) { add("leaves", { t: lv }, { x: lx, bad: lr.length >= 60 && lx >= LIM.leafBad }); out[out.length - 1].share = sh; } }
     /* the whole photo pushed too sharp, judged on the photo as one (real sets measure 1.5 to 3.5) */
-    if (hasRaw && !inside) { var sr0 = []; T.forEach(function (t) { if (t.rd > 0.6 && t.fd > 1.2 && t.clip < 0.05) sr0.push(t.fd / t.rd); }); if (sr0.length > 40 && md(sr0, 0) >= 4) out.push({ kind: "allsharp", n: 60, box: null }); }
+    if (hasRaw && !inside) { var sr0 = []; T.forEach(function (t) { if (t.rd > 0.6 && t.fd > 1.2 && t.clip < 0.05) sr0.push(crisp(t)); }); if (sr0.length > 40 && md(sr0, 0) >= 4) out.push({ kind: "allsharp", n: 60, box: null }); }
     /* white ceilings and walls with a tint, judged on the edit alone */
     if (m.kind === "INT") { var wa = [], wh = []; T.forEach(function (t) { if (t.L > 76 && t.clip < 0.3 && t.y < gy * 0.4 && hyp(t.a, t.b) < 24) { wa.push(t.a); wh.push(t.b); } }); if (wa.length > 25) { var ta = md(wa, 0), tb = md(wh, 0), tn = ta > 5 ? "pink" : ta < -5 ? "green" : tb < -5 ? "blue" : tb > 13 ? "yellow" : ""; if (tn) out.push({ kind: "tint", n: 60, box: null, tint: tn }); } }
     if (lean) { var z = lean.filter(function (q) { return q && q.sure >= 1.3; }), off = z.filter(function (q) { return Math.abs(q.deg) >= 0.7 && Math.abs(q.deg) < 4.8; });
@@ -83,9 +87,10 @@
     out.forEach(function (o) {
       o.from = o.rL != null ? name(o.rL, o.ra, o.rb) : null; o.now = name(o.L || 0, o.a || 0, o.b || 0); o.t = words(o);
       /* fix = clear fault. Not fix = look at it, no marks lost. Colour is never a fix (Jason, 31 Dec 2026) */
-      o.fix = o.floor ? o.floor >= LIM.bigFloor && o.fr >= LIM.floorFix : o.kind === "sharp" ? o.n >= (inside || !hasRaw ? 30 : 50) : o.kind === "leaves" ? o.share > 0.7 : o.kind === "neon" ? o.n >= 15 : o.kind === "dark" ? hasRaw && o.n >= 25 : /* without the raw a black sofa looks like a crushed shadow */ o.kind === "allsharp" ? true : o.kind === "lean" ? o.deg >= 0.9 : o.kind === "viewblown" ? o.n >= 14 : false;
+      o.fix = o.floor ? o.floor >= LIM.bigFloor && o.fr >= LIM.floorFix : o.kind === "sharp" ? o.n >= (inside || !hasRaw ? 30 : 50) : o.kind === "leaves" ? o.bad || (o.share > 0.7 && (!o.x || o.x >= LIM.leafFix)) : o.kind === "neon" ? o.n >= 15 : o.kind === "dark" ? hasRaw && o.n >= 25 : /* without the raw a black sofa looks like a crushed shadow */ o.kind === "allsharp" ? true : o.kind === "lean" ? o.deg >= 0.9 : o.kind === "viewblown" ? o.n >= 14 : false;
       o.cost = !o.fix ? 0 : o.kind === "sharp" ? (o.n >= 80 ? 1 : 0.5) : o.kind === "viewblown" || o.kind === "allsharp" ? 1 : 0.5; });
     if (out.some(function (o) { return o.kind === "leaves"; })) out = out.filter(function (o) { return o.kind !== "sharp" || o.fd < 6; });
+    out.forEach(function (o) { if (!o.floor && o.fix && o.x && (o.kind === "sharp" || o.kind === "leaves")) o.t += " It is about " + o.x.toFixed(1) + " times as crisp as the camera shot." + (o.kind === "leaves" ? " Aim for under 2.3." : ""); });
     out.forEach(function (o) { if (!o.fix && (o.kind === "sharp" || o.kind === "leaves")) o.t = "May be too sharp. Zoom in to 100% and compare."; if (!o.fix && o.kind === "dark") o.t = hasRaw ? "Very dark here. Lighten it if detail is lost." : "Very dark here. If it is a black sofa or bench, leave it. If detail is lost, lighten it."; });
     out = out.filter(function (o) { return o.kind !== "added" || o.from !== o.now; });
     /* same fault in several places: keep the two biggest boxes, count it once */
