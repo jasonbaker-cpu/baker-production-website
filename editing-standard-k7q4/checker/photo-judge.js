@@ -1,7 +1,7 @@
 /* Turns the measurements from photo-engine.js into numbered problem areas. Every limit is in LIM. */
 (function (root) {
   "use strict";
-  var LIM = { sharpRatio: 4.2, sharpFd: 3.2, crunchFd: 9.5, crunchRatio: 1.9, turn: 4.5, fadeC: 0.66, neon: 70, fade: 8, dark: 18, minTiles: 5, minSharp: 12, minColour: 4, minDark: 9, minQuality: 11, floorFd: 1.6, floorRatio: 3.4, floorLook: 3.9, floorFix: 4.1, woodFix: 5.8, redThing: 25, redder: 1.7, minRed: 12, minFloor: 30, bigFloor: 100, leafLook: 2.3, leafFix: 2.4, leafBad: 3.2, blotch: 150, soft: 1.05, plantB: 38, plantUp: 1.42, minPlant: 60, surePlant: 100, greyOk: 4, minSoft: 20, smallX: 4.7, tinyFloor: 20, tinyX: 5, col: { added: 8, faded: 10, pink: 30, orange: 30, pale: 30 } };
+  var LIM = { sharpRatio: 4.2, sharpFd: 3.2, crunchFd: 9.5, crunchRatio: 1.9, turn: 4.5, fadeC: 0.66, neon: 70, fade: 8, dark: 18, minTiles: 5, minSharp: 12, minColour: 4, minDark: 9, minQuality: 11, floorFd: 1.6, floorRatio: 3.4, floorLook: 3.9, floorFix: 4.1, woodFix: 5.8, redThing: 25, redder: 1.7, minRed: 12, minFloor: 30, bigFloor: 100, leafLook: 2.3, leafFix: 2.4, leafBad: 3.2, blotch: 150, soft: 1.05, plantB: 38, plantUp: 1.42, minPlant: 60, surePlant: 100, plantBad: 1.55, plantWorst: 1.8, greyOk: 4, minSoft: 20, smallX: 4.7, tinyFloor: 20, tinyX: 5, col: { added: 8, faded: 10, pink: 30, orange: 30, pale: 30 } };
   function hyp(a, b) { return Math.sqrt(a * a + b * b); }
   function groups(T, gx, gy, key, min, loose) { /* connected tiles with the same key */
     var seen = new Uint8Array(T.length), out = [];
@@ -29,7 +29,7 @@
       case "pale": return "May be too pale. Compare how dark it is in the camera shot.";
       case "blotch": return "Blue or green blotches in the shade. Zoom in and clean the colour.";
       case "smear": return "Leaves look soft or doubled here, maybe from wind. Zoom in, and use one camera shot for this part.";
-      case "plants": return o.sure ? "Grass and plants too yellow and strong, about " + o.x.toFixed(1) + " times the colour of the camera shot. Turn the yellow and green down on the plants only." : "Grass and plants may be too yellow or too strong, about " + o.x.toFixed(1) + " times the colour of the camera shot. Compare them, and turn the yellow and green down if they look brighter than real life.";
+      case "plants": return o.sure ? (o.x >= LIM.plantBad ? "Grass and plants way too yellow, they look cooked, about " : "Grass and plants too yellow and strong, about ") + o.x.toFixed(1) + " times the colour of the camera shot. Turn the yellow and green down on the plants only." : "Grass and plants may be too yellow or too strong, about " + o.x.toFixed(1) + " times the colour of the camera shot. Compare them, and turn the yellow and green down if they look brighter than real life.";
       case "neon": return "Green too strong. Tone it down.";
       case "dark": return "Too dark, almost black. Lighten it until detail shows.";
       case "vieworange": return "View outside may be too orange. Make it natural.";
@@ -109,7 +109,7 @@
       o.from = o.rL != null ? name(o.rL, o.ra, o.rb) : null; o.now = name(o.L || 0, o.a || 0, o.b || 0); o.t = words(o);
       /* fix = clear fault. Not fix = look at it, no marks lost. Colour is not a fix (Jason, 31 Dec 2026), except cooked plants when the greys prove the camera shot has no cast (1 Jan 2027) */
       o.fix = o.floor ? o.floor >= LIM.bigFloor && o.fr >= (hyp(o.a, o.b) > 9 ? LIM.woodFix : LIM.floorFix) /* wood grain still looks natural a bit crisper than carpet or tiles */ : o.kind === "sharp" ? hasRaw && o.n >= (inside ? 30 : 50) && !(inside && hasRaw && o.n < 60 && o.x < LIM.smallX) /* small and only just over */ : o.kind === "leaves" ? o.bad || (o.share > 0.7 && (!o.x || o.x >= LIM.leafFix)) : o.kind === "plants" ? o.sure : o.kind === "neon" ? o.n >= 15 : o.kind === "dark" ? hasRaw && o.n >= 25 : /* without the raw a black sofa looks like a crushed shadow */ o.kind === "allsharp" ? true : o.kind === "lean" ? o.deg >= 0.9 : o.kind === "viewblown" ? o.n >= 14 : false;
-      o.cost = !o.fix ? 0 : o.kind === "sharp" ? (o.n >= 80 ? 1 : 0.5) : o.kind === "viewblown" || o.kind === "allsharp" ? 1 : 0.5; });
+      o.cost = !o.fix ? 0 : o.kind === "plants" ? (o.x >= LIM.plantWorst ? 4.5 : o.x >= LIM.plantBad ? 3.5 : 2.5) /* harsher the worse they are (Jason, 1 Jan 2027): 7, 6 or 5 out of 10 */ : o.kind === "sharp" ? (o.n >= 80 ? 1 : 0.5) : o.kind === "viewblown" || o.kind === "allsharp" ? 1 : 0.5; });
     if (out.some(function (o) { return o.kind === "leaves"; })) out = out.filter(function (o) { return o.kind !== "sharp" || o.fd < 6; });
     out.forEach(function (o) { if (!o.floor && o.fix && o.x && (o.kind === "sharp" || o.kind === "leaves")) o.t += " It is about " + o.x.toFixed(1) + " times as crisp as the camera shot." + (o.kind === "leaves" ? " Aim for under 2.3." : ""); });
     out.forEach(function (o) { if (!o.fix && (o.kind === "sharp" || o.kind === "leaves")) o.t = o.floor && o.fr ? "Floor looks too sharp, about " + o.fr.toFixed(1) + " times as crisp as the camera shot. Open the photo full screen beside the camera shot. If it looks gritty, soften it. If it looks natural, leave it." : hasRaw && !inside && o.x >= 2 ? (o.x < 3 ? "Slightly too sharp here" : "Too sharp here") + ", about " + o.x.toFixed(1) + " times as crisp as the camera shot. Compare them at normal size. If it looks crunchy, soften it a little." : "May be too sharp. Zoom in to 100% and compare."; if (!o.fix && o.kind === "dark") o.t = hasRaw ? "Very dark here. Lighten it if detail is lost." : "Very dark here. If it is a black sofa or bench, leave it. If detail is lost, lighten it."; });
@@ -117,7 +117,7 @@
     /* same fault in several places: keep the two biggest boxes, count it once */
     var seen = {}; out.sort(function (a, b) { return (b.fix - a.fix) || (b.cost - a.cost) || (b.n - a.n); });
     out = out.filter(function (o) { var s = seen[o.kind] = (seen[o.kind] || 0) + 1; if (s > 1) { o.cost = 0; o.again = true; } return s <= 2; }).slice(0, 6);
-    return { marks: out, inside: inside, q: q, hasRaw: hasRaw, cost: Math.min(3.5, out.reduce(function (a, o) { return a + o.cost; }, 0)) };
+    return { marks: out, inside: inside, q: q, hasRaw: hasRaw, cost: Math.min(Math.max(3.5, out.reduce(function (a, o) { return o.kind === "plants" ? o.cost : a; }, 0)), out.reduce(function (a, o) { return a + o.cost; }, 0)) };
   }
   root.PhotoJudge = { judge: judge, LIM: LIM, name: name };
 })(typeof self !== "undefined" ? self : globalThis);
