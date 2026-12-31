@@ -1,7 +1,7 @@
 /* Turns the measurements from photo-engine.js into numbered problem areas. Every limit is in LIM. */
 (function (root) {
   "use strict";
-  var LIM = { sharpRatio: 4.2, sharpFd: 3.2, crunchFd: 9.5, crunchRatio: 1.9, turn: 4.5, fadeC: 0.66, neon: 70, fade: 8, dark: 18, minTiles: 5, minSharp: 12, minColour: 4, minDark: 9, minQuality: 11, floorFd: 1.6, floorRatio: 3.4, floorLook: 3.9, floorFix: 4.1, minFloor: 30, bigFloor: 100, leafLook: 2.3, leafFix: 2.4, leafBad: 3.2, blotch: 150, soft: 1.05, minSoft: 20, col: { added: 8, faded: 10, pink: 30, orange: 30, pale: 30 } };
+  var LIM = { sharpRatio: 4.2, sharpFd: 3.2, crunchFd: 9.5, crunchRatio: 1.9, turn: 4.5, fadeC: 0.66, neon: 70, fade: 8, dark: 18, minTiles: 5, minSharp: 12, minColour: 4, minDark: 9, minQuality: 11, floorFd: 1.6, floorRatio: 3.4, floorLook: 3.9, floorFix: 4.1, minFloor: 30, bigFloor: 100, leafLook: 2.3, leafFix: 2.4, leafBad: 3.2, blotch: 150, soft: 1.05, minSoft: 20, smallX: 4.7, tinyFloor: 20, tinyX: 5, col: { added: 8, faded: 10, pink: 30, orange: 30, pale: 30 } };
   function hyp(a, b) { return Math.sqrt(a * a + b * b); }
   function groups(T, gx, gy, key, min, loose) { /* connected tiles with the same key */
     var seen = new Uint8Array(T.length), out = [];
@@ -72,6 +72,9 @@
     if (inside && hasRaw && !out.some(function (o) { return o.n >= 30; })) { var kf = T.map(function (t, i) { return t.rd != null && t.y >= gy * 0.4 && t.fd > LIM.floorFd && t.fd / Math.max(0.35, t.rd) > LIM.floorRatio && !win[i] && !(t.rclip > 0.12) ? "floor" : 0; }), fg = groups(T, gx, gy, kf, 12), ft = [].concat.apply([], fg.map(function (g) { return g.t; })), fr = md(ft.map(function (i) { return T[i].fd / Math.max(0.35, T[i].rd); }), 0);
       if (ft.length >= LIM.minFloor && fr >= LIM.floorLook) { out = []; fg.sort(function (x, y) { return y.t.length - x.t.length; }); add("sharp", { t: fg.length > 1 && fg[1].t.length > fg[0].t.length * 0.5 ? fg[0].t : ft }, { floor: ft.length, fr: fr }); } }
     /* small colour questions were almost never real faults when checked by eye on 329 photos, so only ask about bigger areas */
+    /* a small strip of floor, as in a bathroom: too few tiles for the rule above, so ask only when it is far crisper than the camera shot */
+    if (inside && hasRaw && !out.length) { var ky = T.map(function (t, i) { return t.rd != null && t.y >= gy * 0.55 && t.fd > LIM.floorFd && t.fd / Math.max(0.35, t.rd) > 4 && !win[i] && !(t.rclip > 0.12) ? "floor" : 0; });
+      groups(T, gx, gy, ky, LIM.tinyFloor).forEach(function (g) { var x = md(g.t.map(function (i) { return T[i].fd / Math.max(0.35, T[i].rd); }), 0, 1); if (x >= LIM.tinyX) add("sharp", g, { floor: g.t.length, fr: x }); }); }
     groups(T, gx, gy, kc, LIM.minColour).forEach(function (g) { if (g.t.length < (LIM.col[g.k] || 0)) return; add(g.k, g, { rL: mean(T, g.t, "rL"), ra: mean(T, g.t, "ra"), rb: mean(T, g.t, "rb") }); });
     groups(T, gx, gy, kd, LIM.minDark).forEach(function (g) { add("dark", g); });
     if (wo.length >= 9 && wo.length > W.length * 0.18) add("vieworange", { t: wo });
@@ -95,7 +98,7 @@
     out.forEach(function (o) {
       o.from = o.rL != null ? name(o.rL, o.ra, o.rb) : null; o.now = name(o.L || 0, o.a || 0, o.b || 0); o.t = words(o);
       /* fix = clear fault. Not fix = look at it, no marks lost. Colour is never a fix (Jason, 31 Dec 2026) */
-      o.fix = o.floor ? o.floor >= LIM.bigFloor && o.fr >= LIM.floorFix : o.kind === "sharp" ? o.n >= (inside || !hasRaw ? 30 : 50) : o.kind === "leaves" ? o.bad || (o.share > 0.7 && (!o.x || o.x >= LIM.leafFix)) : o.kind === "neon" ? o.n >= 15 : o.kind === "dark" ? hasRaw && o.n >= 25 : /* without the raw a black sofa looks like a crushed shadow */ o.kind === "allsharp" ? true : o.kind === "lean" ? o.deg >= 0.9 : o.kind === "viewblown" ? o.n >= 14 : false;
+      o.fix = o.floor ? o.floor >= LIM.bigFloor && o.fr >= LIM.floorFix : o.kind === "sharp" ? o.n >= (inside || !hasRaw ? 30 : 50) && !(inside && hasRaw && o.n < 60 && o.x < LIM.smallX) /* small and only just over */ : o.kind === "leaves" ? o.bad || (o.share > 0.7 && (!o.x || o.x >= LIM.leafFix)) : o.kind === "neon" ? o.n >= 15 : o.kind === "dark" ? hasRaw && o.n >= 25 : /* without the raw a black sofa looks like a crushed shadow */ o.kind === "allsharp" ? true : o.kind === "lean" ? o.deg >= 0.9 : o.kind === "viewblown" ? o.n >= 14 : false;
       o.cost = !o.fix ? 0 : o.kind === "sharp" ? (o.n >= 80 ? 1 : 0.5) : o.kind === "viewblown" || o.kind === "allsharp" ? 1 : 0.5; });
     if (out.some(function (o) { return o.kind === "leaves"; })) out = out.filter(function (o) { return o.kind !== "sharp" || o.fd < 6; });
     out.forEach(function (o) { if (!o.floor && o.fix && o.x && (o.kind === "sharp" || o.kind === "leaves")) o.t += " It is about " + o.x.toFixed(1) + " times as crisp as the camera shot." + (o.kind === "leaves" ? " Aim for under 2.3." : ""); });
