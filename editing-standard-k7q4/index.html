@@ -129,7 +129,7 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
 .scr ol.scmarks{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}.scmarks li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}.scmarks i{font-style:normal;font-weight:700;font-size:13px;flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#E5003C;color:#fff}.scmarks .look i{background:#F5A300;color:#1a1a1a}
 .scr .ok{color:var(--good);font-weight:600;margin:10px 0 0}.linkbtn{font:inherit;font-weight:600;font-size:14px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 16px;margin-top:10px;cursor:pointer}
 @media (max-width:640px){.scpics{grid-template-columns:minmax(0,1fr)}}@media print{.scp{break-inside:avoid}}
-.scpick{margin-bottom:14px}.scpick[hidden],.scpick [hidden]{display:none}.scrow{display:flex;gap:8px;align-items:center}.scrow input[type=password]{flex:1;min-width:0;margin:4px 0}.scrow .btn{margin:0;border:0;font-family:inherit;cursor:pointer}.scpick select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);min-height:44px}.scpick .meta{margin:6px 0 0;min-height:1.4em}
+.scmode{border:0;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}.scmode legend{padding:0;margin-bottom:6px}.scmode label{flex:1;cursor:pointer}.scmode input{position:absolute;opacity:0;pointer-events:none}.scmode span{display:block;text-align:center;padding:11px 10px;border:2px solid var(--line);border-radius:12px;font-weight:600}.scmode input:checked+span{border-color:var(--accent)}.scmode input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}.scpick{margin-bottom:14px}.scpick[hidden],.scpick [hidden]{display:none}.scrow{display:flex;gap:8px;align-items:center}.scrow input[type=password]{flex:1;min-width:0;margin:4px 0}.scrow .btn{margin:0;border:0;font-family:inherit;cursor:pointer}.scpick select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);min-height:44px}.scpick .meta{margin:6px 0 0;min-height:1.4em}
 .grid.four{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
 </style>
 </head>
@@ -167,10 +167,11 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
 
   <section id="selfcheck">
   <h2>Web checker</h2>
-  <p class="sub lead">Step 6 of every day job. Drop in the finished photos and the raws. The checker compares them area by area, then numbers what to fix on each photo and shows the camera shot beside it.</p>
+  <p class="sub lead">Step 6 of every job. Drop in the finished photos and the raws. The checker compares them area by area, then numbers what to fix on each photo and shows the camera shot beside it.</p>
   <div class="card sc">
     <div class="scform">
       <div class="scleft">
+        <fieldset class="scmode"><legend class="lbl">What are you checking?</legend><label><input type="radio" name="scMode" id="scModeDay" checked><span>Day photos</span></label><label><input type="radio" name="scMode" id="scModeTwi"><span>Twilight</span></label></fieldset>
         <div id="scPick" class="scpick" hidden>
           <form id="scCodeForm"><div id="scCodeRow" hidden><label class="lbl" for="scCode">Access code</label><div class="scrow"><input id="scCode" type="password" autocomplete="current-password" placeholder="From Baker"><button class="btn">Open</button></div></div></form>
           <div id="scPropRow" hidden><label class="lbl" for="scProp">Property</label><select id="scProp"></select></div>
@@ -185,7 +186,7 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
     <input id="scDirIn" type="file" webkitdirectory multiple hidden>
     <input id="scInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
     <div id="scOut" aria-live="polite"></div>
-    <p class="schelp"><b>Fix every red number,</b> or tell us why it is wrong. Then check every amber number beside the camera shot. The score only counts red faults, so a high score on its own does not mean ready to upload. The checker cannot see sky cut lines, halos, grey or grainy oven glass, or small things such as one cushion, so check those by eye. Day photos only for now. It works best on a computer. A job of 30 photos takes a few minutes.</p>
+    <p class="schelp"><b>Fix every red number,</b> or tell us why it is wrong. Then check every amber number beside the camera shot. The score only counts red faults, so a high score on its own does not mean ready to upload. The checker cannot see sky cut lines, halos, grey or grainy oven glass, or small things such as one cushion, so check those by eye. For a twilight job, choose Twilight first. The outside dusk photos get their own rules and the rooms keep the day rules. It works best on a computer. A job of 30 photos takes a few minutes.</p>
   </div>
   </section>
 
@@ -392,7 +393,7 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
 <div id="lb"><img alt=""></div>
 
 <script src="data.js?v=20"></script>
-<script src="selfcheck.js?v=45" defer></script>
+<script src="selfcheck.js?v=46" defer></script>
 <script>
 (function(){
   var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})};

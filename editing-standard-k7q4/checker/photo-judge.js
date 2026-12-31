@@ -41,7 +41,7 @@
   function smooth(T) { return T.filter(function (t) { return t.fd < 1 && t.clip < 0.3 && t.L > 45 && t.b >= -4; }).length / Math.max(1, T.length); }
   function judge(m, lean) {
     var T = m.T, gx = m.gx, gy = m.gy, out = [], n = T.length, i;
-    var q = m.reg ? m.reg.n * m.reg.share : 0, hasRaw = q >= LIM.minQuality, inside = hasRaw ? (m.neutral || 0) > 0.25 || smooth(T) > 0.45 : m.kind === "INT";
+    var q = m.reg ? m.reg.n * m.reg.share : 0, hasRaw = q >= LIM.minQuality, inside = m.dusk ? false : hasRaw ? (m.neutral || 0) > 0.25 || smooth(T) > 0.45 : m.kind === "INT";
     /* outside, lifting deep shade makes ordinary paving and leaves look crisper on its own, so compare at the same brightness
        (31 Dec 2026: shaded paving was marked and the editors softened the trees for nothing) */
     var crisp = function (t) { return t.fd / Math.max(0.35, t.rd * (inside ? 1 : Math.max(1, (t.L + 16) / (t.rL + 16)))); };
@@ -114,6 +114,8 @@
     out.forEach(function (o) { if (!o.floor && o.fix && o.x && (o.kind === "sharp" || o.kind === "leaves")) o.t += " It is about " + o.x.toFixed(1) + " times as crisp as the camera shot." + (o.kind === "leaves" ? " Aim for under 2.3." : ""); });
     out.forEach(function (o) { if (!o.fix && (o.kind === "sharp" || o.kind === "leaves")) o.t = o.floor && o.fr ? "Floor looks too sharp, about " + o.fr.toFixed(1) + " times as crisp as the camera shot. Open the photo full screen beside the camera shot. If it looks gritty, soften it. If it looks natural, leave it." : hasRaw && !inside && o.x >= 2 ? (o.x < 3 ? "Slightly too sharp here" : "Too sharp here") + ", about " + o.x.toFixed(1) + " times as crisp as the camera shot. Compare them at normal size. If it looks crunchy, soften it a little." : "May be too sharp. Zoom in to 100% and compare."; if (!o.fix && o.kind === "dark") o.t = hasRaw ? "Very dark here. Lighten it if detail is lost." : "Very dark here. If it is a black sofa or bench, leave it. If detail is lost, lighten it."; });
     out = out.filter(function (o) { return o.kind !== "added" || o.from !== o.now; });
+    /* twilight: house lamps and the dusk light make the camera shot's colours useless to compare with, and deep shade is normal */
+    if (m.dusk) out = out.filter(function (o) { return ["added", "pink", "orange", "faded", "pale", "toored", "blotch"].indexOf(o.kind) < 0 && (o.kind !== "dark" || o.n >= 25); });
     /* same fault in several places: keep the two biggest boxes, count it once */
     var seen = {}; out.sort(function (a, b) { return (b.fix - a.fix) || (b.cost - a.cost) || (b.n - a.n); });
     out = out.filter(function (o) { var s = seen[o.kind] = (seen[o.kind] || 0) + 1; if (s > 1) { o.cost = 0; o.again = true; } return s <= 2; }).slice(0, 6);
