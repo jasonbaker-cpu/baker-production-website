@@ -54,7 +54,7 @@
     var ks = [], kc = [], kd = [], kw = [];
     for (i = 0; i < n; i++) { t = T[i]; ks[i] = kc[i] = kd[i] = kw[i] = 0; var has = hasRaw && t.rL != null;
       if (has) { var sr = crisp(t); if (sr > LIM.sharpRatio && t.fd > LIM.sharpFd && !win[i]) ks[i] = "sharp"; }
-      if (t.fd > LIM.crunchFd && (!has || crisp(t) > LIM.crunchRatio)) ks[i] = ks[i] || "sharp";
+      if (t.fd > LIM.crunchFd && !win[i] && (!has || crisp(t) > LIM.crunchRatio)) ks[i] = ks[i] || "sharp";
       if (has && (!near[i] || (!win[i] && t.rclip < 0.01 && t.rL < 75)) && t.L > 10 && t.L < 90 && t.rL > 8 && t.rL < 90 && t.clip < 0.05) {
         var a1 = t.a - ga, b1 = t.b - gb, ra = t.ra - dr[i][0], rb = t.rb - dr[i][1], C = hyp(a1, b1), R = hyp(ra, rb), hr = hue(ra, rb), hf = hue(a1, b1), dh = ((hf - hr + 540) % 360) - 180, mc = Math.min(C, R), turn = 2 * mc * Math.sin(Math.abs(dh) / 114.6), cool = hr > 185 && hr < 345, dark = t.rL < 62;
         if (!cool) {
@@ -102,7 +102,7 @@
     out.forEach(function (o) {
       o.from = o.rL != null ? name(o.rL, o.ra, o.rb) : null; o.now = name(o.L || 0, o.a || 0, o.b || 0); o.t = words(o);
       /* fix = clear fault. Not fix = look at it, no marks lost. Colour is never a fix (Jason, 31 Dec 2026) */
-      o.fix = o.floor ? o.floor >= LIM.bigFloor && o.fr >= (hyp(o.a, o.b) > 9 ? LIM.woodFix : LIM.floorFix) /* wood grain still looks natural a bit crisper than carpet or tiles */ : o.kind === "sharp" ? o.n >= (inside || !hasRaw ? 30 : 50) && !(inside && hasRaw && o.n < 60 && o.x < LIM.smallX) /* small and only just over */ : o.kind === "leaves" ? o.bad || (o.share > 0.7 && (!o.x || o.x >= LIM.leafFix)) : o.kind === "neon" ? o.n >= 15 : o.kind === "dark" ? hasRaw && o.n >= 25 : /* without the raw a black sofa looks like a crushed shadow */ o.kind === "allsharp" ? true : o.kind === "lean" ? o.deg >= 0.9 : o.kind === "viewblown" ? o.n >= 14 : false;
+      o.fix = o.floor ? o.floor >= LIM.bigFloor && o.fr >= (hyp(o.a, o.b) > 9 ? LIM.woodFix : LIM.floorFix) /* wood grain still looks natural a bit crisper than carpet or tiles */ : o.kind === "sharp" ? hasRaw && o.n >= (inside ? 30 : 50) && !(inside && hasRaw && o.n < 60 && o.x < LIM.smallX) /* small and only just over */ : o.kind === "leaves" ? o.bad || (o.share > 0.7 && (!o.x || o.x >= LIM.leafFix)) : o.kind === "neon" ? o.n >= 15 : o.kind === "dark" ? hasRaw && o.n >= 25 : /* without the raw a black sofa looks like a crushed shadow */ o.kind === "allsharp" ? true : o.kind === "lean" ? o.deg >= 0.9 : o.kind === "viewblown" ? o.n >= 14 : false;
       o.cost = !o.fix ? 0 : o.kind === "sharp" ? (o.n >= 80 ? 1 : 0.5) : o.kind === "viewblown" || o.kind === "allsharp" ? 1 : 0.5; });
     if (out.some(function (o) { return o.kind === "leaves"; })) out = out.filter(function (o) { return o.kind !== "sharp" || o.fd < 6; });
     out.forEach(function (o) { if (!o.floor && o.fix && o.x && (o.kind === "sharp" || o.kind === "leaves")) o.t += " It is about " + o.x.toFixed(1) + " times as crisp as the camera shot." + (o.kind === "leaves" ? " Aim for under 2.3." : ""); });
