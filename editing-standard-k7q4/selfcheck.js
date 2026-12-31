@@ -6,7 +6,7 @@
    Red numbers are clear faults and lower the score. Amber "look at this" boxes never lower it.
    Day photos only for now. The whole-photo checks below (whites, blown areas, blacks, sky, sizes) are from v16. */
 (function () {
-  var VER = "v32 · 1 Jan 2027"; /* bump on every rule change */
+  var VER = "v33 · 1 Jan 2027"; /* bump on every rule change */
   /* v16 (30 Dec 2026): every house is judged by its own whites, blacks and clipping, not by average brightness or colour.
      Average brightness depends on what is in the room: a white empty house and a dark timber house can both be right.
      Tested on 10 real jobs (285 finals) plus copies made 0.35 stop darker, 0.35 and 0.6 stop brighter, and with lifted blacks.
@@ -42,7 +42,7 @@
 
   /* ---- area checks against the raw, done in background workers ---- */
   var BASE = (document.currentScript && document.currentScript.src || "").replace(/[^\/]*$/, "") || "", pool = [], wait = {}, nid = 0, hints = [];
-  function worker() { var free = pool.filter(function (p) { return !p.busy; })[0]; if (free) return free; var w = { w: new Worker(BASE + "checker/worker.js?v=19"), busy: false }; w.w.onmessage = function (e) { var f = wait[e.data.id]; delete wait[e.data.id]; w.busy = false; if (f) f(e.data); }; w.w.onerror = function () { w.busy = false; Object.keys(wait).forEach(function (k) { if (wait[k].owner === w) { var f = wait[k]; delete wait[k]; f({ error: "The area check could not start in this browser" }); } }); }; pool.push(w); return w; }
+  function worker() { var free = pool.filter(function (p) { return !p.busy; })[0]; if (free) return free; var w = { w: new Worker(BASE + "checker/worker.js?v=20"), busy: false }; w.w.onmessage = function (e) { var f = wait[e.data.id]; delete wait[e.data.id]; w.busy = false; if (f) f(e.data); }; w.w.onerror = function () { w.busy = false; Object.keys(wait).forEach(function (k) { if (wait[k].owner === w) { var f = wait[k]; delete wait[k]; f({ error: "The area check could not start in this browser" }); } }); }; pool.push(w); return w; }
   function areas(im, W, H, kind, rawFiles, more) {
     return new Promise(function (ok) {
       var c = document.createElement("canvas"); c.width = W; c.height = H; var x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0); var px = x.getImageData(0, 0, W, H).data.buffer; c.width = c.height = 1;
@@ -250,7 +250,7 @@
     for (var a = 0; a < ph.length; a++) for (var b = a + 1; b < ph.length; b++) if (ph[a].size === ph[b].size && ph[a].hash.join("") === ph[b].hash.join("")) setIssues.push("Same photo twice: " + ph[a].name + " and " + ph[b].name + ".");
     if (bad && bad.length) setIssues.push("Could not open: " + bad.join(", ") + ".");
     if (notLined.length) setIssues.push("Could not line up with the raw, so these have no score. Zoom in to 100% and check the floors and colour by eye: " + notLined.map(function (r) { return r.name.replace(/\.[^.]+$/, "") + (r.cmp && r.cmp.note ? " (" + r.cmp.note + ")" : ""); }).join(", ") + ".");
-    var full = !noRaw.length && !!ph.length && !(bad && bad.length) && notLined.length <= Math.max(1, ph.length * 0.25), score = Math.max(4, avg(lined, function (r) { return r.score; }) - setFails.length); if (toFix.length || setFails.length) score = Math.min(8.9, score); score = Math.round(score * 10) / 10;
+    var full = !noRaw.length && !!ph.length && !(bad && bad.length) && notLined.length <= Math.max(1, ph.length * 0.25), score = Math.max(4, avg(lined, function (r) { return r.score; }) - setFails.length); if (toFix.length || setFails.length) score = Math.min(8.9, score); var cooked = ph.filter(function (r) { return r.marks.some(function (m) { return m.kind === "plants" && m.fix; }); }).length; if (cooked) score = Math.min(cooked > 2 ? 7.5 : 8, score); /* cooked plants pull the whole job down (Jason, 1 Jan 2027) */ score = Math.round(score * 10) / 10;
     try { window.__scRes = ph.map(function (r) { return { n: r.name, k: r.kind, s: r.score, wh: r.white, bk: r.black, fl: r.f.map(function (x) { return (x.m ? "!" : "") + x.k; }).join(","), mk: r.marks.map(function (m) { return (m.fix ? "!" : "") + m.kind + ":" + m.n; }).join(","), q: r.cmp ? +(r.cmp.q || 0).toFixed(0) : null, err: r.cmp && r.cmp.error, sl: +r.skyLum.toFixed(0), ss: +r.skySat.toFixed(2), bf: +r.blueFrac.toFixed(2), cl: +r.clip.toFixed(2) }; }); window.__scScore = full ? score : null; } catch (e) { }
     /* the same fault in many photos: say it once, at the top */
     var by = {}; ph.forEach(function (r) { var s = {}; r.fix.forEach(function (m) { s[m.kind] = 1; }); r.maj.forEach(function (m) { s[m.k] = 1; }); Object.keys(s).forEach(function (k) { (by[k] = by[k] || []).push(r.name.replace(/\.[^.]+$/, "")); }); });
