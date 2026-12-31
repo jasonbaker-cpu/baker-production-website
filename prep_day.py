@@ -88,6 +88,12 @@ for j in D['jobs']:
     if j.get('must'): base['must'] = j['must']
     _pf = next((v for k, v in (json.load(open('agent_prefs.json')) if os.path.exists('agent_prefs.json') else {}).items() if not k.startswith('_') and k in str(j.get('who', '')).lower()), {})   # 30 Dec: standing preferences per agent
     if j.get('housePinOnly', _pf.get('housePinOnly')): base['houseOnly'] = 1; base.pop('must', None); print('house pin only:', j['slug'])
+    # 31 Dec (Jason, 9/296 The Strand): the park next door was never in the places file. Look up every park within ~300 m each time.
+    if not base.get('houseOnly') and not j.get('plain') and not os.environ.get('NONEARPARKS'):
+        from autopins import add_near_parks
+        try: _np = add_near_parks(j['map']) if str(j['map']).endswith('.json') else ['places are an html map: close parks not looked up, build a places .json (scripts_local/mkplaces.py)']
+        except Exception as e: _np = [f'close parks not looked up: {e}']
+        for _m in _np: print('NEARPARK?', j['slug'], _m); open('e2e/NEARPARK_FLAGS.txt', 'a').write(f"{j['slug']}: {_m}\n")
     # 25 Nov (Jason): apartment pins need the storey count, or the pin lands on the facade. Flag any unit-type job without it.
     import re as _rs
     if not j.get('storeys') and not j.get('roofH') and (re.search(r'^\s*\d+\s*/', j.get('addr','')) or _rs.search(r'apartment|unit complex|storey|level \d|penthouse', (j.get('notes') or ''), _rs.I)):

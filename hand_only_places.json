@@ -1,0 +1,6 @@
+{
+ "_how": "Jason, 31 Dec 2026: places of worship of any faith, and the schools listed here (agents complain about the pin), are never pinned automatically, only offered as potential pins. All other schools, religious ones included, are automatic. An agent asking by name (must) still gets it. Keep the same as HAND_SCHOOLS / WORSHIP_* in pins/index.html on main.",
+ "schools": "\\baustralian islamic college\\b",
+ "words": "\\b(islamic|muslim|mosque|masjid|musalla|churche?s?|chapel|cathedral|basilica|parish|abbey|priory|monastery|convent|temple|synagogue|jewish|hebrew|gurdwara|sikh|hindu|mandir|buddhist|catholic|anglican|christian|baptist|lutheran|adventist|methodist|presbyterian|uniting|orthodox|calvin|gospel|ministries|salvation army|kingdom hall|jehovah'?s?|latter[- ]day|our lady|sacred heart|holy|christ|corpus christi|immaculate|assumption)\\b",
+ "not": "\\b(park|reserve|gardens?|oval|beach|lake|station|street|road|shopping|plaza|village|square|golf|library|hospital|terrace|avenue|school|college|grammar|university|early learning)\\b"
+}

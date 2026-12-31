@@ -1,4 +1,5 @@
 import re
+import autopins   # 31 Dec: hand-only places + close parks rules
 import asyncio, json, base64, subprocess, sys, os, time
 from playwright.async_api import async_playwright
 SP = os.environ.get('AERIAL_SP') or os.path.dirname(os.path.abspath(__file__)) + '/'   # run from any clone (was a fixed session scratchpad)
@@ -116,6 +117,9 @@ async def main():
             await pg.evaluate("p=>{window.__portrait=!!p}", bool(job.get('portrait')))   # 29 Oct: booking asked for vertical drone photos
             _roof = job.get('roof') or {k: job[k] for k in ('storeys','roofH') if job.get(k)}   # 25 Nov: house pin on the roof (storeys for apartments)
             await pg.evaluate("([r,l])=>{window.__roof=r||{}; window.__lotLL=l||null}", [_roof, job.get('poly') or job.get('pinPoly')])   # pinPoly: the unit's own cadastre lot, used only to place the house pin (strata, no boundary drawn)
+            try: _pins=json.load(open(job['map']))['pins'] if str(job['map']).endswith('.json') else []
+            except Exception: _pins=[]
+            _pcat={q['name']:q.get('cat','') for q in _pins}; _near={q['name']:q['near'] for q in _pins if 'near' in q}   # near = metres to the park's edge (autopins.py)
             await drag(pg, [job['map']]+job['photos']); await pg.wait_for_timeout(1500); await busy(pg)
             if job.get('agency'): await pg.select_option('#agSel', job['agency']); await pg.wait_for_timeout(300)
             th = pg.locator('.thumb'); n = await th.count(); base = n-len(job['photos'])
@@ -239,6 +243,7 @@ async def main():
                 if _clean: pass
                 elif 'ticks' in st:
                     for t in st['ticks']:
+                        if autopins.hand_only(t, _pcat.get(t,'')) and not autopins.asked(t, job.get('must')): print('  skipped, add by hand only:', t); continue   # 31 Dec (Jason)
                         import re as _r2   # exact name match first ("Lake Goollelal" must not hit "Lake Goollelal Boardwalk")
                         ex = pg.locator('.place').filter(has=pg.locator('.t', has_text=_r2.compile('^\\s*'+_r2.escape(t)+'\\s*$')))
                         exv = pg.locator('.place:not(.off)').filter(has=pg.locator('.t', has_text=_r2.compile('^\\s*'+_r2.escape(t)+'\\s*$')))
@@ -252,6 +257,9 @@ async def main():
                         await pg.click('#pnDone'); await pg.wait_for_timeout(200)
                     for nm_,xy_ in st.get('tip',{}).items():   # 30 Dec: exact pin tips (terrain-corrected, 3000x2000 frame), e.g. {"Trigg Beach": [745, 215]}
                         if not await pg.evaluate('([n,x,y])=>window.__bae.setTip(n,x,y)', [nm_, xy_[0], xy_[1]]): print('  tip: no pin', nm_)
+                    _vis=await pg.evaluate("()=>[...document.querySelectorAll('.place:not(.off)')].map(b=>[b.querySelector('.t').textContent,b.getAttribute('aria-pressed')])")
+                    for _n,_on in _vis:   # 31 Dec: hand ticks must not leave out the park next door
+                        if _n in _near and _on!='true' and not job.get('houseOnly'): print('  NEARPARK?', os.path.basename(ph), _n, _near[_n], 'm away is in this photo but not ticked')
                     if st.get('tip'):
                         await pg.wait_for_timeout(300); print('  tips', os.path.basename(ph), [(q['name'],q['side'],q['clash']) for q in (await pg.evaluate('window.__bae.photo()'))['pins']])
                 else:  # add places one at a time (landmarks first); keep each only if it doesn't clash; stop at 5
@@ -268,10 +276,11 @@ async def main():
                             if _re.search(r'perth cbd|elizabeth quay', nm, _re.I): return 0 if (km is not None and km<=7) else 99   # 25 Nov (Jason): only pin the CBD / Elizabeth Quay within ~7 km
                             if _re.search(r'kings park|optus stadium|matagarup|crown perth|rac arena|swan river|perth zoo|university|perth airport|racecourse|fremantle|hillarys', nm, _re.I): return 0.5 if (km is not None and km<=5) else 99   # 25 Nov (Jason): these landmarks only within 5 km
                             return PRI.index('sport') if (km is not None and km<=5) else 99   # other landmarks (cinema, tavern, small attractions) rank below stations/shopping/schools
-                        if c in SMALL: return -0.5 if (km is not None and km<=0.2) else (14 if (km is not None and km<=0.5) else 50)
+                        if c in SMALL: return -0.5 if (nm in _near or (km is not None and km<=0.2)) else (14 if (km is not None and km<=0.5) else 50)
                         if c=='beach' and _re.search(r'\bdog\b', nm, _re.I): return 51   # dog beaches are minor
                         if c=='shopping' and not _re.search(r'shopping|westfield|plaza|centro|forum|square|village|central|precinct|markets|mall|galleria|dfo|quarter', nm, _re.I): return 52   # corner shops/marts are minor
                         return PRI.index(c) if c in PRI else 99
+                    names=[(nm,cat) for nm,cat in names if autopins.asked(nm, job.get('must')) or not autopins.hand_only(nm, cat.split('·')[0].strip())]   # 31 Dec (Jason): places of worship and hand-only schools are potential pins, never automatic
                     cands=sorted([(rank(cat.split('·')[0].strip(), nm, cat), i, nm, cat.split('·')[0].strip()) for i,(nm,cat) in enumerate(names)])
                     cands=[c for c in cands if not _re.search(r'child ?care|early learning|kindergarten|kindy|daycare|driving school|dance', c[2], _re.I) and c[3]!='childcare']
                     # 26 Oct: no far-off filler. Small parks/reserves/playgrounds only within 1.5 km; anything else beyond 6 km only if it is a big landmark.

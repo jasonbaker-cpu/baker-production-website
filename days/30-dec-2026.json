@@ -4,7 +4,7 @@
   {
    "slug": "9_296_the_strand",
    "addr": "9/296 The Strand, Dianella WA 6059",
-   "who": "Daniella Sparta · Professionals TWT",
+   "who": "Daniella Sparta \u00b7 Professionals TWT",
    "agency": "flags-p",
    "photos": "batch/9_296_the_strand/jpg",
    "map": "batch/9_296_the_strand/9_296_the_strand_places.json",
@@ -33,7 +33,8 @@
      "ticks": [
       "Perth CBD",
       "Mount Lawley Golf Club",
-      "Australian Islamic College"
+      "Surrey Pola Reserve",
+      "Leeds The Strand Reserve"
      ],
      "tip": {
       "Perth CBD": [
@@ -44,9 +45,9 @@
        870,
        471
       ],
-      "Australian Islamic College": [
-       1780,
-       586
+      "Leeds The Strand Reserve": [
+       1140,
+       1740
       ]
      },
      "housepin": [
@@ -57,8 +58,9 @@
     "_0185_": {
      "ticks": [
       "Perth CBD",
-      "St Peter's Primary School",
-      "Mount Lawley Golf Club"
+      "Leeds The Strand Reserve",
+      "Surrey Pola Reserve",
+      "St Peter's Primary School"
      ],
      "tip": {
       "Perth CBD": [
@@ -68,10 +70,6 @@
       "St Peter's Primary School": [
        712,
        517
-      ],
-      "Mount Lawley Golf Club": [
-       2029,
-       473
       ]
      },
      "housepin": [
@@ -82,21 +80,22 @@
     "_0186_": {
      "ticks": [
       "R A Cook Reserve",
-      "Chisholm Catholic College",
-      "Meltham Station"
+      "Meltham Station",
+      "Leeds The Strand Reserve",
+      "Chisholm Catholic College"
      ],
      "tip": {
       "R A Cook Reserve": [
        869,
        586
       ],
-      "Chisholm Catholic College": [
-       1370,
-       436
-      ],
       "Meltham Station": [
        2009,
        409
+      ],
+      "Chisholm Catholic College": [
+       1370,
+       436
       ]
      },
      "housepin": [
@@ -107,21 +106,26 @@
     "_0187_": {
      "ticks": [
       "Galleria Shopping Centre",
-      "Infant Jesus School",
-      "R A Cook Reserve"
+      "R A Cook Reserve",
+      "Leeds The Strand Reserve",
+      "Infant Jesus School"
      ],
      "tip": {
       "Galleria Shopping Centre": [
        1583,
        456
       ],
-      "Infant Jesus School": [
-       463,
-       575
-      ],
       "R A Cook Reserve": [
        2563,
        603
+      ],
+      "Leeds The Strand Reserve": [
+       1900,
+       1640
+      ],
+      "Infant Jesus School": [
+       463,
+       575
       ]
      },
      "housepin": [
@@ -132,21 +136,22 @@
     "_0188_": {
      "ticks": [
       "Coventry Village",
-      "Infant Jesus School",
-      "Noranda Shopping Village"
+      "Noranda Shopping Village",
+      "Leeds The Strand Reserve",
+      "Infant Jesus School"
      ],
      "tip": {
       "Coventry Village": [
        2596,
        504
       ],
-      "Infant Jesus School": [
-       1820,
-       538
-      ],
       "Noranda Shopping Village": [
        942,
        401
+      ],
+      "Infant Jesus School": [
+       1820,
+       538
       ]
      },
      "housepin": [
@@ -158,7 +163,8 @@
      "ticks": [
       "Dianella Open Space",
       "The Square Mirrabooka",
-      "Noranda Shopping Village"
+      "Noranda Shopping Village",
+      "Leeds The Strand Reserve"
      ],
      "tip": {
       "Dianella Open Space": [
@@ -182,21 +188,26 @@
     "_0190_": {
      "ticks": [
       "Dianella Plaza",
-      "Our Lady's Assumption School",
-      "The Square Mirrabooka"
+      "The Square Mirrabooka",
+      "Leeds The Strand Reserve",
+      "Our Lady's Assumption School"
      ],
      "tip": {
       "Dianella Plaza": [
        710,
        545
       ],
-      "Our Lady's Assumption School": [
-       404,
-       602
-      ],
       "The Square Mirrabooka": [
        2086,
        375
+      ],
+      "Leeds The Strand Reserve": [
+       1880,
+       1660
+      ],
+      "Our Lady's Assumption School": [
+       404,
+       602
       ]
      },
      "housepin": [
@@ -207,6 +218,7 @@
     "_0191_": {
      "ticks": [
       "Dianella Plaza",
+      "Surrey Pola Reserve",
       "Our Lady's Assumption School",
       "Carmel School"
      ],
