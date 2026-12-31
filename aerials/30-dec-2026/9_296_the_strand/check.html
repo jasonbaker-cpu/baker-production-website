@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Check · 9/296 The Strand, Dianella WA 6059</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>html,body{margin:0;height:100%;font:13px/1.35 system-ui,-apple-system,Segoe UI,sans-serif;background:#111;color:#eee}
+.w{display:grid;grid-template-columns:1fr 1.4fr;gap:6px;height:100%}@media(max-width:700px){.w{grid-template-columns:1fr;grid-auto-rows:300px}}
+.p{position:relative}.m{position:absolute;inset:0}.h{position:absolute;z-index:500;left:8px;top:8px;background:rgba(0,0,0,.72);padding:4px 9px;border-radius:5px;font-weight:600}
+.leaflet-tooltip.t{background:rgba(30,32,36,.9);color:#fff;border:0;font-weight:600;box-shadow:none;padding:2px 6px}.leaflet-tooltip.t:before{display:none}</style></head>
+<body><div class="w"><div class="p"><div id="b" class="m"></div><div class="h">Boundary</div></div><div class="p"><div id="a" class="m"></div><div class="h">Pinned places (17)</div></div></div>
+<script>const D={"lat": -31.8983666, "lng": 115.8815359, "poly": [], "places": [{"name": "Perth CBD", "lat": -31.954, "lng": 115.857, "d": "6.6 km"}, {"name": "Mount Lawley Golf Club", "lat": -31.914273, "lng": 115.871865, "d": "2.0 km"}, {"name": "Surrey Pola Reserve", "lat": -31.899828, "lng": 115.879559, "d": "250 m"}, {"name": "Leeds The Strand Reserve", "lat": -31.898441, "lng": 115.881918, "d": "40 m"}, {"name": "St Peter's Primary School", "lat": -31.911283, "lng": 115.883999, "d": "1.5 km"}, {"name": "R A Cook Reserve", "lat": -31.9022, "lng": 115.8906, "d": "960 m"}, {"name": "Meltham Station", "lat": -31.922465, "lng": 115.90032, "d": "3.2 km"}, {"name": "Chisholm Catholic College", "lat": -31.9115, "lng": 115.9005, "d": "2.3 km"}, {"name": "Galleria Shopping Centre", "lat": -31.8972, "lng": 115.8995, "d": "1.7 km"}, {"name": "Infant Jesus School", "lat": -31.8933, "lng": 115.8896, "d": "950 m"}, {"name": "Coventry Village", "lat": -31.894913, "lng": 115.895102, "d": "1.3 km"}, {"name": "Noranda Shopping Village", "lat": -31.87688, "lng": 115.895369, "d": "2.7 km"}, {"name": "Dianella Open Space", "lat": -31.886618, "lng": 115.874911, "d": "1.5 km"}, {"name": "The Square Mirrabooka", "lat": -31.87126, "lng": 115.86166, "d": "3.6 km"}, {"name": "Dianella Plaza", "lat": -31.895418, "lng": 115.87248, "d": "920 m"}, {"name": "Our Lady's Assumption School", "lat": -31.8969369, "lng": 115.8727037, "d": "850 m"}, {"name": "Carmel School", "lat": -31.900154, "lng": 115.86234, "d": "1.8 km"}]};
+const T='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', O={maxZoom:21,maxNativeZoom:19,attribution:'Esri World Imagery'};
+const H=[D.lat,D.lng];
+const b=L.map('b',{zoomControl:false,attributionControl:false}); L.tileLayer(T,O).addTo(b);
+if(D.poly&&D.poly.length){const pg=L.polygon(D.poly,{color:'#ffd400',weight:3,fill:false}).addTo(b); b.fitBounds(pg.getBounds(),{padding:[40,40],maxZoom:20});}
+else{b.setView(H,19); L.marker(H).addTo(b).bindTooltip('No boundary (strata / pins only)',{permanent:true,className:'t'});}
+L.circleMarker(H,{radius:5,color:'#fff',weight:2,fillColor:'#e33',fillOpacity:1}).addTo(b);
+const a=L.map('a',{attributionControl:false}); L.tileLayer(T,O).addTo(a);
+L.circleMarker(H,{radius:8,color:'#fff',weight:3,fillColor:'#e33',fillOpacity:1}).addTo(a).bindTooltip('House',{permanent:true,direction:'top',className:'t'});
+const pts=[H]; D.places.forEach(q=>{pts.push([q.lat,q.lng]); L.polyline([H,[q.lat,q.lng]],{color:'#fff',weight:1.5,dashArray:'6 6',opacity:.7}).addTo(a);
+ L.circleMarker([q.lat,q.lng],{radius:6,color:'#fff',weight:2,fillColor:'#1f5fbf',fillOpacity:1}).addTo(a).bindTooltip(q.name+' · '+q.d,{permanent:true,direction:'right',className:'t'});});
+a.fitBounds(L.latLngBounds(pts),{paddingTopLeft:[40,50],paddingBottomRight:[230,40]});
+</script></body></html>

@@ -605,23 +605,30 @@ function lookStats(px, w, h){
   ys.sort((a,b)=>a-b); const q = f => ys[Math.min(ys.length-1, Math.floor(f*ys.length))];
   return { med:q(.5), lo:q(.05), hi:q(.95), rg:R/Math.max(G,1), bg:B/Math.max(G,1), sat:S/Math.max(n,1) };
 }
-function normaliseLook(px, w, h){
+function normaliseLook(px, w, h, top){
   const s = lookStats(px, w, h), cl = (v,a,b)=>Math.max(a,Math.min(b,v)), TT = Object.assign({}, TUNE, window.__TUNE||{}), LOOK = Object.assign({}, LOOK0, { y:TT.lookY, lo:TT.lookLo, hi:TT.lookHi, bg:TT.lookBg, rg:TT.lookRg });
   // Editors keep each photo's own exposure and cast, then lift it a touch, warm it and add saturation.
   const DUSK = typeof prefs !== 'undefined' && prefs.skyPlate === 'S';   // twilight keeps the old relative dusk look
   if (DUSK){ Object.assign(LOOK, { y:108, lo:14, hi:210, bg:0.91, rg:1.075 }); TT.lvlAmt = 0.65; }
   const RS = window.__rawSt, rel = !(window.__TUNE && window.__TUNE.lookY) && (TT.relative !== false || DUSK) && RS;
   if (rel){ LOOK.y = cl(RS.med + (TT.relY||10), 100, 158); LOOK.rg = cl(RS.rg + (TT.relRg||0.03), 0.98, 1.24); LOOK.bg = cl(RS.bg - (TT.relBg||0.04), 0.72, 1.0); }
+  /* 31 Dec 2026 (Jason: bird's eye "looks too bright"): straight-down photos were lifted to the angled photos' starting level, but nothing pulled them back down afterwards, so they came out about 40 levels brighter than the rest of the job. They now aim for the same middle brightness as the angled photos, or stay near where the camera had them when the photo is mostly pale roofs or sand. */
+  if (top && !DUSK && RS && !(window.__TUNE && window.__TUNE.lookY)) { LOOK.y = cl(RS.med+15, 134, 165); LOOK.hi = 230; }
   const satT = rel ? cl(RS.sat + (TT.relSat||0.07), 0.2, 0.42) : (window.__TUNE&&window.__TUNE.sat||TUNE.sat);
   const kr = cl(Math.pow(LOOK.rg/s.rg, .7), .9, 1.1), kb = cl(Math.pow(LOOK.bg/s.bg, .7), .9, 1.1);
-  const gam = cl(Math.log(LOOK.y/255)/Math.log(Math.max(5,s.med)/255), .7, 1.6), gm = 1 + (gam-1)*.9;
+  const gam = cl(Math.log(LOOK.y/255)/Math.log(Math.max(5,s.med)/255), .7, 1.6), gm0 = 1 + (gam-1)*.9;
   const ks = cl(Math.pow(satT/Math.max(.05,s.sat), .5), TT.ksMin||.88, 1.25);
   // levels after gamma: nudge the 5th/95th percentiles halfway to the finals'
+  let gm = gm0, LOLV = TT.lvlAmt;
+  if (top && !DUSK && !(window.__TUNE && window.__TUNE.lookY)){ let A=.42, B=2.6; LOLV=.85; const at = e => { const G = v => 255*Math.pow(v/255, e), l=G(s.lo), u=G(s.hi), l2=l+(LOOK.lo-l)*LOLV, u2=u+(LOOK.hi-u)*TT.lvlAmt; return l2+(u2-l2)/Math.max(20,u-l)*(G(s.med)-l); };   /* the stretch to full range lifts the middle again, so the curve is solved with it included */
+    for (let i=0;i<24;i++){ gm=(A+B)/2; if (at(gm) > LOOK.y) A=gm; else B=gm; } }
   const g = v => 255*Math.pow(v/255, gm), lo = g(s.lo), hi = g(s.hi);
-  const lo2 = lo + (LOOK.lo-lo)*TT.lvlAmt, hi2 = hi + (LOOK.hi-hi)*TT.lvlAmt, a = (hi2-lo2)/Math.max(20,hi-lo), b0 = lo2 - a*lo;
+  const lo2 = lo + (LOOK.lo-lo)*LOLV, hi2 = hi + (LOOK.hi-hi)*TT.lvlAmt, a = (hi2-lo2)/Math.max(20,hi-lo), b0 = lo2 - a*lo;
   const T = new Float32Array(256), SK = TT.curve||0; for (let v=0; v<256; v++){ let o = cl(a*g(v)+b0, 0, 400); if (o > 222) o = 222 + 33*Math.tanh((o-222)/33);   /* 30 Dec 2026: soft top keeps roof detail */ if (SK){ const S = 127.5-127.5*Math.cos(Math.PI*o/255); o = o + SK*(S-o); } T[v] = o; }
   for (let i=0;i<px.length;i+=4){
-    const r = T[cl(px[i]*kr,0,255)|0], gg = T[px[i+1]], b = T[cl(px[i+2]*kb,0,255)|0];
+    let r, gg, b;
+    if (top && !DUSK){ /* one tone change for the whole pixel, so orange sand and tile roofs keep their real colour */ const r0=px[i]*kr, g0=px[i+1], b0_=px[i+2]*kb, Y0=.299*r0+.587*g0+.114*b0_, Y1=T[cl(Y0,0,255)|0], k=Math.min(1.35, Y1/Math.max(1,Y0)); r=cl(Y1+(r0-Y0)*k,0,255); gg=cl(Y1+(g0-Y0)*k,0,255); b=cl(Y1+(b0_-Y0)*k,0,255); }
+    else { r = T[cl(px[i]*kr,0,255)|0]; gg = T[px[i+1]]; b = T[cl(px[i+2]*kb,0,255)|0]; }
     const Y = .299*r+.587*gg+.114*b;
     px[i] = cl(Y+(r-Y)*ks,0,255); px[i+1] = cl(Y+(gg-Y)*ks,0,255); px[i+2] = cl(Y+(b-Y)*ks,0,255);
   }
@@ -673,7 +680,7 @@ function dehazeBand(px, w, h, line){
    sky pulled to the reference's pale clean blue gradient (clouds/detail kept). Twilight jobs skipped. */
 // 29 Dec 2026 (Jason: "too crunchy ... what it should look like everytime"): reference is now 326 West Coast Hwy, Scarborough (REIWA 5076493) -
 // natural detail (no added sharpening or clarity, see softDetail), slightly lower mids, warm-neutral whites, paler sky.
-const REF = { qp:[.02,.1,.25,.5,.75,.9,.98], q:[21,54,83,127,172,214,241], qTop:[14,69,115,163,202,219,238], white:[210,208,202], chroma:27.5,
+const REF = { qp:[.02,.1,.25,.5,.75,.9,.98], q:[21,54,83,127,172,214,241], qTop:[18,52,84,130,174,214,238], white:[210,208,202], chroma:27.5,
   sky:[[198,226,254],[213,235,253],[210,229,246]] };
 function refMatch(cv, sky, p){
   const T = Object.assign({}, TUNE, window.__TUNE||{});
@@ -696,8 +703,8 @@ function refMatch(cv, sky, p){
   if (wn > 0.004*Ls.length){ const m=(wr+wg+wb)/(3*wn), rm=(REF.white[0]+REF.white[1]+REF.white[2])/3, a=T.refWB ?? 1;
     G = [wr/wn, wg/wn, wb/wn].map((v,k) => { const gk = (REF.white[k]/rm)/(v/m); return Math.max(0.97, Math.min(1.03, 1 + a*(gk-1))); }); }
   // tone curve on luminance, knots pulled toward the reference
-  const s = T.refAmt ?? 0.7, RQ = top ? REF.qTop : REF.q, kx=[0], ky=[0];
-  Q.forEach((q,k) => { const end = k===0 || k===Q.length-1, y0 = (end || k<=2 || RQ[k] > q ? s : (T.midDown ?? 0.9))*(RQ[k]-q), y = q + (k > 2 && !end ? Math.max(-(T.midCap ?? 13), y0) : y0);   /* black + white points to the reference; bright mids also pulled down to the reference (29 Dec 2026) */ if (q > kx[kx.length-1]+2) { kx.push(q); ky.push(Math.max(ky[ky.length-1]+1, y)); } }); kx.push(255); ky.push(255);
+  const s = top ? 0.15 : (T.refAmt ?? 0.7), RQ = top ? REF.qTop : REF.q, kx=[0], ky=[0];
+  Q.forEach((q,k) => { const end = k===0 || (k===Q.length-1 && !top), y0 = (end || k<=2 || RQ[k] > q ? s : (top ? (k > 4 ? 0.8 : 0.15) : (T.midDown ?? 0.9)))*(RQ[k]-q), y = q + (k > 2 && !end ? Math.max(-(T.midCap ?? 13), y0) : y0);   /* black + white points to the reference; bright mids also pulled down to the reference (29 Dec 2026) */ if (q > kx[kx.length-1]+2) { kx.push(q); ky.push(Math.max(ky[ky.length-1]+1, y)); } }); kx.push(255); ky.push(255);
   const curve = new Float32Array(256); for (let v=0, k=0; v<256; v++){ while (k < kx.length-2 && v > kx[k+1]) k++; const f=(v-kx[k])/Math.max(1,kx[k+1]-kx[k]); curve[v] = ky[k] + f*(ky[k+1]-ky[k]); }
   const ourC = ch/cn, kc = Math.max(0.85, Math.min(1.4, 1 + (T.refSat ?? 0.6)*(REF.chroma/Math.max(1,ourC) - 1)));
   // sky: per-row-band shift toward the reference gradient
@@ -898,9 +905,21 @@ function roofDetail(cv, base, sky, p){
     const dr=(B[j]-Bb[j])*kd, dq=A[j]-Ab[j]; if (dr*dq < 0 && Math.abs(dq) > 3) continue; const ex=Math.abs(dr)-Math.abs(dq); if (ex<=0) continue; const m=wt*Math.sign(dr)*Math.min(ex,9)*Math.max(0,Math.min(1,(26-Math.abs(B[j]-Bb[j]))/10)), i=j*4; q[i]+=m; q[i+1]+=m; q[i+2]+=m; }
   ctx.putImageData(id,0,0);
 }
+/* 31 Dec 2026 (Jason): straight-down photos that still finish too bright are brought down on their own. Each photo is measured; one already at a comfortable level (e.g. 6 Kyarra St) is not touched, dark shadows stay put. */
+function calmTop(cv, p){
+  if (!(p && p.cam && typeof p.cam.pitch === 'number' && p.cam.pitch < -65) || (typeof prefs !== 'undefined' && prefs.skyPlate === 'S')) return;
+  const w=cv.width, h=cv.height, cx=cv.getContext("2d"), id=cx.getImageData(0,0,w,h), px=id.data, H=new Uint32Array(256); let n=0;
+  for (let i=0;i<px.length;i+=4*7){ H[(0.299*px[i]+0.587*px[i+1]+0.114*px[i+2])|0]++; n++; }
+  const q=f=>{ let a=0, v=0; while (v<255 && (a+=H[v]) < f*n) v++; return v; }, q5=q(.05), q50=q(.5), q75=q(.75), q95=q(.95);
+  const d=Math.min(42, 1.4*Math.max(q75-163, q50-134)); p._calm=[q5,q50,q75,q95,Math.round(d)]; if (d < 1) return;
+  const kx=[0,Math.min(q5,40),q50,q75,Math.max(q95,q75+12),255], ky=[0,kx[1],q50-0.75*d,q75-d,kx[4]-0.75*d,255-0.45*d], T=new Float32Array(256);
+  for (let v=0,k=0;v<256;v++){ while (k<4 && v>kx[k+1]) k++; const f=(v-kx[k])/Math.max(1,kx[k+1]-kx[k]); T[v]=(ky[k]+f*(ky[k+1]-ky[k]))/Math.max(1,v); }
+  for (let i=0;i<px.length;i+=4){ const m=T[(0.299*px[i]+0.587*px[i+1]+0.114*px[i+2])|0]; px[i]*=m; px[i+1]*=m; px[i+2]*=m; }
+  cx.putImageData(id,0,0);
+}
 function finishImage(base, p){   /* 11 Nov: per-photo look override saved in the project (p.tune), e.g. cool grey-roof estates */
   const prevT = window.__TUNE; if (p && p.tune) window.__TUNE = Object.assign({}, prevT||{}, p.tune);
-  try { const r = finishImage0(base, p); try{ refMatch(r.canvas, r.sky, p); }catch(e){ console.warn("refMatch", e); } try{ cleanOldSky(r.canvas, base, r.sky, p); softGlare(r.canvas, base, r.sky, p); }catch(e){ console.warn("skyFix", e); } try{ softDetail(r.canvas, r.sky); roofDetail(r.canvas, base, r.sky, p); }catch(e){ console.warn("softDetail", e); } return r; } finally { window.__TUNE = prevT; } }
+  try { const r = finishImage0(base, p); try{ refMatch(r.canvas, r.sky, p); }catch(e){ console.warn("refMatch", e); } try{ cleanOldSky(r.canvas, base, r.sky, p); softGlare(r.canvas, base, r.sky, p); }catch(e){ console.warn("skyFix", e); } try{ softDetail(r.canvas, r.sky); roofDetail(r.canvas, base, r.sky, p); }catch(e){ console.warn("softDetail", e); } try{ calmTop(r.canvas, p); }catch(e){ console.warn("calmTop", e); } return r; } finally { window.__TUNE = prevT; } }
 function finishImage0(base, p){
   { const pk = (typeof prefs!=="undefined" && prefs.skyPlate) || "C"; if (typeof SKYP_CACHE!=="undefined" && SKYP_CACHE[pk]) SKYP = SKYP_CACHE[pk]; }
   const w = base.width, h = base.height;
@@ -919,9 +938,9 @@ function finishImage0(base, p){
     }
   }
   // 1b. consistency: pull every photo to the same place — the median of 191 delivered finals (ground exposure, white balance, saturation, black/white points)
-  normaliseLook(px, w, h);
-  // 2. sky analysis on the graded image
   const straightDown = p.cam && typeof p.cam.pitch === 'number' && p.cam.pitch < -65;   // top-downs never have sky
+  normaliseLook(px, w, h, straightDown);
+  // 2. sky analysis on the graded image
   let sky = (p.skyOn !== false && !straightDown && !(window.__TUNE&&window.__TUNE.noSky)) ? analyseSky(px, w, h) : null;
   // Sky can't sit below the true horizon: a washed-out sea or haze is not sky. Clamp to the camera's geometric horizon.
   if (sky && p.cam && p.cam.ready && p.cam.pitch > -60){
@@ -2207,6 +2226,18 @@ function allPlaces(){
   if (job){ LANDMARKS.forEach(l=>{ const g = geoDist(job.lat, job.lng, l.lat, l.lng); if (g.d < 25000 && !out.some(q=>q.name.toLowerCase()===l.name.toLowerCase())) out.push(Object.assign({}, l, { dist:g.d, dir:g.dir })); }); }
   return out;
 }
+// 31 Dec 2026 (Jason): places of worship of any faith, and the schools in HAND_SCHOOLS (agents complain about the pin), are never
+// added automatically; they stay in the list as potential pins to tick by hand. Every other school is automatic, religious or not.
+// Keep these lists the same as hand_only_places.json on the aerial-pipeline branch.
+const HAND_SCHOOLS = /\baustralian islamic college\b/i;
+const WORSHIP_WORDS = /\b(islamic|muslim|mosque|masjid|musalla|churche?s?|chapel|cathedral|basilica|parish|abbey|priory|monastery|convent|temple|synagogue|jewish|hebrew|gurdwara|sikh|hindu|mandir|buddhist|catholic|anglican|christian|baptist|lutheran|adventist|methodist|presbyterian|uniting|orthodox|calvin|gospel|ministries|salvation army|kingdom hall|jehovah'?s?|latter[- ]day|our lady|sacred heart|holy|christ|corpus christi|immaculate|assumption)\b/i;
+const WORSHIP_NOT = /\b(park|reserve|gardens?|oval|beach|lake|station|street|road|shopping|plaza|village|square|golf|library|hospital|terrace|avenue|school|college|grammar|university|early learning)\b/i;
+function handOnly(q){
+  const n = String(q.name||"").replace(/[\u2018\u2019]/g,"'"), c = String(q.cat||"").toLowerCase();
+  if (HAND_SCHOOLS.test(n)) return true;
+  if (/church|worship|mosque|temple|religio|synagogue/.test(c)) return true;
+  return WORSHIP_WORDS.test(n) && !WORSHIP_NOT.test(n) && !/^(school.*|college|education|university|park|reserve|beach|lake|golf|train|bus|shopping|playground|regional_park|hospital)$/.test(c);
+}
 function placeForKey(key){ return allPlaces().find(q=>q.key===key); }
 function iconFor(q){ return iconForPlace(q.name, q.cat) !== "star" ? iconForPlace(q.name, q.cat) : (ICON_BMP[q.icon]||ICONS[q.icon] ? q.icon : "star"); }
 function landY(p, x){ const L = p.skyLine; if (!L) return -1e9; return L.m*x + L.b + 0.008*L.h; }
@@ -2587,7 +2618,8 @@ function refreshPinsTab(){
     const fi = el(`<input type="text" id="plFilter" placeholder="Filter places" aria-label="Filter places">`); fi.value = placeFilter; s3.appendChild(fi);
     const list = el(`<div class="places" role="list"></div>`);
     const f = placeFilter.trim().toLowerCase(); let on = 0;
-    const groups = [["Nearby (amenity map)", allPlaces().filter(q=>!q.landmark)], ["Landmarks", allPlaces().filter(q=>q.landmark).sort((a,b)=>a.dist-b.dist)]];
+    const groups = [["Nearby (amenity map)", allPlaces().filter(q=>!q.landmark && !handOnly(q))], ["Landmarks", allPlaces().filter(q=>q.landmark && !handOnly(q)).sort((a,b)=>a.dist-b.dist)],
+      ["Potential pins: never added automatically", allPlaces().filter(handOnly).sort((a,b)=>a.dist-b.dist)]];
     for (const [gname, items] of groups){
       // 31 Oct (Jason): places that show up in THIS photo come first (ticked ones on top), the rest after
       const seen = q => p.cam && p.cam.ready ? !!autoPoint(p, q.lat, q.lng) : true;
@@ -2600,7 +2632,7 @@ function refreshPinsTab(){
         const has = p.pins.some(x=>x.key===q.key); if (has) on++;
         const vis = p.cam && p.cam.ready ? !!autoPoint(p, q.lat, q.lng) : true;
         const badge = q.school==="zoned" ? `<span class="badge">ZONED</span>` : q.school==="unverified" ? `<span class="badge u">zone ?</span>` : q.school==="private" ? `<span class="badge u" style="background:#26303d;color:#9fb6d6">private</span>` : "";
-        const b = el(`<button class="place${vis?"":" off"}" role="listitem" aria-pressed="${has}"><span class="box"></span><span class="nm"><span class="t"></span>${badge}<small>${escapeHtml((q.cat||"").replace(/_/g," "))}${vis?"":" · not in this photo"}</small></span><span class="d">${fmtDist(q.dist)}<br>${q.dir}</span></button>`);
+        const b = el(`<button class="place${vis?"":" off"}${handOnly(q)?" potential":""}" role="listitem" aria-pressed="${has}"><span class="box"></span><span class="nm"><span class="t"></span>${badge}<small>${escapeHtml((q.cat||"").replace(/_/g," "))}${vis?"":" · not in this photo"}</small></span><span class="d">${fmtDist(q.dist)}<br>${q.dir}</span></button>`);
         b.querySelector(".t").textContent = q.name; b.onclick = ()=>togglePlace(q.key);
         list.appendChild(b);
       }
@@ -3345,7 +3377,7 @@ function setStraight(p, deg, quiet){ deg = Math.max(-10, Math.min(10, Math.round
   if (p.cam){ const d=deg-old, nad=(p.cam.pitch||0) < -75; if (nad) p.cam.yaw=(p.cam.yaw||0)+d; else p.cam.roll=(p.cam.roll||0)-d; p.cam.f35=(p.cam.f35||24)*s; }
   p.straight=deg; buildStraightBase(p); if (quiet !== 'load') ensureFinish(p); if (quiet) requestDraw(); else refreshAll(); }
 function shadeHex(h,k){ const n=parseInt(h.slice(1),16); const f=v=>Math.round(v*k).toString(16).padStart(2,"0"); return "#"+f(n>>16&255)+f(n>>8&255)+f(n&255); }
-window.__bae = { groundStats:(after)=>{ const p=P(); return p ? groundStats(p, after) : null; }, setMatch:(M)=>{ const p=P(); if(!p) return false; p.match = M || null; p._mt = null; refreshAll(); return true; }, cbd:()=>{ const p=P(); return p ? cbdBox(p) : null; }, project:()=>projectJSON(), erase:(sts)=>eraseRun(P(), sts), lots:()=>startLots(), plain:()=>{ const p=P(); if(!p) return false; commit(); p.pins=[]; p.shapes=[]; p.texts=[]; p.outside='none'; refreshAll(); return true; },   /* 30 Oct: clean photo, no graphics (agent asked) */ setFinish:(on)=>{ const p=P(); if(!p || p.editorPhoto || p.extraEdited) return false; p.finishOn=!!on; p.finKey=null; p.fin=null; ensureFinish(p); refreshAll(); return true; }, setHorizon:(fa,fb)=>{ const p=P(); if(!p) return false; p.skyLineUser = fa==null ? null : [[0,fa*p.h],[p.w,fb*p.h]]; p.skyOn=true; p.skyForce = fa!=null; p.finKey=null; p.fin=null; ensureFinish(p); refreshAll(); return [p.w,p.h]; }, setSky:(on,force)=>{ const p=P(); if(!p || p.editorPhoto || p.extraEdited) return false; p.skyOn=!!on; if (force!==undefined) p.skyForce=!!force; p.finKey=null; ensureFinish(p); refreshAll(); return true; }, setAdj:(o)=>{ const p=P(); if(!p || p.editorPhoto || p.extraEdited) return false; p.adj=Object.assign({}, ADJ0, o); refreshAll(); return true; }, setHouse:(x,y)=>{ const p=P(); const hp=p&&p.pins.find(q=>q.house); if(!hp) return false; hp.ex=x; hp.ey=y; hp.moved=true; tidySides(p); refreshAll(); return true; }, setCam:(o)=>{ const p=P(); if (!p||!p.cam) return false; Object.assign(p.cam, o, { ready:true, fromGimbal:true }); refreshAll(); return true; }, addPolyLL:(ll, dyaw, dp)=>{ const p=P(); if (!p||!p.cam||!p.cam.ready) return false; const c=Object.assign({}, p.cam, { yaw:p.cam.yaw+(dyaw||0), pitch:p.cam.pitch+(dp||0) }); const pts=ll.map(q=>toWork(p, projectOrig(c, p.ow, p.oh, q[0], q[1]))); if (pts.some(q=>!q)) return false; commit(); p.shapes.push({ id:nid(), type:"poly", pts, color:"#FFFFFF", width:prefs.lineWidth, dashed:new Array(pts.length).fill(false), lens:new Array(pts.length).fill(""), showLens:false }); p.outside='none'; const hp=p.pins.find(q=>q.house); if (hp){ let ax=0, ay=0; pts.forEach(q=>{ ax+=q[0]; ay+=q[1]; }); hp.ex=ax/pts.length; hp.ey=ay/pts.length; hp.moved=true; } tidySides(p); refreshAll(); return true; }, autoStraight:()=>{ const p=P(); if (!p) return null; const r=autoHorizon(p); if (!r) return { none:true }; if (Math.abs(r.deg) >= 0.15) setStraight(p, (p.straight||0) - r.deg); return Object.assign({ applied: Math.abs(r.deg) >= 0.15, straight: p.straight||0 }, r); }, setNoBlur:(on)=>{ const p=P(); if(!p) return false; p.noBlur=!!on; p._blur=null; refreshAll(); return true; }, setLotLens:(lens)=>{ const p=P(); const s=p&&p.shapes.find(x=>x.type==="poly"); if(!s||!lens||lens.length!==s.pts.length) return false; s.lens=lens.slice(); refreshAll(); return true; },   /* 8 Dec: pipeline re-orders plan lengths to the drawn edges */ addCP:(ll, dyaw, dp, lotLL, label)=>{ const p=P(); if (!p||!p.cam||!p.cam.ready||!ll||ll.length<3) return false; const c=Object.assign({}, p.cam, { yaw:p.cam.yaw+(dyaw||0), pitch:p.cam.pitch+(dp||0) }); const pr=q=>toWork(p, projectOrig(c, p.ow, p.oh, q[0], q[1])); let pts=ll.map(pr); if (pts.some(q=>!q)) return false;
+window.__bae = { handOnly:(name,cat)=>handOnly({name,cat}), groundStats:(after)=>{ const p=P(); return p ? groundStats(p, after) : null; }, setMatch:(M)=>{ const p=P(); if(!p) return false; p.match = M || null; p._mt = null; refreshAll(); return true; }, cbd:()=>{ const p=P(); return p ? cbdBox(p) : null; }, project:()=>projectJSON(), erase:(sts)=>eraseRun(P(), sts), lots:()=>startLots(), plain:()=>{ const p=P(); if(!p) return false; commit(); p.pins=[]; p.shapes=[]; p.texts=[]; p.outside='none'; refreshAll(); return true; },   /* 30 Oct: clean photo, no graphics (agent asked) */ setFinish:(on)=>{ const p=P(); if(!p || p.editorPhoto || p.extraEdited) return false; p.finishOn=!!on; p.finKey=null; p.fin=null; ensureFinish(p); refreshAll(); return true; }, setHorizon:(fa,fb)=>{ const p=P(); if(!p) return false; p.skyLineUser = fa==null ? null : [[0,fa*p.h],[p.w,fb*p.h]]; p.skyOn=true; p.skyForce = fa!=null; p.finKey=null; p.fin=null; ensureFinish(p); refreshAll(); return [p.w,p.h]; }, setSky:(on,force)=>{ const p=P(); if(!p || p.editorPhoto || p.extraEdited) return false; p.skyOn=!!on; if (force!==undefined) p.skyForce=!!force; p.finKey=null; ensureFinish(p); refreshAll(); return true; }, setAdj:(o)=>{ const p=P(); if(!p || p.editorPhoto || p.extraEdited) return false; p.adj=Object.assign({}, ADJ0, o); refreshAll(); return true; }, setHouse:(x,y)=>{ const p=P(); const hp=p&&p.pins.find(q=>q.house); if(!hp) return false; hp.ex=x; hp.ey=y; hp.moved=true; tidySides(p); refreshAll(); return true; }, setCam:(o)=>{ const p=P(); if (!p||!p.cam) return false; Object.assign(p.cam, o, { ready:true, fromGimbal:true }); refreshAll(); return true; }, addPolyLL:(ll, dyaw, dp)=>{ const p=P(); if (!p||!p.cam||!p.cam.ready) return false; const c=Object.assign({}, p.cam, { yaw:p.cam.yaw+(dyaw||0), pitch:p.cam.pitch+(dp||0) }); const pts=ll.map(q=>toWork(p, projectOrig(c, p.ow, p.oh, q[0], q[1]))); if (pts.some(q=>!q)) return false; commit(); p.shapes.push({ id:nid(), type:"poly", pts, color:"#FFFFFF", width:prefs.lineWidth, dashed:new Array(pts.length).fill(false), lens:new Array(pts.length).fill(""), showLens:false }); p.outside='none'; const hp=p.pins.find(q=>q.house); if (hp){ let ax=0, ay=0; pts.forEach(q=>{ ax+=q[0]; ay+=q[1]; }); hp.ex=ax/pts.length; hp.ey=ay/pts.length; hp.moved=true; } tidySides(p); refreshAll(); return true; }, autoStraight:()=>{ const p=P(); if (!p) return null; const r=autoHorizon(p); if (!r) return { none:true }; if (Math.abs(r.deg) >= 0.15) setStraight(p, (p.straight||0) - r.deg); return Object.assign({ applied: Math.abs(r.deg) >= 0.15, straight: p.straight||0 }, r); }, setNoBlur:(on)=>{ const p=P(); if(!p) return false; p.noBlur=!!on; p._blur=null; refreshAll(); return true; }, setLotLens:(lens)=>{ const p=P(); const s=p&&p.shapes.find(x=>x.type==="poly"); if(!s||!lens||lens.length!==s.pts.length) return false; s.lens=lens.slice(); refreshAll(); return true; },   /* 8 Dec: pipeline re-orders plan lengths to the drawn edges */ addCP:(ll, dyaw, dp, lotLL, label)=>{ const p=P(); if (!p||!p.cam||!p.cam.ready||!ll||ll.length<3) return false; const c=Object.assign({}, p.cam, { yaw:p.cam.yaw+(dyaw||0), pitch:p.cam.pitch+(dp||0) }); const pr=q=>toWork(p, projectOrig(c, p.ow, p.oh, q[0], q[1])); let pts=ll.map(pr); if (pts.some(q=>!q)) return false;
   const lot=p.shapes.find(x=>x.type==="poly"); if (lot && lotLL && lotLL.length===lot.pts.length && lotLL.length>=3){ const src=lotLL.map(pr); if (!src.some(q=>!q)){ /* least-squares affine: projected lot -> drawn lot (keeps CP glued to a hand-fixed lot) */ const n=src.length; let A=[[0,0,0],[0,0,0],[0,0,0]], bx=[0,0,0], by=[0,0,0]; for(let i=0;i<n;i++){ const r=[src[i][0],src[i][1],1]; for(let a=0;a<3;a++){ for(let b=0;b<3;b++) A[a][b]+=r[a]*r[b]; bx[a]+=r[a]*lot.pts[i][0]; by[a]+=r[a]*lot.pts[i][1]; } } const solve=(M,v)=>{ const m=M.map((row,i)=>row.concat([v[i]])); for(let i=0;i<3;i++){ let k=i; for(let j=i+1;j<3;j++) if(Math.abs(m[j][i])>Math.abs(m[k][i])) k=j; [m[i],m[k]]=[m[k],m[i]]; if(Math.abs(m[i][i])<1e-9) return null; for(let j=0;j<3;j++) if(j!==i){ const f=m[j][i]/m[i][i]; for(let t=i;t<4;t++) m[j][t]-=f*m[i][t]; } } return [m[0][3]/m[0][0], m[1][3]/m[1][1], m[2][3]/m[2][2]]; }; const X=solve(A,bx), Y=solve(A,by); if (X&&Y) pts=pts.map(q=>[X[0]*q[0]+X[1]*q[1]+X[2], Y[0]*q[0]+Y[1]*q[1]+Y[2]]); } }
   commit(); const id=nid(); p.shapes.push({ id, type:"poly", cp:true, pts, color:"#FFFFFF", width:prefs.lineWidth, dashed:new Array(pts.length).fill(true), lens:new Array(pts.length).fill(""), showLens:false, fill:"rgba(255,255,255,0.25)" }); let ax=0, ay=0; pts.forEach(q=>{ ax+=q[0]; ay+=q[1]; }); p.texts=p.texts||[]; p.texts.push({ id:nid(), style:"pill", bg:"rgba(20,20,20,0.72)", color:"#ffffff", size:Math.round(Math.max(p.w,p.h)*0.012), x:ax/pts.length, y:ay/pts.length, text:label||"Common Property", weight:600 }); refreshAll(); return true; },   /* 9 Dec (Jason, Birchley): strata jobs always show the common property (shared driveway) from the plan */ retidy:()=>{ const p=P(); if(!p) return false; p.pins.forEach(x=>{ x.layoutLocked=false; x.sideLocked=false; }); tidySides(p); refreshAll(); return true; }, setPref:(k,v)=>{ prefs[k]=v; return true; }, addLot:(ll, dyaw, dp, lens, area, wt, pxo, zone, num)=>{ const p=P(); if (!p||!p.cam||!p.cam.ready) return false; const c=Object.assign({}, p.cam, { yaw:p.cam.yaw+(dyaw||0), pitch:p.cam.pitch+(dp||0) }); const pts= pxo ? pxo.map(q=>toWork(p, q)) : ll.map(q=>toWork(p, projectOrig(c, p.ow, p.oh, q[0], q[1]))); /* pxo: boundary hand-traced on the fences (original-photo pixels) */ if (pts.some(q=>!q)) return false; commit();
     /* 10 Nov 2026 (Jason, 10 Spotted Wy): on a squared top-down the lot must line up with the houses. DJI Fly drones report a

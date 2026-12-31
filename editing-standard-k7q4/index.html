@@ -63,7 +63,7 @@ nav a{font-size:13.5px;font-weight:600;text-decoration:none;color:var(--ink);bac
 .rev .note p{margin:6px 0 0;font-size:14px}
 .rev .drop{margin-top:12px;font-size:13.5px;color:var(--muted)}
 .rev .drop b{color:var(--ink)}
-.sc input[type=text]{font:inherit;font-size:16px;width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--sunk);color:var(--ink);margin:4px 0 12px}
+.sc input[type=text],.sc input[type=password]{font:inherit;font-size:16px;width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--sunk);color:var(--ink);margin:4px 0 12px}
 .scdrop{border:2px dashed var(--line);border-radius:16px;padding:28px 16px;text-align:center;cursor:pointer;display:flex;flex-direction:column;gap:4px;background:var(--sunk)}
 .scdrop span{color:var(--muted);font-size:13.5px}
 .scdrop.over{border-color:var(--accent);background:transparent}
@@ -122,6 +122,14 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
 .callout.std{margin-top:40px}.std h2{margin:0 0 10px}
 .std p{margin:0 0 10px}.std h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin:16px 0 6px;opacity:.75}.std ol{margin:0;padding-left:24px}.std li{margin:6px 0}.std .lock{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:13px;padding:5px 10px;border-radius:999px}.std .end{margin:16px 0 0;padding-top:12px;border-top:1px solid rgba(128,128,128,.3)}
 .scr-cmp{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:12px}.scr-cmp img{width:100%;border-radius:10px;display:block;cursor:zoom-in}
+.scbar{height:8px;border-radius:9px;background:var(--sunk);overflow:hidden;margin-top:8px}.scbar i{display:block;height:100%;background:var(--accent)}
+.scwarn{background:var(--sunk);border-radius:12px;padding:12px 14px;margin:0 0 12px}.score.big{font-size:20px}
+.scp{border-top:1px solid var(--line);padding:16px 0}.scp header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;border:0;padding:0}.scp header b{font-family:var(--display);font-size:16px}
+.scpics{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px;align-items:start}.scpics.solo{grid-template-columns:minmax(0,1fr)}.scpics figure{margin:0}.scpics img{width:100%;border-radius:10px;display:block;cursor:zoom-in}.scpics figcaption{font-size:12.5px;color:var(--muted);margin-top:4px}
+.scr ol.scmarks{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}.scmarks li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}.scmarks i{font-style:normal;font-weight:700;font-size:13px;flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#E5003C;color:#fff}.scmarks .look i{background:#F5A300;color:#1a1a1a}
+.scr .ok{color:var(--good);font-weight:600;margin:10px 0 0}.linkbtn{font:inherit;font-weight:600;font-size:14px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 16px;margin-top:10px;cursor:pointer}
+@media (max-width:640px){.scpics{grid-template-columns:minmax(0,1fr)}}@media print{.scp{break-inside:avoid}}
+.scpick{margin-bottom:14px}.scpick[hidden],.scpick [hidden]{display:none}.scrow{display:flex;gap:8px;align-items:center}.scrow input[type=password]{flex:1;min-width:0;margin:4px 0}.scrow .btn{margin:0;border:0;font-family:inherit;cursor:pointer}.scpick select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);min-height:44px}.scpick .meta{margin:6px 0 0;min-height:1.4em}
 .grid.four{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
 </style>
 </head>
@@ -136,7 +144,7 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
   </header>
 
   <nav>
-    <a href="#sop">Every job</a><a class="hot" href="#selfcheck">Web checker</a><a href="#standard">The rules</a><a href="#examples">Right and wrong</a><a href="#reference">Reference photos</a><a href="#tools">Editor tools</a><a href="#drone">Drone</a><a href="#premium">Premium day</a>
+    <a href="#sop">Every job</a><a class="hot" href="#selfcheck">Web checker</a><a href="#standard">The rules</a><a href="#skies">Day skies</a><a href="#examples">Right and wrong</a><a href="#reference">Reference photos</a><a href="#tools">Editor tools</a><a href="#drone">Drone</a><a href="#premium">Premium day</a>
   </nav>
 
   <section id="sop">
@@ -145,10 +153,10 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
   <ol class="steps">
     <li><h3>Read the notes</h3><p>Read the booking notes and the photographer's notes first. They tell you what is special about this job.</p></li>
     <li><h3>Count the shots</h3><p>Every bracket set in the raw folder becomes one finished photo. If a set is missing, repeated or blurry, tell us straight away.</p></li>
-    <li><h3>Get the colour right</h3><p>Check each colour in the raw, next to something white. The flash shot helps, but it can be yellow or too bright, so never copy its tint or its brightness.</p></li>
+    <li><h3>Get the colour right</h3><p>Check each colour in the raw, next to something white. Bracketed raws can have the wrong colour, and yellow lights change it too, so set the whites right first. The flash shot helps, but never copy its tint or its brightness.</p></li>
     <li><h3>Set the brightness</h3><p>White ceilings clean, not grey. Walls keep their own colour. Dark things stay dark but still show detail.</p></li>
-    <li><h3>Check windows, sky and edges</h3><p>Natural window views, soft pale sky, straight walls, no halos, no strips along the photo edges.</p></li>
-    <li class="chk"><h3>Look, then run the web checker</h3><p>Open every photo at 100%, then look at the whole set side by side with the reference photos. Then drop the set in the web checker and fix what it finds.</p><a class="btn" href="#selfcheck">Open the web checker</a></li>
+    <li><h3>Check windows, sky and edges</h3><p>Natural window views, one of <a href="#skies">the 8 day skies</a>, straight walls, no halos, no strips along the photo edges.</p></li>
+    <li class="chk"><h3>Look, then run the web checker</h3><p>Open every photo at 100%, then look at the whole set side by side with the reference photos. Then drop the finished photos and the raws in the web checker, fix every red number and look at the amber ones.</p><a class="btn" href="#selfcheck">Open the web checker</a></li>
     <li><h3>Upload and tell us</h3><p>Upload the full set to the job's main Finals folder. Same file names, same size. Send us the web checker report and anything we should know.</p></li>
   </ol>
   <div class="two">
@@ -159,30 +167,36 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
 
   <section id="selfcheck">
   <h2>Web checker</h2>
-  <p class="sub lead">Step 6 of every job. Drop in the finished photos and get a report in a minute or two: which photos to fix and why, and any duplicates. It works for white, dark and colourful houses, because it checks the whites and blacks in each house.</p>
+  <p class="sub lead">Step 6 of every day job. Drop in the finished photos and the raws. The checker compares them area by area, then numbers what to fix on each photo and shows the camera shot beside it.</p>
   <div class="card sc">
     <div class="scform">
       <div class="scleft">
+        <div id="scPick" class="scpick" hidden>
+          <form id="scCodeForm"><div id="scCodeRow" hidden><label class="lbl" for="scCode">Access code</label><div class="scrow"><input id="scCode" type="password" autocomplete="current-password" placeholder="From Baker"><button class="btn">Open</button></div></div></form>
+          <div id="scPropRow" hidden><label class="lbl" for="scProp">Property</label><select id="scProp"></select></div>
+          <p id="scPickMsg" class="meta" role="status"></p>
+        </div>
         <label class="lbl" for="scJob">Job address</label>
         <input id="scJob" type="text" placeholder="Street and suburb" autocomplete="off">
-        <label class="opt"><input id="scTwi" type="checkbox"><span><b>Twilight shoot</b>House lights on. Leave off for day jobs</span></label>
+        <button type="button" class="linkbtn" id="scDir">Choose a whole folder</button>
       </div>
-      <div id="scDrop" class="scdrop" role="button" tabindex="0" aria-label="Choose photos to check"><b>Drop the whole job here</b><span>or tap to choose the finished JPGs</span><span>Add the matching .ARW raws to see your colours beside the raw</span><em>Photos stay on your computer. Nothing is uploaded.</em></div>
+      <div id="scDrop" class="scdrop" role="button" tabindex="0" aria-label="Choose photos to check"><b id="scDropT">Drop the whole job here</b><span id="scDropS">The finished JPGs and the whole raw folder (.ARW, every bracket), together</span><span>or tap to choose files</span><em id="scDropE">Photos stay on your computer. Nothing is uploaded.</em></div>
     </div>
+    <input id="scDirIn" type="file" webkitdirectory multiple hidden>
     <input id="scInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
     <div id="scOut" aria-live="polite"></div>
-    <p class="schelp"><b>Fix every photo it flags,</b> or tell us why the flag is wrong. The checker is a second look. It can't tell if a colour is wrong, so compare each room with its raw. A high score does not replace your eyes and the reference photos.</p>
+    <p class="schelp"><b>Fix every red number,</b> or tell us why it is wrong. Then check every amber number beside the camera shot. The score only counts red faults, so a high score on its own does not mean ready to upload. The checker cannot see sky cut lines, halos, grey or grainy oven glass, or small things such as one cushion, so check those by eye. Day photos only for now. It works best on a computer. A job of 30 photos takes a few minutes.</p>
   </div>
   </section>
 
   <div class="callout std" id="standard">
     <h2>The rules</h2>
-    <p class="lock">Version 2 &middot; from 30 Dec 2026</p>
-    <p><b>This is the only standard for Baker day and twilight photos.</b> It replaces Version 1 and every earlier email, note and reference link.</p>
+    <p class="lock">Version 4 &middot; from 31 Dec 2026</p>
+    <p><b>This is the only standard for Baker day photos.</b> It replaces every earlier version, email, note and reference link.</p>
     <h3>Colour comes first</h3>
     <ol>
       <li><b>True to the house first, bright second.</b> Floors, walls, cabinets, benchtops, carpet, pavers, brick and garden stay the colour of the real house.</li>
-      <li><b>Judge colour in the raw, next to something white.</b> The flash shot is a guide to colour only. It is often yellow or too bright, so take the yellow out first and never match its brightness.</li>
+      <li><b>Judge colour next to something white.</b> The raw is a guide, not the answer: bracketed shots and yellow lights can make its colour wrong. Set the whites right first, then compare. The flash shot is often yellow or too bright, so never match its brightness.</li>
       <li><b>Cream walls stay cream. Grey walls and cabinets stay grey.</b> Never turn a room white to make it look clean. Removing a yellow lamp cast from a white wall is correct.</li>
       <li><b>Timber stays its real colour.</b> Not red, not orange, not bleached.</li>
       <li><b>Check single items too.</b> Chairs, rugs, curtains, vanities and plants keep their own colour. Taupe must not turn pink. Green plants must not turn black.</li>
@@ -191,29 +205,43 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
     <ol start="6">
       <li><b>In between dull and blown out.</b> White ceilings, doors and trims look clean white, not grey, and still show detail. Only light globes may be pure white.</li>
       <li><b>Dark things stay dark, with detail.</b> TVs, black frames and pendants stay black. Grey carpets and floors must not go nearly black. Keep the soft shadows under furniture.</li>
-      <li><b>Windows pulled.</b> The view is visible and its colour is natural. No halos or glowing edges.</li>
-      <li><b>No extra clarity, texture, dehaze, sharpening or saturation.</b> If unsure, do less.</li>
+      <li><b>Windows pulled.</b> The view is visible, not dark, and its colour is natural, not orange. No halos or glowing edges.</li>
+      <li><b>No extra clarity, texture, dehaze, sharpening or saturation.</b> Carpets, floors, tiles and leaves must look smooth at 100%, not gritty. If unsure, do less.</li>
       <li><b>Straight verticals</b> on every photo, and no strips or blank edges.</li>
       <li><b>The whole set matches.</b> Same brightness and colour in every photo of the job.</li>
     </ol>
     <h3>Exteriors</h3>
     <ol start="12">
-      <li><b>Natural, like the raw.</b> No HDR look. Lawns natural green, not neon. Pavers, brick and roof their real colour. No green or yellow tint on walls, doors or windows.</li>
-      <li><b>Day sky: soft pale blue,</b> near white at the horizon, a few light clouds. Never deep blue, purple, grey or plain white.</li>
-      <li><b>No cut lines.</b> After a sky replacement, check every tree, palm and roof edge. No white outline against the sky.</li>
+      <li><b>Natural, like the raw.</b> No HDR look. Shade stays shade, but you can still see detail in it. Lawns natural green, not neon. Pavers, brick and roof their real colour. No green or yellow tint on walls, doors or windows.</li>
+      <li><b>Day sky: use only <a href="#skies">the 8 day skies</a>.</b> One sky per house, then a different one for the next house. Blue at the top, nearly white at the roof. Never dark navy, purple, grey or plain white.</li>
+      <li><b>No cut lines.</b> After a sky replacement, check every tree, palm and roof edge. No white outline against the sky, and no sky showing through white roofs.</li>
       <li><b>Never remove</b> neighbouring houses or power lines.</li>
     </ol>
-    <h3>Twilight</h3>
-    <ol start="16">
-      <li><b>Natural, soft sunset with the lights on.</b> House and lawn stay bright. No purple skies, no all-gold sky, no grey cloud tops.</li>
-      <li><b>Sky from the Default folder only,</b> and a different sky on every job. Grey or white houses suit a soft blue sky, not a strong orange one.</li>
-    </ol>
     <h3>Delivery</h3>
-    <ol start="18">
-      <li><b>One finished photo for every bracket set.</b> No duplicate angles. Same size and same file names. Follow the booking notes for the job.</li>
+    <ol start="16">
+      <li><b>One finished photo for every bracket set.</b> Never the same photo twice. Same size and same file names. Follow the booking notes for the job.</li>
     </ol>
     <p class="end"><b>If you are unsure:</b> check the raw and the reference photos below, then ask Jason before you edit. If a message from Baker disagrees with this page, ask us which one is right.</p>
   </div>
+
+  <section id="skies">
+  <h2>The 8 day skies</h2>
+  <p class="sub lead">From 31 Dec 2026, use only these skies on normal day photos. They replace the old pale sky. Tap a photo to see it larger, or download the full-size sky (5504 x 3072).</p>
+  <div class="grid four">
+    <div class="ex"><img loading="lazy" src="img/skies/on-house-1.jpg" alt="Day sky 1, thin wisp, on a house"><div class="t"><div class="meta">Day sky 1</div><h3>Thin wisp</h3><p class="why">Nearly clear. Suits every house.</p><a class="btn" href="img/skies/baker-day-sky-1.jpg" download="Baker day sky 1.jpg">Download sky 1</a></div></div>
+    <div class="ex"><img loading="lazy" src="img/skies/on-house-2.jpg" alt="Day sky 2, long streaks, on a house"><div class="t"><div class="meta">Day sky 2</div><h3>Long streaks</h3><p class="why">Long, soft cloud high on the left.</p><a class="btn" href="img/skies/baker-day-sky-2.jpg" download="Baker day sky 2.jpg">Download sky 2</a></div></div>
+    <div class="ex"><img loading="lazy" src="img/skies/on-house-3.jpg" alt="Day sky 3, fine streaks, on a house"><div class="t"><div class="meta">Day sky 3</div><h3>Fine streaks</h3><p class="why">Thin streaks on the right.</p><a class="btn" href="img/skies/baker-day-sky-3.jpg" download="Baker day sky 3.jpg">Download sky 3</a></div></div>
+    <div class="ex"><img loading="lazy" src="img/skies/on-house-4.jpg" alt="Day sky 4, feather cloud, on a house"><div class="t"><div class="meta">Day sky 4</div><h3>Feather cloud</h3><p class="why">The most cloud. Best where there is plenty of open sky.</p><a class="btn" href="img/skies/baker-day-sky-4.jpg" download="Baker day sky 4.jpg">Download sky 4</a></div></div>
+    <div class="ex"><img loading="lazy" src="img/skies/on-house-5.jpg" alt="Day sky 5, clear, no cloud, on a house"><div class="t"><div class="meta">Day sky 5</div><h3>Clear, no cloud</h3><p class="why">The safest choice when trees or a tall roof fill the sky.</p><a class="btn" href="img/skies/baker-day-sky-5.jpg" download="Baker day sky 5.jpg">Download sky 5</a></div></div>
+    <div class="ex"><img loading="lazy" src="img/skies/on-house-6.jpg" alt="Day sky 6, soft veil, on a house"><div class="t"><div class="meta">Day sky 6</div><h3>Soft veil</h3><p class="why">Very light, thin cloud.</p><a class="btn" href="img/skies/baker-day-sky-6.jpg" download="Baker day sky 6.jpg">Download sky 6</a></div></div>
+    <div class="ex"><img loading="lazy" src="img/skies/on-house-7.jpg" alt="Day sky 7, broken wisps, on a house"><div class="t"><div class="meta">Day sky 7</div><h3>Broken wisps</h3><p class="why">Light broken cloud on the left.</p><a class="btn" href="img/skies/baker-day-sky-7.jpg" download="Baker day sky 7.jpg">Download sky 7</a></div></div>
+    <div class="ex"><img loading="lazy" src="img/skies/on-house-8.jpg" alt="Day sky 8, thin streaks, on a house"><div class="t"><div class="meta">Day sky 8</div><h3>Thin streaks</h3><p class="why">Thin streaks from the left.</p><a class="btn" href="img/skies/baker-day-sky-8.jpg" download="Baker day sky 8.jpg">Download sky 8</a></div></div>
+  </div>
+  <div class="two">
+    <div class="card"><h3>Which sky to use</h3><p>Use one sky for all the outside photos of a house. Use a different one for the next house, and don't repeat a sky until you have used the other 7. If a cloud sits right on the roofline, choose another sky.</p></div>
+    <div class="card"><h3>How to put it in</h3><p>Keep the sky as it is: blue at the top, nearly white at the roof. Don't make it darker or bluer. Mask white roofs and patios carefully so the sky doesn't show through, and keep fine branches and antennas.</p></div>
+  </div>
+  </section>
 
   <h2 id="examples">Right and wrong</h2>
   <p class="sub lead">The mistakes we send back most often. Tap a photo to see it larger.</p>
@@ -231,11 +259,10 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
   <div class="grid">
     <div class="ex"><img loading="lazy" src="img/sop/look-kitchen.jpg" alt="Main reference, Kitchen"><div class="t"><span class="tag good">Main reference</span><div class="meta">Kitchen</div><p class="why">Whites clean, benchtop still shows detail.</p></div></div>
     <div class="ex"><img loading="lazy" src="img/sop/look-kitchen-2.jpg" alt="Main reference, Kitchen"><div class="t"><span class="tag good">Main reference</span><div class="meta">Kitchen</div><p class="why">Same brightness and colour as the photo before it.</p></div></div>
-    <div class="ex"><img loading="lazy" src="img/sop/look-living-room.jpg" alt="Main reference, Living"><div class="t"><span class="tag good">Main reference</span><div class="meta">Living</div><p class="why">Not too bright. Red chairs keep their deep colour, and the garden shows through the windows.</p></div></div>
-    <div class="ex"><img loading="lazy" src="img/sop/look-bedroom.jpg" alt="Main reference, Bedroom"><div class="t"><span class="tag good">Main reference</span><div class="meta">Bedroom</div><p class="why">Real colours in the bed and rug. Nothing pushed.</p></div></div>
+    <div class="ex"><img loading="lazy" src="img/sop/look-living-room.jpg?v=2" alt="Main reference, Living"><div class="t"><span class="tag good">Main reference</span><div class="meta">Living</div><p class="why">Not too bright. Red chairs keep their deep colour, and the garden shows through the windows.</p></div></div>
+    <div class="ex"><img loading="lazy" src="img/sop/look-bedroom.jpg?v=2" alt="Main reference, Bedroom"><div class="t"><span class="tag good">Main reference</span><div class="meta">Bedroom</div><p class="why">Real colours in the bed and rug. Nothing pushed.</p></div></div>
     <div class="ex"><img loading="lazy" src="img/sop/look-bathroom.jpg" alt="Main reference, Bathroom"><div class="t"><span class="tag good">Main reference</span><div class="meta">Bathroom</div><p class="why">White room, bright but not blown.</p></div></div>
     <div class="ex"><img loading="lazy" src="img/sop/look-ensuite.jpg" alt="Main reference, Bathroom"><div class="t"><span class="tag good">Main reference</span><div class="meta">Bathroom</div><p class="why">Clean tiles with no colour tint.</p></div></div>
-    <div class="ex"><img loading="lazy" src="img/sop/look-garden.jpg" alt="Main reference, Garden"><div class="t"><span class="tag good">Main reference</span><div class="meta">Garden</div><p class="why">Natural greens, soft sky, real shadows.</p></div></div>
   </div>
 
   <h3 class="h3">Every house is different</h3>
@@ -262,7 +289,7 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
     <div class="ex"><img loading="lazy" src="img/sop/house-grey-kitchen.jpg" alt="Kitchen"><div class="t"><span class="tag good">Match this</span><div class="meta">Kitchen</div><p class="why">Black tiles keep their shine and detail. Timber natural.</p></div></div>
     <div class="ex"><img loading="lazy" src="img/sop/house-grey-island.jpg" alt="Kitchen"><div class="t"><span class="tag good">Match this</span><div class="meta">Kitchen</div><p class="why">Grey walls beside a white door: both are true.</p></div></div>
     <div class="ex"><img loading="lazy" src="img/sop/house-grey-dining.jpg" alt="Dining"><div class="t"><span class="tag good">Match this</span><div class="meta">Dining</div><p class="why">Timber table is golden, not orange. Floor tiles neutral.</p></div></div>
-    <div class="ex"><img loading="lazy" src="img/sop/house-grey-front.jpg" alt="Front"><div class="t"><span class="tag good">Match this</span><div class="meta">Front</div><p class="why">Soft sky, natural greens, roof its real grey.</p></div></div>
+    <div class="ex"><img loading="lazy" src="img/sop/house-grey-front.jpg" alt="Front"><div class="t"><span class="tag good">Match this</span><div class="meta">Front</div><p class="why">Natural greens, roof its real grey. For the sky, use one of <a href="#skies">the 8 day skies</a>.</p></div></div>
   </div>
 
   <h3 class="h3">14 more photos to match</h3>
@@ -289,7 +316,7 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
 
   <h2 id="drone">Drone</h2>
   <ul class="sub" style="margin:-4px 0 18px;padding-left:18px">
-    <li>Soft pale blue sky, level horizon.</li>
+    <li>Natural clear blue sky, level horizon.</li>
     <li>Location shots: 3 small pins, labels clear of pins.</li>
     <li>Top-downs: 2 (road bottom, road side), lot line on the fence, lot size e.g. 678m².</li>
   </ul>
@@ -318,7 +345,7 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
       <ul>
         <li>Heavy HDR, grey walls or halos.</li>
         <li>Murky cabinets or floors.</li>
-        <li>Purple or deep-blue skies.</li>
+        <li>Purple or dark navy skies.</li>
         <li>Neon greens or orange timber.</li>
         <li>Removing neighbours or power lines.</li>
         <li>Different looks in one job.</li>
@@ -342,7 +369,7 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
       <li><b>Whites:</b> pure white. No yellow, orange, blue or grey.</li>
       <li><b>Light:</b> even daylight, end to end.</li>
       <li><b>Contrast:</b> very low.</li>
-      <li><b>Exteriors:</b> day, pale soft blue sky.</li>
+      <li><b>Exteriors:</b> day, natural clear blue sky.</li>
     </ul>
   </div>
   <div class="grid" id="premCleanGrid"></div>
@@ -355,7 +382,6 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
       <li><b>Whites:</b> warm cream. Never orange or yellow.</li>
       <li><b>Light:</b> soft late-day sun and warm lamp glow.</li>
       <li><b>Contrast:</b> low, a little more depth. Detail always kept.</li>
-      <li><b>Exteriors:</b> dusk, lights glowing inside. Never purple skies.</li>
     </ul>
   </div>
   <div class="grid" id="premGoldenGrid"></div>
@@ -365,8 +391,8 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
 </div>
 <div id="lb"><img alt=""></div>
 
-<script src="data.js?v=18"></script>
-<script src="selfcheck.js?v=25" defer></script>
+<script src="data.js?v=20"></script>
+<script src="selfcheck.js?v=42" defer></script>
 <script>
 (function(){
   var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})};

@@ -1,0 +1,159 @@
+{
+ "address": "9/296 The Strand, Dianella WA 6059",
+ "lat": -31.8983666,
+ "lng": 115.8815359,
+ "pins": [
+  {
+   "name": "Perth CBD",
+   "cat": "landmark",
+   "lat": -31.954,
+   "lng": 115.857
+  },
+  {
+   "name": "Galleria Shopping Centre",
+   "cat": "shopping",
+   "lat": -31.8972,
+   "lng": 115.8995
+  },
+  {
+   "name": "Coventry Village",
+   "cat": "shopping",
+   "lat": -31.894913,
+   "lng": 115.895102
+  },
+  {
+   "name": "Dianella Plaza",
+   "cat": "shopping",
+   "lat": -31.895418,
+   "lng": 115.87248
+  },
+  {
+   "name": "Noranda Shopping Village",
+   "cat": "shopping",
+   "lat": -31.87688,
+   "lng": 115.895369
+  },
+  {
+   "name": "The Square Mirrabooka",
+   "cat": "shopping",
+   "lat": -31.87126,
+   "lng": 115.86166
+  },
+  {
+   "name": "Infant Jesus School",
+   "cat": "school",
+   "lat": -31.8933,
+   "lng": 115.8896
+  },
+  {
+   "name": "Our Lady's Assumption School",
+   "cat": "school",
+   "lat": -31.8969369,
+   "lng": 115.8727037
+  },
+  {
+   "name": "St Peter's Primary School",
+   "cat": "school",
+   "lat": -31.911283,
+   "lng": 115.883999
+  },
+  {
+   "name": "Chisholm Catholic College",
+   "cat": "school",
+   "lat": -31.9115,
+   "lng": 115.9005
+  },
+  {
+   "name": "Australian Islamic College",
+   "cat": "school",
+   "lat": -31.9028851,
+   "lng": 115.8744189
+  },
+  {
+   "name": "Carmel School",
+   "cat": "school",
+   "lat": -31.900154,
+   "lng": 115.86234
+  },
+  {
+   "name": "R A Cook Reserve",
+   "cat": "park",
+   "lat": -31.9022,
+   "lng": 115.8906
+  },
+  {
+   "name": "Dianella Open Space",
+   "cat": "park",
+   "lat": -31.886618,
+   "lng": 115.874911
+  },
+  {
+   "name": "Yokine Regional Open Space",
+   "cat": "park",
+   "lat": -31.909767,
+   "lng": 115.861092
+  },
+  {
+   "name": "Breckler Park",
+   "cat": "park",
+   "lat": -31.897928,
+   "lng": 115.864044
+  },
+  {
+   "name": "Pat O'Hara Reserve",
+   "cat": "park",
+   "lat": -31.8933209,
+   "lng": 115.8978874
+  },
+  {
+   "name": "Mount Lawley Golf Club",
+   "cat": "golf",
+   "lat": -31.914273,
+   "lng": 115.871865
+  },
+  {
+   "name": "Western Australian Golf Club",
+   "cat": "golf",
+   "lat": -31.894747,
+   "lng": 115.854825
+  },
+  {
+   "name": "Embleton Golf Course",
+   "cat": "golf",
+   "lat": -31.905826,
+   "lng": 115.907629
+  },
+  {
+   "name": "Morley Station",
+   "cat": "train",
+   "lat": -31.896032,
+   "lng": 115.920018
+  },
+  {
+   "name": "Meltham Station",
+   "cat": "train",
+   "lat": -31.922465,
+   "lng": 115.90032
+  },
+  {
+   "name": "Bayswater Station",
+   "cat": "train",
+   "lat": -31.918401,
+   "lng": 115.91187
+  },
+  {
+   "name": "Leeds The Strand Reserve",
+   "cat": "park",
+   "lat": -31.898441,
+   "lng": 115.881918,
+   "near": 12
+  },
+  {
+   "name": "Surrey Pola Reserve",
+   "cat": "park",
+   "lat": -31.899828,
+   "lng": 115.879559,
+   "near": 216
+  }
+ ]
+}
