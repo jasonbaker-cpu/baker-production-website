@@ -99,6 +99,15 @@
   textarea{width:100%;font:inherit;font-size:17px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:84px;resize:vertical}
   textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
   .req{border-left:4px solid #e0a100}
+  .trk + .trk{margin-top:16px;padding-top:16px;border-top:1px solid #e8d49a}
+  .trk ul{list-style:none;margin:8px 0 0;padding:0;font-size:15px}
+  .trk li{display:flex;gap:8px;padding:3px 0;color:var(--muted)}
+  .trk li.ok{color:var(--ok)} .trk li.now{color:var(--ink);font-weight:600}
+  .trk li i{flex:none;width:20px;text-align:center;font-style:normal}
+  .seg{display:flex;gap:4px;margin:4px 0 6px 28px}
+  .seg b{flex:1;height:8px;border-radius:4px;background:#e6dfc4} .seg b.on{background:var(--ok)}
+  .trk p{font-size:14px;margin:8px 0;color:var(--ink)}
+  .trk .btn{width:100%;min-height:46px}
   .guidebtn{display:block;width:100%;min-height:44px;margin-bottom:14px;text-align:center}
   .guide{position:fixed;inset:0;background:#fff;z-index:60;display:none;flex-direction:column}
   .guide .top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;border-bottom:1px solid var(--line)}
@@ -121,7 +130,7 @@
   <div id="offline" class="offline" style="display:none">No signal — you can still fill it in and press Send. It saves on this phone and sends by itself next time the page is open with signal.</div>
   <header>
     <h1>External Areas</h1>
-    <span class="to">Baker Production · v16</span>
+    <span class="to">Baker Production · v17</span>
   </header>
   <button class="btn guidebtn" data-guide type="button">📱 Phone setup guide</button>
   <div id="dbxNag" class="card" style="display:none;border-color:#e0b100;background:#fffbea;margin-bottom:14px"></div>
@@ -395,7 +404,7 @@
     dbxFiles = list; dbxRec = rec || null;
     $("#dbxTitle").textContent = "Now save the " + (n === 1 ? "video" : n + " videos") + " to Dropbox";
     $("#dbxAddr").textContent = addr.replace(/,\s*(Australia|AU)$/, "");
-    $("#dbxMsg").textContent = ""; $("#dbxMsg").className = "status"; $("#dbxShare").disabled = false;
+    $("#dbxMsg").textContent = ""; $("#dbxMsg").className = "status"; $("#dbxShare").disabled = false; $("#dbxShare").textContent = rec && tried.get(rec.id) ? "Save again" : "Save to Dropbox";
     $("#dbx").style.display = "block";
     if (rec && !rec.sent && navigator.onLine) {   // leaving for Dropbox now would cut the measurements off, so wait for them (30 s at most)
       const t0 = Date.now(), msg = $("#dbxMsg"); $("#dbxShare").disabled = true; msg.textContent = "Sending the measurements first, one moment…";
@@ -416,10 +425,12 @@
       msg.textContent = "This phone can't hand videos to Dropbox from here. Tap Open the Dropbox folder, then + → Upload and pick them from Photos.";
       return;
     }
-    try { await navigator.share({ files }); if (dbxRec) { dbxRec.dbxSharedAt = Date.now(); save(dbxRec); } msg.className = "status ok"; msg.textContent = "Handed to the share sheet ✓ If you picked Dropbox, it's uploading."; }
-    catch (e) { if (e && e.name === "AbortError") return; msg.className = "status bad"; msg.textContent = "Couldn't open the share sheet: " + ((e && e.message) || e); }
+    const back = () => { msg.className = "status ok"; msg.textContent = "If you pressed Save in Dropbox, it's uploading. Tap Done to watch it arrive."; $("#dbxShare").textContent = "Save again"; tidyDbx(); };
+    if (dbxRec) tried.set(dbxRec.id);
+    try { await navigator.share({ files }); back(); }
+    catch (e) { if (e && e.name === "AbortError") { back(); return; } msg.className = "status bad"; msg.textContent = "Couldn't open the share sheet: " + ((e && e.message) || e); }
   };
-  $("#dbxDone").onclick = () => { $("#dbx").style.display = "none"; setTimeout(loadJobs, 1500); };
+  $("#dbxDone").onclick = () => { $("#dbx").style.display = "none"; setTimeout(() => loadJobs().then(checkDropbox), 1500); };
   function renderVideoMode(){
     $("#vidHint").textContent = dbxOn
       ? "Record here or pick from your camera roll. After Send, one tap saves them to Dropbox, which keeps uploading even after you leave the app."
@@ -722,7 +733,7 @@
       jobs = parseJobs(r.jobs.concat(testJobs())); sentList = r.sent || []; jobsStale = false;
       dbxOn = !!r.dropbox; ls.set("ea_dbx", dbxOn ? "1" : "0"); renderVideoMode();
       ls.set("ea_jobs", JSON.stringify({ at: Date.now(), jobs: r.jobs, sent: sentList }));
-      renderJobs(); renderCloud(); tidyDbx();
+      renderJobs(); renderCloud(); const first = !checkedAt; tidyDbx().then(() => { if (first) checkDropbox(); });
     } catch {
       try {
         const c = JSON.parse(ls.get("ea_jobs") || "null");
@@ -740,22 +751,57 @@
     const d = sentList.find(s => s.url && s.url.indexOf(x.folderId) >= 0);
     return d ? d.videos : null;
   }
-  function handed(x){ return x.dbxSharedAt && Date.now() - Math.max(x.dbxSharedAt, x.sentAt || 0) < 90 * 60000; }
+  // When "Save to Dropbox" was last pressed, per job. Kept apart from the job so it's written before the phone's
+  // share screen opens (iPhones often report a finished save as "cancelled", or reload this page).
+  const tried = { all(){ try { return JSON.parse(ls.get("ea_tried") || "{}"); } catch { return {}; } },
+    get(id){ return this.all()[id] || 0; },
+    set(id){ const o = this.all(); Object.keys(o).forEach(k => { if (Date.now() - o[k] > 7 * 86400000) delete o[k]; }); o[id] = Date.now(); ls.set("ea_tried", JSON.stringify(o)); } };
+  const LATE = 30 * 60000;
+  let watching = false, checkedAt = 0, checking = false;
+  // one card per job with videos: measurements sent → in Dropbox (n of n) → sent to the floor plan team.
+  // Dropbox doesn't tell a web page how far an upload is, so this only ever shows what has really arrived.
   async function tidyDbx(){
     let items = []; try { items = await idbAll(); } catch {}
     const nag = [];
     for (const x of items) {
-      if (!x.dbxFiles || !x.dbxFiles.length) continue;
-      const v = serverVids(x);
-      if (v && v.got >= v.expected) { x.dbxFiles = []; x.dbxDone = true; try { await idbPut(x); } catch {} continue; }
-      if (Date.now() - x.at < 3 * 86400000) nag.push(x);
+      if (!x.dbxVideos && !(x.dbxFiles && x.dbxFiles.length)) continue;
+      const v = serverVids(x), all = !!v && v.got >= v.expected, mailed = all && (v.mails === undefined || v.mails >= 2);
+      if (all && x.dbxFiles && x.dbxFiles.length) { x.dbxFiles = []; x.dbxDone = true; x.dbxDoneAt = Date.now(); try { await idbPut(x); } catch {} }
+      if (mailed ? Date.now() - (x.dbxDoneAt || 0) < 10 * 60000 : (all || (x.dbxFiles && x.dbxFiles.length)) && Date.now() - x.at < 3 * 86400000) nag.push({ x, v, all, mailed });
     }
+    watching = nag.some(n => n.x.sent && !n.mailed);
     const box = $("#dbxNag");
     if (!nag.length) { box.style.display = "none"; loadPhone(); return; }
-    box.innerHTML = nag.map((x, i) => `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;${i ? "margin-top:10px" : ""}"><div style="font-size:15px"><b>${esc(x.addr.replace(/,\s*(Australia|AU)$/, ""))}</b><br><small style="color:var(--muted)">${!x.sent ? "Measurements not sent yet — tap Send now and keep this page open" : (handed(x) ? "Saved to Dropbox. Waiting for the hourly check to pick them up" : x.dbxFiles.length + " video" + (x.dbxFiles.length === 1 ? "" : "s") + " not in Dropbox yet")}</small></div>${x.sent ? `<button class="btn${handed(x) ? "" : " pri"}" type="button" data-i="${i}">${handed(x) ? "Share again" : "Save to Dropbox"}</button>` : `<button class="btn pri" type="button" data-i="${i}">Send now</button>`}</div>`).join("");
-    box.querySelectorAll("button").forEach(b => b.onclick = () => !nag[+b.dataset.i].sent ? sendNow(nag[+b.dataset.i], b) : showDropbox(nag[+b.dataset.i].addr, nag[+b.dataset.i].dbxFiles, nag[+b.dataset.i]));
+    const done = nag.every(n => n.mailed);
+    box.style.borderColor = done ? "#b9dcc6" : "#e0b100"; box.style.background = done ? "#eef6f0" : "#fffbea";
+    box.innerHTML = nag.map(({ x, v, all, mailed }, i) => {
+      const total = v ? v.expected : x.dbxFiles.length, got = v ? Math.min(v.got, total) : 0, at = tried.get(x.id), late = at && Date.now() - at > LATE;
+      const li = (st, t) => `<li class="${st}"><i>${st === "ok" ? "✓" : st === "now" ? "●" : "○"}</i><span>${t}</span></li>`;
+      const word = total === 1 ? "Video in Dropbox" : "Videos in Dropbox: " + got + " of " + total;
+      const tip = !x.sent || all ? "" : !at ? "Tap the button, pick Dropbox, then Save."
+        : late ? "Not all in Dropbox after 30 minutes. Open the Dropbox app and look at the upload. If it isn't there, save again."
+        : "If you pressed Save in Dropbox, it's on its way and you don't need to save again. Big videos can take several minutes.";
+      return `<div class="trk"><b>${esc(x.addr.replace(/,\s*(Australia|AU)$/, ""))}</b><ul>`
+        + li(x.sent ? "ok" : "now", x.sent ? "Measurements saved to Google Drive" : "Measurements not sent yet. Keep this page open")
+        + li(all ? "ok" : x.sent ? "now" : "", word) + `</ul>${total > 1 ? `<div class="seg">${Array.from({ length: Math.min(total, 30) }, (_, k) => `<b class="${k < got ? "on" : ""}"></b>`).join("")}</div>` : ""}<ul style="margin:0">`
+        + li(mailed ? "ok" : all ? "now" : "", mailed ? "Sent to the floor plan team" : all ? "Sending to the floor plan team" : v && v.mails === 1 ? "Measurements emailed. Videos follow when they're in" : "Email to the floor plan team") + `</ul>`
+        + (tip ? `<p>${tip}</p>` : "")
+        + (!x.sent ? `<button class="btn pri" type="button" data-i="${i}">Send now</button>` : all ? "" : `<button class="btn${at && !late ? "" : " pri"}" type="button" data-i="${i}">${at ? "Save again" : "Save to Dropbox"}</button>`) + `</div>`;
+    }).join("") + (watching ? `<div class="hint" style="margin-top:10px">${checkedAt ? "Checked at " + esc(new Date(checkedAt).toLocaleTimeString("en-AU", { hour: "numeric", minute: "2-digit" })) + ". " : ""}Checks every minute while this page is open.</div>` : "");
+    box.querySelectorAll("button").forEach(b => b.onclick = () => { const x = nag[+b.dataset.i].x; if (!x.sent) sendNow(x, b); else showDropbox(x.addr, x.dbxFiles, x); });
     box.style.display = "block"; loadPhone();
   }
+  // Ask the system to look in Dropbox now, but only while this phone has videos on the way and the page is showing.
+  async function checkDropbox(){
+    if (checking || !watching || document.hidden || !navigator.onLine) return;
+    checking = true;
+    try {
+      const r = await Promise.race([apiGet({ action: "check" }), new Promise((_, no) => setTimeout(() => no(new Error("slow")), 90000))]);
+      if (r && r.ok && r.sent) { sentList = r.sent; checkedAt = Date.now(); renderJobs(); renderCloud(); await tidyDbx(); }
+      else if (r && r.ok) await loadJobs();
+    } catch {} finally { checking = false; }
+  }
+  setInterval(checkDropbox, 60000);
   async function sendNow(x, b){
     b.disabled = true; b.textContent = "Sending…";
     try { await deliver(x, m => setStatus(m)); setStatus("Sent and saved to Google Drive", "ok"); }
@@ -990,7 +1036,7 @@
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) { hiddenAt = Date.now(); return; }
     if (hiddenAt && Date.now() - hiddenAt > 5000) live.forEach(c => c.abort());
-    setTimeout(retryPending, 300); loadJobs();
+    setTimeout(retryPending, 300); loadJobs().then(() => setTimeout(checkDropbox, 1500));
   });
 
   let sendAnyway = false;
