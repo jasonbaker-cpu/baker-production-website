@@ -36,9 +36,11 @@
       case "viewblown": return "Window blown out to pure white. Bring the brightness down.";
       case "lean": return o.conv ? "Walls lean in or out by about " + o.deg.toFixed(1) + " degrees. Make them straight." : "Photo leans by about " + o.deg.toFixed(1) + " degrees. Make the walls straight.";
     } return ""; }
+  /* a room with pink or green walls has little white in it, but unlike a garden most of it is smooth and light */
+  function smooth(T) { return T.filter(function (t) { return t.fd < 1 && t.clip < 0.3 && t.L > 45 && t.b >= -4; }).length / Math.max(1, T.length); }
   function judge(m, lean) {
     var T = m.T, gx = m.gx, gy = m.gy, out = [], n = T.length, i;
-    var q = m.reg ? m.reg.n * m.reg.share : 0, hasRaw = q >= LIM.minQuality, inside = hasRaw ? (m.neutral || 0) > 0.25 : m.kind === "INT";
+    var q = m.reg ? m.reg.n * m.reg.share : 0, hasRaw = q >= LIM.minQuality, inside = hasRaw ? (m.neutral || 0) > 0.25 || smooth(T) > 0.45 : m.kind === "INT";
     /* outside, lifting deep shade makes ordinary paving and leaves look crisper on its own, so compare at the same brightness
        (31 Dec 2026: shaded paving was marked and the editors softened the trees for nothing) */
     var crisp = function (t) { return t.fd / Math.max(0.35, t.rd * (inside ? 1 : Math.max(1, (t.L + 16) / (t.rL + 16)))); };
