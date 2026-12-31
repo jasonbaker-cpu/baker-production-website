@@ -1,7 +1,7 @@
 /* Turns the measurements from photo-engine.js into numbered problem areas. Every limit is in LIM. */
 (function (root) {
   "use strict";
-  var LIM = { sharpRatio: 4.2, sharpFd: 3.2, crunchFd: 9.5, crunchRatio: 1.9, turn: 4.5, fadeC: 0.66, neon: 70, fade: 8, dark: 18, minTiles: 5, minSharp: 12, minColour: 4, minDark: 9, minQuality: 11, floorFd: 1.6, floorRatio: 3.4, floorLook: 3.9, floorFix: 4.1, minFloor: 30, bigFloor: 100, leafLook: 2.3, leafFix: 2.4, leafBad: 3.2, blotch: 150, soft: 1.05, minSoft: 20, smallX: 4.7, tinyFloor: 20, tinyX: 5, col: { added: 8, faded: 10, pink: 30, orange: 30, pale: 30 } };
+  var LIM = { sharpRatio: 4.2, sharpFd: 3.2, crunchFd: 9.5, crunchRatio: 1.9, turn: 4.5, fadeC: 0.66, neon: 70, fade: 8, dark: 18, minTiles: 5, minSharp: 12, minColour: 4, minDark: 9, minQuality: 11, floorFd: 1.6, floorRatio: 3.4, floorLook: 3.9, floorFix: 4.1, woodFix: 5.8, redder: 1.7, minRed: 12, minFloor: 30, bigFloor: 100, leafLook: 2.3, leafFix: 2.4, leafBad: 3.2, blotch: 150, soft: 1.05, minSoft: 20, smallX: 4.7, tinyFloor: 20, tinyX: 5, col: { added: 8, faded: 10, pink: 30, orange: 30, pale: 30 } };
   function hyp(a, b) { return Math.sqrt(a * a + b * b); }
   function groups(T, gx, gy, key, min, loose) { /* connected tiles with the same key */
     var seen = new Uint8Array(T.length), out = [];
@@ -23,6 +23,7 @@
       case "leaves": return "Leaves too sharp and crunchy. Make them softer.";
       case "added": return "May have extra colour: it looks " + o.now + "." + was + white;
       case "pink": return "May be too pink." + was + white;
+      case "toored": return "Looks redder than the camera shot. If the door or timber is brown in real life, take some red out." + was;
       case "orange": return "May be too red or orange." + was + white;
       case "faded": return "Colour may be washed out." + was + white;
       case "pale": return "May be too pale. Compare how dark it is in the camera shot.";
@@ -76,6 +77,9 @@
     if (inside && hasRaw && !out.length) { var ky = T.map(function (t, i) { return t.rd != null && t.y >= gy * 0.55 && t.fd > LIM.floorFd && t.fd / Math.max(0.35, t.rd) > 4 && !win[i] && !(t.rclip > 0.12) ? "floor" : 0; });
       groups(T, gx, gy, ky, LIM.tinyFloor).forEach(function (g) { var x = md(g.t.map(function (i) { return T[i].fd / Math.max(0.35, T[i].rd); }), 0, 1); if (x >= LIM.tinyX) add("sharp", g, { floor: g.t.length, fr: x }); }); }
     groups(T, gx, gy, kc, LIM.minColour).forEach(function (g) { if (g.t.length < (LIM.col[g.k] || 0)) return; add(g.k, g, { rL: mean(T, g.t, "rL"), ra: mean(T, g.t, "ra"), rb: mean(T, g.t, "rb") }); });
+    /* brown doors and timber that came back red: far more colour than the camera shot, with any cast taken off */
+    if (inside && hasRaw && !out.some(function (o) { return o.kind === "pink" || o.kind === "orange"; })) { var kr = T.map(function (t, i) { if (t.rL == null || t.rclip > 0.05 || t.L < 12 || t.L > 85 || t.rL < 12) return 0; var C = hyp(t.a, t.b), h = hue(t.a, t.b); return C > 36 && h < 52 && t.a > 24 && C / Math.max(5, hyp(t.ra - dr[i][0], t.rb - dr[i][1])) > LIM.redder ? "toored" : 0; });
+      groups(T, gx, gy, kr, LIM.minRed).forEach(function (g) { add("toored", g, { rL: mean(T, g.t, "rL"), ra: mean(T, g.t, "ra"), rb: mean(T, g.t, "rb") }); }); }
     groups(T, gx, gy, kd, LIM.minDark).forEach(function (g) { add("dark", g); });
     if (wo.length >= 9 && wo.length > W.length * 0.18) add("vieworange", { t: wo });
     if (wb.length >= 8 && wb.length > W.length * 0.35) add("viewblown", { t: wb });
@@ -98,11 +102,11 @@
     out.forEach(function (o) {
       o.from = o.rL != null ? name(o.rL, o.ra, o.rb) : null; o.now = name(o.L || 0, o.a || 0, o.b || 0); o.t = words(o);
       /* fix = clear fault. Not fix = look at it, no marks lost. Colour is never a fix (Jason, 31 Dec 2026) */
-      o.fix = o.floor ? o.floor >= LIM.bigFloor && o.fr >= LIM.floorFix : o.kind === "sharp" ? o.n >= (inside || !hasRaw ? 30 : 50) && !(inside && hasRaw && o.n < 60 && o.x < LIM.smallX) /* small and only just over */ : o.kind === "leaves" ? o.bad || (o.share > 0.7 && (!o.x || o.x >= LIM.leafFix)) : o.kind === "neon" ? o.n >= 15 : o.kind === "dark" ? hasRaw && o.n >= 25 : /* without the raw a black sofa looks like a crushed shadow */ o.kind === "allsharp" ? true : o.kind === "lean" ? o.deg >= 0.9 : o.kind === "viewblown" ? o.n >= 14 : false;
+      o.fix = o.floor ? o.floor >= LIM.bigFloor && o.fr >= (hyp(o.a, o.b) > 9 ? LIM.woodFix : LIM.floorFix) /* wood grain still looks natural a bit crisper than carpet or tiles */ : o.kind === "sharp" ? o.n >= (inside || !hasRaw ? 30 : 50) && !(inside && hasRaw && o.n < 60 && o.x < LIM.smallX) /* small and only just over */ : o.kind === "leaves" ? o.bad || (o.share > 0.7 && (!o.x || o.x >= LIM.leafFix)) : o.kind === "neon" ? o.n >= 15 : o.kind === "dark" ? hasRaw && o.n >= 25 : /* without the raw a black sofa looks like a crushed shadow */ o.kind === "allsharp" ? true : o.kind === "lean" ? o.deg >= 0.9 : o.kind === "viewblown" ? o.n >= 14 : false;
       o.cost = !o.fix ? 0 : o.kind === "sharp" ? (o.n >= 80 ? 1 : 0.5) : o.kind === "viewblown" || o.kind === "allsharp" ? 1 : 0.5; });
     if (out.some(function (o) { return o.kind === "leaves"; })) out = out.filter(function (o) { return o.kind !== "sharp" || o.fd < 6; });
     out.forEach(function (o) { if (!o.floor && o.fix && o.x && (o.kind === "sharp" || o.kind === "leaves")) o.t += " It is about " + o.x.toFixed(1) + " times as crisp as the camera shot." + (o.kind === "leaves" ? " Aim for under 2.3." : ""); });
-    out.forEach(function (o) { if (!o.fix && (o.kind === "sharp" || o.kind === "leaves")) o.t = o.floor && o.fr ? "Floor looks too sharp, about " + o.fr.toFixed(1) + " times as crisp as the camera shot. Zoom in to 100%. If it looks gritty beside the camera shot, soften it." : "May be too sharp. Zoom in to 100% and compare."; if (!o.fix && o.kind === "dark") o.t = hasRaw ? "Very dark here. Lighten it if detail is lost." : "Very dark here. If it is a black sofa or bench, leave it. If detail is lost, lighten it."; });
+    out.forEach(function (o) { if (!o.fix && (o.kind === "sharp" || o.kind === "leaves")) o.t = o.floor && o.fr ? "Floor looks too sharp, about " + o.fr.toFixed(1) + " times as crisp as the camera shot. Open the photo full screen beside the camera shot. If it looks gritty, soften it. If it looks natural, leave it." : "May be too sharp. Zoom in to 100% and compare."; if (!o.fix && o.kind === "dark") o.t = hasRaw ? "Very dark here. Lighten it if detail is lost." : "Very dark here. If it is a black sofa or bench, leave it. If detail is lost, lighten it."; });
     out = out.filter(function (o) { return o.kind !== "added" || o.from !== o.now; });
     /* same fault in several places: keep the two biggest boxes, count it once */
     var seen = {}; out.sort(function (a, b) { return (b.fix - a.fix) || (b.cost - a.cost) || (b.n - a.n); });
