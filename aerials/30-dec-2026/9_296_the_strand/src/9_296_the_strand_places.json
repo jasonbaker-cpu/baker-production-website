@@ -140,6 +140,20 @@
    "cat": "train",
    "lat": -31.918401,
    "lng": 115.91187
+  },
+  {
+   "name": "Leeds The Strand Reserve",
+   "cat": "park",
+   "lat": -31.898441,
+   "lng": 115.881918,
+   "near": 12
+  },
+  {
+   "name": "Surrey Pola Reserve",
+   "cat": "park",
+   "lat": -31.899828,
+   "lng": 115.879559,
+   "near": 216
   }
  ]
 }
