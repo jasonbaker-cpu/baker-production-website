@@ -905,9 +905,21 @@ function roofDetail(cv, base, sky, p){
     const dr=(B[j]-Bb[j])*kd, dq=A[j]-Ab[j]; if (dr*dq < 0 && Math.abs(dq) > 3) continue; const ex=Math.abs(dr)-Math.abs(dq); if (ex<=0) continue; const m=wt*Math.sign(dr)*Math.min(ex,9)*Math.max(0,Math.min(1,(26-Math.abs(B[j]-Bb[j]))/10)), i=j*4; q[i]+=m; q[i+1]+=m; q[i+2]+=m; }
   ctx.putImageData(id,0,0);
 }
+/* 31 Dec 2026 (Jason): straight-down photos that still finish too bright are brought down on their own. Each photo is measured; one already at a comfortable level (e.g. 6 Kyarra St) is not touched, dark shadows stay put. */
+function calmTop(cv, p){
+  if (!(p && p.cam && typeof p.cam.pitch === 'number' && p.cam.pitch < -65) || (typeof prefs !== 'undefined' && prefs.skyPlate === 'S')) return;
+  const w=cv.width, h=cv.height, cx=cv.getContext("2d"), id=cx.getImageData(0,0,w,h), px=id.data, H=new Uint32Array(256); let n=0;
+  for (let i=0;i<px.length;i+=4*7){ H[(0.299*px[i]+0.587*px[i+1]+0.114*px[i+2])|0]++; n++; }
+  const q=f=>{ let a=0, v=0; while (v<255 && (a+=H[v]) < f*n) v++; return v; }, q5=q(.05), q50=q(.5), q75=q(.75), q95=q(.95);
+  const d=Math.min(42, 1.4*Math.max(q75-163, q50-134)); p._calm=[q5,q50,q75,q95,Math.round(d)]; if (d < 1) return;
+  const kx=[0,Math.min(q5,40),q50,q75,Math.max(q95,q75+12),255], ky=[0,kx[1],q50-0.75*d,q75-d,kx[4]-0.75*d,255-0.45*d], T=new Float32Array(256);
+  for (let v=0,k=0;v<256;v++){ while (k<4 && v>kx[k+1]) k++; const f=(v-kx[k])/Math.max(1,kx[k+1]-kx[k]); T[v]=(ky[k]+f*(ky[k+1]-ky[k]))/Math.max(1,v); }
+  for (let i=0;i<px.length;i+=4){ const m=T[(0.299*px[i]+0.587*px[i+1]+0.114*px[i+2])|0]; px[i]*=m; px[i+1]*=m; px[i+2]*=m; }
+  cx.putImageData(id,0,0);
+}
 function finishImage(base, p){   /* 11 Nov: per-photo look override saved in the project (p.tune), e.g. cool grey-roof estates */
   const prevT = window.__TUNE; if (p && p.tune) window.__TUNE = Object.assign({}, prevT||{}, p.tune);
-  try { const r = finishImage0(base, p); try{ refMatch(r.canvas, r.sky, p); }catch(e){ console.warn("refMatch", e); } try{ cleanOldSky(r.canvas, base, r.sky, p); softGlare(r.canvas, base, r.sky, p); }catch(e){ console.warn("skyFix", e); } try{ softDetail(r.canvas, r.sky); roofDetail(r.canvas, base, r.sky, p); }catch(e){ console.warn("softDetail", e); } return r; } finally { window.__TUNE = prevT; } }
+  try { const r = finishImage0(base, p); try{ refMatch(r.canvas, r.sky, p); }catch(e){ console.warn("refMatch", e); } try{ cleanOldSky(r.canvas, base, r.sky, p); softGlare(r.canvas, base, r.sky, p); }catch(e){ console.warn("skyFix", e); } try{ softDetail(r.canvas, r.sky); roofDetail(r.canvas, base, r.sky, p); }catch(e){ console.warn("softDetail", e); } try{ calmTop(r.canvas, p); }catch(e){ console.warn("calmTop", e); } return r; } finally { window.__TUNE = prevT; } }
 function finishImage0(base, p){
   { const pk = (typeof prefs!=="undefined" && prefs.skyPlate) || "C"; if (typeof SKYP_CACHE!=="undefined" && SKYP_CACHE[pk]) SKYP = SKYP_CACHE[pk]; }
   const w = base.width, h = base.height;

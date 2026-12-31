@@ -138,6 +138,12 @@
       if (P && good > cnt * 0.8) { o.rL = med(B[0]); o.ra = med(B[1]); o.rb = med(B[2]); o.rd = av(er); o.rclip = rc / good; }
       T.push(o);
     }
+    /* blue or green blotches: deep shade that was lifted, with strong cool colour the camera shot does not have */
+    if (P) { var ba = new Float32Array(n), bb = new Float32Array(n), ca = new Float32Array(n), cb = new Float32Array(n), cL = new Float32Array(n), po = [0, 0, 0];
+      for (i = 0; i < n; i++) { ba[i] = fLab[i * 3 + 1]; bb[i] = fLab[i * 3 + 2]; lab(P[i * 3], P[i * 3 + 1], P[i * 3 + 2], po, 0); cL[i] = po[0]; ca[i] = po[1]; cb[i] = po[2]; }
+      ba = blur(ba, w, h, 2); bb = blur(bb, w, h, 2); ca = blur(ca, w, h, 2); cb = blur(cb, w, h, 2); var bx = [], by = [];
+      for (i = 0; i < n; i += 3) { if (!ok[i] || !(cL[i] < 20 && fL[i] > 8 && fL[i] - cL[i] > 6)) continue; var c1 = Math.hypot(ba[i], bb[i]), c0 = Math.hypot(ca[i], cb[i]); if (!(bb[i] < -6 || (ba[i] < -14 && bb[i] < 8)) || c1 <= 14 || c1 <= c0 * 2 + 4 || (ba[i] * ca[i] + bb[i] * cb[i]) / (c1 * Math.max(3, c0)) >= 0.6) continue; bx.push((i % w) / ts); by.push(((i / w) | 0) / h * gy); }
+      out.blotch = { n: bx.length }; if (bx.length > 20) { var nu = function (a, b) { return a - b; }; bx.sort(nu); by.sort(nu); var e0 = Math.floor(bx.length * 0.05), e1 = bx.length - 1 - e0; out.blotch.box = [Math.floor(bx[e0]), Math.floor(by[e0]), Math.ceil(bx[e1] + 0.01), Math.ceil(by[e1] + 0.01)]; } }
     out.T = T; return out;
   }
   root.PhotoEngine = { measure: measure, register: register, plain: plain, warp: warp, resize: resize, blur: blur, med: med, lab: lab, LIN: LIN };
