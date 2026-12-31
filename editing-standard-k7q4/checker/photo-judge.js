@@ -1,7 +1,7 @@
 /* Turns the measurements from photo-engine.js into numbered problem areas. Every limit is in LIM. */
 (function (root) {
   "use strict";
-  var LIM = { sharpRatio: 4.2, sharpFd: 3.2, crunchFd: 9.5, crunchRatio: 1.9, turn: 4.5, fadeC: 0.66, neon: 70, fade: 8, dark: 18, minTiles: 5, minSharp: 12, minColour: 4, minDark: 9, minQuality: 11, floorFd: 1.6, floorRatio: 3.4, floorLook: 3.9, floorFix: 4.1, woodFix: 5.8, redder: 1.7, minRed: 12, minFloor: 30, bigFloor: 100, leafLook: 2.3, leafFix: 2.4, leafBad: 3.2, blotch: 150, soft: 1.05, minSoft: 20, smallX: 4.7, tinyFloor: 20, tinyX: 5, col: { added: 8, faded: 10, pink: 30, orange: 30, pale: 30 } };
+  var LIM = { sharpRatio: 4.2, sharpFd: 3.2, crunchFd: 9.5, crunchRatio: 1.9, turn: 4.5, fadeC: 0.66, neon: 70, fade: 8, dark: 18, minTiles: 5, minSharp: 12, minColour: 4, minDark: 9, minQuality: 11, floorFd: 1.6, floorRatio: 3.4, floorLook: 3.9, floorFix: 4.1, woodFix: 5.8, redThing: 25, redder: 1.7, minRed: 12, minFloor: 30, bigFloor: 100, leafLook: 2.3, leafFix: 2.4, leafBad: 3.2, blotch: 150, soft: 1.05, minSoft: 20, smallX: 4.7, tinyFloor: 20, tinyX: 5, col: { added: 8, faded: 10, pink: 30, orange: 30, pale: 30 } };
   function hyp(a, b) { return Math.sqrt(a * a + b * b); }
   function groups(T, gx, gy, key, min, loose) { /* connected tiles with the same key */
     var seen = new Uint8Array(T.length), out = [];
@@ -78,7 +78,7 @@
     /* a small strip of floor, as in a bathroom: too few tiles for the rule above, so ask only when it is far crisper than the camera shot */
     if (inside && hasRaw && !out.length) { var ky = T.map(function (t, i) { return t.rd != null && t.y >= gy * 0.55 && t.fd > LIM.floorFd && t.fd / Math.max(0.35, t.rd) > 4 && !win[i] && !(t.rclip > 0.12) ? "floor" : 0; });
       groups(T, gx, gy, ky, LIM.tinyFloor).forEach(function (g) { var x = md(g.t.map(function (i) { return T[i].fd / Math.max(0.35, T[i].rd); }), 0, 1); if (x >= LIM.tinyX) add("sharp", g, { floor: g.t.length, fr: x }); }); }
-    groups(T, gx, gy, kc, LIM.minColour).forEach(function (g) { if (g.t.length < (LIM.col[g.k] || 0)) return; add(g.k, g, { rL: mean(T, g.t, "rL"), ra: mean(T, g.t, "ra"), rb: mean(T, g.t, "rb") }); });
+    groups(T, gx, gy, kc, LIM.minColour).forEach(function (g) { var rr = mean(T, g.t, "ra"), rs = hyp(rr, mean(T, g.t, "rb")); /* small but strongly red things (cushions, rugs) that came back pink are worth asking about */ if (g.t.length < (LIM.col[g.k] || 0) && !(g.k === "pink" && rr > LIM.redThing && rs > 35)) return; add(g.k, g, { rL: mean(T, g.t, "rL"), ra: mean(T, g.t, "ra"), rb: mean(T, g.t, "rb") }); });
     /* brown doors and timber that came back red: far more colour than the camera shot, with any cast taken off */
     if (inside && hasRaw && !out.some(function (o) { return o.kind === "pink" || o.kind === "orange"; })) { var kr = T.map(function (t, i) { if (t.rL == null || t.rclip > 0.05 || t.L < 12 || t.L > 85 || t.rL < 12) return 0; var C = hyp(t.a, t.b), h = hue(t.a, t.b); return C > 36 && h < 52 && t.a > 24 && C / Math.max(5, hyp(t.ra - dr[i][0], t.rb - dr[i][1])) > LIM.redder ? "toored" : 0; });
       groups(T, gx, gy, kr, LIM.minRed).forEach(function (g) { add("toored", g, { rL: mean(T, g.t, "rL"), ra: mean(T, g.t, "ra"), rb: mean(T, g.t, "rb") }); }); }
