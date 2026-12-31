@@ -1,7 +1,7 @@
 /* Turns the measurements from photo-engine.js into numbered problem areas. Every limit is in LIM. */
 (function (root) {
   "use strict";
-  var LIM = { sharpRatio: 4.2, sharpFd: 3.2, crunchFd: 9.5, crunchRatio: 1.9, turn: 4.5, fadeC: 0.66, neon: 70, fade: 8, dark: 18, minTiles: 5, minSharp: 12, minColour: 4, minDark: 9, minQuality: 11, floorFd: 1.6, floorRatio: 3.4, floorLook: 3.9, floorFix: 4.1, minFloor: 30, bigFloor: 100, leafLook: 2.3, leafFix: 2.4, leafBad: 3.2 };
+  var LIM = { sharpRatio: 4.2, sharpFd: 3.2, crunchFd: 9.5, crunchRatio: 1.9, turn: 4.5, fadeC: 0.66, neon: 70, fade: 8, dark: 18, minTiles: 5, minSharp: 12, minColour: 4, minDark: 9, minQuality: 11, floorFd: 1.6, floorRatio: 3.4, floorLook: 3.9, floorFix: 4.1, minFloor: 30, bigFloor: 100, leafLook: 2.3, leafFix: 2.4, leafBad: 3.2, blotch: 150, soft: 1.05, minSoft: 20, col: { added: 8, faded: 10, pink: 30, orange: 30, pale: 30 } };
   function hyp(a, b) { return Math.sqrt(a * a + b * b); }
   function groups(T, gx, gy, key, min, loose) { /* connected tiles with the same key */
     var seen = new Uint8Array(T.length), out = [];
@@ -26,6 +26,8 @@
       case "orange": return "May be too red or orange." + was + white;
       case "faded": return "Colour may be washed out." + was + white;
       case "pale": return "May be too pale. Compare how dark it is in the camera shot.";
+      case "blotch": return "Blue or green blotches in the shade. Zoom in and clean the colour.";
+      case "smear": return "Leaves look soft or doubled here, maybe from wind. Zoom in, and use one camera shot for this part.";
       case "neon": return "Green too strong. Tone it down.";
       case "dark": return "Too dark, almost black. Lighten it until detail shows.";
       case "vieworange": return "View outside may be too orange. Make it natural.";
@@ -37,7 +39,7 @@
     var T = m.T, gx = m.gx, gy = m.gy, out = [], n = T.length, i;
     var q = m.reg ? m.reg.n * m.reg.share : 0, hasRaw = q >= LIM.minQuality, inside = hasRaw ? (m.neutral || 0) > 0.25 : m.kind === "INT";
     /* outside, lifting deep shade makes ordinary paving and leaves look crisper on its own, so compare at the same brightness
-       (9/296 job, 31 Dec 2026: shaded paving was marked and the editors softened the trees for nothing) */
+       (31 Dec 2026: shaded paving was marked and the editors softened the trees for nothing) */
     var crisp = function (t) { return t.fd / Math.max(0.35, t.rd * (inside ? 1 : Math.max(1, (t.L + 16) / (t.rL + 16)))); };
     var win = new Uint8Array(n); if (hasRaw) for (i = 0; i < n; i++) { var t = T[i]; if (t.rL != null && (t.rclip > 0.12 || t.rL > 93)) win[i] = 1; }
     var near = new Uint8Array(n); for (i = 0; i < n; i++) for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) { var x = T[i].x + dx, y = T[i].y + dy; if (x >= 0 && y >= 0 && x < gx && y < gy && win[y * gx + x]) near[i] = 1; }
@@ -69,7 +71,8 @@
     /* smooth floors (tiles, timber, vinyl) never reach the grit limit above, so a big floor is judged on how much crisper it is than the camera shot */
     if (inside && hasRaw && !out.some(function (o) { return o.n >= 30; })) { var kf = T.map(function (t, i) { return t.rd != null && t.y >= gy * 0.4 && t.fd > LIM.floorFd && t.fd / Math.max(0.35, t.rd) > LIM.floorRatio && !win[i] && !(t.rclip > 0.12) ? "floor" : 0; }), fg = groups(T, gx, gy, kf, 12), ft = [].concat.apply([], fg.map(function (g) { return g.t; })), fr = md(ft.map(function (i) { return T[i].fd / Math.max(0.35, T[i].rd); }), 0);
       if (ft.length >= LIM.minFloor && fr >= LIM.floorLook) { out = []; fg.sort(function (x, y) { return y.t.length - x.t.length; }); add("sharp", { t: fg.length > 1 && fg[1].t.length > fg[0].t.length * 0.5 ? fg[0].t : ft }, { floor: ft.length, fr: fr }); } }
-    groups(T, gx, gy, kc, LIM.minColour).forEach(function (g) { add(g.k, g, { rL: mean(T, g.t, "rL"), ra: mean(T, g.t, "ra"), rb: mean(T, g.t, "rb") }); });
+    /* small colour questions were almost never real faults when checked by eye on 329 photos, so only ask about bigger areas */
+    groups(T, gx, gy, kc, LIM.minColour).forEach(function (g) { if (g.t.length < (LIM.col[g.k] || 0)) return; add(g.k, g, { rL: mean(T, g.t, "rL"), ra: mean(T, g.t, "ra"), rb: mean(T, g.t, "rb") }); });
     groups(T, gx, gy, kd, LIM.minDark).forEach(function (g) { add("dark", g); });
     if (wo.length >= 9 && wo.length > W.length * 0.18) add("vieworange", { t: wo });
     if (wb.length >= 8 && wb.length > W.length * 0.35) add("viewblown", { t: wb });
@@ -77,6 +80,11 @@
     if (!inside) { var lv = [], lr = [], gn = 0, tot = 0; T.forEach(function (t, i) { var C = hyp(t.a, t.b), h = hue(t.a, t.b); if (t.clip > 0.1) return; tot++; if (C > 12 && h > 85 && h < 150 && t.L > 12) gn++; if (t.fd > 6) lv.push(i); if (hasRaw && t.rL != null && t.rclip < 0.02 && t.rL < 96 && C > 12 && h > 85 && h < 150 && t.fd > 4) lr.push(crisp(t)); });
       var sh = tot ? lv.length / tot : 0, lx = md(lr, 0); /* leaves are busy by nature: with the raw there, only mark them when the edit made them crisper */
       if (gn >= 60 && sh > 0.36 && (!lx || lx >= LIM.leafLook)) { add("leaves", { t: lv }, { x: lx, bad: lr.length >= 60 && lx >= LIM.leafBad }); out[out.length - 1].share = sh; } }
+    if (hasRaw && !inside && m.blotch && m.blotch.n >= LIM.blotch && m.blotch.box) out.push({ kind: "blotch", n: 30, box: m.blotch.box });
+    /* wind between brackets: one part of the leaves softer than the camera shot */
+    if (hasRaw && !inside && q >= 60) { var soft = function (clip, from) { return T.map(function (t) { if (t.rL == null || t.rclip > clip || t.rL > 96 || !(t.rd > 3)) return 0; var C = hyp(t.a, t.b), h = hue(t.a, t.b); return C > 12 && h > from && h < 150 && crisp(t) < LIM.soft ? "smear" : 0; }); };
+      /* strict test decides, looser test only places the boxes (glossy sunny leaves would be marked by mistake otherwise) */
+      if (groups(T, gx, gy, soft(0.02, 80), LIM.minSoft).length) groups(T, gx, gy, soft(0.06, 75), LIM.minSoft).forEach(function (g) { add("smear", g); }); }
     /* the whole photo pushed too sharp, judged on the photo as one (real sets measure 1.5 to 3.5) */
     if (hasRaw && !inside) { var sr0 = []; T.forEach(function (t) { if (t.rd > 0.6 && t.fd > 1.2 && t.clip < 0.05) sr0.push(crisp(t)); }); if (sr0.length > 40 && md(sr0, 0) >= 4) out.push({ kind: "allsharp", n: 60, box: null }); }
     /* white ceilings and walls with a tint, judged on the edit alone */
@@ -91,7 +99,7 @@
       o.cost = !o.fix ? 0 : o.kind === "sharp" ? (o.n >= 80 ? 1 : 0.5) : o.kind === "viewblown" || o.kind === "allsharp" ? 1 : 0.5; });
     if (out.some(function (o) { return o.kind === "leaves"; })) out = out.filter(function (o) { return o.kind !== "sharp" || o.fd < 6; });
     out.forEach(function (o) { if (!o.floor && o.fix && o.x && (o.kind === "sharp" || o.kind === "leaves")) o.t += " It is about " + o.x.toFixed(1) + " times as crisp as the camera shot." + (o.kind === "leaves" ? " Aim for under 2.3." : ""); });
-    out.forEach(function (o) { if (!o.fix && (o.kind === "sharp" || o.kind === "leaves")) o.t = "May be too sharp. Zoom in to 100% and compare."; if (!o.fix && o.kind === "dark") o.t = hasRaw ? "Very dark here. Lighten it if detail is lost." : "Very dark here. If it is a black sofa or bench, leave it. If detail is lost, lighten it."; });
+    out.forEach(function (o) { if (!o.fix && (o.kind === "sharp" || o.kind === "leaves")) o.t = o.floor && o.fr ? "Floor looks too sharp, about " + o.fr.toFixed(1) + " times as crisp as the camera shot. Zoom in to 100%. If it looks gritty beside the camera shot, soften it." : "May be too sharp. Zoom in to 100% and compare."; if (!o.fix && o.kind === "dark") o.t = hasRaw ? "Very dark here. Lighten it if detail is lost." : "Very dark here. If it is a black sofa or bench, leave it. If detail is lost, lighten it."; });
     out = out.filter(function (o) { return o.kind !== "added" || o.from !== o.now; });
     /* same fault in several places: keep the two biggest boxes, count it once */
     var seen = {}; out.sort(function (a, b) { return (b.fix - a.fix) || (b.cost - a.cost) || (b.n - a.n); });
