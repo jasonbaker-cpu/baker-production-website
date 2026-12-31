@@ -605,23 +605,30 @@ function lookStats(px, w, h){
   ys.sort((a,b)=>a-b); const q = f => ys[Math.min(ys.length-1, Math.floor(f*ys.length))];
   return { med:q(.5), lo:q(.05), hi:q(.95), rg:R/Math.max(G,1), bg:B/Math.max(G,1), sat:S/Math.max(n,1) };
 }
-function normaliseLook(px, w, h){
+function normaliseLook(px, w, h, top){
   const s = lookStats(px, w, h), cl = (v,a,b)=>Math.max(a,Math.min(b,v)), TT = Object.assign({}, TUNE, window.__TUNE||{}), LOOK = Object.assign({}, LOOK0, { y:TT.lookY, lo:TT.lookLo, hi:TT.lookHi, bg:TT.lookBg, rg:TT.lookRg });
   // Editors keep each photo's own exposure and cast, then lift it a touch, warm it and add saturation.
   const DUSK = typeof prefs !== 'undefined' && prefs.skyPlate === 'S';   // twilight keeps the old relative dusk look
   if (DUSK){ Object.assign(LOOK, { y:108, lo:14, hi:210, bg:0.91, rg:1.075 }); TT.lvlAmt = 0.65; }
   const RS = window.__rawSt, rel = !(window.__TUNE && window.__TUNE.lookY) && (TT.relative !== false || DUSK) && RS;
   if (rel){ LOOK.y = cl(RS.med + (TT.relY||10), 100, 158); LOOK.rg = cl(RS.rg + (TT.relRg||0.03), 0.98, 1.24); LOOK.bg = cl(RS.bg - (TT.relBg||0.04), 0.72, 1.0); }
+  /* 31 Dec 2026 (Jason: bird's eye "looks too bright"): straight-down photos were lifted to the angled photos' starting level, but nothing pulled them back down afterwards, so they came out about 40 levels brighter than the rest of the job. They now aim for the same middle brightness as the angled photos, or stay near where the camera had them when the photo is mostly pale roofs or sand. */
+  if (top && !DUSK && RS && !(window.__TUNE && window.__TUNE.lookY)) { LOOK.y = cl(RS.med+15, 134, 165); LOOK.hi = 230; }
   const satT = rel ? cl(RS.sat + (TT.relSat||0.07), 0.2, 0.42) : (window.__TUNE&&window.__TUNE.sat||TUNE.sat);
   const kr = cl(Math.pow(LOOK.rg/s.rg, .7), .9, 1.1), kb = cl(Math.pow(LOOK.bg/s.bg, .7), .9, 1.1);
-  const gam = cl(Math.log(LOOK.y/255)/Math.log(Math.max(5,s.med)/255), .7, 1.6), gm = 1 + (gam-1)*.9;
+  const gam = cl(Math.log(LOOK.y/255)/Math.log(Math.max(5,s.med)/255), .7, 1.6), gm0 = 1 + (gam-1)*.9;
   const ks = cl(Math.pow(satT/Math.max(.05,s.sat), .5), TT.ksMin||.88, 1.25);
   // levels after gamma: nudge the 5th/95th percentiles halfway to the finals'
+  let gm = gm0, LOLV = TT.lvlAmt;
+  if (top && !DUSK && !(window.__TUNE && window.__TUNE.lookY)){ let A=.42, B=2.6; LOLV=.85; const at = e => { const G = v => 255*Math.pow(v/255, e), l=G(s.lo), u=G(s.hi), l2=l+(LOOK.lo-l)*LOLV, u2=u+(LOOK.hi-u)*TT.lvlAmt; return l2+(u2-l2)/Math.max(20,u-l)*(G(s.med)-l); };   /* the stretch to full range lifts the middle again, so the curve is solved with it included */
+    for (let i=0;i<24;i++){ gm=(A+B)/2; if (at(gm) > LOOK.y) A=gm; else B=gm; } }
   const g = v => 255*Math.pow(v/255, gm), lo = g(s.lo), hi = g(s.hi);
-  const lo2 = lo + (LOOK.lo-lo)*TT.lvlAmt, hi2 = hi + (LOOK.hi-hi)*TT.lvlAmt, a = (hi2-lo2)/Math.max(20,hi-lo), b0 = lo2 - a*lo;
+  const lo2 = lo + (LOOK.lo-lo)*LOLV, hi2 = hi + (LOOK.hi-hi)*TT.lvlAmt, a = (hi2-lo2)/Math.max(20,hi-lo), b0 = lo2 - a*lo;
   const T = new Float32Array(256), SK = TT.curve||0; for (let v=0; v<256; v++){ let o = cl(a*g(v)+b0, 0, 400); if (o > 222) o = 222 + 33*Math.tanh((o-222)/33);   /* 30 Dec 2026: soft top keeps roof detail */ if (SK){ const S = 127.5-127.5*Math.cos(Math.PI*o/255); o = o + SK*(S-o); } T[v] = o; }
   for (let i=0;i<px.length;i+=4){
-    const r = T[cl(px[i]*kr,0,255)|0], gg = T[px[i+1]], b = T[cl(px[i+2]*kb,0,255)|0];
+    let r, gg, b;
+    if (top && !DUSK){ /* one tone change for the whole pixel, so orange sand and tile roofs keep their real colour */ const r0=px[i]*kr, g0=px[i+1], b0_=px[i+2]*kb, Y0=.299*r0+.587*g0+.114*b0_, Y1=T[cl(Y0,0,255)|0], k=Math.min(1.35, Y1/Math.max(1,Y0)); r=cl(Y1+(r0-Y0)*k,0,255); gg=cl(Y1+(g0-Y0)*k,0,255); b=cl(Y1+(b0_-Y0)*k,0,255); }
+    else { r = T[cl(px[i]*kr,0,255)|0]; gg = T[px[i+1]]; b = T[cl(px[i+2]*kb,0,255)|0]; }
     const Y = .299*r+.587*gg+.114*b;
     px[i] = cl(Y+(r-Y)*ks,0,255); px[i+1] = cl(Y+(gg-Y)*ks,0,255); px[i+2] = cl(Y+(b-Y)*ks,0,255);
   }
@@ -673,7 +680,7 @@ function dehazeBand(px, w, h, line){
    sky pulled to the reference's pale clean blue gradient (clouds/detail kept). Twilight jobs skipped. */
 // 29 Dec 2026 (Jason: "too crunchy ... what it should look like everytime"): reference is now 326 West Coast Hwy, Scarborough (REIWA 5076493) -
 // natural detail (no added sharpening or clarity, see softDetail), slightly lower mids, warm-neutral whites, paler sky.
-const REF = { qp:[.02,.1,.25,.5,.75,.9,.98], q:[21,54,83,127,172,214,241], qTop:[14,69,115,163,202,219,238], white:[210,208,202], chroma:27.5,
+const REF = { qp:[.02,.1,.25,.5,.75,.9,.98], q:[21,54,83,127,172,214,241], qTop:[18,52,84,130,174,214,238], white:[210,208,202], chroma:27.5,
   sky:[[198,226,254],[213,235,253],[210,229,246]] };
 function refMatch(cv, sky, p){
   const T = Object.assign({}, TUNE, window.__TUNE||{});
@@ -696,8 +703,8 @@ function refMatch(cv, sky, p){
   if (wn > 0.004*Ls.length){ const m=(wr+wg+wb)/(3*wn), rm=(REF.white[0]+REF.white[1]+REF.white[2])/3, a=T.refWB ?? 1;
     G = [wr/wn, wg/wn, wb/wn].map((v,k) => { const gk = (REF.white[k]/rm)/(v/m); return Math.max(0.97, Math.min(1.03, 1 + a*(gk-1))); }); }
   // tone curve on luminance, knots pulled toward the reference
-  const s = T.refAmt ?? 0.7, RQ = top ? REF.qTop : REF.q, kx=[0], ky=[0];
-  Q.forEach((q,k) => { const end = k===0 || k===Q.length-1, y0 = (end || k<=2 || RQ[k] > q ? s : (T.midDown ?? 0.9))*(RQ[k]-q), y = q + (k > 2 && !end ? Math.max(-(T.midCap ?? 13), y0) : y0);   /* black + white points to the reference; bright mids also pulled down to the reference (29 Dec 2026) */ if (q > kx[kx.length-1]+2) { kx.push(q); ky.push(Math.max(ky[ky.length-1]+1, y)); } }); kx.push(255); ky.push(255);
+  const s = top ? 0.15 : (T.refAmt ?? 0.7), RQ = top ? REF.qTop : REF.q, kx=[0], ky=[0];
+  Q.forEach((q,k) => { const end = k===0 || (k===Q.length-1 && !top), y0 = (end || k<=2 || RQ[k] > q ? s : (top ? (k > 4 ? 0.8 : 0.15) : (T.midDown ?? 0.9)))*(RQ[k]-q), y = q + (k > 2 && !end ? Math.max(-(T.midCap ?? 13), y0) : y0);   /* black + white points to the reference; bright mids also pulled down to the reference (29 Dec 2026) */ if (q > kx[kx.length-1]+2) { kx.push(q); ky.push(Math.max(ky[ky.length-1]+1, y)); } }); kx.push(255); ky.push(255);
   const curve = new Float32Array(256); for (let v=0, k=0; v<256; v++){ while (k < kx.length-2 && v > kx[k+1]) k++; const f=(v-kx[k])/Math.max(1,kx[k+1]-kx[k]); curve[v] = ky[k] + f*(ky[k+1]-ky[k]); }
   const ourC = ch/cn, kc = Math.max(0.85, Math.min(1.4, 1 + (T.refSat ?? 0.6)*(REF.chroma/Math.max(1,ourC) - 1)));
   // sky: per-row-band shift toward the reference gradient
@@ -919,9 +926,9 @@ function finishImage0(base, p){
     }
   }
   // 1b. consistency: pull every photo to the same place — the median of 191 delivered finals (ground exposure, white balance, saturation, black/white points)
-  normaliseLook(px, w, h);
-  // 2. sky analysis on the graded image
   const straightDown = p.cam && typeof p.cam.pitch === 'number' && p.cam.pitch < -65;   // top-downs never have sky
+  normaliseLook(px, w, h, straightDown);
+  // 2. sky analysis on the graded image
   let sky = (p.skyOn !== false && !straightDown && !(window.__TUNE&&window.__TUNE.noSky)) ? analyseSky(px, w, h) : null;
   // Sky can't sit below the true horizon: a washed-out sea or haze is not sky. Clamp to the camera's geometric horizon.
   if (sky && p.cam && p.cam.ready && p.cam.pitch > -60){
