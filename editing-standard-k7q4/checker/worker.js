@@ -1,5 +1,5 @@
 /* Does the heavy work away from the page, so the page never freezes. The finished photos never leave the computer. */
-importScripts("photo-engine.js?v=23", "photo-raw.js?v=23", "photo-lean.js?v=23", "photo-judge.js?v=23", "photo-twilight.js?v=23", "photo-leaves.js?v=23", "photo-spots.js?v=23");
+importScripts("photo-engine.js?v=24", "photo-raw.js?v=24", "photo-lean.js?v=24", "photo-judge.js?v=24", "photo-twilight.js?v=24", "photo-leaves.js?v=24", "photo-spots.js?v=24");
 function shrink(px, W, H) { /* exact area average, so the limits mean the same on every computer */
   var w = W >= H ? 1200 : Math.round(1200 * W / H), h = W >= H ? Math.round(1200 * H / W) : 1200, d = new Uint8Array(w * h * 3), sx = W / w, sy = H / h, row = new Float32Array(w * 3), line = new Float32Array(w * 3), x, y, k, j;
   for (y = 0; y < h; y++) { row.fill(0); var a = y * sy, b = a + sy, j1 = Math.min(H, Math.ceil(b - 1e-6));
@@ -53,7 +53,7 @@ self.onmessage = async function (ev) {
     var rd = new FileReaderSync(), rs = d.raws || []; for (var k = 0; k < rs.length && qual(best) <= 40; k++) { var R; try { R = await open1200(rs[k], rd); } catch (e) { note = note || e.message; continue; } var t = PhotoEngine.measure(F, R, d.hint || null); if (!best || qual(t) > qual(best) * 1.2) { best = t; used = k; } }
     var m = best || PhotoEngine.measure(F, null, null); m.kind = d.kind;
     var ln = PhotoLean.lean(L, F.w, F.h), sc = m.rw && rs[used] ? scene(m, rs[used], rd) : null, j = d.twilight ? PhotoTwilight.judge(m, ln, sc) : null; if (!j) j = PhotoSpots.add(PhotoLeaves.add(PhotoJudge.judge(m, ln), m, PhotoEngine.blur), m, PhotoEngine.blur);
-    if (!d.twilight && sc != null && sc < -4) { var ts = PhotoTwilight.sky(m); j.looksTwilight = ts.is && ts.pink > 0.02; }
+    if (!d.twilight && (sc != null ? sc < -4 : true)) { var ts = PhotoTwilight.sky(m); j.looksTwilight = sc != null ? ts.is && ts.pink > 0.02 : PhotoTwilight.duskLook(m, ts); }
     var ok = j.hasRaw && m.rw, br = ok && j.inside && (d.more || []).length ? await brighter(m, d.raws[used], d.more, rd) : null, px = ok ? shot(m, br, j.inside) : null;
     self.postMessage({ id: d.id, w: m.w, h: m.h, gx: m.gx, gy: m.gy, judge: j, hint: qual(m) > 40 ? m.reg.M : null, q: qual(m), frame: used, bright: !!br, note: note, rawGiven: !!(d.raws && d.raws.length), shot: px ? px.buffer : null }, px ? [px.buffer] : []);
   } catch (e) { self.postMessage({ id: d.id, error: String(e && e.message || e) }); }
