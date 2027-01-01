@@ -1,7 +1,7 @@
 /* Turns the measurements from photo-engine.js into numbered problem areas. Every limit is in LIM. */
 (function (root) {
   "use strict";
-  var LIM = { sharpRatio: 4.2, sharpFd: 3.2, crunchFd: 9.5, crunchRatio: 1.9, turn: 4.5, fadeC: 0.66, neon: 70, fade: 8, dark: 18, minTiles: 5, minSharp: 12, minColour: 4, minDark: 9, minQuality: 11, floorFd: 1.6, floorRatio: 3.4, floorLook: 3.9, floorFix: 4.1, woodFix: 5.8, redThing: 25, redder: 1.7, minRed: 12, minFloor: 30, bigFloor: 100, leafLook: 2.3, leafFix: 2.4, leafBad: 3.2, blotch: 150, soft: 1.05, plantB: 38, plantUp: 1.42, minPlant: 60, surePlant: 100, plantBad: 1.55, plantWorst: 1.8, lawnB: 48, lawnUp: 1.25, minLawn: 20, greyOk: 4, minSoft: 20, smallX: 4.7, tinyFloor: 20, tinyX: 5, col: { added: 8, faded: 10, pink: 30, orange: 30, pale: 30 } };
+  var LIM = { sharpRatio: 4.2, sharpFd: 3.2, crunchFd: 9.5, crunchRatio: 1.9, turn: 4.5, fadeC: 0.66, neon: 70, fade: 8, dark: 18, minTiles: 5, minSharp: 12, minColour: 4, minDark: 9, minQuality: 11, floorFd: 1.6, floorRatio: 3.4, floorLook: 3.9, floorFix: 4.1, woodFix: 5.8, redThing: 25, redder: 1.7, minRed: 12, minFloor: 30, bigFloor: 100, leafLook: 2.6, leafFix: 2.4, leafBad: 3.2, blotch: 150, soft: 1.05, plantB: 38, plantUp: 1.42, minPlant: 60, surePlant: 100, plantBad: 1.55, plantWorst: 1.8, lawnB: 48, lawnUp: 1.25, minLawn: 20, greyOk: 4, minSoft: 20, smallX: 4.7, tinyFloor: 20, tinyX: 5, col: { added: 16, faded: 999, pink: 999, orange: 999, pale: 999 }, askDark: 18, askOut: 40, askIn: 25, askInX: 5, askFloor: 70, askFloorX: 5 };
   function hyp(a, b) { return Math.sqrt(a * a + b * b); }
   function groups(T, gx, gy, key, min, loose) { /* connected tiles with the same key */
     var seen = new Uint8Array(T.length), out = [];
@@ -90,7 +90,7 @@
     if (wd.length >= 9 && wd.length > W.length * 0.25) add("viewdark", { t: wd });
     if (!inside) { var lv = [], lr = [], gn = 0, tot = 0; T.forEach(function (t, i) { var C = hyp(t.a, t.b), h = hue(t.a, t.b); if (t.clip > 0.1) return; tot++; if (C > 12 && h > 85 && h < 150 && t.L > 12) gn++; if (t.fd > 6) lv.push(i); if (hasRaw && t.rL != null && t.rclip < 0.02 && t.rL < 96 && C > 12 && h > 85 && h < 150 && t.fd > 4) lr.push(crisp(t)); });
       var sh = tot ? lv.length / tot : 0, lx = md(lr, 0); /* leaves are busy by nature: with the raw there, only mark them when the edit made them crisper */
-      if (gn >= 60 && sh > 0.36 && (!lx || lx >= LIM.leafLook)) { add("leaves", { t: lv }, { x: lx, bad: lr.length >= 60 && lx >= LIM.leafBad }); out[out.length - 1].share = sh; } }
+      if (gn >= 60 && sh > 0.36 && (!lx || lx >= LIM.leafLook || (sh > 0.7 && lx >= LIM.leafFix))) { add("leaves", { t: lv }, { x: lx, bad: lr.length >= 60 && lx >= LIM.leafBad }); out[out.length - 1].share = sh; } }
     /* plants that were already green and got a lot stronger. A normal lift is about 1.35 times, so it has to be both strong and well above the camera shot */
     if (hasRaw && !inside) { var pi = [], pr = [], pb = [], gy0 = []; T.forEach(function (t, i) { if (t.rL == null || t.rclip > 0.03 || t.clip > 0.05 || t.L < 20 || t.L > 88) return; var C = hyp(t.a, t.b), R = hyp(t.ra, t.rb), h = hue(t.a, t.b); if (C < 6 && R < 12 && t.L > 40) gy0.push(t.b - t.rb); /* greys that match show the camera shot has no colour cast */ if (!(t.fd > 1.5)) return; if (C > 14 && h > 75 && h < 150 && R > 6) { pi.push(i); pr.push(C / R); pb.push(t.b); } });
       var pu = md(pr.slice(), 0), ph = pb.slice().sort(function (x, y) { return y - x; })[pb.length >> 2]; if (pi.length >= LIM.minPlant && pu >= LIM.plantUp && ph >= LIM.plantB) { var pg = pi.filter(function (i) { return T[i].b >= ph * 0.85; }); out.push({ kind: "plants", n: pi.length, box: box(T, pg), x: pu, sure: pi.length >= LIM.surePlant && gy0.length >= 15 && Math.abs(md(gy0, 0)) <= LIM.greyOk }); }
@@ -120,6 +120,10 @@
     out = out.filter(function (o) { return o.kind !== "added" || o.from !== o.now; });
     /* twilight: house lamps and the dusk light make the camera shot's colours useless to compare with, and deep shade is normal */
     if (m.dusk) out = out.filter(function (o) { return ["added", "pink", "orange", "faded", "pale", "toored", "blotch"].indexOf(o.kind) < 0 && (o.kind !== "dark" || o.n >= 25); });
+    /* 1 Jan 2027: a "have a look" note must be worth the editor's time. These limits come from 573 photos checked by eye, where most smaller notes were on photos that were fine */
+    out = out.filter(function (o) { if (o.fix) return true;
+      if (o.kind === "sharp") return o.floor ? o.floor >= LIM.askFloor && o.fr >= LIM.askFloorX : inside ? o.n >= LIM.askIn && o.x >= LIM.askInX : o.n >= LIM.askOut;
+      return o.kind !== "dark" || o.n >= LIM.askDark; });
     /* same fault in several places: keep the two biggest boxes, count it once */
     var seen = {}; out.sort(function (a, b) { return (b.fix - a.fix) || (b.cost - a.cost) || (b.n - a.n); });
     out = out.filter(function (o) { var s = seen[o.kind] = (seen[o.kind] || 0) + 1; if (s > 1) { o.cost = 0; o.again = true; } return s <= 2; }).slice(0, 6);

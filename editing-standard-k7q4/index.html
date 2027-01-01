@@ -115,7 +115,7 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
 .opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-top:8px;cursor:pointer;font-size:13px;color:var(--muted)}
 .opt b{display:block;color:var(--ink);font-size:14px}.opt input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--accent)}
 .schelp{margin:16px 0 0;font-size:13.5px;color:var(--muted)}.schelp b{color:var(--ink)}
-.scr ul.scr-eye{list-style:none;padding:0;display:grid;gap:4px}.scr-eye label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}.scr-eye input{width:18px;height:18px;flex:none;margin-top:2px;accent-color:var(--accent)}
+.scz{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:10px;margin:4px 0 14px 28px}.scz figure{margin:0}.scz img{width:100%;border-radius:10px;display:block}.scz figcaption{font-size:13px;margin-top:4px}@media(max-width:600px){.scz{margin-left:0}}.scr ul.scr-eye{list-style:none;padding:0;display:grid;gap:4px}.scr-eye label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}.scr-eye input{width:18px;height:18px;flex:none;margin-top:2px;accent-color:var(--accent)}
 .grid.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));margin-top:14px}
 .ba.three{grid-template-columns:repeat(3,1fr)}.ba figcaption.no{background:#B3261E}.ba figcaption.yes{background:#1E7E34}
 @media (max-width:760px){.scform{grid-template-columns:minmax(0,1fr)}.scform .scdrop{min-height:170px}nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:10px 16px}nav a{flex:none}}@media (max-width:520px){.ba.three{grid-template-columns:1fr}}
@@ -186,7 +186,7 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
     <input id="scDirIn" type="file" webkitdirectory multiple hidden>
     <input id="scInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
     <div id="scOut" aria-live="polite"></div>
-    <p class="schelp"><b>Fix every red number,</b> or tell us why it is wrong. Then check every amber number beside the camera shot. The score only counts red faults, so a high score on its own does not mean ready to upload. The checker cannot see sky cut lines, halos, grey or grainy oven glass, or small things such as one cushion, so check those by eye. For a twilight job, choose Twilight first. The outside dusk photos get their own rules and the rooms keep the day rules. It works best on a computer. A job of 30 photos takes a few minutes.</p>
+    <p class="schelp"><b>Fix every red number,</b> or tell us why it is wrong. Then check every amber number beside the camera shot. At the end, look at the close-ups and tick the five lines. The score shows once they are ticked, because the checker cannot judge leaf edges, window views or small colour changes well. For a twilight job, choose Twilight first. The outside dusk photos get their own rules and the rooms keep the day rules. It works best on a computer. A job of 30 photos takes a few minutes.</p>
   </div>
   </section>
 
@@ -393,7 +393,7 @@ nav a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
 <div id="lb"><img alt=""></div>
 
 <script src="data.js?v=20"></script>
-<script src="selfcheck.js?v=48" defer></script>
+<script src="selfcheck.js?v=49" defer></script>
 <script>
 (function(){
   var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})};
