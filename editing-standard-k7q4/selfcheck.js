@@ -4,9 +4,10 @@
    v17 (30 Dec 2026): lines every finished photo up with its camera raw, compares them area by area and numbers the problem areas.
    The area checks live in checker/ (engine = measuring, judge = limits and words, raw = reading the .ARW, lean = straight walls).
    Red numbers are clear faults and lower the score. Amber "look at this" boxes never lower it.
+   v39 (2 Jan 2027): twilight mode finds dusk photos without raws, and asks about skies that are not blue at the top, purple, or full of pink cloud (twilight guide). A job with clear faults in more than 1 in 10 photos is sent back whole (Jason's rule).
    Day photos by default. Twilight mode (v34, checker/photo-twilight.js) judges the outside dusk photos by their own rules. The whole-photo checks below (whites, blown areas, blacks, sky, sizes) are from v16. */
 (function () {
-  var VER = "v38 · 2 Jan 2027"; /* bump on every rule change */
+  var VER = "v39 · 2 Jan 2027"; /* bump on every rule change */
   /* v16 (30 Dec 2026): every house is judged by its own whites, blacks and clipping, not by average brightness or colour.
      Average brightness depends on what is in the room: a white empty house and a dark timber house can both be right.
      Tested on 10 real jobs (285 finals) plus copies made 0.35 stop darker, 0.35 and 0.6 stop brighter, and with lifted blacks.
@@ -43,7 +44,7 @@
 
   /* ---- area checks against the raw, done in background workers ---- */
   var BASE = (document.currentScript && document.currentScript.src || "").replace(/[^\/]*$/, "") || "", pool = [], wait = {}, nid = 0, hints = [];
-  function worker() { var free = pool.filter(function (p) { return !p.busy; })[0]; if (free) return free; var w = { w: new Worker(BASE + "checker/worker.js?v=25"), busy: false }; w.w.onmessage = function (e) { var f = wait[e.data.id]; delete wait[e.data.id]; w.busy = false; if (f) f(e.data); }; w.w.onerror = function () { w.busy = false; Object.keys(wait).forEach(function (k) { if (wait[k].owner === w) { var f = wait[k]; delete wait[k]; f({ error: "The area check could not start in this browser" }); } }); }; pool.push(w); return w; }
+  function worker() { var free = pool.filter(function (p) { return !p.busy; })[0]; if (free) return free; var w = { w: new Worker(BASE + "checker/worker.js?v=26"), busy: false }; w.w.onmessage = function (e) { var f = wait[e.data.id]; delete wait[e.data.id]; w.busy = false; if (f) f(e.data); }; w.w.onerror = function () { w.busy = false; Object.keys(wait).forEach(function (k) { if (wait[k].owner === w) { var f = wait[k]; delete wait[k]; f({ error: "The area check could not start in this browser" }); } }); }; pool.push(w); return w; }
   function areas(im, W, H, kind, rawFiles, more) {
     return new Promise(function (ok) {
       var c = document.createElement("canvas"); c.width = W; c.height = H; var x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0); var px = x.getImageData(0, 0, W, H).data.buffer; c.width = c.height = 1;
@@ -137,8 +138,9 @@
     { t: "Colours look real next to something white. Small things count: cupboards, cushions, curtains, plants." },
     { t: "Nothing warped, smeared or doubled. No blank strip on any edge. Reflections in TVs and glass are soft." }];
   var EYE_TWI = [{ t: "Windows and lamps have a soft warm glow. Walls, paths and grass do not turn yellow." },
-    { t: "The sky is one of our twilight skies, not too dark, and it is the same sky in every photo of the house." },
-    { t: "The light on the house suits the sky: no hard sun shadows on the ground." }];
+    { t: "The sky is one of our approved twilight skies, the same sky in every photo of the house, and not the sky from the last twilight job." },
+    { t: "No halo or light line around the roof or trees, and no noise in the dark areas." },
+    { t: "The light on the house suits the sky: no hard sun shadows on the ground. Pool and garden lights are on." }];
   function flags(r) {
     var f = [];
     if (r.kind === "PLAN") return f; /* floor plans / graphics: not checked */
@@ -223,7 +225,7 @@
     }).then(function () { report(res.filter(Boolean), bad, sid); }).catch(function (e) { out.innerHTML = '<p class="vd"><b>The checker stopped.</b> Reload the page and try again with fewer photos. (' + esc(e && e.message || e) + ')</p>'; });
   }
 
-  var SHORT = { sharp: "Too sharp and gritty", leaves: "Leaves too sharp", added: "Extra colour", pink: "Pink tint", toored: "Door or timber too red", orange: "Red or orange tint", faded: "Washed out colour", pale: "Pale dark things", neon: "Green too strong", dark: "Too dark", viewblown: "Window blown out", vieworange: "Orange window view", viewdark: "Dark window view", lean: "Walls not straight", strip: "Thin strip on an edge", allsharp: "Whole photo too sharp", tint: "Whites have a tint", sky: "Sky too strong", clip: "Blown out", samesky: "Sky not switched", skypale: "Washed out sky", skydark: "Sky too dark", noglow: "Lights gone white", toowarm: "Too orange", daylight: "Taken in daylight", early: "Taken a little early", plants: "Grass and plants too yellow", lawn: "Lawn a little too yellow", ghost: "Leaves cut off or ghosted", smudge: "Blue smudge on a wall", rainbow: "Rainbow colours through a window", stripes: "Coloured stripes through a window", grey: "Whites look grey", crunch: "Over-sharpened" };
+  var SHORT = { sharp: "Too sharp and gritty", leaves: "Leaves too sharp", added: "Extra colour", pink: "Pink tint", toored: "Door or timber too red", orange: "Red or orange tint", faded: "Washed out colour", pale: "Pale dark things", neon: "Green too strong", dark: "Too dark", viewblown: "Window blown out", vieworange: "Orange window view", viewdark: "Dark window view", lean: "Walls not straight", strip: "Thin strip on an edge", allsharp: "Whole photo too sharp", tint: "Whites have a tint", sky: "Sky too strong", clip: "Blown out", samesky: "Sky not switched", skypale: "Washed out sky", skyblue: "Sky not blue at the top", skylilac: "Purple sky", skypink: "Big pink clouds", skydark: "Sky too dark", noglow: "Lights gone white", toowarm: "Too orange", daylight: "Taken in daylight", early: "Taken a little early", plants: "Grass and plants too yellow", lawn: "Lawn a little too yellow", ghost: "Leaves cut off or ghosted", smudge: "Blue smudge on a wall", rainbow: "Rainbow colours through a window", stripes: "Coloured stripes through a window", grey: "Whites look grey", crunch: "Over-sharpened" };
   function report(rs, bad, sid) {
     var med = function (a) { a = a.slice().sort(function (x, y) { return x - y; }); return a.length ? a[a.length >> 1] : null; };
     rs.forEach(function (r) { r.f = flags(r); r.marks = r.cmp && r.cmp.judge ? r.cmp.judge.marks : []; r.lined = !!(r.cmp && r.cmp.raw);
@@ -266,7 +268,7 @@
     var rep = Object.keys(by).sort(function (x, y) { return by[y].length - by[x].length; });
     var byLook = {}; ph.forEach(function (r) { var s = {}; r.look.forEach(function (m) { s[m.kind] = 1; }); Object.keys(s).forEach(function (k) { (byLook[k] = byLook[k] || []).push(r.name.replace(/\.[^.]+$/, "")); }); });
     var ask = Object.keys(byLook).filter(function (k) { return byLook[k].length >= 3; }).sort(function (x, y) { return byLook[y].length - byLook[x].length; });
-    var verdict = setFails.length ? "Redo the set before you upload" : toFix.length ? "Fix " + toFix.length + " photo" + (toFix.length > 1 ? "s" : "") + ", then run the checker again" : full ? (toLook.length ? "No clear faults, but not ready yet. Check the amber numbers in " + toLook.length + " photo" + (toLook.length > 1 ? "s" : "") + " first" : "No clear faults found. Now look at the close-ups and tick each line") : !lined.length ? "Not scored. Add the raws and run it again" : "Nothing found so far, but the check is not finished";
+    var verdict = setFails.length ? "Redo the set before you upload" : toFix.length * 10 > ph.length ? "Send the whole job back: " + toFix.length + " of " + ph.length + " photos have clear faults, more than 1 in 10" : toFix.length ? "Fix " + toFix.length + " photo" + (toFix.length > 1 ? "s" : "") + ", then run the checker again" : full ? (toLook.length ? "No clear faults, but not ready yet. Check the amber numbers in " + toLook.length + " photo" + (toLook.length > 1 ? "s" : "") + " first" : "No clear faults found. Now look at the close-ups and tick each line") : !lined.length ? "Not scored. Add the raws and run it again" : "Nothing found so far, but the check is not finished";
     var cls = setFails.length || (full && score < 7) ? "s-lo" : toFix.length || !full || toLook.length ? "s-mid" : "s-hi", job = (jobEl.value || "").trim() || "Untitled job", when = new Date().toLocaleString("en-AU", { dateStyle: "medium", timeStyle: "short" });
     var hold = full && !toFix.length && !setFails.length; /* nothing red: the score shows once a person has looked */
     var base = function (r) { return r.name.replace(/\.[^.]+$/, ""); };
