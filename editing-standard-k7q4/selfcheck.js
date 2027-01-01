@@ -6,13 +6,13 @@
    Red numbers are clear faults and lower the score. Amber "look at this" boxes never lower it.
    Day photos by default. Twilight mode (v34, checker/photo-twilight.js) judges the outside dusk photos by their own rules. The whole-photo checks below (whites, blown areas, blacks, sky, sizes) are from v16. */
 (function () {
-  var VER = "v35 · 1 Jan 2027"; /* bump on every rule change */
+  var VER = "v36 · 1 Jan 2027"; /* bump on every rule change */
   /* v16 (30 Dec 2026): every house is judged by its own whites, blacks and clipping, not by average brightness or colour.
      Average brightness depends on what is in the room: a white empty house and a dark timber house can both be right.
      Tested on 10 real jobs (285 finals) plus copies made 0.35 stop darker, 0.35 and 0.6 stop brighter, and with lifted blacks.
      Set medians: whites real 213-233, darker copies 188-209, a first edit Baker sent back as grey 207. Clipping real up to 0.6%, brighter copies 1.1%+.
      Darkest quarter of the set: blacks real 5-34, washed copies 48+. */
-  var B = { whiteLo: 212, whiteMin: 195, setClip: 1, clipFix: 5, clip: 1.5, blackSet: 42, crunch: 6000, darkRoom: 95,
+  var B = { whiteLo: 212, whiteMin: 195, setClip: 1, clipFix: 5, clip: 1.5, blackSet: 42, washed: 57, washN: 4, crunch: 6000, darkRoom: 95,
     skySat: 0.45, skyLum: 170, skyPale: 0.05, extDark: 100, glow: 7, extHot: 240, extCast: 10, flatP5: 75, flatRng: 150,
     setCastLo: -2, setCastHi: 11, setSd: 9, orangeSet: 30 };
   var $ = function (id) { return document.getElementById(id); };
@@ -102,6 +102,8 @@
       var cw = 1500, chh = Math.max(1, Math.round(1500 * H / W)), cc = document.createElement("canvas"); cc.width = cw; cc.height = chh;
       var ccx = cc.getContext("2d", { willReadFrequently: true }); ccx.imageSmoothingQuality = "high"; ccx.drawImage(im, 0, 0, cw, chh);
       var cd = ccx.getImageData(0, 0, cw, chh).data, gy = new Float32Array(cw * chh); for (var ci = 0; ci < cw * chh; ci++) gy[ci] = 0.299 * cd[ci * 4] + 0.587 * cd[ci * 4 + 1] + 0.114 * cd[ci * 4 + 2];
+      /* v36: how dark the darkest parts are, leaving the sky out. Lifted shadows make an outside photo look washed out */
+      var dh = new Uint32Array(256), dn = 0; for (var di = 0; di < cw * chh; di++) { if (cd[di * 4 + 2] > cd[di * 4] + 10 && gy[di] > 130) continue; dh[gy[di] | 0]++; dn++; } var deep = 0; for (var dk = 0, ds = 0; dk < 256; dk++) { ds += dh[dk]; if (ds >= dn * 0.05) { deep = dk; break; } }
       var ls = 0, ls2 = 0, ln = 0; for (var cy = 1; cy < chh - 1; cy++) for (var cx = 1; cx < cw - 1; cx++) { var q0 = cy * cw + cx, lv = gy[q0 - 1] + gy[q0 + 1] + gy[q0 - cw] + gy[q0 + cw] - 4 * gy[q0]; ls += lv; ls2 += lv * lv; ln++; }
       var crunch = ls2 / ln - Math.pow(ls / ln, 2);
       var lw = 240, lh = Math.max(1, Math.round(240 * H / W)), lc = document.createElement("canvas"); lc.width = lw; lc.height = lh; var lcx = lc.getContext("2d", { willReadFrequently: true }); lcx.drawImage(im, 0, 0, lw, lh);
@@ -120,7 +122,7 @@
         var share = function (line) { var c = 0; for (var k = 0; k < 100; k++) { var lo = 255, hi = 0, m = 0; for (var u = 14; u < 28; u++) { var v = at(u, k); m += v / 14; lo = Math.min(lo, v); hi = Math.max(hi, v); } if (Math.abs(at(line, k) - m) > Math.max(14, 1.5 * (hi - lo))) c++; } return c / 100; };
         if (share(0) < 0.93) return false; for (var z = 1; z <= 8; z++) if (share(z) < 0.5) return true; return false; });
       var fin = function (cmp) { base.cmp = cmp; URL.revokeObjectURL(o.url); return Object.assign(base, { strips: strips, name: file.name, size: file.size, W: W, H: H, kind: isPlan ? "PLAN" : cmp && cmp.judge && cmp.judge.twilight ? "EXT" : isExt ? "EXT" : "INT", dusk: !!(cmp && cmp.judge && cmp.judge.twilight), L: sumL / n, wallW: (wall[0] + wall[1] + wall[2]) / 3,
-               cast: wall[0] - wall[2], p5: p5, rng: p95 - p5, p95: p95, greenF: greenF, greenSat: green ? greenS / green : 0, clip: clip / n * 100, skySat: topBlue ? skyS / topBlue : 0, skyLum: topBlue ? skyL / topBlue : 0, blueFrac: blueFrac, skyRough: topBlue ? rough / topBlue : 0, size: file.size, hash: hash, thumb: thumb, white: white, black: black }); };
+               cast: wall[0] - wall[2], p5: p5, rng: p95 - p5, p95: p95, greenF: greenF, greenSat: green ? greenS / green : 0, clip: clip / n * 100, skySat: topBlue ? skyS / topBlue : 0, skyLum: topBlue ? skyL / topBlue : 0, blueFrac: blueFrac, skyRough: topBlue ? rough / topBlue : 0, size: file.size, hash: hash, thumb: thumb, white: white, black: black, deep: deep }); };
       var kind = isPlan ? "PLAN" : isExt ? "EXT" : "INT"; if (kind === "PLAN") return fin(null);
       return areas(im, W, H, kind, rawFiles, more).then(function (r) { if (!r.error) drawMarks(im, r); return fin(r); });
     });
@@ -246,6 +248,9 @@
       if (ac > B.setCastHi) setIssues.push("Set looks warm or cream (warmth +" + ac.toFixed(1) + "). Only fix it if the real walls are whiter.");
       if (sd > B.setSd) setIssues.push("Photos don't match each other (wall brightness varies by " + sd.toFixed(0) + ").");
     }
+    /* whole job, not one photo: a sunny driveway with nothing dark in it is fine on its own. Typical good jobs 20 to 50, limit from 18 jobs and 9 homes by another company, 1 Jan 2027 */
+    var outs = ph.filter(function (r) { return r.kind === "EXT" && !r.dusk; }), deepMed = outs.length >= B.washN && !twi ? med(outs.map(function (r) { return r.deep; })) : 0;
+    if (deepMed >= B.washed) setIssues.push("Outside photos look washed out: the shadows are grey, not dark (" + Math.round(deepMed) + ", aim for about 40). Don't lift the shadows so much, and keep the colour in the leaves. Palest: " + outs.slice().sort(function (x, y) { return y.deep - x.deep; }).slice(0, 4).map(function (r) { return r.name.replace(/\.[^.]+$/, ""); }).join(", ") + ".");
     var sizes = {}, widths = {}, ars = ph.map(function (r) { sizes[r.W + "x" + r.H] = 1; widths[Math.max(r.W, r.H)] = 1; return Math.min(r.W, r.H) / Math.max(r.W, r.H); });
     if (Object.keys(widths).length > 1 || (ars.length && Math.max.apply(null, ars) - Math.min.apply(null, ars) > 0.0015)) setIssues.push("Photos are different sizes or crops: " + Object.keys(sizes).join(", ") + ". Export every photo full size at the same 3:2 crop.");
     for (var a = 0; a < ph.length; a++) for (var b = a + 1; b < ph.length; b++) if (ph[a].size === ph[b].size && ph[a].hash.join("") === ph[b].hash.join("")) setIssues.push("Same photo twice: " + ph[a].name + " and " + ph[b].name + ".");
@@ -255,7 +260,7 @@
     if (twi && !twN) setIssues.push("No twilight photos found in this set, so the day rules were used. Twilight rules need a photo with some sky in it.");
     if (notLined.length) setIssues.push("Could not line up with the raw, so these have no score. Zoom in to 100% and check the floors and colour by eye: " + notLined.map(function (r) { return r.name.replace(/\.[^.]+$/, "") + (r.cmp && r.cmp.note ? " (" + r.cmp.note + ")" : ""); }).join(", ") + ".");
     var full = !noRaw.length && !!ph.length && !(bad && bad.length) && notLined.length <= Math.max(1, ph.length * 0.25), score = Math.max(4, avg(lined, function (r) { return r.score; }) - setFails.length); if (toFix.length || setFails.length) score = Math.min(8.9, score); var cooked = ph.filter(function (r) { return r.marks.some(function (m) { return m.kind === "plants" && m.fix; }); }).length; if (cooked) score = Math.min(cooked > 2 ? 7.5 : 8, score); /* cooked plants pull the whole job down (Jason, 1 Jan 2027) */ score = Math.round(score * 10) / 10;
-    try { window.__scRes = ph.map(function (r) { return { n: r.name, k: r.kind, s: r.score, wh: r.white, bk: r.black, fl: r.f.map(function (x) { return (x.m ? "!" : "") + x.k; }).join(","), mk: r.marks.map(function (m) { return (m.fix ? "!" : "") + m.kind + ":" + m.n; }).join(","), q: r.cmp ? +(r.cmp.q || 0).toFixed(0) : null, err: r.cmp && r.cmp.error, sl: +r.skyLum.toFixed(0), ss: +r.skySat.toFixed(2), bf: +r.blueFrac.toFixed(2), cl: +r.clip.toFixed(2) }; }); window.__scScore = full ? score : null; } catch (e) { }
+    try { window.__scRes = ph.map(function (r) { return { n: r.name, k: r.kind, s: r.score, wh: r.white, bk: r.black, dp: r.deep, fl: r.f.map(function (x) { return (x.m ? "!" : "") + x.k; }).join(","), mk: r.marks.map(function (m) { return (m.fix ? "!" : "") + m.kind + ":" + m.n; }).join(","), q: r.cmp ? +(r.cmp.q || 0).toFixed(0) : null, err: r.cmp && r.cmp.error, sl: +r.skyLum.toFixed(0), ss: +r.skySat.toFixed(2), bf: +r.blueFrac.toFixed(2), cl: +r.clip.toFixed(2) }; }); window.__scScore = full ? score : null; } catch (e) { }
     /* the same fault in many photos: say it once, at the top */
     var by = {}; ph.forEach(function (r) { var s = {}; r.fix.forEach(function (m) { s[m.kind] = 1; }); r.maj.forEach(function (m) { s[m.k] = 1; }); Object.keys(s).forEach(function (k) { (by[k] = by[k] || []).push(r.name.replace(/\.[^.]+$/, "")); }); });
     var rep = Object.keys(by).sort(function (x, y) { return by[y].length - by[x].length; });
