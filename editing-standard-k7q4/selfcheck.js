@@ -6,7 +6,7 @@
    Red numbers are clear faults and lower the score. Amber "look at this" boxes never lower it.
    Day photos by default. Twilight mode (v34, checker/photo-twilight.js) judges the outside dusk photos by their own rules. The whole-photo checks below (whites, blown areas, blacks, sky, sizes) are from v16. */
 (function () {
-  var VER = "v36 · 1 Jan 2027"; /* bump on every rule change */
+  var VER = "v37 · 1 Jan 2027"; /* bump on every rule change */
   /* v16 (30 Dec 2026): every house is judged by its own whites, blacks and clipping, not by average brightness or colour.
      Average brightness depends on what is in the room: a white empty house and a dark timber house can both be right.
      Tested on 10 real jobs (285 finals) plus copies made 0.35 stop darker, 0.35 and 0.6 stop brighter, and with lifted blacks.
@@ -43,13 +43,15 @@
 
   /* ---- area checks against the raw, done in background workers ---- */
   var BASE = (document.currentScript && document.currentScript.src || "").replace(/[^\/]*$/, "") || "", pool = [], wait = {}, nid = 0, hints = [];
-  function worker() { var free = pool.filter(function (p) { return !p.busy; })[0]; if (free) return free; var w = { w: new Worker(BASE + "checker/worker.js?v=22"), busy: false }; w.w.onmessage = function (e) { var f = wait[e.data.id]; delete wait[e.data.id]; w.busy = false; if (f) f(e.data); }; w.w.onerror = function () { w.busy = false; Object.keys(wait).forEach(function (k) { if (wait[k].owner === w) { var f = wait[k]; delete wait[k]; f({ error: "The area check could not start in this browser" }); } }); }; pool.push(w); return w; }
+  function worker() { var free = pool.filter(function (p) { return !p.busy; })[0]; if (free) return free; var w = { w: new Worker(BASE + "checker/worker.js?v=23"), busy: false }; w.w.onmessage = function (e) { var f = wait[e.data.id]; delete wait[e.data.id]; w.busy = false; if (f) f(e.data); }; w.w.onerror = function () { w.busy = false; Object.keys(wait).forEach(function (k) { if (wait[k].owner === w) { var f = wait[k]; delete wait[k]; f({ error: "The area check could not start in this browser" }); } }); }; pool.push(w); return w; }
   function areas(im, W, H, kind, rawFiles, more) {
     return new Promise(function (ok) {
       var c = document.createElement("canvas"); c.width = W; c.height = H; var x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0); var px = x.getImageData(0, 0, W, H).data.buffer; c.width = c.height = 1;
       var w = worker(), id = ++nid; w.busy = true; wait[id] = ok; wait[id].owner = w; w.w.postMessage({ id: id, px: px, W: W, H: H, kind: kind, raws: rawFiles || [], more: more || [], hint: lens(), twilight: twi }, [px]);
     }).then(function (r) { if (r.hint) hints.push({ q: r.q, k: kind, M: r.hint }); return r; }).catch(function (e) { return { error: String(e && e.message || e) }; });
   }
+  /* close-ups at close to full size, for the look by eye */
+  function zoomPics(im, zs) { return (zs || []).map(function (z) { var W = im.naturalWidth, H = im.naturalHeight, c = document.createElement("canvas"), w = Math.min(760, Math.round(z.w * W)); c.width = w; c.height = Math.round(w * (z.h * H) / (z.w * W)); var x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(im, z.x * W, z.y * H, z.w * W, z.h * H, 0, 0, c.width, c.height); return { k: z.k, src: c.toDataURL("image/jpeg", 0.86) }; }); }
   /* the finished photo with its numbered boxes, and the camera shot under or beside it */
   function drawMarks(im, r) {
     var w = 1100, h = Math.round(w * r.h / r.w), c = document.createElement("canvas"); if (r.h > r.w) { h = 1000; w = Math.round(h * r.w / r.h); } var K = Math.max(1, Math.min(1.6, im.naturalWidth / w)); /* big enough to open full screen */ c.width = Math.round(w * K); c.height = Math.round(h * K); var x = c.getContext("2d"); x.scale(K, K); x.imageSmoothingQuality = "high"; x.drawImage(im, 0, 0, w, h);
@@ -124,21 +126,19 @@
       var fin = function (cmp) { base.cmp = cmp; URL.revokeObjectURL(o.url); return Object.assign(base, { strips: strips, name: file.name, size: file.size, W: W, H: H, kind: isPlan ? "PLAN" : cmp && cmp.judge && cmp.judge.twilight ? "EXT" : isExt ? "EXT" : "INT", dusk: !!(cmp && cmp.judge && cmp.judge.twilight), L: sumL / n, wallW: (wall[0] + wall[1] + wall[2]) / 3,
                cast: wall[0] - wall[2], p5: p5, rng: p95 - p5, p95: p95, greenF: greenF, greenSat: green ? greenS / green : 0, clip: clip / n * 100, skySat: topBlue ? skyS / topBlue : 0, skyLum: topBlue ? skyL / topBlue : 0, blueFrac: blueFrac, skyRough: topBlue ? rough / topBlue : 0, size: file.size, hash: hash, thumb: thumb, white: white, black: black, deep: deep }); };
       var kind = isPlan ? "PLAN" : isExt ? "EXT" : "INT"; if (kind === "PLAN") return fin(null);
-      return areas(im, W, H, kind, rawFiles, more).then(function (r) { if (!r.error) drawMarks(im, r); return fin(r); });
+      return areas(im, W, H, kind, rawFiles, more).then(function (r) { if (!r.error) { drawMarks(im, r); r.zoom = zoomPics(im, r.judge.zooms); } return fin(r); });
     });
   }
 
-  var EYE = ["Colours look real next to something white in the room. Small things count too: cushions, chairs, plants, curtains.",
-    "Zoom in on every tree, roof and pole against the sky: no white outlines, no missing branches.",
-    "Window views look natural: not orange, not dark, not grey, and nothing doubled.",
-    "No blue, pink or green lines on window frames, screens, roofs or gutters.",
-    "TVs and glass doors: reflections are soft, not harsh.",
-    "No blank strips along any edge of the photo.",
-    "Nothing warped, melted or smeared.",
-    "People, clutter, stickers, reflections or marks on glass: leave them. Send Baker the photo numbers and we remove them."];
-  var EYE_TWI = ["Windows and lamps have a soft warm glow. Walls, paths and grass do not turn yellow.",
-    "The sky is one of our twilight skies, not too dark, and it is the same sky in every photo of the house.",
-    "The light on the house suits the sky: no hard sun shadows on the ground."];
+  /* the checker can't measure these well, so a person looks, with close-ups, and the score waits for the ticks (v37) */
+  var EYE = [{ z: "leaf", t: "Leaves, roofs and poles against the sky: no white outlines, no missing leaves, no grey ghosts." },
+    { z: "view", t: "Windows: the view looks natural. Not orange or grey, and no rainbow colours on roofs or frames." },
+    { t: "Floors and walls: carpet, timber and tiles look real, not gritty. No smudges or patches of colour on walls." },
+    { t: "Colours look real next to something white. Small things count: cupboards, cushions, curtains, plants." },
+    { t: "Nothing warped, smeared or doubled. No blank strip on any edge. Reflections in TVs and glass are soft." }];
+  var EYE_TWI = [{ t: "Windows and lamps have a soft warm glow. Walls, paths and grass do not turn yellow." },
+    { t: "The sky is one of our twilight skies, not too dark, and it is the same sky in every photo of the house." },
+    { t: "The light on the house suits the sky: no hard sun shadows on the ground." }];
   function flags(r) {
     var f = [];
     if (r.kind === "PLAN") return f; /* floor plans / graphics: not checked */
@@ -223,7 +223,7 @@
     }).then(function () { report(res.filter(Boolean), bad, sid); }).catch(function (e) { out.innerHTML = '<p class="vd"><b>The checker stopped.</b> Reload the page and try again with fewer photos. (' + esc(e && e.message || e) + ')</p>'; });
   }
 
-  var SHORT = { sharp: "Too sharp and gritty", leaves: "Leaves too sharp", added: "Extra colour", pink: "Pink tint", toored: "Door or timber too red", orange: "Red or orange tint", faded: "Washed out colour", pale: "Pale dark things", neon: "Green too strong", dark: "Too dark", viewblown: "Window blown out", vieworange: "Orange window view", viewdark: "Dark window view", lean: "Walls not straight", strip: "Thin strip on an edge", allsharp: "Whole photo too sharp", tint: "Whites have a tint", sky: "Sky too strong", clip: "Blown out", samesky: "Sky not switched", skypale: "Washed out sky", skydark: "Sky too dark", noglow: "Lights gone white", toowarm: "Too orange", daylight: "Taken in daylight", early: "Taken a little early", plants: "Grass and plants too yellow", lawn: "Lawn a little too yellow", ghost: "Leaves cut off or ghosted", grey: "Whites look grey", crunch: "Over-sharpened" };
+  var SHORT = { sharp: "Too sharp and gritty", leaves: "Leaves too sharp", added: "Extra colour", pink: "Pink tint", toored: "Door or timber too red", orange: "Red or orange tint", faded: "Washed out colour", pale: "Pale dark things", neon: "Green too strong", dark: "Too dark", viewblown: "Window blown out", vieworange: "Orange window view", viewdark: "Dark window view", lean: "Walls not straight", strip: "Thin strip on an edge", allsharp: "Whole photo too sharp", tint: "Whites have a tint", sky: "Sky too strong", clip: "Blown out", samesky: "Sky not switched", skypale: "Washed out sky", skydark: "Sky too dark", noglow: "Lights gone white", toowarm: "Too orange", daylight: "Taken in daylight", early: "Taken a little early", plants: "Grass and plants too yellow", lawn: "Lawn a little too yellow", ghost: "Leaves cut off or ghosted", smudge: "Blue smudge on a wall", rainbow: "Rainbow colours through a window", grey: "Whites look grey", crunch: "Over-sharpened" };
   function report(rs, bad, sid) {
     var med = function (a) { a = a.slice().sort(function (x, y) { return x - y; }); return a.length ? a[a.length >> 1] : null; };
     rs.forEach(function (r) { r.f = flags(r); r.marks = r.cmp && r.cmp.judge ? r.cmp.judge.marks : []; r.lined = !!(r.cmp && r.cmp.raw);
@@ -255,7 +255,7 @@
     if (Object.keys(widths).length > 1 || (ars.length && Math.max.apply(null, ars) - Math.min.apply(null, ars) > 0.0015)) setIssues.push("Photos are different sizes or crops: " + Object.keys(sizes).join(", ") + ". Export every photo full size at the same 3:2 crop.");
     for (var a = 0; a < ph.length; a++) for (var b = a + 1; b < ph.length; b++) if (ph[a].size === ph[b].size && ph[a].hash.join("") === ph[b].hash.join("")) setIssues.push("Same photo twice: " + ph[a].name + " and " + ph[b].name + ".");
     if (bad && bad.length) setIssues.push("Could not open: " + bad.join(", ") + ".");
-    var dusky = ph.filter(function (r) { return r.cmp && r.cmp.judge && r.cmp.judge.looksTwilight; }), twN = ph.filter(function (r) { return r.dusk; }).length, eyes = twi ? EYE_TWI.concat(EYE) : EYE;
+    var dusky = ph.filter(function (r) { return r.cmp && r.cmp.judge && r.cmp.judge.looksTwilight; }), twN = ph.filter(function (r) { return r.dusk; }).length, eyes = twi && twN ? EYE_TWI.concat(EYE) : EYE;
     if (dusky.length) setIssues.push((dusky.length > 1 ? dusky.length + " photos look like twilight: " : "One photo looks like twilight: ") + dusky.map(function (r) { return r.name.replace(/\.[^.]+$/, ""); }).join(", ") + ". Choose Twilight at the top and run the checker again, because day rules do not suit them.");
     if (twi && !twN) setIssues.push("No twilight photos found in this set, so the day rules were used. Twilight rules need a photo with some sky in it.");
     if (notLined.length) setIssues.push("Could not line up with the raw, so these have no score. Zoom in to 100% and check the floors and colour by eye: " + notLined.map(function (r) { return r.name.replace(/\.[^.]+$/, "") + (r.cmp && r.cmp.note ? " (" + r.cmp.note + ")" : ""); }).join(", ") + ".");
@@ -266,15 +266,15 @@
     var rep = Object.keys(by).sort(function (x, y) { return by[y].length - by[x].length; });
     var byLook = {}; ph.forEach(function (r) { var s = {}; r.look.forEach(function (m) { s[m.kind] = 1; }); Object.keys(s).forEach(function (k) { (byLook[k] = byLook[k] || []).push(r.name.replace(/\.[^.]+$/, "")); }); });
     var ask = Object.keys(byLook).filter(function (k) { return byLook[k].length >= 3; }).sort(function (x, y) { return byLook[y].length - byLook[x].length; });
-    var verdict = setFails.length ? "Redo the set before you upload" : toFix.length ? "Fix " + toFix.length + " photo" + (toFix.length > 1 ? "s" : "") + ", then run the checker again" : full ? (toLook.length ? "No clear faults, but not ready yet. Check the amber numbers in " + toLook.length + " photo" + (toLook.length > 1 ? "s" : "") + " first" : "No faults found. Do the checks by eye below, then upload") : !lined.length ? "Not scored. Add the raws and run it again" : "Nothing found so far, but the check is not finished";
+    var verdict = setFails.length ? "Redo the set before you upload" : toFix.length ? "Fix " + toFix.length + " photo" + (toFix.length > 1 ? "s" : "") + ", then run the checker again" : full ? (toLook.length ? "No clear faults, but not ready yet. Check the amber numbers in " + toLook.length + " photo" + (toLook.length > 1 ? "s" : "") + " first" : "No clear faults found. Now look at the close-ups and tick each line") : !lined.length ? "Not scored. Add the raws and run it again" : "Nothing found so far, but the check is not finished";
     var cls = setFails.length || (full && score < 7) ? "s-lo" : toFix.length || !full || toLook.length ? "s-mid" : "s-hi", job = (jobEl.value || "").trim() || "Untitled job", when = new Date().toLocaleString("en-AU", { dateStyle: "medium", timeStyle: "short" });
+    var hold = full && !toFix.length && !setFails.length; /* nothing red: the score shows once a person has looked */
     var base = function (r) { return r.name.replace(/\.[^.]+$/, ""); };
     var mark = function (r) { return r.look.length && !r.bad && r.score != null ? "Check by eye" : r.score != null ? r.score + "/10" : r.hasRaw ? "Check by eye" : "No raw"; };
     var row = function (r) {
       var li = r.marks.map(function (m) { return '<li class="' + (m.fix ? "fix" : "look") + '"><i>' + m.no + "</i><span>" + (m.fix ? "" : "Look: ") + esc(m.t) + "</span></li>"; }).join("") + r.f.filter(function (x) { return x.m; }).map(function (x) { return '<li class="fix"><i>!</i><span>' + esc(x.t) + "</span></li>"; }).join("");
       return '<article class="scp"><header><b>' + esc(base(r)) + '</b><span class="score ' + (r.score == null || (r.look.length && !r.bad) ? "s-mid" : r.score >= 9 ? "s-hi" : r.score >= 7.5 ? "s-mid" : "s-lo") + '">' + mark(r) + '</span></header><div class="scpics' + (r.cmp && r.cmp.raw ? "" : " solo") + '"><figure><img src="' + (r.cmp && r.cmp.pic || r.thumb) + '" alt="' + esc(base(r)) + ', your edit with numbered areas"><figcaption>Your edit</figcaption></figure>' + (r.cmp && r.cmp.raw ? '<figure><img src="' + r.cmp.raw + '" alt="' + esc(base(r)) + ', camera shot"><figcaption>' + "Camera shot, brightened" + '</figcaption></figure>' : "") + '</div>' + (li ? '<ol class="scmarks">' + li + "</ol>" : '<p class="ok">Nothing to change.</p>') + "</article>"; };
-    var html = '<div class="scr" id="scReport"><div class="scr-head"><div><div class="job">' + esc(job) + '</div><div class="meta">Web checker ' + VER + ' · ' + esc(when) + ' · ' + ph.length + ' photos' + (twi ? ", twilight mode, " + twN + " twilight photos" : "") + '</div>' + (sid ? '<div class="meta" id="scSent" role="status">Sending the result to Baker.</div>' : "") + '</div><span class="score big ' + cls + '">' + (full ? score + "/10" : lined.length ? "Not finished" : "Not scored") + '</span></div><p class="vd"><b>' + verdict + '.</b></p>' + (full ? '<p class="meta">The score only counts clear faults (red). Amber numbers do not lower it, so a high score can still hide a photo that needs work.</p>' : "") +
-      (lined.length ? '<p class="scwarn"><b>Check these by eye.</b> The checker cannot see them yet: sky cut lines and halos, grey or grainy oven glass, and small things such as one cushion.</p>' : "") +
+    var html = '<div class="scr" id="scReport"><div class="scr-head"><div><div class="job">' + esc(job) + '</div><div class="meta">Web checker ' + VER + ' · ' + esc(when) + ' · ' + ph.length + ' photos' + (twi ? ", twilight mode, " + twN + " twilight photos" : "") + '</div>' + (sid ? '<div class="meta" id="scSent" role="status">Sending the result to Baker.</div>' : "") + '</div><span class="score big ' + (hold ? "s-mid" : cls) + '" id="scBig">' + (hold ? "Look first" : full ? score + "/10" : lined.length ? "Not finished" : "Not scored") + '</span></div><p class="vd"><b>' + verdict + '.</b></p>' + (full ? '<p class="meta">The score only counts clear faults (red). Amber numbers do not lower it. The checker cannot see everything, so <a href="#scLook">look at the close-ups</a> too.</p>' : "") +
       (noRaw.length ? '<p class="scwarn"><b>' + (lined.length ? noRaw.length + " photos have no raw." : "No raws added.") + '</b> Without the raw there is no score, because the checker cannot see a gritty carpet, a wrong colour or a dark corner. Drop the raw folder in together with the photos and run it again.</p>' : "") +
       '<div class="scr-stats"><div><b>' + toFix.length + '</b><span>Photos to fix</span></div><div><b>' + toLook.length + '</b><span>Photos to look at</span></div><div><b>' + (ph.length - toFix.length - toLook.length) + '</b><span>Nothing found</span></div><div><b>' + lined.length + " of " + ph.length + '</b><span>Compared with the raw</span></div></div>';
     if (setFails.length) html += '<h4>Fix on the whole set</h4><ul>' + setFails.map(function (s) { return "<li><b>" + esc(s) + "</b></li>"; }).join("") + "</ul>";
@@ -284,12 +284,16 @@
     if (toFix.length) html += '<h4>Photos to fix</h4><p class="meta">Red numbers are clear faults. Amber numbers are areas to look at.</p>' + toFix.slice().sort(function (x, y) { return (x.score || 0) - (y.score || 0); }).map(row).join("");
     if (toLook.length) html += '<h4>Photos to look at</h4><p class="meta">Compare each number with the camera shot. The camera colour can be wrong in bracketed shots or under yellow lights, so check it next to something white. If your colour is right, leave it.</p>' + toLook.map(row).join("");
     var clean = ph.filter(function (r) { return !r.bad && !r.look.length; }); if (clean.length) html += '<h4>Nothing found</h4><div class="scr-grid">' + clean.map(function (r) { return '<div class="note"><img src="' + r.thumb + '" alt="' + esc(base(r)) + '"><p class="meta">' + esc(base(r)) + "</p></div>"; }).join("") + "</div>";
-    html += '<h4>Your eye checks</h4><p class="meta">The checker cannot see these. Zoom to 100% on every photo.</p><ul class="scr-eye">' + eyes.map(function (e) { return '<li><label><input type="checkbox"><span>' + esc(e) + "</span></label></li>"; }).join("") + "</ul>";
+    html += '<h4 id="scLook">Look at these yourself</h4><p class="meta">The checker misses these often. Look, fix what is wrong, then tick each line.' + (hold ? " The score shows when every line is ticked." : "") + ' Leave people, clutter and marks on glass: send Baker the photo numbers and we remove them.</p><ul class="scr-eye">' + eyes.map(function (e) {
+      var zs = e.z ? [].concat.apply([], ph.map(function (r) { return (r.cmp && r.cmp.zoom || []).filter(function (z) { return z.k === e.z; }).map(function (z) { return '<figure><img loading="lazy" src="' + z.src + '" alt="Close-up of ' + esc(base(r)) + '"><figcaption>' + esc(base(r)) + "</figcaption></figure>"; }); })) : [];
+      return '<li><label><input type="checkbox"><span>' + esc(e.t) + "</span></label>" + (zs.length ? '<div class="scz">' + zs.join("") + "</div>" : "") + "</li>"; }).join("") + "</ul>";
     var notes = ph.filter(function (r) { return r.f.some(function (x) { return !x.m; }); });
     html += '<details class="scr-all"><summary>All photo numbers</summary>' + (notes.length ? "<ul>" + notes.map(function (r) { return "<li><b>" + esc(base(r)) + "</b>: " + r.f.filter(function (x) { return !x.m; }).map(function (x) { return esc(x.t); }).join(" ") + "</li>"; }).join("") + "</ul>" : "") + '<table><thead><tr><th>File</th><th>Score</th><th>Type</th><th>Whites</th><th>Blown</th><th>Raw match</th><th>Size</th></tr></thead><tbody>' +
       ph.map(function (r) { return "<tr" + (r.bad ? ' class="flag"' : "") + "><td>" + esc(r.name) + "</td><td>" + (r.score == null ? "–" : r.score) + "</td><td>" + (r.kind === "INT" ? "Inside" : "Outside") + "</td><td>" + (r.white == null ? "–" : r.white) + "</td><td>" + r.clip.toFixed(1) + "%</td><td>" + (!r.hasRaw ? "No raw" : !r.lined ? "By eye" : r.cmp.q > 40 ? "Good" : "Rough") + "</td><td>" + r.W + "×" + r.H + "</td></tr>"; }).join("") + "</tbody></table></details>" +
       '<p class="meta" style="margin-top:12px">The checker is a second pair of eyes, not the last word. If a red number is wrong, tell us the photo number and why.</p><div class="scr-btns"><button type="button" id="scCopy">Copy report text</button><button type="button" id="scPrint">Print or save PDF</button></div></div>';
     out.innerHTML = html;
+    if (hold) { var ticks = out.querySelectorAll(".scr-eye input"), done = function () { var left = Array.prototype.filter.call(ticks, function (t) { return !t.checked; }).length, big = $("scBig"); big.textContent = left ? "Look first" : score + "/10"; big.className = "score big " + (left ? "s-mid" : cls); var v = out.querySelector(".vd b"); v.textContent = left ? verdict + "." : toLook.length ? "Looked at by eye. Upload once the amber numbers are right." : "Looked at by eye. Ready to upload."; };
+      Array.prototype.forEach.call(ticks, function (t) { t.addEventListener("change", done); }); }
     if (sid) {
       var safe = function (r) { return base(r).replace(/[^\w-]/g, "_").slice(0, 60); }, pics = [];
       ph.forEach(function (r) { if (!(r.bad || r.look.length)) return; var e = r.cmp && r.cmp.pic || r.thumb; if (e) pics.push({ name: safe(r) + ".edit.jpg", url: e }); if (r.cmp && r.cmp.raw) pics.push({ name: safe(r) + ".raw.jpg", url: r.cmp.raw }); });
@@ -298,7 +302,7 @@
     var ln = function (r) { return "- " + base(r) + " (" + mark(r) + "): " + r.fix.map(function (m) { return m.t; }).concat(r.maj.map(function (m) { return m.t; })).join(" "); };
     var txt = "BAKER WEB CHECKER " + VER + ": " + job + "\n" + when + ", " + ph.length + " photos, " + lined.length + " compared with the raw\n" + (full ? "Score " + score + "/10. " : "Not finished: " + noRaw.length + " photos have no raw, so there is no score. ") + verdict + ".\n" + (setFails.length ? "\nWHOLE SET:\n- " + setFails.join("\n- ") + "\n" : "") + (setIssues.length ? "\nCHECK THESE TOO:\n- " + setIssues.join("\n- ") + "\n" : "") + "\nPHOTOS TO FIX:\n" + (toFix.length ? toFix.map(ln).join("\n") : "- None") + (toLook.length ? "\n\nPHOTOS TO LOOK AT:\n" + toLook.map(function (r) { return "- " + base(r) + ": " + r.look.map(function (m) { return m.t; }).join(" "); }).join("\n") : "");
     $("scCopy").onclick = function () {
-      var bx = out.querySelectorAll(".scr-eye input"), fullT = txt + "\n\nEYE CHECKS:\n" + eyes.map(function (e, i) { return (bx[i] && bx[i].checked ? "[done] " : "[not done] ") + e; }).join("\n"), btn = this;
+      var bx = out.querySelectorAll(".scr-eye input"), fullT = txt + "\n\nEYE CHECKS:\n" + eyes.map(function (e, i) { return (bx[i] && bx[i].checked ? "[done] " : "[not done] ") + e.t; }).join("\n"), btn = this;
       (navigator.clipboard ? navigator.clipboard.writeText(fullT) : Promise.reject()).then(function () { btn.textContent = "Copied"; }, function () {
         var ta = document.createElement("textarea"); ta.value = fullT; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); btn.textContent = "Copied"; } catch (e) { } ta.remove(); });
     };
