@@ -6,7 +6,7 @@
    Red numbers are clear faults and lower the score. Amber "look at this" boxes never lower it.
    Day photos by default. Twilight mode (v34, checker/photo-twilight.js) judges the outside dusk photos by their own rules. The whole-photo checks below (whites, blown areas, blacks, sky, sizes) are from v16. */
 (function () {
-  var VER = "v37 · 1 Jan 2027"; /* bump on every rule change */
+  var VER = "v38 · 2 Jan 2027"; /* bump on every rule change */
   /* v16 (30 Dec 2026): every house is judged by its own whites, blacks and clipping, not by average brightness or colour.
      Average brightness depends on what is in the room: a white empty house and a dark timber house can both be right.
      Tested on 10 real jobs (285 finals) plus copies made 0.35 stop darker, 0.35 and 0.6 stop brighter, and with lifted blacks.
@@ -43,7 +43,7 @@
 
   /* ---- area checks against the raw, done in background workers ---- */
   var BASE = (document.currentScript && document.currentScript.src || "").replace(/[^\/]*$/, "") || "", pool = [], wait = {}, nid = 0, hints = [];
-  function worker() { var free = pool.filter(function (p) { return !p.busy; })[0]; if (free) return free; var w = { w: new Worker(BASE + "checker/worker.js?v=23"), busy: false }; w.w.onmessage = function (e) { var f = wait[e.data.id]; delete wait[e.data.id]; w.busy = false; if (f) f(e.data); }; w.w.onerror = function () { w.busy = false; Object.keys(wait).forEach(function (k) { if (wait[k].owner === w) { var f = wait[k]; delete wait[k]; f({ error: "The area check could not start in this browser" }); } }); }; pool.push(w); return w; }
+  function worker() { var free = pool.filter(function (p) { return !p.busy; })[0]; if (free) return free; var w = { w: new Worker(BASE + "checker/worker.js?v=25"), busy: false }; w.w.onmessage = function (e) { var f = wait[e.data.id]; delete wait[e.data.id]; w.busy = false; if (f) f(e.data); }; w.w.onerror = function () { w.busy = false; Object.keys(wait).forEach(function (k) { if (wait[k].owner === w) { var f = wait[k]; delete wait[k]; f({ error: "The area check could not start in this browser" }); } }); }; pool.push(w); return w; }
   function areas(im, W, H, kind, rawFiles, more) {
     return new Promise(function (ok) {
       var c = document.createElement("canvas"); c.width = W; c.height = H; var x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0); var px = x.getImageData(0, 0, W, H).data.buffer; c.width = c.height = 1;
@@ -130,9 +130,9 @@
     });
   }
 
-  /* the checker can't measure these well, so a person looks, with close-ups, and the score waits for the ticks (v37) */
-  var EYE = [{ z: "leaf", t: "Leaves, roofs and poles against the sky: no white outlines, no missing leaves, no grey ghosts." },
-    { z: "view", t: "Windows: the view looks natural. Not orange or grey, and no rainbow colours on roofs or frames." },
+  /* the checker can't measure these well, so a person looks, with close-ups, and the score waits for the ticks (v37; every window and sky since v38) */
+  var EYE = [{ z: "leaf", t: "Leaves, roofs and poles against the sky: no white outlines, no missing leaves, no grey ghosts. Nothing left in the sky, such as a hand or a flare." },
+    { z: "view", t: "Windows: the view looks natural. Not orange or grey, and no rainbow colours or coloured stripes on roofs, fences or frames." },
     { t: "Floors and walls: carpet, timber and tiles look real, not gritty. No smudges or patches of colour on walls." },
     { t: "Colours look real next to something white. Small things count: cupboards, cushions, curtains, plants." },
     { t: "Nothing warped, smeared or doubled. No blank strip on any edge. Reflections in TVs and glass are soft." }];
@@ -223,7 +223,7 @@
     }).then(function () { report(res.filter(Boolean), bad, sid); }).catch(function (e) { out.innerHTML = '<p class="vd"><b>The checker stopped.</b> Reload the page and try again with fewer photos. (' + esc(e && e.message || e) + ')</p>'; });
   }
 
-  var SHORT = { sharp: "Too sharp and gritty", leaves: "Leaves too sharp", added: "Extra colour", pink: "Pink tint", toored: "Door or timber too red", orange: "Red or orange tint", faded: "Washed out colour", pale: "Pale dark things", neon: "Green too strong", dark: "Too dark", viewblown: "Window blown out", vieworange: "Orange window view", viewdark: "Dark window view", lean: "Walls not straight", strip: "Thin strip on an edge", allsharp: "Whole photo too sharp", tint: "Whites have a tint", sky: "Sky too strong", clip: "Blown out", samesky: "Sky not switched", skypale: "Washed out sky", skydark: "Sky too dark", noglow: "Lights gone white", toowarm: "Too orange", daylight: "Taken in daylight", early: "Taken a little early", plants: "Grass and plants too yellow", lawn: "Lawn a little too yellow", ghost: "Leaves cut off or ghosted", smudge: "Blue smudge on a wall", rainbow: "Rainbow colours through a window", grey: "Whites look grey", crunch: "Over-sharpened" };
+  var SHORT = { sharp: "Too sharp and gritty", leaves: "Leaves too sharp", added: "Extra colour", pink: "Pink tint", toored: "Door or timber too red", orange: "Red or orange tint", faded: "Washed out colour", pale: "Pale dark things", neon: "Green too strong", dark: "Too dark", viewblown: "Window blown out", vieworange: "Orange window view", viewdark: "Dark window view", lean: "Walls not straight", strip: "Thin strip on an edge", allsharp: "Whole photo too sharp", tint: "Whites have a tint", sky: "Sky too strong", clip: "Blown out", samesky: "Sky not switched", skypale: "Washed out sky", skydark: "Sky too dark", noglow: "Lights gone white", toowarm: "Too orange", daylight: "Taken in daylight", early: "Taken a little early", plants: "Grass and plants too yellow", lawn: "Lawn a little too yellow", ghost: "Leaves cut off or ghosted", smudge: "Blue smudge on a wall", rainbow: "Rainbow colours through a window", stripes: "Coloured stripes through a window", grey: "Whites look grey", crunch: "Over-sharpened" };
   function report(rs, bad, sid) {
     var med = function (a) { a = a.slice().sort(function (x, y) { return x - y; }); return a.length ? a[a.length >> 1] : null; };
     rs.forEach(function (r) { r.f = flags(r); r.marks = r.cmp && r.cmp.judge ? r.cmp.judge.marks : []; r.lined = !!(r.cmp && r.cmp.raw);
