@@ -4,7 +4,7 @@
    v17 (30 Dec 2026): lines every finished photo up with its camera raw, compares them area by area and numbers the problem areas.
    The area checks live in checker/ (engine = measuring, judge = limits and words, raw = reading the .ARW, lean = straight walls).
    Red numbers are clear faults and lower the score. Amber "look at this" boxes never lower it.
-   v38 (2 Jan 2027): twilight mode finds dusk photos without raws, and asks about skies that are not blue at the top, purple, or full of pink cloud (twilight guide).
+   v38 (2 Jan 2027): twilight mode finds dusk photos without raws, and asks about skies that are not blue at the top, purple, or full of pink cloud (twilight guide). A job with clear faults in more than 1 in 10 photos is sent back whole (Jason's rule).
    Day photos by default. Twilight mode (v34, checker/photo-twilight.js) judges the outside dusk photos by their own rules. The whole-photo checks below (whites, blown areas, blacks, sky, sizes) are from v16. */
 (function () {
   var VER = "v38 · 2 Jan 2027"; /* bump on every rule change */
@@ -268,7 +268,7 @@
     var rep = Object.keys(by).sort(function (x, y) { return by[y].length - by[x].length; });
     var byLook = {}; ph.forEach(function (r) { var s = {}; r.look.forEach(function (m) { s[m.kind] = 1; }); Object.keys(s).forEach(function (k) { (byLook[k] = byLook[k] || []).push(r.name.replace(/\.[^.]+$/, "")); }); });
     var ask = Object.keys(byLook).filter(function (k) { return byLook[k].length >= 3; }).sort(function (x, y) { return byLook[y].length - byLook[x].length; });
-    var verdict = setFails.length ? "Redo the set before you upload" : toFix.length ? "Fix " + toFix.length + " photo" + (toFix.length > 1 ? "s" : "") + ", then run the checker again" : full ? (toLook.length ? "No clear faults, but not ready yet. Check the amber numbers in " + toLook.length + " photo" + (toLook.length > 1 ? "s" : "") + " first" : "No clear faults found. Now look at the close-ups and tick each line") : !lined.length ? "Not scored. Add the raws and run it again" : "Nothing found so far, but the check is not finished";
+    var verdict = setFails.length ? "Redo the set before you upload" : toFix.length * 10 > ph.length ? "Send the whole job back: " + toFix.length + " of " + ph.length + " photos have clear faults, more than 1 in 10" : toFix.length ? "Fix " + toFix.length + " photo" + (toFix.length > 1 ? "s" : "") + ", then run the checker again" : full ? (toLook.length ? "No clear faults, but not ready yet. Check the amber numbers in " + toLook.length + " photo" + (toLook.length > 1 ? "s" : "") + " first" : "No clear faults found. Now look at the close-ups and tick each line") : !lined.length ? "Not scored. Add the raws and run it again" : "Nothing found so far, but the check is not finished";
     var cls = setFails.length || (full && score < 7) ? "s-lo" : toFix.length || !full || toLook.length ? "s-mid" : "s-hi", job = (jobEl.value || "").trim() || "Untitled job", when = new Date().toLocaleString("en-AU", { dateStyle: "medium", timeStyle: "short" });
     var hold = full && !toFix.length && !setFails.length; /* nothing red: the score shows once a person has looked */
     var base = function (r) { return r.name.replace(/\.[^.]+$/, ""); };
